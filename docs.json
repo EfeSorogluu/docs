@@ -9,20 +9,21 @@
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "tabs": [
+    "languages": [
       {
-        "tab": "🇹🇷 Türkçe",
-        "groups": [
+        "language": "tr",
+        "default": true,
+        "tabs": [
           {
-            "group": "Başlangıç",
-            "pages": [
-              "tr/introduction",
-              "tr/quickstart"
-            ]
-          },
-          {
-            "group": "Mağaza sahipleri için",
-            "pages": [
+            "tab": "Kullanım Kılavuzu",
+            "groups": [
+              {
+                "group": "Başlangıç",
+                "pages": [
+                  "tr/introduction",
+                  "tr/quickstart"
+                ]
+              },
               {
                 "group": "Kurulum ve ayarlar",
                 "pages": [
@@ -49,11 +50,22 @@
                 ]
               },
               {
-                "group": "Ödemeler ve CrafterPayments",
+                "group": "CrafterPayments",
+                "pages": [
+                  "tr/crafterpayments/overview",
+                  "tr/crafterpayments/onboarding",
+                  "tr/crafterpayments/payouts",
+                  "tr/crafterpayments/fees",
+                  "tr/crafterpayments/multi-currency"
+                ]
+              },
+              {
+                "group": "Ödemeler",
                 "pages": [
                   "tr/web-features/store/payments",
                   "tr/web-features/configuration/settings/payment",
                   "tr/integrations/payment/crafter-payments",
+                  "tr/integrations/store-webhooks-signature",
                   "tr/integrations/payment",
                   "tr/integrations/payment/PayTR",
                   "tr/integrations/payment/Iyzico",
@@ -63,6 +75,12 @@
                   "tr/integrations/payment/XSolla",
                   "tr/web-features/configuration/settings/invoice",
                   "tr/integrations/fatura-entegrasyon"
+                ]
+              },
+              {
+                "group": "Paketler ve hesap",
+                "pages": [
+                  "tr/account/plans-and-workspace"
                 ]
               },
               {
@@ -142,39 +160,109 @@
             ]
           },
           {
-            "group": "Geliştiriciler için",
-            "pages": [
-              "tr/development",
+            "tab": "Geliştiriciler",
+            "groups": [
               {
-                "group": "Tema geliştirme",
+                "group": "Başlangıç",
                 "pages": [
-                  "tr/developers/themes/structure",
-                  "tr/developers/themes/sections",
-                  "tr/developers/themes/localization",
-                  "tr/developers/themes/cli",
-                  "tr/developers/themes/theme-check",
-                  "tr/developers/themes/publishing"
+                  "tr/developers/index"
                 ]
               },
-              "tr/developers/sdk",
-              "tr/developers/crafterconnect"
+              {
+                "group": "Uygulamalar",
+                "pages": [
+                  "tr/developers/apps/overview",
+                  "tr/developers/apps/manifest",
+                  "tr/developers/apps/create-app",
+                  "tr/developers/apps/oauth",
+                  "tr/developers/apps/webhooks",
+                  "tr/developers/apps/embedded-pages",
+                  "tr/developers/apps/publishing",
+                  "tr/developers/apps/paid-apps",
+                  "tr/developers/apps/limits"
+                ]
+              },
+              {
+                "group": "Ödemeler (headless)",
+                "pages": [
+                  "tr/developers/payments/overview",
+                  "tr/developers/payments/quickstart",
+                  "tr/developers/payments/checkout-modes",
+                  "tr/developers/payments/keys-and-modes",
+                  "tr/developers/payments/test-mode",
+                  "tr/developers/payments/webhooks",
+                  "tr/developers/payments/plans-and-limits",
+                  "tr/developers/payments/platform-rules"
+                ]
+              },
+              {
+                "group": "API referansı",
+                "pages": [
+                  "tr/api-reference/introduction",
+                  {
+                    "group": "Checkout oturumları",
+                    "pages": [
+                      "tr/api-reference/checkout-sessions/create",
+                      "tr/api-reference/checkout-sessions/retrieve",
+                      "tr/api-reference/checkout-sessions/retrieve-public",
+                      "tr/api-reference/checkout-sessions/cancel"
+                    ]
+                  },
+                  {
+                    "group": "Uygulamalar",
+                    "pages": [
+                      "tr/api-reference/apps/overview",
+                      "tr/api-reference/apps/store",
+                      "tr/api-reference/apps/products",
+                      "tr/api-reference/apps/categories",
+                      "tr/api-reference/apps/orders",
+                      "tr/api-reference/apps/customers",
+                      "tr/api-reference/apps/webhook-endpoints"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Temalar",
+                "pages": [
+                  "tr/development",
+                  {
+                    "group": "Tema geliştirme",
+                    "pages": [
+                      "tr/developers/themes/structure",
+                      "tr/developers/themes/sections",
+                      "tr/developers/themes/localization",
+                      "tr/developers/themes/cli",
+                      "tr/developers/themes/theme-check",
+                      "tr/developers/themes/publishing"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "SDK ve entegrasyonlar",
+                "pages": [
+                  "tr/developers/sdk",
+                  "tr/developers/crafterconnect"
+                ]
+              }
             ]
           }
         ]
       },
       {
-        "tab": "🇬🇧 English",
-        "groups": [
+        "language": "en",
+        "tabs": [
           {
-            "group": "Getting Started",
-            "pages": [
-              "en/introduction",
-              "en/quickstart"
-            ]
-          },
-          {
-            "group": "For Store Owners",
-            "pages": [
+            "tab": "User Guide",
+            "groups": [
+              {
+                "group": "Getting Started",
+                "pages": [
+                  "en/introduction",
+                  "en/quickstart"
+                ]
+              },
               {
                 "group": "Setup & Settings",
                 "pages": [
@@ -201,11 +289,22 @@
                 ]
               },
               {
-                "group": "Payments & CrafterPayments",
+                "group": "CrafterPayments",
+                "pages": [
+                  "en/crafterpayments/overview",
+                  "en/crafterpayments/onboarding",
+                  "en/crafterpayments/payouts",
+                  "en/crafterpayments/fees",
+                  "en/crafterpayments/multi-currency"
+                ]
+              },
+              {
+                "group": "Payments",
                 "pages": [
                   "en/web-features/store/payments",
                   "en/web-features/configuration/settings/payment",
                   "en/integrations/payment/crafter-payments",
+                  "en/integrations/store-webhooks-signature",
                   "en/integrations/payment",
                   "en/integrations/payment/PayTR",
                   "en/integrations/payment/Iyzico",
@@ -215,6 +314,12 @@
                   "en/integrations/payment/XSolla",
                   "en/web-features/configuration/settings/invoice",
                   "en/integrations/fatura-entegrasyon"
+                ]
+              },
+              {
+                "group": "Plans & Account",
+                "pages": [
+                  "en/account/plans-and-workspace"
                 ]
               },
               {
@@ -294,22 +399,92 @@
             ]
           },
           {
-            "group": "For Developers",
-            "pages": [
-              "en/development",
+            "tab": "Developers",
+            "groups": [
               {
-                "group": "Theme development",
+                "group": "Getting Started",
                 "pages": [
-                  "en/developers/themes/structure",
-                  "en/developers/themes/sections",
-                  "en/developers/themes/localization",
-                  "en/developers/themes/cli",
-                  "en/developers/themes/theme-check",
-                  "en/developers/themes/publishing"
+                  "en/developers/index"
                 ]
               },
-              "en/developers/sdk",
-              "en/developers/crafterconnect"
+              {
+                "group": "Apps",
+                "pages": [
+                  "en/developers/apps/overview",
+                  "en/developers/apps/manifest",
+                  "en/developers/apps/create-app",
+                  "en/developers/apps/oauth",
+                  "en/developers/apps/webhooks",
+                  "en/developers/apps/embedded-pages",
+                  "en/developers/apps/publishing",
+                  "en/developers/apps/paid-apps",
+                  "en/developers/apps/limits"
+                ]
+              },
+              {
+                "group": "Payments (headless)",
+                "pages": [
+                  "en/developers/payments/overview",
+                  "en/developers/payments/quickstart",
+                  "en/developers/payments/checkout-modes",
+                  "en/developers/payments/keys-and-modes",
+                  "en/developers/payments/test-mode",
+                  "en/developers/payments/webhooks",
+                  "en/developers/payments/plans-and-limits",
+                  "en/developers/payments/platform-rules"
+                ]
+              },
+              {
+                "group": "API Reference",
+                "pages": [
+                  "en/api-reference/introduction",
+                  {
+                    "group": "Checkout sessions",
+                    "pages": [
+                      "en/api-reference/checkout-sessions/create",
+                      "en/api-reference/checkout-sessions/retrieve",
+                      "en/api-reference/checkout-sessions/retrieve-public",
+                      "en/api-reference/checkout-sessions/cancel"
+                    ]
+                  },
+                  {
+                    "group": "Apps",
+                    "pages": [
+                      "en/api-reference/apps/overview",
+                      "en/api-reference/apps/store",
+                      "en/api-reference/apps/products",
+                      "en/api-reference/apps/categories",
+                      "en/api-reference/apps/orders",
+                      "en/api-reference/apps/customers",
+                      "en/api-reference/apps/webhook-endpoints"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Themes",
+                "pages": [
+                  "en/development",
+                  {
+                    "group": "Theme development",
+                    "pages": [
+                      "en/developers/themes/structure",
+                      "en/developers/themes/sections",
+                      "en/developers/themes/localization",
+                      "en/developers/themes/cli",
+                      "en/developers/themes/theme-check",
+                      "en/developers/themes/publishing"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "SDK and integrations",
+                "pages": [
+                  "en/developers/sdk",
+                  "en/developers/crafterconnect"
+                ]
+              }
             ]
           }
         ]
