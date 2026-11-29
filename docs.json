@@ -225,7 +225,25 @@
               {
                 "group": "Temalar",
                 "pages": [
-                  "tr/development"
+                  "tr/development",
+                  {
+                    "group": "Tema geliştirme",
+                    "pages": [
+                      "tr/developers/themes/structure",
+                      "tr/developers/themes/sections",
+                      "tr/developers/themes/localization",
+                      "tr/developers/themes/cli",
+                      "tr/developers/themes/theme-check",
+                      "tr/developers/themes/publishing"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "SDK ve entegrasyonlar",
+                "pages": [
+                  "tr/developers/sdk",
+                  "tr/developers/crafterconnect"
                 ]
               }
             ]
@@ -446,7 +464,25 @@
               {
                 "group": "Themes",
                 "pages": [
-                  "en/development"
+                  "en/development",
+                  {
+                    "group": "Theme development",
+                    "pages": [
+                      "en/developers/themes/structure",
+                      "en/developers/themes/sections",
+                      "en/developers/themes/localization",
+                      "en/developers/themes/cli",
+                      "en/developers/themes/theme-check",
+                      "en/developers/themes/publishing"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "SDK and integrations",
+                "pages": [
+                  "en/developers/sdk",
+                  "en/developers/crafterconnect"
                 ]
               }
             ]
