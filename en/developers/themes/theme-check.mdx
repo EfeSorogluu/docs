@@ -125,7 +125,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npx @crafter-cms/cli theme check --fail-level warning
+      - run: npx @crafterhq/cli theme check --fail-level warning
 ```
 
 The `--json` output has `files` (number of files checked), `themeVersion` (`1` or `2`), `errors`, `warnings` and `offenses`. Each finding has `severity`, `code`, `file`, optional `line` and `message`. When the check fails, the error code is `theme_check_failed` and the findings are in `details.offenses`.

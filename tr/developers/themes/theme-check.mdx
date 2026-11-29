@@ -125,7 +125,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npx @crafter-cms/cli theme check --fail-level warning
+      - run: npx @crafterhq/cli theme check --fail-level warning
 ```
 
 `--json` çıktısında `files` (denetlenen dosya sayısı), `themeVersion` (`1` ya da `2`), `errors`, `warnings` ve `offenses` alanları vardır. Her bulguda `severity`, `code`, `file`, isteğe bağlı `line` ve `message` bulunur. Denetim geçmezse hata kodu `theme_check_failed` olur ve bulgular `details.offenses` içinde döner.

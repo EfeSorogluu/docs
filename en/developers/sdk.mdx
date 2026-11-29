@@ -1,9 +1,9 @@
 ---
 title: "Crafter SDK"
-description: "Cart, money, language, section rendering and checkout with window.Crafter in themes; @crafter-cms/sdk in external apps."
+description: "Cart, money, language, section rendering and checkout with window.Crafter in themes; @crafterhq/sdk in external apps."
 ---
 
-The Crafter SDK (`@crafter-cms/sdk`) is a dependency-free JavaScript / TypeScript client for Crafter stores. It is used in two ways:
+The Crafter SDK (`@crafterhq/sdk`) is a dependency-free JavaScript / TypeScript client for Crafter stores. It is used in two ways:
 
 - **Inside a theme v2:** the storefront adds the SDK to every page; the theme uses the `window.Crafter` instance.
 - **In external (headless) apps:** as an npm package in Node, React, Vue or mobile projects.
@@ -109,11 +109,11 @@ The `Crafter.auth`, `users`, `store`, `chest`, `tickets`, `posts`, `pages`, `for
 ## In external (headless) apps
 
 ```bash
-npm install @crafter-cms/sdk
+npm install @crafterhq/sdk
 ```
 
 ```ts
-import { Crafter } from '@crafter-cms/sdk';
+import { Crafter } from '@crafterhq/sdk';
 
 const crafter = new Crafter({
   mode: 'direct',

@@ -3,18 +3,22 @@ title: "Crafter CLI"
 description: "Crafter CLI kurulumu, giriş ve kapsamlar, tema komutları, crafter.theme.toml, .crafterignore ve CI kullanımı."
 ---
 
-Crafter CLI (`@crafter-cms/cli`) temaları yerelde geliştirmenizi, mağazanın gerçek verisiyle önizlemenizi ve mağaza temalarına göndermenizi sağlar.
+Crafter CLI (`@crafterhq/cli`) temaları yerelde geliştirmenizi, mağazanın gerçek verisiyle önizlemenizi ve mağaza temalarına göndermenizi sağlar.
 
 ## Kurulum
 
 Node.js 20.19 ya da üstü gerekir.
 
 ```bash
-npm install -g @crafter-cms/cli
+npm install -g @crafterhq/cli
 crafter --version
 ```
 
-Kurmadan çalıştırmak için `npx @crafter-cms/cli <komut>` da kullanılabilir.
+Kurmadan çalıştırmak için `npx @crafterhq/cli <komut>` da kullanılabilir.
+
+<Info>
+  CLI, 2.0.0'dan önce `@crafter-cms/cli` adıyla yayımlanıyordu. Bu adla kurduysanız önce `npm uninstall -g @crafter-cms/cli` ile kaldırın; `crafter` komutu aynı kalır.
+</Info>
 
 <Note>
   Bu sayfadaki `crafter theme …` komutları CLI **2.0.0** ve üstüyle gelir. 1.x'teki `crafter dev` ve `crafter pack` bir ana sürüm boyunca uyarıyla çalışır; `crafter publish` 2.x'te hiçbir işlem yapmaz ve yeni komutları anlatır.

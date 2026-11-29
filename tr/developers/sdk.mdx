@@ -1,9 +1,9 @@
 ---
 title: "Crafter SDK"
-description: "Temalarda window.Crafter ile sepet, para, dil, bölüm render ve checkout; harici uygulamalarda @crafter-cms/sdk."
+description: "Temalarda window.Crafter ile sepet, para, dil, bölüm render ve checkout; harici uygulamalarda @crafterhq/sdk."
 ---
 
-Crafter SDK (`@crafter-cms/sdk`), Crafter mağazaları için bağımlılıksız bir JavaScript / TypeScript istemcisidir. İki şekilde kullanılır:
+Crafter SDK (`@crafterhq/sdk`), Crafter mağazaları için bağımlılıksız bir JavaScript / TypeScript istemcisidir. İki şekilde kullanılır:
 
 - **Tema v2 içinde:** Storefront SDK'yı her sayfaya kendisi ekler; tema `window.Crafter` örneğini kullanır.
 - **Harici uygulamalarda (headless):** Node, React, Vue ya da mobil projelerde npm paketi olarak.
@@ -109,11 +109,11 @@ document.addEventListener('crafter:cart:updated', (event) => {
 ## Harici uygulamalarda (headless)
 
 ```bash
-npm install @crafter-cms/sdk
+npm install @crafterhq/sdk
 ```
 
 ```ts
-import { Crafter } from '@crafter-cms/sdk';
+import { Crafter } from '@crafterhq/sdk';
 
 const crafter = new Crafter({
   mode: 'direct',
