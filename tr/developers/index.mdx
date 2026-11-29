@@ -1,0 +1,59 @@
+---
+title: "Geliştiriciler"
+description: "Crafter üzerinde geliştirme: uygulamalar, headless ödemeler, API referansı, webhook'lar, temalar ve platform kuralları."
+---
+
+Bu bölüm, Crafter mağazanızı kodla genişletmek isteyen geliştiriciler içindir.
+
+## Uygulamalar
+
+Mağaza sahiplerinin Crafter uygulama mağazasından kurduğu uygulamalar geliştirin. Uygulamalar kendi sunucunuzda çalışır; OAuth, `/v1` API'si, webhook'lar ve panelde gömülü bir sayfa kullanır.
+
+<CardGroup cols={2}>
+  <Card title="Uygulamalara genel bakış" icon="puzzle-piece" href="/tr/developers/apps/overview">
+    Uygulamalar nasıl çalışır, herkese açık ve özel uygulamalar, lansmanda neler var.
+  </Card>
+  <Card title="OAuth ve kapsamlar" icon="key" href="/tr/developers/apps/oauth">
+    PKCE ile kurulum, token'lar ve kapsamlar.
+  </Card>
+</CardGroup>
+
+## Ödemeler (headless)
+
+Mağazanızın kataloğunu kendi sitenizden, uygulamanızdan ya da oyununuzdan satın; ödemeyi CrafterPayments alsın.
+
+<CardGroup cols={2}>
+  <Card title="Genel bakış" icon="compass" href="/tr/developers/payments/overview">
+    Akış, kavramlar ve oturum durumları.
+  </Card>
+  <Card title="Hızlı başlangıç" icon="rocket" href="/tr/developers/payments/quickstart">
+    Anahtar, oturum, yönlendirme ve doğrulama.
+  </Card>
+  <Card title="Checkout modları" icon="window-maximize" href="/tr/developers/payments/checkout-modes">
+    `@crafterpayments/js` ve `@crafterpayments/react` ile yönlendirme, açılır pencere ve gömülü.
+  </Card>
+  <Card title="Anahtarlar ve modlar" icon="key" href="/tr/developers/payments/keys-and-modes">
+    Gizli ve yayınlanabilir anahtarlar, izinli adresler, dönüş imzası.
+  </Card>
+  <Card title="Webhook olayları" icon="bell" href="/tr/developers/payments/webhooks">
+    `checkout.completed`, `checkout.expired`, `order.chargeback`.
+  </Card>
+  <Card title="Test modu" icon="flask" href="/tr/developers/payments/test-mode">
+    Test anahtarları, test kartları ve canlıya geçiş.
+  </Card>
+  <Card title="Paketler ve sınırlar" icon="gauge" href="/tr/developers/payments/plans-and-limits">
+    Pakete göre oturum kotası, istek sınırı ve gömülü checkout.
+  </Card>
+  <Card title="API referansı" icon="code" href="/tr/api-reference/introduction">
+    Uç noktalar, hatalar ve sınırlar.
+  </Card>
+  <Card title="Platform kuralları" icon="scale-balanced" href="/tr/developers/payments/platform-rules">
+    Mobil, konsol ve oyun platformlarında kullanım.
+  </Card>
+</CardGroup>
+
+## Temalar
+
+<Card title="Tema geliştirme" icon="paintbrush" href="/tr/development">
+  Liquid tabanlı tema geliştirme ve yayınlama.
+</Card>

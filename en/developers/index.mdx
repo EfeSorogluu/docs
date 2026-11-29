@@ -1,0 +1,59 @@
+---
+title: "Developers"
+description: "Building on Crafter: apps, headless payments, API reference, webhooks, themes and platform rules."
+---
+
+This section is for developers who want to extend their Crafter store with code.
+
+## Apps
+
+Build apps that store owners install from the Crafter app store. Apps run on your own server and use OAuth, the `/v1` API, webhooks and an embedded panel page.
+
+<CardGroup cols={2}>
+  <Card title="Apps overview" icon="puzzle-piece" href="/en/developers/apps/overview">
+    How apps work, public and private apps, what is available at launch.
+  </Card>
+  <Card title="OAuth and scopes" icon="key" href="/en/developers/apps/oauth">
+    PKCE install, tokens and scopes.
+  </Card>
+</CardGroup>
+
+## Payments (headless)
+
+Sell your store's catalog from your own site, app or game, and let CrafterPayments take the payment.
+
+<CardGroup cols={2}>
+  <Card title="Overview" icon="compass" href="/en/developers/payments/overview">
+    Flow, concepts and session statuses.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/en/developers/payments/quickstart">
+    Key, session, redirect and verification.
+  </Card>
+  <Card title="Checkout modes" icon="window-maximize" href="/en/developers/payments/checkout-modes">
+    Redirect, popup and embedded with `@crafterpayments/js` and `@crafterpayments/react`.
+  </Card>
+  <Card title="Keys and modes" icon="key" href="/en/developers/payments/keys-and-modes">
+    Secret and publishable keys, allowed origins, return signature.
+  </Card>
+  <Card title="Webhook events" icon="bell" href="/en/developers/payments/webhooks">
+    `checkout.completed`, `checkout.expired`, `order.chargeback`.
+  </Card>
+  <Card title="Test mode" icon="flask" href="/en/developers/payments/test-mode">
+    Test keys, test cards and going live.
+  </Card>
+  <Card title="Plans and limits" icon="gauge" href="/en/developers/payments/plans-and-limits">
+    Session quota, rate limit and embedded checkout by plan.
+  </Card>
+  <Card title="API reference" icon="code" href="/en/api-reference/introduction">
+    Endpoints, errors and limits.
+  </Card>
+  <Card title="Platform rules" icon="scale-balanced" href="/en/developers/payments/platform-rules">
+    Using checkout on mobile, console and game platforms.
+  </Card>
+</CardGroup>
+
+## Themes
+
+<Card title="Theme development" icon="paintbrush" href="/en/development">
+  Build and publish Liquid themes.
+</Card>
