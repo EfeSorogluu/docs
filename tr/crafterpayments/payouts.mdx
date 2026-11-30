@@ -1,6 +1,6 @@
 ---
 title: "Haftalık ödemeler"
-description: "Kazancınız her çarşamba otomatik olarak banka hesabınıza gönderilir: bekleme süresi, kesim, bekletme nedenleri."
+description: "Kazancınız her çarşamba otomatik olarak banka hesabınıza gönderilir: bekleme süresi, kesim, varış süresi, transfer ücreti, döküm ve bekletme nedenleri."
 ---
 
 CrafterPayments'ta para çekme talebi oluşturmanız gerekmez. Ödenebilir bakiyeniz **her çarşamba 00:00 UTC** kesimiyle otomatik olarak banka hesabınıza (Wise üzerinden) gönderilir.
@@ -22,6 +22,18 @@ Her çarşamba 00:00 UTC'de:
 3. Bekletme nedeni yoksa ödeme oluşturulur ve gönderilir. Bekletme nedeni varsa tutar bakiyenizde kalır ve size e-posta gönderilir.
 
 Ödeme mağaza para biriminizden banka hesabınızın para birimine Wise tarafından çevrilir.
+
+## Para ne zaman ulaşır
+
+Ödemeler çarşamba gönderilir; bankanıza genelde çarşamba–cuma arası ulaşır. Ülkenizdeki resmi tatillerde (ör. bayramlar) birkaç gün gecikebilir. Ödeme haftası bankanızın ülkesindeki bir resmi tatile denk gelirse panelde "Ödemeniz ülkenizdeki resmi tatil nedeniyle 1–2 gün gecikebilir" notu gösterilir.
+
+## Transfer ücreti
+
+Banka transferinin ücreti ödemenizden düşülür: ödeme tutarından transfer ücreti çıkarılır, kalan tutar banka hesabınızın para birimine çevrilerek gönderilir. Panelde her ödemenin ücreti, kuru ve hesabınıza geçen tutarı görünür. Ücret ödemenin tamamını ya da en düşük ödeme tutarının altına düşecek kadarını götürüyorsa o hafta ödeme gönderilmez; tutar bakiyenizde kalır ve sonraki haftaya devreder.
+
+## Ödeme dökümü
+
+Her haftalık ödemenin kalem kalem dökümü vardır (ödeme geçmişinde **Döküm**, PDF olarak da). Dökümde brüt satışlar (vergi hariç), iadeler, ters ibrazlar ve itiraz ücretleri, Crafter komisyonu (oran ve tutar), işlem ücreti, tutulan ve serbest kalan güvence payı, düzeltmeler, önceki haftalardan devreden tutar, transfer ücreti, döviz kuru ve ödenen net tutar yer alır. Satıcı kaydı (merchant of record) olarak tahsil edip ödediğimiz vergiler bilgi amaçlı gösterilir, kazancınızdan düşülmez. Bireysel satıcılarda ödemenin alış belgesinde de aynı kalemler bulunur.
 
 ## Ödeme neden bekletilir
 
