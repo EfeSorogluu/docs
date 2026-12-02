@@ -664,5 +664,487 @@
       "instagram": "https://instagram.com/crafter.net.tr"
     }
   },
-  "description": "Official documentation for Crafter — Web CMS, Webstore and Management Platform for Minecraft and game servers."
+  "description": "Official documentation for Crafter — Web CMS, Webstore and Management Platform for Minecraft and game servers.",
+  "redirects": [
+    {
+      "source": "/tr/account/plans-and-workspace",
+      "destination": "/tr/guide/getting-started/trial"
+    },
+    {
+      "source": "/tr/integrations/payment",
+      "destination": "/tr/guide/settings/payments"
+    },
+    {
+      "source": "/tr/integrations/payment/crafter-payments",
+      "destination": "/tr/crafterpayments/overview"
+    },
+    {
+      "source": "/tr/introduction",
+      "destination": "/tr/guide/index"
+    },
+    {
+      "source": "/tr/quickstart",
+      "destination": "/tr/guide/getting-started/onboarding"
+    },
+    {
+      "source": "/tr/web-features/communication/tickets/list",
+      "destination": "/tr/guide/support/tickets"
+    },
+    {
+      "source": "/tr/web-features/communication/tickets/templates",
+      "destination": "/tr/guide/support/templates"
+    },
+    {
+      "source": "/tr/web-features/configuration/audit-logs",
+      "destination": "/tr/guide/analytics/activity-log"
+    },
+    {
+      "source": "/tr/web-features/configuration/modules/authme",
+      "destination": "/tr/guide/apps/first-party"
+    },
+    {
+      "source": "/tr/web-features/configuration/modules/discord-bot",
+      "destination": "/tr/guide/discord/pairing"
+    },
+    {
+      "source": "/tr/web-features/configuration/modules/punishments",
+      "destination": "/tr/guide/apps/first-party"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/discord",
+      "destination": "/tr/guide/discord/pairing"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/general",
+      "destination": "/tr/guide/settings/general"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/invoice",
+      "destination": "/tr/guide/finance/statements"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/legal",
+      "destination": "/tr/guide/settings/legal"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/payment",
+      "destination": "/tr/guide/settings/payments"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/security",
+      "destination": "/tr/guide/settings/player-sign-in"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/seo",
+      "destination": "/tr/guide/settings/seo"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/servers",
+      "destination": "/tr/guide/game-servers/connect-server"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/smtp-mailing",
+      "destination": "/tr/guide/settings/email"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/store",
+      "destination": "/tr/guide/settings/sales"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/vote-providers",
+      "destination": "/tr/guide/marketing/vote-rewards"
+    },
+    {
+      "source": "/tr/web-features/content/forum/categories",
+      "destination": "/tr/guide/content/forum"
+    },
+    {
+      "source": "/tr/web-features/content/forum/moderation",
+      "destination": "/tr/guide/content/forum"
+    },
+    {
+      "source": "/tr/web-features/content/forum/topics",
+      "destination": "/tr/guide/content/forum"
+    },
+    {
+      "source": "/tr/web-features/content/help-center/articles",
+      "destination": "/tr/guide/content/help-center"
+    },
+    {
+      "source": "/tr/web-features/content/help-center/categories",
+      "destination": "/tr/guide/content/help-center"
+    },
+    {
+      "source": "/tr/web-features/content/help-center/faq",
+      "destination": "/tr/guide/content/help-center"
+    },
+    {
+      "source": "/tr/web-features/content/pages",
+      "destination": "/tr/guide/content/pages"
+    },
+    {
+      "source": "/tr/web-features/content/posts",
+      "destination": "/tr/guide/content/posts"
+    },
+    {
+      "source": "/tr/web-features/content/theme-library",
+      "destination": "/tr/guide/content/online-store"
+    },
+    {
+      "source": "/tr/web-features/store/categories",
+      "destination": "/tr/guide/products/categories"
+    },
+    {
+      "source": "/tr/web-features/store/chests",
+      "destination": "/tr/guide/players/chest"
+    },
+    {
+      "source": "/tr/web-features/store/discounts",
+      "destination": "/tr/guide/marketing/discounts"
+    },
+    {
+      "source": "/tr/web-features/store/payments",
+      "destination": "/tr/guide/orders/transactions"
+    },
+    {
+      "source": "/tr/web-features/store/products",
+      "destination": "/tr/guide/products/products"
+    },
+    {
+      "source": "/tr/web-features/store/redeem-codes",
+      "destination": "/tr/guide/marketing/redeem-codes"
+    },
+    {
+      "source": "/tr/web-features/user-management/applications",
+      "destination": "/tr/guide/players/staff-forms"
+    },
+    {
+      "source": "/tr/web-features/user-management/punishments",
+      "destination": "/tr/guide/players/punishments"
+    },
+    {
+      "source": "/tr/web-features/user-management/reports",
+      "destination": "/tr/guide/players/reports"
+    },
+    {
+      "source": "/tr/web-features/user-management/roles",
+      "destination": "/tr/guide/hub/team-roles"
+    },
+    {
+      "source": "/tr/web-features/user-management/users",
+      "destination": "/tr/guide/players/players"
+    },
+    {
+      "source": "/tr/game-servers/ark-survival-evolved-ascended",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/cs2",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/custom-request",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/day-z",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/empyrion",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/fivem",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/mta-sa",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/rust",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/sa-mp",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/the-forest",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/unturned",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/valheim",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/integrations/payment/Iyzico",
+      "destination": "/tr/guide/settings/payments"
+    },
+    {
+      "source": "/tr/integrations/payment/PayTR",
+      "destination": "/tr/guide/settings/payments"
+    },
+    {
+      "source": "/tr/integrations/payment/Shopier",
+      "destination": "/tr/guide/settings/payments"
+    },
+    {
+      "source": "/tr/integrations/payment/Stripe",
+      "destination": "/tr/guide/settings/payments"
+    },
+    {
+      "source": "/tr/integrations/payment/XSolla",
+      "destination": "/tr/guide/settings/payments"
+    },
+    {
+      "source": "/tr/integrations/payment/tosla-akode",
+      "destination": "/tr/guide/settings/payments"
+    },
+    {
+      "source": "/en/account/plans-and-workspace",
+      "destination": "/en/guide/getting-started/trial"
+    },
+    {
+      "source": "/en/integrations/payment",
+      "destination": "/en/guide/settings/payments"
+    },
+    {
+      "source": "/en/integrations/payment/crafter-payments",
+      "destination": "/en/crafterpayments/overview"
+    },
+    {
+      "source": "/en/introduction",
+      "destination": "/en/guide/index"
+    },
+    {
+      "source": "/en/quickstart",
+      "destination": "/en/guide/getting-started/onboarding"
+    },
+    {
+      "source": "/en/web-features/communication/tickets/list",
+      "destination": "/en/guide/support/tickets"
+    },
+    {
+      "source": "/en/web-features/communication/tickets/templates",
+      "destination": "/en/guide/support/templates"
+    },
+    {
+      "source": "/en/web-features/configuration/audit-logs",
+      "destination": "/en/guide/analytics/activity-log"
+    },
+    {
+      "source": "/en/web-features/configuration/modules/authme",
+      "destination": "/en/guide/apps/first-party"
+    },
+    {
+      "source": "/en/web-features/configuration/modules/discord-bot",
+      "destination": "/en/guide/discord/pairing"
+    },
+    {
+      "source": "/en/web-features/configuration/modules/punishments",
+      "destination": "/en/guide/apps/first-party"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/discord",
+      "destination": "/en/guide/discord/pairing"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/general",
+      "destination": "/en/guide/settings/general"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/invoice",
+      "destination": "/en/guide/finance/statements"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/legal",
+      "destination": "/en/guide/settings/legal"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/payment",
+      "destination": "/en/guide/settings/payments"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/security",
+      "destination": "/en/guide/settings/player-sign-in"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/seo",
+      "destination": "/en/guide/settings/seo"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/servers",
+      "destination": "/en/guide/game-servers/connect-server"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/smtp-mailing",
+      "destination": "/en/guide/settings/email"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/store",
+      "destination": "/en/guide/settings/sales"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/vote-providers",
+      "destination": "/en/guide/marketing/vote-rewards"
+    },
+    {
+      "source": "/en/web-features/content/forum/categories",
+      "destination": "/en/guide/content/forum"
+    },
+    {
+      "source": "/en/web-features/content/forum/moderation",
+      "destination": "/en/guide/content/forum"
+    },
+    {
+      "source": "/en/web-features/content/forum/topics",
+      "destination": "/en/guide/content/forum"
+    },
+    {
+      "source": "/en/web-features/content/help-center/articles",
+      "destination": "/en/guide/content/help-center"
+    },
+    {
+      "source": "/en/web-features/content/help-center/categories",
+      "destination": "/en/guide/content/help-center"
+    },
+    {
+      "source": "/en/web-features/content/help-center/faq",
+      "destination": "/en/guide/content/help-center"
+    },
+    {
+      "source": "/en/web-features/content/pages",
+      "destination": "/en/guide/content/pages"
+    },
+    {
+      "source": "/en/web-features/content/posts",
+      "destination": "/en/guide/content/posts"
+    },
+    {
+      "source": "/en/web-features/content/theme-library",
+      "destination": "/en/guide/content/online-store"
+    },
+    {
+      "source": "/en/web-features/store/categories",
+      "destination": "/en/guide/products/categories"
+    },
+    {
+      "source": "/en/web-features/store/chests",
+      "destination": "/en/guide/players/chest"
+    },
+    {
+      "source": "/en/web-features/store/discounts",
+      "destination": "/en/guide/marketing/discounts"
+    },
+    {
+      "source": "/en/web-features/store/payments",
+      "destination": "/en/guide/orders/transactions"
+    },
+    {
+      "source": "/en/web-features/store/products",
+      "destination": "/en/guide/products/products"
+    },
+    {
+      "source": "/en/web-features/store/redeem-codes",
+      "destination": "/en/guide/marketing/redeem-codes"
+    },
+    {
+      "source": "/en/web-features/user-management/applications",
+      "destination": "/en/guide/players/staff-forms"
+    },
+    {
+      "source": "/en/web-features/user-management/punishments",
+      "destination": "/en/guide/players/punishments"
+    },
+    {
+      "source": "/en/web-features/user-management/reports",
+      "destination": "/en/guide/players/reports"
+    },
+    {
+      "source": "/en/web-features/user-management/roles",
+      "destination": "/en/guide/hub/team-roles"
+    },
+    {
+      "source": "/en/web-features/user-management/users",
+      "destination": "/en/guide/players/players"
+    },
+    {
+      "source": "/en/game-servers/ark-survival-evolved-ascended",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/cs2",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/custom-request",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/day-z",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/empyrion",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/fivem",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/mta-sa",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/rust",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/sa-mp",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/the-forest",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/unturned",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/valheim",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/integrations/payment/Iyzico",
+      "destination": "/en/guide/settings/payments"
+    },
+    {
+      "source": "/en/integrations/payment/PayTR",
+      "destination": "/en/guide/settings/payments"
+    },
+    {
+      "source": "/en/integrations/payment/Shopier",
+      "destination": "/en/guide/settings/payments"
+    },
+    {
+      "source": "/en/integrations/payment/Stripe",
+      "destination": "/en/guide/settings/payments"
+    },
+    {
+      "source": "/en/integrations/payment/XSolla",
+      "destination": "/en/guide/settings/payments"
+    },
+    {
+      "source": "/en/integrations/payment/tosla-akode",
+      "destination": "/en/guide/settings/payments"
+    }
+  ]
 }
