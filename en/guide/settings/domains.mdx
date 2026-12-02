@@ -1,0 +1,106 @@
+---
+title: "Domains"
+description: "Change your platform address, connect your own domain and make it the primary address."
+---
+
+**Settings › Domains** manages the addresses your store opens on. To make changes you need the **Manage Domains** or **Manage Website** permission; with view access only, the page opens as **Read-Only**.
+
+The page has three sections:
+
+- **Primary Address:** the main address visitors open your store on.
+- **Platform Address:** the permanent address your store gets automatically. It can't be deleted; only the subdomain can change.
+- **Custom Domains:** your own domain (for example `examplenetwork.com`). This section depends on your plan; if your plan doesn't include it, you see an upgrade card in the section.
+
+<Note>
+  Screenshot placeholder `settings-domains-01`: Domains page with the primary address, platform address and one connected custom domain.
+</Note>
+{/* screenshot: settings-domains-01 */}
+
+## Change the platform address
+
+<Steps>
+  <Step title="Click Change">
+    On the **Platform Address** card, click **Change**.
+  </Step>
+  <Step title="Enter the new subdomain">
+    Type the address in **New Subdomain**. Use 3–40 characters: lowercase letters, numbers and hyphens, not starting or ending with a hyphen. The preview shows the full address and whether it's available.
+  </Step>
+  <Step title="Confirm">
+    Click **Change**.
+  </Step>
+</Steps>
+
+<Warning>
+  The old platform address stops working immediately. Links and visitors using it can no longer reach your store.
+</Warning>
+
+## Connect your own domain
+
+<Steps>
+  <Step title="Add the domain">
+    In **Custom Domains**, click **Add Domain**. Enter `examplenetwork.com` or `shop.examplenetwork.com` in **Domain Name** and click **Add Domain**. For a root domain, the root and `www` records are created together.
+  </Step>
+  <Step title="Add the DNS records">
+    The domain's row opens the **DNS Configuration Instructions** table. In your domain provider's DNS panel (for example Cloudflare, GoDaddy, Namecheap), add the records using the record type, name/host and target value from the table. Copy each value with **Copy**.
+  </Step>
+  <Step title="Wait for verification">
+    Once the records propagate, the status moves from **DNS Pending** to **SSL Generating** and then **Connected**. Click **Check Now** if you don't want to wait.
+  </Step>
+  <Step title="Primary address">
+    When the domain is active it becomes the primary address automatically. Until then your store keeps working on the platform address. If you have several domains, choose one with **Make Primary**.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `settings-domains-02`: A newly added custom domain in DNS Pending with the DNS instructions table.
+</Note>
+{/* screenshot: settings-domains-02 */}
+
+<Tip>
+  Many DNS providers don't allow a CNAME on the root domain (`@`). Use ALIAS, ANAME or CNAME flattening at your provider, or redirect the root to `www`.
+</Tip>
+
+## Take over a domain registered to another store
+
+If the domain you add is registered to another store, you get the **Verify ownership** option.
+
+<Steps>
+  <Step title="Start verification">
+    Click **Verify ownership**. You get a TXT record.
+  </Step>
+  <Step title="Add the TXT record">
+    Add the record to your domain provider's DNS panel exactly as shown.
+  </Step>
+  <Step title="Verify">
+    After the record propagates, click **Verify**. This can take a few minutes, sometimes a few hours. Once verified, the domain moves to this store; then set up the DNS routing as above.
+  </Step>
+</Steps>
+
+Open verifications are listed under **Waiting for ownership verification**; click **Continue** to pick up where you left off.
+
+## Remove a domain
+
+Click **Remove** on the domain's row and confirm. If it was the primary address, your store goes back to the platform address automatically.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="My domain shows a warning and a date. What should I do?">
+    A warning appears when the DNS record doesn't point to your store, your plan has expired, or the domain is outside your plan's domain limit. Follow the step in the warning (fix the DNS record, renew or upgrade your plan). If nothing changes, the domain is removed from your store on that date; your store keeps working on the platform address.
+  </Accordion>
+  <Accordion title="How many domains can I add?">
+    It depends on your plan and is shown as **Limit** in the **Custom Domains** section.
+  </Accordion>
+  <Accordion title="Do I need an SSL certificate?">
+    No. SSL is set up automatically after the DNS is verified.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Plan and billing" href="/en/guide/hub/billing-plan" />
+  <Card title="Email" href="/en/guide/settings/email" />
+  <Card title="SEO" href="/en/guide/settings/seo" />
+  <Card title="Headless & API" href="/en/guide/settings/headless" />
+</CardGroup>

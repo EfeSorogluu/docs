@@ -1,0 +1,86 @@
+---
+title: "Yetkili başvuruları"
+description: "Ekibine katılmak isteyen oyuncular için başvuru formu oluştur, bağlantısını paylaş ve başvuruları değerlendir."
+---
+
+Yetkili başvuru formlarıyla oyuncuların ekibine katılmak için başvurmasını sağlarsın. Her formun kendi başvurular sayfası vardır. Panelde **Oyuncular › Yetkili Başvuruları** menüsünü aç.
+
+<Info>
+  Başvuruları görmek için **Başvuruları Görüntüle**, formları düzenlemek için **Yetkili Başvurularını Yönet** izni gerekir. Yetkili başvuruları paketine dahil değilse sayfa salt okunur olur.
+</Info>
+
+## Form oluştur
+
+<Steps>
+  <Step title="Yeni form aç">
+    **Yetkili Başvuruları** sayfasında **Yeni Form**'a bas.
+  </Step>
+  <Step title="Formu tanımla">
+    **Form** bölümünde **Form Başlığı** ve **Form Açıklaması** gir. Açıklama mağazandaki formun en üstünde görünür.
+  </Step>
+  <Step title="Soruları ekle">
+    **Alan Ekle** ile soru ekle. Her soruya bir ad ver (ör. "Neden biz?") ve **Cevap türü** seç: Metin, Sayı, E-posta, Telefon, Tarih/Saat, Onay Kutusu ya da Seçim. Okları kullanarak soruların sırasını değiştir; sorular başvuranlara bu sırayla gösterilir.
+  </Step>
+  <Step title="Kaydet">
+    **Formu oluştur**'a bas.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `players-staff-forms-new-01`: Yeni form sayfası, üç soru eklenmiş.
+</Note>
+{/* screenshot: players-staff-forms-new-01 */}
+
+## Form bağlantısını paylaş
+
+Form listesinde formun menüsünden **Linki Kopyala**'ya bas ve bağlantıyı Discord'da ya da sitende paylaş. Formu mağazanda görmek için **Forma Git**'i kullan.
+
+## Başvuruları değerlendir
+
+<Steps>
+  <Step title="Başvuruları aç">
+    Form listesinde formun **Başvuruları Görüntüle** bağlantısına bas. Başvurular durumlarıyla (Bekliyor, Onaylandı, Reddedildi) listelenir; durum filtresiyle süzebilirsin.
+  </Step>
+  <Step title="Bir başvuruyu oku">
+    Başvuruya bas. **Cevaplar** bölümünde soruların cevapları görünür. Başvuranın profilini açmak için adına bas.
+  </Step>
+  <Step title="Karar ver">
+    **Onayla** ya da **Reddet**'e bas. Başvurana bildirim gider. Kararı geri almak için **Beklemeye al**'ı kullan.
+  </Step>
+  <Step title="Yorum yaz (isteğe bağlı)">
+    **Yorumlar** bölümüne bir yorum yaz ve **Yorumu gönder**'e bas. Başvuran yorumu görür ve e-posta alır.
+  </Step>
+</Steps>
+
+Birden çok başvuruyu birlikte onaylamak, reddetmek ya da beklemeye almak için kutucuklarını işaretle ve alttaki seçim çubuğunu kullan.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `players-staff-forms-application-01`: Başvuru detayı, cevaplar ve yorumlar.
+</Note>
+{/* screenshot: players-staff-forms-application-01 */}
+
+## Yeni başvurularda e-posta al
+
+**Yetkili Başvuruları** sayfasında **Yeni başvurularda bana e-posta gönder** seçeneğini aç.
+
+## Formu sil
+
+Form listesinde formun menüsünden **Formu sil**'i seç. Form ve tüm başvuruları silinir; bu işlem geri alınamaz.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Başvuran kararımı nasıl öğrenir?">
+    Onayladığında ya da reddettiğinde başvurana bildirim gider. Yazdığın yorumlar da e-postayla iletilir.
+  </Accordion>
+  <Accordion title="Onaylanan başvurana kendiliğinden yetki verilir mi?">
+    Hayır. Yetkiyi ekip ayarlarından ya da oyuncunun rütbesinden kendin verirsin.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Ekip" href="/tr/guide/hub/team" />
+  <Card title="Oyuncular ve müşteriler" href="/tr/guide/players/players" />
+</CardGroup>

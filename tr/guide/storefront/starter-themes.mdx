@@ -1,0 +1,71 @@
+---
+title: "Başlangıç temaları"
+description: "Crafter'ın başlangıç temalarını tanı: yeni mağazanın hangi temayla açıldığını, hangi sayfa ve bölümlerin hazır geldiğini ve tema değiştirmeyi öğren."
+---
+
+Crafter'ın başlangıç temaları, Crafter'ın geliştirdiği ve bakımını yaptığı ücretsiz temalardır. Hepsi aynı v2 çekirdeği üzerine kuruludur; bu yüzden tüm sayfalar tema editöründe bölüm ve bloklarla düzenlenir. Yeni bir mağaza oluşturduğunda mağazan bir başlangıç temasıyla açılır ve hemen satışa hazır olur.
+
+{/* TODO(652): verify which starter variants (Minecraft, Rust/Steam, FiveM, digital) are live on the theme marketplace and whether a new store gets the variant matching its game (#510 is in Dev Test). */}
+
+<Note>
+  Ekran görüntüsü yer tutucusu `storefront-starter-themes-01`: Tema mağazasında "Crafter tarafından" etiketli başlangıç temaları listesi.
+</Note>
+{/* screenshot: storefront-starter-themes-01 */}
+
+## Hazır gelen sayfalar
+
+Başlangıç temaları vitrinin tüm sayfalarını içerir:
+
+- **Genel:** ana sayfa, özel sayfalar, arama, 404 ve bakım sayfası.
+- **Mağaza:** kategoriler, ürün listesi, ürün sayfası, sepet.
+- **İçerik:** blog listesi ve yazı, forum (kategoriler, konular, konu), yardım merkezi.
+- **Hesap:** giriş ve kayıt, şifre işlemleri, oyuncu ya da müşteri hesabı.
+
+## Ekleyebileceğin bölümler
+
+Tema editöründe **Bölüm ekle** listesinde şu bölümler hazırdır: **Duyuru çubuğu**, **Karşılama alanı**, **Öne çıkan ürünler**, **Görsel ve metin**, **Özellik sütunları**, **Zengin metin**, **Video**, **Son yazılar**, **İstatistikler**, **Sıkça sorulan sorular**, **Özel HTML** ve **Çerez bildirimi**. Ayrıca kurulu uygulamaların blokları da eklenebilir.
+
+## Tema ayarları
+
+**Tema ayarları** sekmesinde şunları değiştirirsin: **Renkler (açık)**, **Renkler (koyu)**, **Görünüm**, **Yazı**, **Köşeler**, **Boşluklar** ve **Ana sayfa**.
+
+## Başka bir başlangıç temasına geç
+
+<Steps>
+  <Step title="Tema mağazasını aç">
+    **İçerik › Online mağaza**'da **Mağazaya göz at**'a bas. Tema mağazası yeni sekmede açılır.
+  </Step>
+  <Step title="Temayı seç">
+    "Crafter tarafından" etiketli temalardan birini aç; **Önizle** ile örnek veriyle gör.
+  </Step>
+  <Step title="Mağazana ekle">
+    **Mağazana ekle**'ye bas ve mağazanı seç. Başlangıç temaları ücretsizdir. Ayrıntılar: [Tema mağazası](/tr/guide/marketplace/themes).
+  </Step>
+  <Step title="Yayına al">
+    Tema kütüphanene taslak olarak eklenir. İstersen önce editörde hazırla, sonra **Temayı Yayınla** ile yayına al.
+  </Step>
+</Steps>
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Başlangıç temaları güncellenir mi?">
+    Evet. Crafter başlangıç temalarını düzenli olarak günceller. Editörde yaptığın düzenlemeler mağazana ayrı kaydedildiği için güncellemeden etkilenmez.
+  </Accordion>
+  <Accordion title="Başlangıç temasından kendi temamı yapabilir miyim?">
+    Evet. Geliştiriciler başlangıç temasını Crafter CLI ile kopyalayıp kendi temalarını yazabilir: [Tema geliştirme](/tr/developers/themes/structure).
+  </Accordion>
+  <Accordion title="Dijital ürün satıyorum; oyun bölümleri görünecek mi?">
+    {/* TODO(652): verify digital-store behaviour of game-only sections (server status, vote, punishments) in the starter. */}
+    Oyun sunucusuna özel sayfalar (ör. sunucu kategorileri) mağazan oyun sunucusu satmıyorsa kullanılmaz. Gereksiz bölümleri editörde gizleyebilir ya da silebilirsin.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Online mağaza ve temalar" href="/tr/guide/content/online-store" />
+  <Card title="Vitrini özelleştir" href="/tr/guide/storefront/customize" />
+  <Card title="Tema mağazası" href="/tr/guide/marketplace/themes" />
+  <Card title="Tema editörü" href="/tr/guide/content/theme-editor" />
+</CardGroup>

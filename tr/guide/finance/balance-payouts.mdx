@@ -1,0 +1,74 @@
+---
+title: "Bakiye ve ödemeler"
+description: "Bakiyeni, her çarşamba yapılan haftalık ödemeni ve ödeme geçmişini takip et."
+---
+
+CrafterPayments ile yaptığın satışlardan işlem ücreti ve paketine göre komisyon düşülür. Kalan tutar bekleme süresi dolunca ödemeye hazır olur ve her çarşamba banka hesabına gönderilir. Bakiyen ve ödemelerin **Finans › Bakiye ve ödemeler** sayfasındadır. Ödeme ya da ayar yönetimi izni gerekir.
+
+## Bakiyeni gör
+
+<Steps>
+  <Step title="Sayfayı aç">
+    Sol menüde **Finans**'a tıkla. **Bakiye ve ödemeler** açılır.
+  </Step>
+  <Step title="Sonraki ödemeyi kontrol et">
+    **Sonraki ödeme** kartı ödeme gününü ve **Tahmini tutar**'ı gösterir. Bu tutar ödeme gününde banka hesabına otomatik gönderilir.
+  </Step>
+  <Step title="Bakiye kalemlerini oku">
+    - **Ödemeye hazır**: sonraki ödemede gönderilecek tutar.
+    - **Bekleyen**: satıştan sonraki bekleme süresi henüz dolmamış tutar.
+    - **Bugüne kadar ödenen**: banka hesabına gönderilen toplam.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `finance-balance-payouts-01`: Bakiye ve ödemeler; sonraki ödeme kartı, üç bakiye kalemi ve ödeme geçmişi.
+</Note>
+{/* screenshot: finance-balance-payouts-01 */}
+
+## Ödeme bekletiliyorsa
+
+Sonraki ödeme kartında bir uyarı görürsen ödeme o hafta bekletilir. Uyarıdaki düğmeyle eksik adımı tamamla:
+
+| Uyarı | Ne yapmalısın? |
+|---|---|
+| **En düşük tutarın altında** | Bir şey yapmana gerek yok; tutar sonraki haftaya devreder. |
+| **Hesap sahipliği belgesi gerekli** | Yüksek tutarlı ödemelerde, ödeme hesabının sana ait olduğunu gösteren bir belge yükle (ör. adının göründüğü banka hesap özeti). **Belge yükle**'ye tıkla; PDF, PNG ya da JPG, en fazla 10 MB. |
+| **Ödeme hesabı eksik** | Kendi adına kayıtlı bir banka hesabı ekle. |
+| **Sözleşme onayı bekleniyor** | CrafterPayments sözleşmesinin güncel sürümünü incele ve onayla. |
+| **Doğrulama tamamlanmadı** | [Ödeme kurulumu](/tr/guide/finance/payout-setup)'nu tamamla. |
+
+## Ödeme geçmişini incele
+
+**Ödeme geçmişi** tablosu her haftalık ödemenin tarihini, durumunu, tutarını, **Transfer ücreti**'ni ve net tutarını gösterir. Ayrıntılı dökümü görmek için bir satıra tıkla. **Belgeler** sütunundan ekstreyi, faturayı ve alış belgesini açabilirsin. Tüm belgeler için **Ekstreler ve faturalar**'a geç.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `finance-balance-payouts-02`: Sonraki ödeme kartında "Hesap sahipliği belgesi gerekli" uyarısı ve Belge yükle düğmesi.
+</Note>
+{/* screenshot: finance-balance-payouts-02 */}
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Ödemeler ne zaman yapılır?">
+    Her çarşamba. Ödeme hesabına ulaşma süresi bankana göre değişir. Ayrıntılar: [Haftalık ödemeler](/tr/crafterpayments/payouts).
+  </Accordion>
+  <Accordion title="Hangi ücretler düşülüyor?">
+    Her satıştan işlem ücreti ve paketine göre platform komisyonu düşülür; her ödemede bir transfer ücreti olabilir. Ayrıntılar: [Ücretler](/tr/crafterpayments/fees).
+  </Accordion>
+  <Accordion title="İade ve iade talepleri bakiyemi etkiler mi?">
+    Evet. Yaptığın iadeler ve Crafter'ın iade kararları bakiyenden düşer.
+  </Accordion>
+  <Accordion title="Finans ekranlarına erişimim yok.">
+    Mağaza sahibinden rolüne ödeme ya da ayar yönetimi izni eklemesini iste.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Ödeme kurulumu" href="/tr/guide/finance/payout-setup" />
+  <Card title="Ekstreler ve faturalar" href="/tr/guide/finance/statements" />
+  <Card title="Haftalık ödemeler" href="/tr/crafterpayments/payouts" />
+  <Card title="Ücretler" href="/tr/crafterpayments/fees" />
+</CardGroup>

@@ -1,0 +1,60 @@
+---
+title: "Vote rewards"
+description: "Connect a vote provider to reward players who vote for your server on server lists."
+---
+
+Vote rewards let you reward players who vote for your server on server lists. To do that, you add the vote provider's API key to the panel. In the panel, open **Marketing › Vote rewards**.
+
+<Info>
+  Vote rewards only appear in stores that sell for a game server that supports voting. You need **Manage General Settings** or **Manage Voting Providers**.
+</Info>
+
+## Add a provider
+
+<Steps>
+  <Step title="Open the form">
+    On the **Vote rewards** page, click **Add provider**.
+  </Step>
+  <Step title="Pick the provider">
+    In **Provider Type**, pick the site where your server is listed (for example ServersMC).
+  </Step>
+  <Step title="Enter the key">
+    Paste the API key from the provider's panel into **Secret Key**.
+  </Step>
+  <Step title="Activate and save">
+    Leave **Active** on and click **Create**.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `marketing-vote-rewards-new-01`: Add vote provider page with ServersMC selected.
+</Note>
+{/* screenshot: marketing-vote-rewards-new-01 */}
+
+## Manage providers
+
+The list shows each provider and its status. Use the status switch to turn a provider off for a while. To delete one, tick it and click **Delete provider**; votes from that provider are no longer rewarded.
+
+<Note>
+  Screenshot placeholder `marketing-vote-rewards-list-01`: Vote rewards list with one active provider.
+</Note>
+{/* screenshot: marketing-vote-rewards-list-01 */}
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What does a player get for voting?">
+    {/* TODO(652): document where vote reward commands/amounts are configured (not in the provider form on origin/development) */}
+    The reward is given based on the vote data the provider sends.
+  </Accordion>
+  <Accordion title="Where did the old 'Settings › Voting' page go?">
+    Providers moved to this page. Old links open here.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Products" href="/en/guide/products/products" />
+  <Card title="Connect a server" href="/en/guide/game-servers/connect-server" />
+</CardGroup>

@@ -1,0 +1,89 @@
+---
+title: "Drafts and changes with Cora"
+description: "Review the drafts and changes Cora prepares, then confirm or cancel them."
+---
+
+Cora never changes your store on its own. When you ask for a product, coupon, sale or setting change, it prepares an **action card** in the chat; the change only applies when you select **Confirm**. Every action is logged on the **Analytics › Cora actions** page.
+
+## Kinds of actions
+
+- **Draft:** creates a new record without publishing it. Products stay hidden, coupons inactive, announcements in draft, sales disabled and goals inactive. Examples: product draft, bulk product drafts, coupon draft, announcement draft, sale draft, community goal draft, new category, theme section draft.
+- **Change:** updates an existing record. Examples: product price or stock, store profile, maintenance mode, active theme, vote provider, Sign in with Discord, store test mode, delivery retry, refund.
+- **Remove:** deletes or turns something off (delete a draft, turn off a coupon). The card is shown in red.
+
+See which actions your plan includes in [Cora plans and limits](/en/guide/cora/plans-and-limits).
+
+## Confirm a draft
+
+<Steps>
+  <Step title="Ask Cora">
+    For example, type "Draft a weekend sale with 15% off".
+  </Step>
+  <Step title="Review the card">
+    Cora shows a card: the title says what will happen (for example **Sale draft: Weekend**), and the **Changes** table lists **Before** and **After** for each field. A bulk product draft lists the first five products and "and N more". Read any warnings under **Check before confirming**.
+  </Step>
+  <Step title="Confirm or cancel">
+    If it is right, select **Confirm**; the card shows **Applying…** and then **Done**. If not, select **Cancel**. If you don't confirm within the time shown on the card, it becomes **Expired**; ask Cora to prepare it again.
+  </Step>
+  <Step title="Open the record in the panel">
+    A finished card shows a link such as **Open products**, **Open coupons**, **Open sales** or **Open the theme editor**. Check the draft there and publish it.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `cora-actions-01`: A coupon draft card in the Cora panel, "Waiting for your confirmation", the Before/After table and the countdown.
+</Note>
+{/* screenshot: cora-actions-01 */}
+
+<Note>
+  Screenshot placeholder `cora-actions-02`: A product price change card in the "Done" state with the "Open products" link.
+</Note>
+{/* screenshot: cora-actions-02 */}
+
+## Theme edits
+
+Cora changes the theme's settings and sections (show, hide, move, content) as a **theme draft**. Your live storefront doesn't change until you publish the theme. Select **Open the theme editor** on the card to see the preview and publish from the editor. On Business you can also ask Cora to **Publish theme changes**.
+
+## See the actions taken
+
+<Steps>
+  <Step title="Open the log">
+    In the store admin, open **Analytics › Cora actions**. You need permission to view logs.
+  </Step>
+  <Step title="Review an action">
+    The list shows the drafts and changes made by Cora and by connected AI apps (**MCP app**), newest first: who asked, what changed and the result.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `cora-actions-03`: Analytics › Cora actions list with a few rows from Cora and MCP.
+</Note>
+{/* screenshot: cora-actions-03 */}
+
+## Connected AI apps (MCP)
+
+You can connect AI apps that support MCP, such as Claude, to your store. You connect them through a consent screen, like installing an app; the screen says the app has not been reviewed by Crafter. MCP apps follow the same plan rules and monthly action allowance; on Free they can only read.
+{/* TODO(652): document the exact steps to connect an MCP client once the connect entry point in the panel is final. */}
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can Cora change something without my confirmation?">
+    No. Every write comes as a card and applies only when you select **Confirm**.
+  </Accordion>
+  <Accordion title="How do I undo a change I confirmed?">
+    Cora actions have no undo button. Open the record in the panel (for example **Open products**) and enter the old value, or ask Cora to prepare the reverse change.
+  </Accordion>
+  <Accordion title="Why did a card fail?">
+    The reason is shown under the card, for example the product was not found, a coupon with that code exists, or you used this month's actions.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Working with Cora" href="/en/guide/cora/overview" />
+  <Card title="Cora plans and limits" href="/en/guide/cora/plans-and-limits" />
+  <Card title="Cora actions" href="/en/guide/analytics/cora-actions" />
+  <Card title="Theme editor" href="/en/guide/content/theme-editor" />
+</CardGroup>

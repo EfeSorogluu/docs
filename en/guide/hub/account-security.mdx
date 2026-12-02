@@ -1,0 +1,116 @@
+---
+title: "Account security"
+description: "Change your password, turn on two-step verification, add a passkey, keep your recovery codes and manage your open sessions."
+---
+
+On **Account › Security** you manage your password and the extra check asked at sign-in. To protect your account, we recommend at least one two-step verification method or a passkey.
+
+<Note>
+  Screenshot placeholder `hub-security-01`: **Account › Security** with password, two-step verification, passkeys and sessions sections.
+</Note>
+{/* screenshot: hub-security-01 */}
+
+## Change your password
+
+<Steps>
+  <Step title="Password section">
+    In **Password**, fill in **Current password**, **New password** and **Confirm new password**. Choose a password of at least 8 characters that you don't use anywhere else.
+  </Step>
+  <Step title="Save">
+    Click **Update password**. Sessions on your other devices are signed out.
+  </Step>
+</Steps>
+
+## Turn on the authenticator app
+
+<Steps>
+  <Step title="Click Set up">
+    In **Two-step verification**, click **Set up** on the **Authenticator app** row.
+  </Step>
+  <Step title="Scan the QR code">
+    Scan the QR code with an app such as Google Authenticator or 1Password. If you can't scan it, enter the key shown by hand.
+  </Step>
+  <Step title="Verify the code">
+    Enter the 6-digit code from the app and click **Verify and turn on**.
+  </Step>
+  <Step title="Save your recovery codes">
+    On **Save your recovery codes**, keep the codes with **Copy** or **Download (.txt)** and click **I've saved them**. These codes are not shown again.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `hub-security-02`: Authenticator setup with the QR code and 6-digit code field (blur the QR code).
+</Note>
+{/* screenshot: hub-security-02 */}
+
+## Turn on email codes
+
+Click **Turn on** on the **Email code** row, request a confirmation code with **Send code**, enter it and click **Verify and turn on**. Your email address must be verified for this method.
+
+When both methods are on, the **Primary method** decides which one is asked first at sign-in.
+
+## Renew your recovery codes
+
+The **Recovery codes** row shows how many codes are left. Click **Generate new codes**, enter your password (leave it empty for an account created with social sign-in) and click **Generate codes**. All old codes stop working.
+
+## Add a passkey
+
+<Steps>
+  <Step title="Click Add a passkey">
+    In **Passkeys**, click **Add a passkey**.
+  </Step>
+  <Step title="Name it">
+    Optionally enter a name such as "Work laptop" in **Name (optional)** and click **Continue**.
+  </Step>
+  <Step title="Confirm on your device">
+    Confirm with the fingerprint, face, screen lock or security key your browser asks for. The passkey is added to the list.
+  </Step>
+</Steps>
+
+The list shows when each passkey was added and last used. Manage them with **Rename** or **Remove**. A passkey sign-in replaces two-step verification.
+
+<Note>
+  Screenshot placeholder `hub-security-03`: **Passkeys** list with two passkeys and the **Add a passkey** button.
+</Note>
+{/* screenshot: hub-security-03 */}
+
+## Manage your sessions
+
+<Steps>
+  <Step title="Open Sessions">
+    Go to **Account › Sessions**, or click **Manage sessions** on the Security page.
+  </Step>
+  <Step title="Review the devices">
+    **Devices** lists browsers and apps signed in to your account; **Crafter CLI** lists command-line sessions opened with `crafter login`. **This device** marks the session you're using now.
+  </Step>
+  <Step title="Sign out a session you don't recognise">
+    Click **Sign out** on the row, or **Sign out other sessions** to close every session except this one. If you saw a session you don't recognise, also change your password.
+  </Step>
+</Steps>
+
+Location is estimated from the IP address and is approximate. Developer (CI) tokens aren't in this list; manage them on [Developer › Tokens](/en/guide/developer/tokens).
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="I want to turn a method off.">
+    Click **Turn off** on the method's row and confirm with your password. If it's your last method, two-step verification turns off completely.
+  </Accordion>
+  <Accordion title="It says I need to sign in again with two-step verification.">
+    Some security actions need a recent sign-in with two-step verification. Sign out, sign in again and repeat the action.
+  </Accordion>
+  <Accordion title="My passkey shows as disabled.">
+    It was turned off for your safety because it may have been copied. Remove it and add a new one.
+  </Accordion>
+  <Accordion title="How many passkeys can I add?">
+    When you reach the limit, the screen tells you the maximum; remove one to add a new one.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Sign up and sign in" href="/en/guide/getting-started/sign-up" />
+  <Card title="Notifications and connected accounts" href="/en/guide/hub/account-notifications" />
+  <Card title="Developer tokens" href="/en/guide/developer/tokens" />
+</CardGroup>

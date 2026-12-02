@@ -1,0 +1,74 @@
+---
+title: "Alıcı yasakları"
+description: "Belirli hesapların, e-postaların, IP adreslerinin ve oyun kimliklerinin mağazandan satın almasını engelle."
+---
+
+Alıcı yasağı, birinin mağazanda ödeme yapmasını engeller. Yasaklı alıcı yalnızca genel bir mesaj görür; nedeni yalnızca ekibin görür. Eklemeler ve kaldırmalar mağaza kayıtlarına yazılır. Panelde **Oyuncular › Alıcı yasakları** menüsünü aç.
+
+<Info>
+  Sayfayı görmek için ekip rolünde **Yasaklamaları Yönet** izni gerekir.
+</Info>
+
+## Yasak ekle
+
+<Steps>
+  <Step title="Formu aç">
+    **Alıcı yasakları** sayfasında **Yasak ekle**'ye bas.
+  </Step>
+  <Step title="Kimi yasakladığını seç">
+    **Kimi yasaklıyorsun** bölümünde **Yasak türü** seç ve değeri gir:
+    - **Oyuncu hesabı**: mağazanın oyuncularını ad ya da e-postayla ara ve seç.
+    - **E-posta**: bu e-postayla yapılan satın almalar engellenir.
+    - **IP adresi veya aralığı**: tek bir IPv4/IPv6 adresi ya da en geniş /16 (IPv4) veya /32 (IPv6) aralık (ör. `203.0.113.0/24`).
+    - **Minecraft UUID** ya da **Hytale UUID**: tireli ya da tiresiz.
+    - **Steam ID**: 7656119 ile başlayan 17 haneli SteamID64.
+  </Step>
+  <Step title="Neden ve süreyi gir">
+    **Sebep ve süre** bölümünde isteğe bağlı bir **Neden** yaz; alıcıya hiçbir zaman gösterilmez. **Süre** için **Kalıcı** ya da **Bir tarihe kadar**'ı seç; tarih seçersen bitiş zamanı gelecekte olmalı.
+  </Step>
+  <Step title="Kaydet">
+    **Yasak ekle**'ye bas. Aynı alıcı zaten yasaklıysa uyarı görürsün.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `players-buyer-bans-new-01`: Alıcı yasağı ekle sayfası, IP adresi türü seçili.
+</Note>
+{/* screenshot: players-buyer-bans-new-01 */}
+
+## Yasakları bul ve kaldır
+
+<Steps>
+  <Step title="Ara">
+    Listede değere göre ara ya da tür filtresinden bir tür seç. Tabloda tür, değer, neden, bitiş ve ekleyen görünür. Süresi dolan yasaklar **Süresi doldu** olarak işaretlenir.
+  </Step>
+  <Step title="Kaldır">
+    Satırdaki **Yasağı kaldır**'a bas ve onayla. Birden çok yasağı kaldırmak için kutucukları işaretle ve seçim çubuğundaki kaldırma düğmesini kullan.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `players-buyer-bans-list-01`: Alıcı yasakları listesi, farklı türlerde birkaç yasak.
+</Note>
+{/* screenshot: players-buyer-bans-list-01 */}
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Yasaklı alıcı ne görür?">
+    Ödeme sırasında genel bir mesaj görür. Yasak nedenini ve yasaklandığını belirten bir ayrıntı gösterilmez.
+  </Accordion>
+  <Accordion title="Alıcı yasağı hesabını da kapatır mı?">
+    Hayır, yalnızca satın almayı engeller. Hesabı tamamen kapatmak için [oyuncu sayfasındaki](/tr/guide/players/players) **Yasakla**'yı kullan.
+  </Accordion>
+  <Accordion title="Bir IP aralığını neden /16'dan geniş yasaklayamıyorum?">
+    Çok geniş aralıklar masum alıcıları da engeller. IPv4'te en geniş /16, IPv6'da en geniş /32 aralık kabul edilir.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Oyuncular ve müşteriler" href="/tr/guide/players/players" />
+  <Card title="Etkinlik kaydı" href="/tr/guide/analytics/activity-log" />
+</CardGroup>

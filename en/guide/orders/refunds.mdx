@@ -1,0 +1,68 @@
+---
+title: "Refund an order"
+description: "Refund all or part of an order to the customer from your store balance."
+---
+
+You can refund an order to the customer from your store balance. Refunds are made on a separate page that opens from the **Start refund** button on the order detail. You need the manage payments permission.
+
+## Refund an order
+
+<Steps>
+  <Step title="Open the order">
+    In **Orders**, open the order you want to refund.
+  </Step>
+  <Step title="Start the refund">
+    Click **Start refund**. The refund page opens.
+  </Step>
+  <Step title="Enter the amount">
+    Type the amount in **Refund amount** or use **Full amount**. The field shows the most you can refund.
+  </Step>
+  <Step title="Write the reason">
+    Type why you refund in **Internal reason** (for example "wrong rank delivered"). Only your team sees it.
+  </Step>
+  <Step title="Check the summary">
+    The **Summary** on the right updates as you change the amount: **Returned to the customer**, **Deducted from your balance**, **Transaction fee not returned**, your available balance and the balance after the refund.
+  </Step>
+  <Step title="Confirm">
+    Click **Refund**, then **Refund now** in the dialog. This cannot be undone.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `orders-refunds-01`: Refund page with a partial amount entered and the Summary card filled.
+</Note>
+{/* screenshot: orders-refunds-01 */}
+
+## When a refund is not possible
+
+If the page says the order cannot be refunded here, it also says why:
+
+- **There is an open dispute**: manage the refund through the [refund request](/en/guide/orders/disputes).
+- **There is a chargeback**: the order cannot be refunded.
+- **Not enough available balance**: your balance does not cover the refund.
+- **Settlement not finished**: if the payment is very recent, try again in a few minutes.
+- **Paid with a gift card or free**: there is no provider charge to refund.
+- **Already fully refunded** or **a refund is in progress**.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Is the transaction fee refunded too?">
+    No. The transaction fee that is not returned is shown separately in the summary and deducted from your balance.
+  </Accordion>
+  <Accordion title="Is the delivered item taken back from the player?">
+    A refund does not take back what was delivered. Remove it on your server by hand if needed. Licenses and gift cards are voided on refund.
+  </Accordion>
+  <Accordion title="Can I make a partial refund?">
+    Yes. Enter an amount below the full amount. The remaining refundable amount is shown in the summary.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Orders" href="/en/guide/orders/orders" />
+  <Card title="Refund requests" href="/en/guide/orders/disputes" />
+  <Card title="Balance and payouts" href="/en/guide/finance/balance-payouts" />
+  <Card title="Fees" href="/en/crafterpayments/fees" />
+</CardGroup>

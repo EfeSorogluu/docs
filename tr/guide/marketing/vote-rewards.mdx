@@ -1,0 +1,60 @@
+---
+title: "Oy ödülleri"
+description: "Sunucu listelerinde oy veren oyuncuları ödüllendirmek için oy sağlayıcısını bağla."
+---
+
+Oy ödülleriyle sunucu listelerinde sunucuna oy veren oyuncuları ödüllendirirsin. Bunun için oy sağlayıcısının API anahtarını panele eklersin. Panelde **Pazarlama › Oy ödülleri** menüsünü aç.
+
+<Info>
+  Oy ödülleri yalnızca oy sistemini destekleyen bir oyun sunucusu satan mağazalarda görünür. Sayfayı görmek için **Genel Ayarları Yönet** ya da **Oylama Sağlayıcılarını Yönet** izni gerekir.
+</Info>
+
+## Sağlayıcı ekle
+
+<Steps>
+  <Step title="Formu aç">
+    **Oy ödülleri** sayfasında **Sağlayıcı ekle**'ye bas.
+  </Step>
+  <Step title="Sağlayıcıyı seç">
+    **Sağlayıcı Türü** listesinden sunucunun listelendiği siteyi seç (ör. ServersMC).
+  </Step>
+  <Step title="Anahtarı gir">
+    Sağlayıcının panelinden aldığın API anahtarını **Gizli Anahtar (Secret Key)** alanına yapıştır.
+  </Step>
+  <Step title="Etkinleştir ve kaydet">
+    **Aktif**'i açık bırak ve **Oluştur**'a bas.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `marketing-vote-rewards-new-01`: Oy sağlayıcısı ekle sayfası, ServersMC seçili.
+</Note>
+{/* screenshot: marketing-vote-rewards-new-01 */}
+
+## Sağlayıcıları yönet
+
+Listede sağlayıcı ve durum görünür. Bir sağlayıcıyı geçici olarak kapatmak için durum anahtarını kullan. Silmek için kutucuğunu işaretle ve **Sağlayıcıyı sil**'e bas; bu sağlayıcıdan gelen oylar artık ödüllendirilmez.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `marketing-vote-rewards-list-01`: Oy ödülleri listesi, bir sağlayıcı aktif.
+</Note>
+{/* screenshot: marketing-vote-rewards-list-01 */}
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Oy veren oyuncu ne kazanır?">
+    {/* TODO(652): document where vote reward commands/amounts are configured (not in the provider form on origin/development) */}
+    Ödül, sağlayıcıdan gelen oy bilgisine göre verilir.
+  </Accordion>
+  <Accordion title="Eski 'Ayarlar › Oy Sistemi' sayfası nereye gitti?">
+    Sağlayıcılar bu sayfaya taşındı. Eski bağlantılar buraya açılır.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Ürünler" href="/tr/guide/products/products" />
+  <Card title="Sunucu bağlama" href="/tr/guide/game-servers/connect-server" />
+</CardGroup>

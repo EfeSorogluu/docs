@@ -1,0 +1,53 @@
+---
+title: "Kategoriler"
+description: "Ürünlerini mağazada gruplayacak kategorileri oluştur, düzenle ve kopyala."
+---
+
+Kategoriler ürünlerini mağazada gruplar (ör. "VIP Üyelikler", "Kozmetikler"). Her ürün bir kategoride yer alır. Kategoriler **Ürünler › Kategoriler** sayfasındadır. Kategorileri yönetme izni gerekir.
+
+## Kategori oluştur
+
+<Steps>
+  <Step title="Kategoriler sayfasını aç">
+    Sol menüde **Ürünler**'i genişlet ve **Kategoriler**'e tıkla.
+  </Step>
+  <Step title="Formu aç">
+    Sağ üstteki **Oluştur**'a tıkla. Yan panelde kategori formu açılır.
+  </Step>
+  <Step title="Bilgileri gir">
+    **İsim**, **Açıklama**, **Görsel** ve **URL Uzantısı**'nı gir. Kategori türünü seç: **Listelenen Ürünler** kategorideki ürünleri liste halinde gösterir, **Tekli Ürünler** tek bir ürün sayfası gibi davranır.
+    {/* TODO(652): verify how LISTED_PRODUCTS vs SINGLE_PRODUCTS render in starter-v2 themes */}
+  </Step>
+  <Step title="Kaydet">
+    Formu kaydet. Kategori listede görünür.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `products-categories-01`: Kategoriler listesi ve yan panelde açık kategori formu.
+</Note>
+{/* screenshot: products-categories-01 */}
+
+## Kategoriyi düzenle, kopyala ya da sil
+
+- **Düzenle**: satırın işlemler menüsünden **Düzenle**'yi seç.
+- **Kopyala**: **Kopyala**'yı seç ve kopyanın oluşturulacağı sunucuyu seç. Kategorideki ürünler de bu sunucuya kopyalanır. Aynı kataloğu birden fazla sunucuda satarken işini hızlandırır.
+- **Sil**: **Sil**'i seç ve onayla.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Ürünleri bir kategoriden diğerine nasıl taşırım?">
+    **Ürünler** listesinde ürünleri seç ve toplu işlem çubuğunda **Seçilenleri taşı**'yı kullan.
+  </Accordion>
+  <Accordion title="URL uzantısı ne işe yarar?">
+    Kategorinin mağazadaki adresini belirler (ör. `/vip`). Kısa ve anlaşılır tut.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Ürünler" href="/tr/guide/products/products" />
+  <Card title="Sunucu bağlama" href="/tr/guide/game-servers/connect-server" />
+</CardGroup>

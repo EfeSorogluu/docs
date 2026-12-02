@@ -1,0 +1,91 @@
+---
+title: "Oyuncu girişi"
+description: "Oyuncuların mağazana nasıl giriş yapacağını, kayıt kurallarını, bot korumasını ve sunucu eklentisi anahtarını ayarla."
+---
+
+**Ayarlar › Oyuncu girişi** sayfasında oyuncuların vitrine nasıl giriş yaptığını ve kayıt kurallarını belirlersin. Dijital ürün satan mağazalarda bu sayfanın adı **Müşteri girişi**'dir. Bu sayfa için **Genel Ayarları Yönet** ya da **Güvenlik Ayarlarını Yönet** iznin olmalı. Seçenekler mağazanın oyununa göre listelenir.
+
+## Giriş yöntemini seç
+
+<Steps>
+  <Step title="Sayfayı aç">
+    **Ayarlar › Oyuncu girişi**'ne git.
+  </Step>
+  <Step title="Yöntemi seç">
+    **Giriş yöntemi** bölümünde bir kart seç. Yalnızca mağazanın oyunuyla uyumlu yöntemler listelenir:
+    - **Standart giriş:** kullanıcı adı ve şifreyle klasik kayıt ve giriş.
+    - **Yalnızca Steam** (Rust, CS2, GMod), **Yalnızca Cfx.re** (FiveM, RedM), **Yalnızca Roblox**, **Yalnızca Discord**, **Yalnızca Microsoft** (Minecraft): klasik formlar kapatılır, oyuncular yalnızca bu platformla girer.
+    - **Hepsi bir arada:** standart form ve açtığın bütün platformlar yan yana.
+  </Step>
+  <Step title="Kaydet">
+    Değişiklikleri kaydet. Tek platformlu bir yöntem seçtiysen vitrindeki kullanıcı adı ve şifre formu gizlenir.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `settings-player-sign-in-01`: Giriş yöntemi kartları, Minecraft mağazasında Hepsi bir arada seçili.
+</Note>
+{/* screenshot: settings-player-sign-in-01 */}
+
+## Giriş sağlayıcılarını ayarla
+
+**Giriş sağlayıcıları** bölümünde açtığın sağlayıcılar giriş ekranında görünür. Oyununda pek kullanılmayan yöntemler **Diğer giriş yöntemleri** altında durur.
+
+- **Steam:** **Steam Web API anahtarı** gerekir. Anahtarı steamcommunity.com/dev/apikey adresinde alan adını girip ücretsiz oluşturursun.
+- **Cfx.re (FiveM / RedM):** anahtar gerekmez; oturumlar otomatik doğrulanır.
+- **Roblox:** **Roblox Client ID** ve **Roblox Client Secret** gir.
+- **Discord:** kendi botunun adı ve logosuyla giriş yaptırmak için **Discord Client ID** ve **Discord Client Secret** gir. Boş bırakırsan Crafter'ın ortak botu kullanılır.
+- **Microsoft (Minecraft):** Minecraft: Java Edition hesabıyla giriş. **Bedrock oyuncularına izin ver** ile Geyser/Floodgate sunucularındaki Bedrock oyuncuları da girebilir.
+
+Kendi uygulamanı kullanan sağlayıcılarda sayfadaki **Yönlendirme adresi (Redirect URI)** değerini sağlayıcının paneline eklemen gerekir.
+
+## Kayıt kurallarını belirle
+
+**Kayıt** bölümünde:
+
+- **Kayıt olmaya izin ver** kapalıyken yeni hesap açılamaz.
+- **IP başına en fazla kayıt** ile aynı IP'den açılabilecek hesap sayısını sınırla (0 sınırsızdır).
+- **E-posta doğrulaması zorunlu** açıkken kullanıcılar klasik hesaplarıyla girmeden önce e-postalarını doğrular.
+
+## Bot korumasını aç
+
+<Steps>
+  <Step title="Anahtarları oluştur">
+    Cloudflare panelinde mağaza adresin için ücretsiz bir Turnstile site anahtarı ve gizli anahtar oluştur.
+  </Step>
+  <Step title="Anahtarları gir">
+    **Bot koruması** bölümünde **Turnstile doğrulamasını kullan**'ı aç, **Site anahtarı** ve **Gizli anahtar** alanlarını doldur.
+  </Step>
+  <Step title="Kaydet">
+    Kaydettiğinde giriş ve kayıt formları otomatik saldırılara karşı korunur.
+  </Step>
+</Steps>
+
+## Sunucu eklentisi anahtarını al
+
+Oyun sunucusu satan mağazalarda **Sunucu eklentisi** bölümü vardır. **Eklenti eşitlemesini aç** ile sunucundaki Crafter eklentisi mağazayla veri alışverişi yapar. **Eklenti gizli anahtarı**'nı sunucundaki `config.yml` dosyasına ekle. Anahtar, ayarları ilk kaydettiğinde oluşturulur.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `settings-player-sign-in-02`: Kayıt, Bot koruması ve Sunucu eklentisi bölümleri.
+</Note>
+{/* screenshot: settings-player-sign-in-02 */}
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Yalnızca Microsoft girişine geçersem mevcut oyuncular ne olur?">
+    Mevcut oyuncuların önce hesaplarını Microsoft hesaplarıyla bağlaması gerekir. Bağlamayan oyuncu klasik formla giremez.
+  </Accordion>
+  <Accordion title="Bazı giriş yöntemleri neden görünmüyor?">
+    Liste mağazanın oyununa göre hazırlanır. Oyununu **Ayarlar › Genel**'den değiştirebilirsin. Bazı yöntemler henüz hazır değilse kartta bu belirtilir.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Oyuncu rütbeleri" href="/tr/guide/settings/player-ranks" />
+  <Card title="Sunucu bağlama" href="/tr/guide/game-servers/connect-server" />
+  <Card title="Genel" href="/tr/guide/settings/general" />
+  <Card title="Vitrinde hesap sayfaları" href="/tr/guide/storefront/buyer-account" />
+</CardGroup>

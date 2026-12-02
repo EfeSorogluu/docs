@@ -1,0 +1,106 @@
+---
+title: "Connect your game server"
+description: "Connect your game server to your store with CrafterConnect so purchases are delivered in game automatically."
+---
+
+If you sell in-game items (ranks, items, currency), you need to connect your server to your store. The connection uses the CrafterConnect plugin: you install the plugin on your server and run a one-time command from the panel. Servers are in the panel under **Settings › Servers**. This page only appears in stores that sell for a game server.
+
+<Info>
+  Your plan limits how many servers you can connect. When you reach the limit, the panel says "Your plan allows up to N connected servers".
+</Info>
+
+## Connect a server
+
+<Steps>
+  <Step title="Open Servers">
+    Open **Settings › Servers** and select **Connect a server**.
+  </Step>
+  <Step title="Choose your game (Step 1 of 3)">
+    In **Choose your game**, pick your game and platform (for example Minecraft · Paper). Games tagged **Coming soon** can't be connected yet; **Beta** games are in testing. The choice only sets the install steps; the plugin reports the server's game.
+  </Step>
+  <Step title="Install the plugin (Step 2 of 3)">
+    In **Install the plugin**, use the **Download** button and follow the steps on screen. For Minecraft Paper: put `CrafterConnect.jar` in the server's `plugins/` folder and restart the server.
+  </Step>
+  <Step title="Run the command (Step 3 of 3)">
+    In **Run this command in game**, the panel creates a code. Select **Copy command** and run it in the server console (or as an admin player). In Minecraft the command looks like `/crafter connect K7QM-4XPD`. The code is valid for 15 minutes and works once; the **Expires in** countdown is on screen.
+  </Step>
+  <Step title="Wait for the connection">
+    The panel shows **Waiting for the server to connect…** and checks by itself. Once connected, **Server connected** shows the platform, plugin version and online status. Select **Add product** to create the first product delivered to this server.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `game-connect-01`: Connect a server, Step 1 of 3, game choice (Minecraft selected, Coming soon games).
+</Note>
+{/* screenshot: game-connect-01 */}
+
+<Note>
+  Screenshot placeholder `game-connect-02`: Connect a server, Step 3 of 3, copyable command and countdown.
+</Note>
+{/* screenshot: game-connect-02 */}
+
+<Note>
+  Screenshot placeholder `game-connect-03`: "Server connected" screen with platform and version.
+</Note>
+{/* screenshot: game-connect-03 */}
+
+## Manage servers
+
+The **Settings › Servers** list shows each server's status (**Online**, **Offline · last seen**, **Not connected**), product count and pending commands. The row's **Server actions** menu has:
+
+- **Edit:** change the server's name, image and whether it appears on the storefront.
+- **Reconnect:** connect with a new code. Connecting with a new code disables the old connection; the game step is skipped.
+- **Move products:** move the products delivered to this server to another server.
+- **Delete:** remove the server.
+
+If you see **Plugin update required**, install the new version with **Download update**.
+
+<Note>
+  Screenshot placeholder `game-connect-04`: Settings › Servers list with one online and one offline server and the actions menu open.
+</Note>
+{/* screenshot: game-connect-04 */}
+
+## Move products to another server
+
+<Steps>
+  <Step title="Open the move page">
+    Choose **Move products** in the server's menu.
+  </Step>
+  <Step title="Choose the target and products">
+    Choose the **Target server** and tick the products to move (or **Select all**). To move pending deliveries too, tick **Also move pending deliveries**.
+  </Step>
+  <Step title="Move">
+    Select **Move**. If the target server runs a different game, the products stay off sale until you review and save their commands.
+  </Step>
+</Steps>
+
+## Delete a server
+
+Move the products before deleting a server. The delete page lists the products delivered to this server and pending deliveries. With **Delete anyway**, those products are taken off sale and pending deliveries are marked failed and sent to review. This can't be undone.
+
+## List on storefront only
+
+To show server details on your storefront without in-game delivery, use **List on storefront only**. You enter the server name, IP and port; no products are delivered to it. In the **Server Information Display** section of the page you can also set the game version and type shown on the storefront.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="The code expired.">
+    Select **Generate a new code** and run the new command.
+  </Accordion>
+  <Accordion title="The player bought while offline. When does the item arrive?">
+    The plugin queues the command and runs it when the player joins the server.
+  </Accordion>
+  <Accordion title="I see a warning that this connection type is being removed.">
+    Your server uses an older method (for example RCON). Select **Reconnect** to switch to CrafterConnect and keep deliveries working.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Supported games and connectors" href="/en/guide/game-servers/connectors" />
+  <Card title="Products" href="/en/guide/products/products" />
+  <Card title="CrafterConnect (developers)" href="/en/developers/crafterconnect" />
+  <Card title="Minecraft setup" href="/en/game-servers/minecraft" />
+</CardGroup>

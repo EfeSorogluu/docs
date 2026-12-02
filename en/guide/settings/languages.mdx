@@ -1,0 +1,85 @@
+---
+title: "Languages & translations"
+description: "Choose the languages your storefront opens in and translate products, pages and theme texts."
+---
+
+You choose storefront languages in **Settings › Languages** and translate content in **Settings › Translations**. Both pages need the **Manage General Settings** or **Manage Website** permission.
+
+## Choose storefront languages
+
+<Steps>
+  <Step title="Open Languages">
+    Go to **Settings › Languages**.
+  </Step>
+  <Step title="Pick the default language">
+    The **Default language** is the language your store opens in; when a translation is missing, this language is used. It has no prefix in the address (for example `/store`).
+  </Step>
+  <Step title="Add other languages">
+    Under **Other languages**, click **Add language** and pick languages. They open with a prefix (for example `/en/store`). Visitors whose browser language is one of them are sent to it on their first visit; they can switch with the language picker on the storefront. The page shows how many languages you can add.
+  </Step>
+  <Step title="Save">
+    Click **Save** in the bar at the bottom.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `settings-languages-01`: Languages page with Turkish as default, English and German added, and the Translation status section.
+</Note>
+{/* screenshot: settings-languages-01 */}
+
+**Translation status** shows two things for each language. **Theme** is how much of the active theme's text is translated; missing texts show in the default language. **Platform** covers checkout and system pages; if they aren't ready in that language, English is shown.
+
+## Translate content
+
+<Steps>
+  <Step title="Open Translations">
+    Go to **Settings › Translations**. If your store is open in only one language, you're asked to add another language first.
+  </Step>
+  <Step title="Filter">
+    Narrow the list with **Language**, **Content type** (for example **Products**, **Categories**, **Pages**, **Theme texts**) and **Status** (**Missing**, **Outdated**, **Translated**). You can search by title.
+  </Step>
+  <Step title="Translate an entry">
+    Click a row. The original text is on the left and the translation fields are on the right. Enter the translation and save. If you leave a field empty, its translation is removed and the original text is shown on the storefront.
+  </Step>
+  <Step title="Go back to the list">
+    Use **Back to translations** to return to the list with your filters kept.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `settings-languages-02`: Translations list filtered by English and Products, with status badges.
+</Note>
+{/* screenshot: settings-languages-02 */}
+
+<Note>
+  Screenshot placeholder `settings-languages-03`: Translation editor with the original on the left and the translation fields on the right.
+</Note>
+{/* screenshot: settings-languages-03 */}
+
+## Auto-translate with Crafter AI
+
+On the **Crafter AI automatic translation** card, click **Auto-translate** and Crafter AI drafts translations for missing and outdated texts in the selected language. Drafts appear in the list with the **Auto-translated** badge as they are ready. Review and save them; click **Stop** to cancel.
+
+## Change theme texts
+
+Choose **Theme texts** as the **Content type** to change your theme's fixed texts, such as cart, checkout and account labels. Your text replaces the theme's text in that language; leave it empty to use the theme's text. This only works with newer themes that include language files.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title='Why is a translation marked "Outdated"?'>
+    The original text changed after you translated it. Open the translation, review it and save again.
+  </Accordion>
+  <Accordion title="Why is checkout not in my language?">
+    If checkout and system pages don't have that language yet, English is shown. The **Platform** status on the Languages page tells you.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="General" href="/en/guide/settings/general" />
+  <Card title="Theme editor" href="/en/guide/content/theme-editor" />
+  <Card title="Cora and Crafter AI" href="/en/guide/cora/overview" />
+  <Card title="Products" href="/en/guide/products/products" />
+</CardGroup>

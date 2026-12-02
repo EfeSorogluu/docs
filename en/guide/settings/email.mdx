@@ -1,0 +1,74 @@
+---
+title: "Email"
+description: "Set the sender name, reply-to address and your own domain for the emails your store sends."
+---
+
+**Settings › Email** manages the emails your store sends to players. Password resets, two-step codes, account verification and order notifications go out through this service automatically. You need the **Manage General Settings** permission.
+
+Campaigns, templates and cart reminders are under **Marketing**. See [Email campaigns](/en/guide/marketing/email-campaigns).
+
+## Set the sender
+
+<Steps>
+  <Step title="Open the page">
+    Go to **Settings › Email**. The **Sender** section shows the email service status. Without any setup it says **Crafter email delivery is on**; your emails go out from Crafter's servers with no configuration.
+  </Step>
+  <Step title="Sender name and reply-to">
+    **Sender name** is the name shown in the inbox (for example "Example Network"). **Reply-to address** is where replies go when players answer an email.
+  </Step>
+  <Step title="System emails">
+    With **System emails** off, all outgoing email is paused. Normally leave it on.
+  </Step>
+  <Step title="Save">
+    Click **Save Settings**.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `settings-email-01`: Email page with the Sender section and Crafter email delivery on.
+</Note>
+{/* screenshot: settings-email-01 */}
+
+## Send from your own domain
+
+You can send your emails from your own domain (for example `@examplenetwork.com`). This section depends on your plan; if your plan doesn't include it, you see an upgrade card.
+
+<Steps>
+  <Step title="Enter the domain">
+    In **Email domain**, enter your domain in **Your Domain** and click **Generate DNS Records**.
+  </Step>
+  <Step title="Add the DNS records">
+    Add the CNAME and TXT records from the table to your domain provider's DNS panel. Copy each row with **Copy**.
+  </Step>
+  <Step title="Verify">
+    Click **Verify DNS Records**. Propagation usually takes 1–5 minutes (up to 24 hours). Once verified, your emails go out from this domain.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `settings-email-02`: Email domain section with the DNS records table, one record verified and one pending.
+</Note>
+{/* screenshot: settings-email-02 */}
+
+To remove the domain, click **Remove custom domain**. Your emails go out from Crafter's servers again.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="I use Cloudflare. What should I watch out for?">
+    If your domain is on Cloudflare, a **Critical Note for Cloudflare Users:** appears under the DNS table. Follow that note when you add the records.
+    {/* TODO(652): the note body comes from the backend; quote it here once confirmed */}
+  </Accordion>
+  <Accordion title="Where do I change email templates?">
+    On **Marketing › Email templates**. See [Email templates](/en/guide/marketing/email-templates).
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Email campaigns" href="/en/guide/marketing/email-campaigns" />
+  <Card title="Email templates" href="/en/guide/marketing/email-templates" />
+  <Card title="Cart reminders" href="/en/guide/marketing/cart-reminders" />
+  <Card title="Domains" href="/en/guide/settings/domains" />
+</CardGroup>

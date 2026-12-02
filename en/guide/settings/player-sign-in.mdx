@@ -1,0 +1,91 @@
+---
+title: "Player sign-in"
+description: "Choose how players sign in to your store, set sign-up rules and bot protection, and get the server plugin key."
+---
+
+**Settings › Player sign-in** decides how players sign in to your storefront and how sign-up works. In digital-only stores this page is called **Customer sign-in**. You need the **Manage General Settings** or **Manage Security Settings** permission. The options follow your store's game.
+
+## Choose the sign-in method
+
+<Steps>
+  <Step title="Open the page">
+    Go to **Settings › Player sign-in**.
+  </Step>
+  <Step title="Pick a method">
+    Choose a card under **Sign-in method**. Only methods that suit your game are listed:
+    - **Classic sign-in:** username and password sign-up and sign-in.
+    - **Steam Only** (Rust, CS2, GMod), **Cfx.re Only** (FiveM, RedM), **Roblox Only**, **Discord Only**, **Microsoft only** (Minecraft): classic forms are turned off and players sign in only with that platform.
+    - **All together:** the classic form and every platform you turn on, side by side.
+  </Step>
+  <Step title="Save">
+    Save your changes. With a single-platform method, the username and password form is hidden on the storefront.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `settings-player-sign-in-01`: Sign-in method cards in a Minecraft store with All together selected.
+</Note>
+{/* screenshot: settings-player-sign-in-01 */}
+
+## Set up sign-in providers
+
+Providers you turn on under **Sign-in providers** appear on the sign-in screen. Methods rarely used for your game sit under **Other sign-in methods**.
+
+- **Steam:** needs a **Steam Web API key**. Create one for free at steamcommunity.com/dev/apikey with your domain.
+- **Cfx.re (FiveM / RedM):** no key needed; sessions are verified automatically.
+- **Roblox:** enter **Roblox Client ID** and **Roblox Client Secret**.
+- **Discord:** to sign players in with your own bot's name and logo, enter **Discord Client ID** and **Discord Client Secret**. Leave them empty to use Crafter's shared bot.
+- **Microsoft (Minecraft):** sign in with a Minecraft: Java Edition account. **Allow Bedrock players** lets Bedrock players on Geyser/Floodgate servers sign in too.
+
+For providers that use your own app, add the **Redirect URI** shown on the page to that provider's dashboard.
+
+## Set sign-up rules
+
+Under **Registration**:
+
+- With **Allow registration** off, no new accounts can be created.
+- **Max registrations per IP** limits accounts from the same IP (0 means unlimited).
+- With **Require email verification** on, users confirm their email before signing in with a classic account.
+
+## Turn on bot protection
+
+<Steps>
+  <Step title="Create the keys">
+    In the Cloudflare dashboard, create a free Turnstile site key and secret key for your store address.
+  </Step>
+  <Step title="Enter the keys">
+    Under **Bot protection**, turn on **Use Turnstile verification** and fill in **Site key** and **Secret key**.
+  </Step>
+  <Step title="Save">
+    After saving, the sign-in and sign-up forms are protected against automated attacks.
+  </Step>
+</Steps>
+
+## Get the server plugin key
+
+Stores that sell for a game server have a **Server plugin** section. **Turn on plugin sync** lets the Crafter plugin on your server exchange data with your store. Add the **Plugin secret key** to the `config.yml` file on your server. The key is created the first time you save the settings.
+
+<Note>
+  Screenshot placeholder `settings-player-sign-in-02`: Registration, Bot protection and Server plugin sections.
+</Note>
+{/* screenshot: settings-player-sign-in-02 */}
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What happens to existing players if I switch to Microsoft only?">
+    Existing players must link their Microsoft account first. Players who don't link can't sign in with the classic form.
+  </Accordion>
+  <Accordion title="Why are some sign-in methods missing?">
+    The list follows your store's game. You can change the game in **Settings › General**. If a method isn't ready yet, its card says so.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Player ranks" href="/en/guide/settings/player-ranks" />
+  <Card title="Connect a server" href="/en/guide/game-servers/connect-server" />
+  <Card title="General" href="/en/guide/settings/general" />
+  <Card title="Buyer account pages" href="/en/guide/storefront/buyer-account" />
+</CardGroup>

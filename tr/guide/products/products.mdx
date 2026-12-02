@@ -1,0 +1,133 @@
+---
+title: "Ürünler"
+description: "Ürün oluştur, fiyatını ve teslimatını ayarla, satın alma kurallarını belirle ve ürünleri toplu yönet."
+---
+
+Mağazanda sattığın her şey bir üründür: oyun içi rütbe ve eşyalar, lisans anahtarları, indirilebilir dosyalar ya da kendi sisteminin teslim ettiği hizmetler. Ürünler **Ürünler** sayfasındadır. Ürünleri yönetme izni gerekir.
+
+## Ürün oluştur
+
+<Steps>
+  <Step title="Yeni ürün sayfasını aç">
+    Sol menüde **Ürünler**'e tıkla ve sağ üstteki **Oluştur**'a bas. Ana sayfadaki **Ürün ekle** düğmesi de aynı sayfayı açar.
+  </Step>
+  <Step title="Temel bilgileri gir">
+    **Temel bilgiler** bölümünde ürünün adını, açıklamasını ve görselini gir.
+  </Step>
+  <Step title="Fiyatı ve kategoriyi seç">
+    **Fiyat ve kategori** bölümünde fiyatı yaz ve ürünün görüneceği kategoriyi seç. Kartla ödemelerde en düşük tutar 1 birimdir (ör. 1 USD); daha düşük fiyatlı ürün tek başına satın alınamaz. Abonelik satmak için burada **Yinelenen (abonelik)** seçeneğini aç ([Abonelikler](/tr/guide/orders/subscriptions)).
+  </Step>
+  <Step title="Teslimat türünü seç">
+    **Teslimat** bölümünde ürünün alıcıya nasıl ulaşacağını seç (aşağıdaki tabloya bak).
+  </Step>
+  <Step title="Stok ve görünürlüğü ayarla">
+    **Stok ve görünürlük** bölümünde stok adedini gir ya da **Sınırsız Stok**'u seç. Ürünü satışa açmak için **Mağazada göster**'i aç. Stoğu 0 olan ürün satın alınamaz.
+  </Step>
+  <Step title="Seçenekleri ve kuralları ekle (isteğe bağlı)">
+    **Seçenekler ve satın alma kuralları** bölümünde alıcıdan bilgi isteyen değişkenleri ve satın alma sınırlarını belirle.
+  </Step>
+  <Step title="Kaydet">
+    Alttaki kaydetme çubuğundan ürünü kaydet.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `products-products-01`: Yeni ürün sayfası, Temel bilgiler ve Fiyat ve kategori bölümleri doldurulmuş.
+</Note>
+{/* screenshot: products-products-01 */}
+
+### Teslimat türleri
+
+| Tür | Ne olur? |
+|---|---|
+| **Oyun içi komut** | Satın alınca sunucunda komut çalışır. **Sunucu ekle** ile bir ya da birden fazla sunucu seç ve her satıra bir komut yaz. `%username%` gibi değişkenleri kullanabilirsin. |
+| **Lisans anahtarı / kod** | Alıcı kodu e-postayla ve hesabında alır. **Kendi kodlarımı yükleyeceğim** ile kod havuzu yükle ya da **Crafter otomatik üretsin** ile her satışta benzersiz anahtar üretilsin. |
+| **İndirilebilir dosya** | Alıcı dosyayı hesabındaki kısa süreli, güvenli bağlantıyla indirir. **İndirme sınırı (lisans başına)** belirleyebilirsin. |
+| **Webhook ile teslimat** | Satış olunca kendi sistemine imzalı bir bildirim gider ve teslimatı sistemin yapar. **Bildirim gönderilecek uç**'u seç. |
+
+Oyun içi komut seçeneği yalnızca oyun sunucusu satan mağazalarda görünür.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `products-products-02`: Teslimat bölümü, Oyun içi komut seçili, bir sunucu ve iki komut eklenmiş.
+</Note>
+{/* screenshot: products-products-02 */}
+
+## Kodları ya da dosyaları ekle
+
+<Tabs>
+  <Tab title="Kod içe aktar">
+    Lisans anahtarı / kod türündeki üründe **Kodları içe aktar**'a tıkla. .csv ya da .txt dosyası seç (en çok 5 MB) ya da kodları yapıştır; her satırda bir kod olmalı. Stok kod havuzuna göre otomatik güncellenir.
+  </Tab>
+  <Tab title="Dosya sürümü yükle">
+    İndirilebilir dosya türündeki ürünü kaydettikten sonra **Dosya sürümleri** bölümünde **Yeni sürüm yükle**'ye tıkla. Dosyayı ve sürüm numarasını (ör. 1.2.0) gir, istersen not yaz ve **Güncel sürüm yap**'ı işaretle. Müşteriler her zaman güncel sürümü indirir; eski sürümler saklanır. Bir sürümün notunu **Notu düzenle** ile değiştirebilirsin.
+  </Tab>
+</Tabs>
+
+## Alıcıdan bilgi iste (değişkenler)
+
+<Steps>
+  <Step title="Değişken ekle">
+    **Değişkenler** bölümünde **Değişken ekle**'ye tıkla.
+  </Step>
+  <Step title="Etiketi ve türü seç">
+    Alıcının göreceği etiketi (ör. "Oyuncu adı") ve türü seç.
+  </Step>
+  <Step title="Komutta kullan">
+    Alıcının girdiği değeri teslimat komutunda değişkenin adıyla kullan. Güvenlik için girilen değer her zaman tek kelimedir: yalnızca harf, rakam, `_ . -`.
+  </Step>
+</Steps>
+
+## Satın alma kurallarını belirle
+
+**Satın alma kuralları** bölümünde:
+
+- **Alıcı başına sınır**: bir alıcının ürünü en fazla kaç kez alabileceğini ve dönemi (Süresiz, Günlük, Haftalık, Aylık) seç.
+- **Önce başka bir ürün gerektirir**: yalnızca seçtiğin ürünlere sahip alıcılar bu ürünü alabilir.
+
+Oyun sunucusu mağazalarında **Satın Alımda Verilecek Rol** ile alıcının hesabına otomatik bir web sitesi rolü verebilir, **Sunucuyu alıcı seçsin** ile sunucu seçimini alıcıya bırakabilir ve **Doğrulanmış Minecraft hesabı zorunlu** ile teslimatı Microsoft ile doğrulanmış hesaba yapabilirsin. Bazı oyunlarda **Oyun satış kuralları** gereği ürün türünü (rütbe, kozmetik, oyun içi eşya gibi) seçmen zorunludur.
+
+## Ürünleri toplu yönet
+
+<Steps>
+  <Step title="Ürünleri seç">
+    **Ürünler** listesinde satırların başındaki kutuları işaretle. Ürün adıyla arayabilir ya da kategoriye göre filtreleyebilirsin.
+  </Step>
+  <Step title="Toplu işlemi seç">
+    Alttaki çubukta **Yayınla**, **Gizle**, **Seçilenleri taşı** (kategori değiştir), **Fiyat** ya da **Sil**'i seç.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `products-products-03`: Ürünler listesi, üç ürün seçili, toplu işlem çubuğu açık.
+</Note>
+{/* screenshot: products-products-03 */}
+
+## Ürünü kopyala
+
+Ürün listesinde satırın işlemler menüsünden **Kopyala**'yı seç, kopyanın oluşturulacağı kategoriyi seç ve onayla.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Kasa ya da çark gibi rastgele ödüllü ürün satabilir miyim?">
+    Ürün rastgele ödül içeriyorsa **Rastgele ödül içerir** seçeneğini işaretlemen gerekir. Bu ürünler CrafterPayments ile satılamaz.
+  </Accordion>
+  <Accordion title="Ürün neden mağazada görünmüyor?">
+    **Mağazada göster**'in açık, stoğun 0'dan büyük olduğunu ve ürünün yayınlanmış bir kategoride olduğunu kontrol et.
+  </Accordion>
+  <Accordion title="Ürünü silersem geçmiş siparişler etkilenir mi?">
+    Hayır. Silinen ürün mağazadan kalkar ama geçmiş siparişler olduğu gibi kalır.
+  </Accordion>
+  <Accordion title="Lisans anahtarını alıcı nasıl doğrular?">
+    Lisans anahtarı olan ürünlerde ürün sayfasında **Lisans doğrulama API'si** bölümü uç adresini ve ürün kimliğini gösterir. Uygulaman bu uca anahtarı göndererek doğrular.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Kategoriler" href="/tr/guide/products/categories" />
+  <Card title="Kademe grupları" href="/tr/guide/products/tier-groups" />
+  <Card title="Lisanslar" href="/tr/guide/products/licenses" />
+  <Card title="İçe aktarma" href="/tr/guide/products/import" />
+</CardGroup>

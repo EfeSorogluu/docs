@@ -1,0 +1,96 @@
+---
+title: "Hediye kartları"
+description: "Hediye göndermeyi ve hediye kartlarını aç, hediye kartı ürünü sat ve elle hediye kartı oluştur."
+---
+
+Müşterilerin başka bir oyuncu için ürün alabilir ve mağaza hediye kartıyla ödeme yapabilir. Hediye kartları yalnızca kendi mağazanda harcanabilir ve nakde çevrilemez. Hediye kartları **Ürünler › Hediye kartları** sayfasındadır; açıp kapatma ayarları **Ayarlar › Hediye ve hediye kartları**'ndadır.
+
+<Info>
+  Hediye kartları şu an kademeli olarak açılıyor. Menüde **Hediye kartları**'nı görmüyorsan özellik mağazanda henüz açık değildir.
+</Info>
+{/* TODO(652): GIFT_CARDS_ENABLED is off by default (legal review #170); confirm availability before publishing */}
+
+## Hediye ve hediye kartlarını aç
+
+<Steps>
+  <Step title="Ayarları aç">
+    **Ayarlar**'da **Satış ve ödemeler** grubundan **Hediye ve hediye kartları**'na tıkla.
+  </Step>
+  <Step title="Özellikleri seç">
+    - **Hediye olarak gönder**: müşteriler mağazandaki başka bir oyuncu için ürün alabilir; ürün alıcının hesabına teslim edilir.
+    - **Hediye kartları**: hediye kartı ürünleri satarsın, müşteriler ödemede hediye kartı koduyla öder.
+  </Step>
+  <Step title="Geçerliliği belirle">
+    **Kartlar süresiz**'i seç ya da **Geçerlilik (ay)** alanına bir süre gir. Son kullanma tarihini yasanın sınırladığı yerlerde süresiz kartlar önerilir.
+  </Step>
+  <Step title="Kaydet">
+    Ayarları kaydet.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `products-gift-cards-01`: Ayarlar › Hediye ve hediye kartları; iki anahtar açık, geçerlilik süresiz.
+</Note>
+{/* screenshot: products-gift-cards-01 */}
+
+## Hediye kartı ürünü oluştur
+
+<Steps>
+  <Step title="Ürün formunu aç">
+    **Ürünler › Hediye kartları** sayfasında **Yeni hediye kartı ürünü**'ne tıkla. Aynı bağlantı **Ayarlar › Hediye ve hediye kartları**'ndaki **Hediye kartı ürünleri** bölümünde de var.
+  </Step>
+  <Step title="Ad ve kategori gir">
+    Ürünün adını yaz ve kategorisini seç.
+  </Step>
+  <Step title="Tutarı belirle">
+    **Sabit tutar** ya da **Tutarı müşteri seçer**'i seç. Müşteri seçiyorsa en düşük ve en yüksek tutarı gir (1 ile 10.000 arası).
+  </Step>
+  <Step title="Kaydet">
+    Ürünü oluştur. Görsel ve açıklamayı daha sonra **Ürünler** sayfasından ekleyebilirsin.
+  </Step>
+</Steps>
+
+## Elle hediye kartı oluştur
+
+Telafi ya da çekiliş ödülü gibi durumlarda elle mağaza kredisi oluşturabilirsin.
+
+<Steps>
+  <Step title="Formu aç">
+    **Ürünler › Hediye kartları**'nda **Hediye kartı oluştur**'a tıkla.
+  </Step>
+  <Step title="Tutarı ve alıcıyı gir">
+    **Tutar** bölümüne kart bakiyesini yaz. İstersen **Alıcı** bölümüne e-posta gir; kod alıcıya gönderilir. **Ekip için** bölümüne iç not ekleyebilirsin.
+  </Step>
+  <Step title="Oluştur">
+    **Oluştur**'a tıkla. Kodları **Tüm kodları kopyala** ile kopyala ya da daha sonra listeden her kartı aç.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `products-gift-cards-02`: Hediye kartları listesi; satın alınmış ve ekip tarafından oluşturulmuş kartlar, farklı durumlar.
+</Note>
+{/* screenshot: products-gift-cards-02 */}
+
+## Kartları yönet
+
+- **Ara**: kodun tamamı, son 4 karakteri, sipariş numarası ya da alıcı e-postasının başıyla ara. **Durum** ve **Kaynak** filtrelerini kullan.
+- **Detay**: bir karta tıkla; bakiye, ilk tutar, kullanımlar ve geçmiş görünür. Alıcıyı değiştirebilir, geçerliliği uzatabilir ya da not ekleyebilirsin. **E-postayı tekrar gönder** ile kodu yeniden gönder.
+- **Toplu işlem**: kartları seç ve **Etkinleştir**, **Devre dışı bırak** ya da **İptal et**'i kullan.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Sipariş iade edilince hediye kartı ne olur?">
+    Hediye kartını satın alan sipariş iade edilirse ya da ters ibraz olursa kartın kullanılmamış bakiyesi iptal edilir. Hediye kartıyla ödenen bir sipariş iade edilirse harcanan tutar karta geri yüklenir.
+  </Accordion>
+  <Accordion title="Geçerliliği kısaltabilir miyim?">
+    Hayır. Geçerlilik yalnızca uzatılabilir.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Ürünler" href="/tr/guide/products/products" />
+  <Card title="Satış ayarları" href="/tr/guide/settings/sales" />
+</CardGroup>

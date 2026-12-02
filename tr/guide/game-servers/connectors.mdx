@@ -1,0 +1,61 @@
+---
+title: "Desteklenen oyunlar ve bağlayıcılar"
+description: "Crafter'ın hangi oyunlara teslimat yaptığını, gereken sunucu yazılımını ve bağlantı komutunu gör."
+---
+
+Crafter, satın alımları oyun sunucusuna bir bağlayıcı (eklenti) ile teslim eder. Bağlantıyı her oyunda aynı şekilde kurarsın: panelde **Ayarlar › Sunucular › Sunucu bağla** ile bir kod alır, kodu sunucu konsolunda bağlayıcının komutuyla çalıştırırsın. Panel seçtiğin oyuna göre doğru indirme bağlantısını ve komutu gösterir.
+
+## Oyunlar
+
+| Oyun | Sunucu yazılımı | Kurulum yeri | Bağlantı komutu (konsol) |
+|---|---|---|---|
+| Minecraft | Paper, Spigot; Velocity, BungeeCord/Waterfall proxy | `plugins/` | `/crafter connect <KOD>` |
+| Rust | uMod/Oxide ya da Carbon | `oxide/plugins/` ya da `carbon/plugins/` | `crafter.connect <KOD>` |
+| Counter-Strike 2 | Metamod:Source + CounterStrikeSharp | `game/csgo/addons/counterstrikesharp/plugins/CrafterConnector/` | `css_crafter_connect <KOD>` |
+| Unturned | OpenMod 3.x | `OpenMod/plugins/` | `crafter connect <KOD>` |
+| Hytale | Hytale dedicated server 0.7.7+ (Java 25) | `mods/` | `crafter connect <KOD>` |
+| Garry's Mod | Dedicated server | `garrysmod/addons/` | Panelde gösterilir |
+
+Bir oyunun bağlayıcısı henüz açılmadıysa panelde **Yakında** etiketiyle görünür. ARK, The Forest, DayZ, Valheim, Empyrion, FiveM, Roblox, MTA:SA ve SA-MP planlanan oyunlardır.
+{/* TODO(652): confirm which launch games have their connector flag on in production (#641) and the Garry's Mod connect command. */}
+
+<Note>
+  Ekran görüntüsü yer tutucusu `game-connectors-01`: Sunucu bağla, oyun seçim listesi; mevcut ve "Yakında" oyunlar.
+</Note>
+{/* screenshot: game-connectors-01 */}
+
+## Tüm bağlayıcılarda ortak
+
+- Kod 15 dakika geçerlidir ve bir kez kullanılır. Komutu **sunucu konsolunda** çalıştır.
+- Bağlayıcı sunucu token'ını kendi dosyasına kaydeder. Bu dosyayı kimseyle paylaşma.
+- Sunucunun Crafter API'ye dışarı doğru HTTPS ve WebSocket (443) erişimi olmalı. WebSocket engelliyse bağlayıcı kendiliğinden HTTP'ye geçer.
+- Varsayılan olarak komutlar oyuncu sunucudayken çalışır; oyuncu çevrimdışıysa sıraya alınır.
+- Bağlantı durumunu konsolda durum komutuyla görürsün (ör. Minecraft `/crafter status`, Rust `crafter.status`, CS2 `css_crafter_status`).
+
+## Oyuna özel notlar
+
+<AccordionGroup>
+  <Accordion title="Minecraft">
+    Proxy (Velocity, BungeeCord) kullanıyorsan eklentiyi proxy'ye kur ve komutu proxy konsolunda çalıştır. Paper/Spigot'ta oyuncular `/crafter magaza` ile oyun içi mağazayı, `/crafter sandik` ile sandığı açabilir. Ayrıntı: [Minecraft](/tr/game-servers/minecraft).
+  </Accordion>
+  <Accordion title="Rust">
+    Oxide'da WebSocket için isteğe bağlı `Oxide.Ext.CrafterConnect.dll` uzantısını `RustDedicated_Data/Managed/` klasörüne koy ve sunucuyu yeniden başlat. Carbon'da uzantıya gerek yoktur.
+  </Accordion>
+  <Accordion title="Counter-Strike 2">
+    Boş CS2 sunucusu uyku moduna geçer ve komutlar biri girene kadar bekler. Oyuncu gerektirmeyen komutlar için `sv_hibernate_when_empty 0` ayarla.
+  </Accordion>
+  <Accordion title="Unturned">
+    RocketMod doğrudan desteklenmez; RocketMod eklentilerini OpenMod köprüsüyle çalıştır.
+  </Accordion>
+  <Accordion title="Hytale">
+    `connect`, `status` ve `reload` yalnızca konsoldan çalışır. Oyuncular hesaplarını `/crafter link` ile bağlayabilir.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Oyun sunucunu bağla" href="/tr/guide/game-servers/connect-server" />
+  <Card title="CrafterConnect (geliştirici)" href="/tr/developers/crafterconnect" />
+  <Card title="Oyun isteği gönder" href="/tr/game-servers/custom-request" />
+</CardGroup>

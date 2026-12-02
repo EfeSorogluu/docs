@@ -1,0 +1,126 @@
+---
+title: "Discord sunucunu bağla"
+description: "Crafter Discord botunu sunucuna ekle, mağazanla eşleştir, Discord ile girişi ve bildirimleri ayarla."
+---
+
+Crafter Discord botu, Discord sunucunu mağazana bağlar. Bağladıktan sonra oyuncuların Discord ile giriş yapabilir, hesaplarını bağlayabilir, satın aldıkları rütbeleri Discord rolü olarak alabilir ve satışlar kanalına düşer. Ayar panelde **Ayarlar › Discord** sayfasındadır.
+
+<Info>
+  Botu eklemek için Discord sunucusunda yönetici olmalısın. Panelde bu sayfayı görmek için ayarları yönetme yetkin olmalı.
+</Info>
+
+## Sunucunu eşleştir
+
+<Steps>
+  <Step title="Discord ayarlarını aç">
+    Mağaza panelinde **Ayarlar › Discord**'u aç. **Crafter Discord botu** bölümünde **Discord sunucusu bekleniyor** yazar.
+  </Step>
+  <Step title="Botu sunucuna ekle">
+    **Botu Sunucuya Ekle**'ye bas. Discord'da açılan pencerede sunucunu seç ve izinleri onayla. Rol eşitleme kullanacaksan Discord'da sunucu ayarlarından botun rolünü, vereceği rollerin üstüne taşı.
+  </Step>
+  <Step title="Eşleştirme komutunu kopyala">
+    Panelde ikinci adımdaki komutu **Komutu Kopyala** ile kopyala. Komut Türkçe panelde `/esle CRF-XXXXXX`, İngilizce panelde `/link CRF-XXXXXX` biçimindedir. Kodun süresi dolarsa yenile düğmesine bas.
+  </Step>
+  <Step title="Komutu Discord'da çalıştır">
+    Discord sunucunda herhangi bir metin kanalına komutu yapıştır ve gönder. Bot "Sunucu bağlandı" yanıtını verir.
+  </Step>
+  <Step title="Bağlantıyı panelde gör">
+    Panel birkaç saniyede bir kontrol eder; bağlantı kurulunca sunucunun adı ve **Sunucu ID**'si görünür.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `discord-pairing-01`: Ayarlar › Discord, eşleşme bekleniyor; "Botu Sunucuya Ekle" düğmesi ve kopyalanabilir komut.
+</Note>
+{/* screenshot: discord-pairing-01 */}
+
+<Note>
+  Ekran görüntüsü yer tutucusu `discord-pairing-02`: Ayarlar › Discord, sunucu bağlı; Özellikler bölümü ve Bot görünümü kartı.
+</Note>
+{/* screenshot: discord-pairing-02 */}
+
+## Özellikleri aç
+
+<Steps>
+  <Step title="Özellikleri seç">
+    **Özellikler** bölümünde ihtiyacın olanları aç:
+    - **Discord ile Giriş (OAuth2):** oyuncular vitrinde Discord düğmesiyle giriş yapar.
+    - **Hesap Eşleştirmeye İzin Ver:** oyuncular profil ayarlarından Discord hesaplarını bağlar.
+  </Step>
+  <Step title="Rolleri ayarla">
+    **Roller** satırındaki **Rolleri yönet**'e bas. Hangi ürünün ya da rütbenin hangi Discord rolünü vereceğini Discord rolleri uygulamasında seçersin. Uygulama kurulu değilse **Uygulamayı edin**'e bas.
+  </Step>
+  <Step title="Kaydet">
+    **Ayarları Kaydet**'e bas. Botu tamamen durdurmak için **Botu kapat**'ı kullan.
+  </Step>
+</Steps>
+
+## Botun görünümünü değiştir
+
+Pro ve üstü paketlerde bot, Discord'da mağazanın adı ve görseliyle görünebilir.
+
+<Steps>
+  <Step title="Bot görünümünü aç">
+    **Bot görünümü** kartında **Bot adı**, **Avatar**, **Banner**, **Hakkında** ve **Mesaj rengi** alanlarını doldur. Sağdaki **Önizleme** sonucu gösterir.
+  </Step>
+  <Step title="Uygula">
+    **Kaydet ve uygula**'ya bas. Kartta **Discord'da uygulandı** yazar. Eski görünüme dönmek için **Crafter görünümüne dön**'ü kullan.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `discord-pairing-03`: Bot görünümü kartı, örnek mağaza adı ve avatar ile önizleme.
+</Note>
+{/* screenshot: discord-pairing-03 */}
+
+## Webhook ile bildirim gönder
+
+Botu kullanmadan da mağaza olaylarını bir Discord kanalına webhook ile gönderebilirsin.
+
+<Steps>
+  <Step title="Webhook oluştur">
+    Discord'da kanal ayarlarından **Entegrasyonlar › Webhook**'a git, yeni webhook oluştur ve adresini kopyala.
+  </Step>
+  <Step title="Panelde ekle">
+    **Ayarlar › Discord › Webhooklar** bölümünde **Webhook Ekle**'ye bas. **Webhook İsmi**, **Webhook URL** ve **Olay (Event)** alanlarını doldur (ör. "Mağaza: Ürün Satışı").
+  </Step>
+  <Step title="Mesajı tasarla">
+    **Mesaj İçeriği** ve **Embed'ler** alanlarını doldur. **Değişkenleri Göster** ile `{username}` gibi değişkenleri ekle. **Discord Önizleme** mesajın nasıl görüneceğini gösterir.
+  </Step>
+  <Step title="Test et ve kaydet">
+    **Webhook'u Test Et** ile kanala deneme mesajı gönder, sonra kaydet.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `discord-pairing-04`: Yeni webhook sayfası, embed düzenleyici ve Discord önizlemesi.
+</Note>
+{/* screenshot: discord-pairing-04 */}
+
+## Başka bir sunucuya geç ya da bağlantıyı kes
+
+- **Başka sunucu bağla:** botu yeni sunucuna ekle ve komutu orada çalıştır. Yeni sunucu bağlanınca eskisinin bağlantısı kalkar.
+- **Sunucu Bağlantısını Kes:** onay penceresinden sonra Discord ile giriş, rol eşitleme ve bildirimler bu sunucuda durur. Discord'da `/esle-kes` komutunu da kullanabilirsin.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Bot rol veremiyor.">
+    Discord'da botun rolü, vermesi gereken rollerin altında olabilir. Sunucu ayarlarında **Roller** listesinde botun rolünü en üste yakın taşı.
+  </Accordion>
+  <Accordion title="Eşleştirme kodu geçersiz diyor.">
+    Kodun süresi dolmuş olabilir. Panelde yenile düğmesine basıp yeni komutu kopyala.
+  </Accordion>
+  <Accordion title="Bot görünümünü değiştiremiyorum.">
+    Bu özellik Pro ve üstü paketlerdedir. Ayrıca botun Discord'da "Takma Adı Değiştir" izni olmalı.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Discord bot komutları" href="/tr/guide/discord/bot-commands" />
+  <Card title="Oyuncuların Discord hesabını bağlaması" href="/tr/guide/discord/account-linking" />
+  <Card title="Oyuncu girişi" href="/tr/guide/settings/player-sign-in" />
+  <Card title="Hazır uygulamalar" href="/tr/guide/apps/first-party" />
+</CardGroup>

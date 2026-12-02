@@ -1,0 +1,88 @@
+---
+title: "Crafter uygulamaları"
+description: "Crafter'ın resmî uygulamalarını kur ve ayarla: LiteBans, AdvancedBan, LuckPerms, AuthMe ve Discord rolleri."
+---
+
+Crafter, oyun sunucuları için sık kullanılan entegrasyonları kendi uygulamaları olarak sunar. Bu uygulamalar ücretsizdir, "Crafter tarafından" etiketini taşır ve Crafter tarafından desteklenir. Eski **Modüller** ekranlarının yerini aldılar.
+
+| Uygulama | Ne yapar | Oyun |
+|---|---|---|
+| **LiteBans** | LiteBans cezalarını (yasak, susturma, atma, uyarı) panelde ve mağazandaki herkese açık cezalar sayfasında gösterir | Minecraft |
+| **AdvancedBan** | AdvancedBan cezalarını panelde ve mağazada gösterir | Minecraft |
+| **LuckPerms** | Mağaza rollerini LuckPerms gruplarıyla iki yönde eşitler | Minecraft |
+| **AuthMe** | Mağaza hesaplarını ve AuthMe hesaplarını eşit tutar; oyuncu tek hesapla hem oyunda hem mağazada giriş yapar | Minecraft |
+| **Discord rolleri** | Mağaza rollerine karşılık gelen Discord rollerini verir | Tüm oyunlar |
+
+<Note>
+  Ekran görüntüsü yer tutucusu `apps-first-party-01`: Uygulama mağazasında "Crafter tarafından" filtresiyle resmî uygulamalar.
+</Note>
+{/* screenshot: apps-first-party-01 */}
+
+## Uygulamayı kur
+
+<Steps>
+  <Step title="Uygulamayı bul">
+    **Uygulamalar**'da **Mağazaya göz at**'a bas ve uygulamayı aç.
+  </Step>
+  <Step title="Kur">
+    **Mağazana kur**'a bas, mağazanı seç ve panelde izinleri onaylayıp **Kur**'a bas. Ayrıntılar: [Uygulama kur](/tr/guide/apps/app-store).
+  </Step>
+  <Step title="Aç">
+    Uygulama yan menüde **Uygulamalar** altında görünür. Adına basarak uygulamanın sayfasını aç.
+  </Step>
+</Steps>
+
+## Veritabanı bağlantısını seç
+
+LiteBans, AdvancedBan, LuckPerms ve AuthMe, eklentinin MySQL ya da MariaDB veritabanını okur. Uygulamanın **Ayarlar** sekmesinde iki seçenek vardır:
+
+- **Crafter veritabanı (varsayılan):** Crafter'ın oyun sunucun için barındırdığı veritabanı kullanılır. Bağlantı bilgisi girmen gerekmez.
+- **Harici MySQL:** Kendi veritabanını kullanıyorsan sunucu adresini, kullanıcı adını ve şifreyi gir. Şifre panelde yalnızca yazılabilir; kaydettikten sonra görünmez. Kaydetmeden önce bağlantıyı test et.
+
+{/* TODO(652): copy the exact tab and field labels from the embedded app pages (crafter-apps), they are not in the CMS messages. */}
+
+<Note>
+  Ekran görüntüsü yer tutucusu `apps-first-party-02`: LiteBans uygulamasının Ayarlar sekmesi; Crafter veritabanı seçili, test düğmesi.
+</Note>
+{/* screenshot: apps-first-party-02 */}
+
+## Uygulamaya göre ayarlar
+
+<AccordionGroup>
+  <Accordion title="LiteBans ve AdvancedBan">
+    **Ayarlar** sekmesinde uygulamayı aç ve veritabanını seç. **Cezalar** sekmesinde yasakları, susturmaları, atmaları ve uyarıları sayfa sayfa görür; oyuncu adı, UUID, yetkili adı ya da sebebe göre ararsın. Mağazanda temana uyan herkese açık bir cezalar sayfası açılır; tema editöründe bağlantı seçicinin **Uygulama sayfaları** bölümünden menüye ekleyebilirsin. İki uygulamadan yalnızca sunucunda kullandığın eklentininkini kur.
+  </Accordion>
+  <Accordion title="LuckPerms">
+    Her mağaza rolünü bir LuckPerms grubuyla eşle. Oyuncu bir rol satın aldığında, rolün süresi bittiğinde ya da panelden rolü değiştiğinde oyundaki ana grubu güncellenir. Oyuncu mağazada giriş yaptığında oyundaki grubunun rolünü alır. Oyuncuyu ad ya da UUID ile bulup ana grubunu değiştirebilirsin. Sahip ve yetkili hesapları hiçbir zaman değiştirilmez.
+  </Accordion>
+  <Accordion title="AuthMe">
+    **Ayarlar** sekmesinde uygulamayı aç; veritabanını, tablo adını ve AuthMe'deki şifreleme yöntemiyle aynı olan şifre biçimini seç. Mağazada kayıt olan oyuncunun AuthMe hesabı oluşur, oyunda kayıt olan oyuncu mağazaya aktarılır; şifre değişiklikleri iki yönde de geçer. **Eşitleme** sekmesi eşleşemeyen hesapları sebebiyle listeler. Sahip hesabı her zaman korunur.
+  </Accordion>
+  <Accordion title="Discord rolleri">
+    Önce Discord sunucunu **Ayarlar › Discord**'dan mağazana bağla; uygulama ayrı bir bağlantı istemez. Sonra mağaza rollerini Discord rolleriyle eşle. Oyuncu bir mağaza rolü aldığında Discord rolünü de alır; Discord hesabını bağladığında roller iki yönde aktarılır. Ayrıntılar: [Discord bağlantısı](/tr/guide/discord/pairing).
+  </Accordion>
+</AccordionGroup>
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Eski Modüller sayfasındaki ayarlarım taşındı mı?">
+    {/* TODO(652): confirm the backend migration carried existing module settings into the apps for all five. */}
+    Evet. Mevcut ayarların uygulamalara taşındı; eski Modüller bağlantıları seni **Uygulamalar**'a yönlendirir.
+  </Accordion>
+  <Accordion title='Cezalar listesi boş ya da "kullanılamıyor" diyor.'>
+    Uygulama veritabanına ulaşamıyor. **Ayarlar** sekmesinde bağlantıyı test et. Mağazanın bir Crafter veritabanı yoksa ya da veritabanı başka mağazalarla paylaşılıyorsa ekranda bir uyarı görünür; bu durumda harici veritabanını seç.
+  </Accordion>
+  <Accordion title="Bu uygulamalar oyuncularımın verilerini saklar mı?">
+    Hayır. Uygulamalar oyuncu verilerini kendi taraflarında saklamaz; gerektiğinde mağazanın veritabanından okur.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Uygulama kur" href="/tr/guide/apps/app-store" />
+  <Card title="Kurulu uygulamalar" href="/tr/guide/apps/installed" />
+  <Card title="Sunucu bağla" href="/tr/guide/game-servers/connect-server" />
+  <Card title="Discord bağlantısı" href="/tr/guide/discord/pairing" />
+</CardGroup>

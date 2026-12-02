@@ -1,0 +1,130 @@
+---
+title: "Ödemeler"
+description: "CrafterPayments ile ödeme almaya başla, test modunu kullan, bakiye yükleme sınırlarını ve müşteri para birimlerini ayarla."
+---
+
+Mağazandaki satışlar **CrafterPayments** ile tahsil edilir. **Ayarlar › Ödemeler** sayfasında ödeme almanın durumunu görür, test modunu açıp kapatır, bakiye yükleme sınırlarını ve müşterilerin hangi para birimiyle ödeyeceğini ayarlarsın. Bu sayfa için **Genel Ayarları Yönet** ya da **Ödemeleri Yönet** iznin olmalı.
+
+## CrafterPayments ile ödeme almaya başla
+
+<Steps>
+  <Step title="Ödemeler sayfasını aç">
+    **Ayarlar › Ödemeler**'e git. **Ödeme alma** bölümünde CrafterPayments kartı, durumunu (**Aktif** ya da **Pasif**) ve kısa bir açıklama gösterir: işlem ücreti düşüldükten sonra paketine göre komisyon alınır, kazancın her çarşamba banka hesabına gönderilir.
+  </Step>
+  <Step title="Başvuruyu başlat">
+    Henüz başvurmadıysan kartta **Başla**'ya bas. **Finans** bölümü açılır; kimlik doğrulama, satıcı bilgileri, banka hesabı ve vergi formu adımlarını orada tamamlarsın. Ayrıntı: [Ödeme kurulumu](/tr/guide/finance/payout-setup).
+  </Step>
+  <Step title="Bakiyeni takip et">
+    Başvurun tamamlandıktan sonra kartta **Ödemeye hazır** ve **Valör Bekleyen Tutar** görünür. **Yönet** düğmesi seni **Finans › Bakiye ve ödemeler**'e götürür.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `settings-payments-01`: Ödemeler sayfası, CrafterPayments kartı aktif, bakiye ve valör tutarları görünür.
+</Note>
+{/* screenshot: settings-payments-01 */}
+
+<Note>
+  Ekran görüntüsü yer tutucusu `settings-payments-02`: Yeni mağaza, CrafterPayments kartı pasif ve Başla düğmesi.
+</Note>
+{/* screenshot: settings-payments-02 */}
+
+## Test modunda dene
+
+Test modu ödeme, teslimat ve uygulamaları gerçek para olmadan uçtan uca denemeni sağlar.
+
+<Steps>
+  <Step title="Test modunu aç">
+    **Test modu** bölümündeki anahtarı aç. **Test modu açılsın mı?** onayında devam et. Test modunu kapatana kadar mağazan gerçek ödeme almaz ve müşteriler vitrinde test modu bandını görür.
+  </Step>
+  <Step title="Test siparişi ver">
+    Vitrinde bir ürün al ve ödeme sayfasında `4242 4242 4242 4242` kartını, ileri tarihli herhangi bir son kullanma tarihini ve herhangi bir CVC'yi kullan. Karttan çekim yapılmaz.
+  </Step>
+  <Step title="Sonucu kontrol et">
+    Test siparişleri teslim edilir: oyun içi komutlar, roller, lisanslar, webhook'lar ve uygulamalar çalışır ve test olarak işaretlenir. Sayfada şu ana kadarki test siparişi sayısını görürsün.
+  </Step>
+  <Step title="Test modunu kapat">
+    Denemen bitince anahtarı kapat. **Test modu kapatıldı. Mağazanız yeniden gerçek ödeme alıyor.** mesajını görürsün.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `settings-payments-03`: Test modu bölümü açık, test kartı bilgisi ve test siparişi sayısı.
+</Note>
+{/* screenshot: settings-payments-03 */}
+
+<Info>
+  Test siparişleri gelire, istatistiklere, komisyona, faturalara ve ödemelere hiçbir zaman dahil edilmez. Test modunda bakiye yükleme ve hediye kartı satın alma kullanılamaz. Mevcut siparişler, bakiyeler ve abonelikler değişmez.
+</Info>
+
+## Bakiye yükleme sınırlarını ayarla
+
+**Ödeme ayarları** bölümü oyuncuların mağazada CrafterPayments ile nasıl bakiye yükleyeceğini belirler.
+
+<Steps>
+  <Step title="CrafterPayments'ı aç ya da kapat">
+    **CrafterPayments açık** anahtarı kapalıyken oyuncular mağazada CrafterPayments ile ödeme yapamaz.
+  </Step>
+  <Step title="Sınırları gir">
+    **En düşük yükleme** ve **En yüksek yükleme** tutarlarını yaz. Kartla alınan her ödeme en az 1 USD karşılığıdır.
+  </Step>
+  <Step title="Kredi çarpanı">
+    **Kredi çarpanı** ödenen tutarın kaç bakiyeye çevrileceğini belirler. Alanın altında örnek hesap gösterilir (ör. 100 yükleme = 120 bakiye).
+  </Step>
+  <Step title="Kaydet">
+    **Ayarları kaydet**'e bas.
+  </Step>
+</Steps>
+
+## Müşteri para birimlerini seç
+
+Müşteriler fiyatları kendi para birimlerinde görüp o para birimiyle ödeyebilir. Mağazanın para birimi değişmez: fiyatlar, oyuncu bakiyeleri ve ödemelerin mağaza para biriminde kalır.
+
+<Steps>
+  <Step title="Modu seç">
+    **Müşteri para birimleri** bölümünde **Müşterinin ödeyeceği para birimi** için birini seç:
+    - **Otomatik (tüm dünya):** desteklenen bütün para birimleri açık; para birimi müşterinin ülkesine göre seçilir, müşteri değiştirebilir.
+    - **Seçtiğim para birimleri:** yalnızca seçtiğin para birimleri ve mağaza para birimi açık.
+    - **Kapalı:** bütün müşteriler mağaza para biriminde görür ve öder.
+  </Step>
+  <Step title="Para birimlerini seç">
+    **Seçtiğim para birimleri**'ni seçtiysen **Para birimleri** listesinden en az birini ekle.
+  </Step>
+  <Step title="Kur payı">
+    İstersen **Kur payı** gir. Günlük kurun üzerine eklenir; 0 bırakırsan müşteri günlük kurla öder.
+  </Step>
+  <Step title="Kaydet">
+    Değişiklikleri kaydet.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `settings-payments-04`: Müşteri para birimleri bölümü, "Seçtiğim para birimleri" seçili, EUR ve USD ekli.
+</Note>
+{/* screenshot: settings-payments-04 */}
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Ne kadar ücret ödüyorum?">
+    Her ödemeden işlem ücreti düşülür, ardından paketine göre komisyon alınır. Güncel oranlar: [Ücretler ve komisyon](/tr/crafterpayments/fees).
+  </Accordion>
+  <Accordion title="Kazancım ne zaman hesabıma geçer?">
+    Valörü dolan tutar her çarşamba banka hesabına gönderilir. Bkz. [Haftalık ödemeler](/tr/crafterpayments/payouts) ve [Bakiye ve ödemeler](/tr/guide/finance/balance-payouts).
+  </Accordion>
+  <Accordion title="Başka bir ödeme sağlayıcısı ekleyebilir miyim?">
+    Hayır. Crafter mağazalarında ödemeler yalnızca CrafterPayments ile alınır.
+  </Accordion>
+  <Accordion title="Test modunu kim açabilir?">
+    Mağaza sahibi ya da ödeme ve mağaza ayarları yetkisi olan bir yönetici.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="CrafterPayments nedir?" href="/tr/crafterpayments/overview" />
+  <Card title="Ödeme kurulumu" href="/tr/guide/finance/payout-setup" />
+  <Card title="Çoklu para birimi" href="/tr/crafterpayments/multi-currency" />
+  <Card title="Ödeme sayfası" href="/tr/guide/settings/checkout" />
+</CardGroup>

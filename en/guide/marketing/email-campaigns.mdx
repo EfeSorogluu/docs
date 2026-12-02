@@ -1,0 +1,87 @@
+---
+title: "Email campaigns"
+description: "Prepare bulk emails for your players and customers, schedule them, send them and follow the delivery."
+---
+
+With an email campaign you send an announcement, discount or newsletter to the audience you choose. In the panel, open **Marketing › Email campaigns**.
+
+<Info>
+  You need the **Manage General Settings** permission in your team role. Sent emails count toward your plan's monthly email quota. The sender name and email domain live under [Settings › Email](/en/guide/settings/email).
+</Info>
+
+## Create a campaign
+
+A campaign is prepared in three steps.
+
+<Steps>
+  <Step title="Audience">
+    On the **Email campaigns** page, click **Create campaign**. Enter the **Campaign name** (only shown in the panel) and pick an **Audience**:
+    - **All Users**: everyone with an account in your store.
+    - **Spenders (Customers)**: members with at least one successful payment or balance top-up.
+    - **Non-Spenders**: members who signed up but never spent anything.
+    - **Inactive (30+ Days)**: members who haven't signed in for 30 days.
+    - **Custom Role / Permission**: members with a specific rank.
+
+    The number of recipients in the chosen audience is counted and shown.
+  </Step>
+  <Step title="Content">
+    Write the **Email subject**. Optionally pick a template in **Start from a template**. Edit the email in **HTML design**; click the variable buttons to insert variables such as the username or site name at the cursor. Use the preview to check how the email looks.
+  </Step>
+  <Step title="Schedule and review">
+    Pick **Save as draft** to send the campaign later from its page. Pick **Schedule** and enter a **Day** and **Time** to send it automatically then. Finally click **Save draft** or **Schedule campaign**.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `marketing-email-campaigns-new-01`: New campaign flow, Audience step with the recipient count.
+</Note>
+{/* screenshot: marketing-email-campaigns-new-01 */}
+
+<Note>
+  Screenshot placeholder `marketing-email-campaigns-new-02`: New campaign flow, Content step with the preview.
+</Note>
+{/* screenshot: marketing-email-campaigns-new-02 */}
+
+## Send a campaign now
+
+<Steps>
+  <Step title="Open the campaign">
+    Click a draft campaign in the list.
+  </Step>
+  <Step title="Start sending">
+    Click **Start Sending** and confirm. Emails are sent in the background in small batches.
+  </Step>
+  <Step title="Follow it">
+    The campaign page shows the recipient, sent and failed counts. If needed, click **Stop Sending**; emails not yet sent won't go out, sent emails can't be recalled.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `marketing-email-campaigns-detail-01`: Campaign page while sending.
+</Note>
+{/* screenshot: marketing-email-campaigns-detail-01 */}
+
+## Manage campaigns
+
+The list shows the campaign, status (**Draft**, **Scheduled**, **Sending**, **Completed**, **Cancelled**, **Failed**), audience, sent count and date. To delete several campaigns or stop their sending, tick them and use the selection bar.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What happens when my monthly email quota runs out?">
+    The quota is shared by campaigns and cart reminders. When it runs out, new sends wait until next month, or you upgrade your plan.
+    {/* TODO(652): verify behaviour when the monthly email quota runs out mid-send */}
+  </Accordion>
+  <Accordion title="Can I test my campaign before sending?">
+    Create the template on the [Email templates](/en/guide/marketing/email-templates) page and send it to yourself with **Send Test**.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Email templates" href="/en/guide/marketing/email-templates" />
+  <Card title="Cart reminders" href="/en/guide/marketing/cart-reminders" />
+  <Card title="Email settings" href="/en/guide/settings/email" />
+  <Card title="Plan and billing" href="/en/guide/hub/billing-plan" />
+</CardGroup>

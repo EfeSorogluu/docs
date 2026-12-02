@@ -1,0 +1,93 @@
+---
+title: "Support pages on your storefront"
+description: "Get to know the pages where buyers get help and keep them reachable: support tickets, help centre, forum, applications and order support."
+---
+
+Your buyers get help through these pages on your store. You manage each page's content in the panel; the look comes from your theme and is edited in the theme editor.
+
+| Storefront address | What it's for | Where you manage it |
+|---|---|---|
+| `/support` | Support tickets: the buyer opens a ticket (`/support/new`) and follows the replies | **Support** |
+| `/help` | Help centre: categories, articles and FAQs | **Content › Help Center** |
+| `/forum` | Community forum | **Content › Forum** |
+| `/applications` | Staff application forms | **Players › Staff Applications** |
+| `/legal` | Legal pages (terms, privacy, refunds) | **Settings › Legal pages** |
+
+<Note>
+  Screenshot placeholder `storefront-support-pages-01`: The storefront Support page (`/support`) with two tickets of the signed-in demo buyer.
+</Note>
+{/* screenshot: storefront-support-pages-01 */}
+
+## How a buyer opens a support ticket
+
+<Steps>
+  <Step title="Goes to the support page">
+    The buyer signs in on your store and opens `/support` from the Support link in the menu.
+  </Step>
+  <Step title="Opens a ticket">
+    They create a new ticket, pick a category and write their message.
+  </Step>
+  <Step title="Sees your reply">
+    When you reply from **Support** in the panel, the reply shows on their ticket page.
+  </Step>
+</Steps>
+
+How to answer tickets: [Support tickets](/en/guide/support/tickets).
+
+## Add the support pages to your menu
+
+<Steps>
+  <Step title="Open the editor">
+    In **Content › Online store**, click **Customize**.
+  </Step>
+  <Step title="Edit the menu">
+    Open the link picker in the menu setting of the **Header** or **Footer** section. Under **System Pages**, pick **Support**, **Help Center**, **Forum** or **Applications**.
+  </Step>
+  <Step title="Publish">
+    Click **Publish**.
+  </Step>
+</Steps>
+
+## Order support and refund requests (CrafterPayments)
+
+For orders paid with CrafterPayments, Crafter is the seller. A buyer with a problem with an order can open a request on Crafter's **Order Support & Refund Requests** page:
+
+<Steps>
+  <Step title="Finds the order">
+    The buyer enters the order number and the email used at checkout.
+  </Step>
+  <Step title="Verifies">
+    They enter the 6-digit code sent to their email.
+  </Step>
+  <Step title="Opens a request">
+    They see their order and describe the problem or ask for a refund.
+  </Step>
+</Steps>
+
+You answer the request first; requests show in the panel under **Orders › Refund Requests**. If it isn't solved, Crafter makes the final decision. Details: [Refund requests](/en/guide/orders/disputes).
+
+<Note>
+  Screenshot placeholder `storefront-support-pages-02`: Crafter's Order Support & Refund Requests page, the "Find your order" step with an empty form.
+</Note>
+{/* screenshot: storefront-support-pages-02 */}
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can support tickets also go to Discord?">
+    Yes, if you connected the Discord bot. Details: [Discord connection](/en/guide/discord/pairing).
+  </Accordion>
+  <Accordion title="Can a buyer open a ticket without signing in?">
+    {/* TODO(652): verify whether guests can open storefront tickets. */}
+    Support tickets on your store need an account. For order problems, the buyer can use the order support page without signing in.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Support tickets" href="/en/guide/support/tickets" />
+  <Card title="Help centre" href="/en/guide/content/help-center" />
+  <Card title="Forum" href="/en/guide/content/forum" />
+  <Card title="Refund requests" href="/en/guide/orders/disputes" />
+</CardGroup>

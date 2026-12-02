@@ -1,0 +1,86 @@
+---
+title: "Abonelikler"
+description: "Yinelenen ürünlerine abone olan alıcıları gör, aboneliği iptal et ya da son ödemeyi iade et."
+---
+
+Bir ürünü **Yinelenen (abonelik)** olarak satarsan alıcı iptal edene kadar her dönem otomatik ücretlendirilir. Abone olan alıcılar **Siparişler › Abonelikler** sayfasındadır. Ödemeleri yönetme izni gerekir.
+
+<Info>
+  Abonelikler yalnızca CrafterPayments ile satış yapan mağazalarda ve Pro ya da Business paketinde kullanılabilir. Ücretsiz pakette ürün formundaki abonelik seçeneği kilitlidir.
+</Info>
+{/* TODO(652): SUBSCRIPTIONS_ENABLED = LLC mode only; confirm wording once prod switches to LLC */}
+
+## Abonelikli ürün oluştur
+
+<Steps>
+  <Step title="Ürünü aç">
+    **Ürünler**'de yeni bir ürün oluştur ya da mevcut bir ürünü aç.
+  </Step>
+  <Step title="Yinelenen seçeneğini aç">
+    **Fiyat ve kategori** bölümünde **Yinelenen (abonelik)** seçeneğini aç.
+  </Step>
+  <Step title="Dönemi seç">
+    **Ücretlendirme sıklığı** alanında sayıyı ve dönemi (ay ya da yıl) seç. Fiyat sıfırdan büyük olmalı.
+  </Step>
+  <Step title="Kaydet">
+    Ürünü kaydet. Rütbe veren abonelikte rütbe ödendikçe kalır, abonelik bitince kaldırılır; ayrıca rütbe süresi girmen gerekmez.
+  </Step>
+</Steps>
+
+## Abonelikleri yönet
+
+<Steps>
+  <Step title="Listeyi aç">
+    Sol menüde **Siparişler**'i genişlet ve **Abonelikler**'e tıkla. Alıcı, ürün, fiyat, durum, sonraki ödeme ya da bitiş tarihi ve kart listelenir.
+  </Step>
+  <Step title="Filtrele">
+    Kullanıcı adıyla ara ya da **Durum** filtresinden (Aktif, Ödeme gecikti, İptal ediliyor, İptal edildi, Sona erdi) seç.
+  </Step>
+  <Step title="Ayrıntıları gör">
+    Satırdaki işlemler menüsünden **Ayrıntıları gör**'e tıkla. Mevcut dönem, sonraki ödeme, başarısız ödeme denemeleri ve aboneliğin tüm ödemeleri görünür.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `orders-subscriptions-01`: Abonelikler listesi; aktif, gecikmiş ve iptal ediliyor durumları.
+</Note>
+{/* screenshot: orders-subscriptions-01 */}
+
+## Aboneliği iptal et
+
+<Steps>
+  <Step title="İşlemler menüsünü aç">
+    Abonelik satırındaki ya da detayındaki menüden iptal seçeneğini seç.
+  </Step>
+  <Step title="İptal türünü seç">
+    - **Dönem sonunda iptal et**: abonelik yenilenmez, alıcının erişimi dönem sonuna kadar sürer.
+    - **Hemen iptal et**: abonelik hemen biter, rütbe bir dakika içinde kaldırılır. Otomatik iade yapılmaz.
+  </Step>
+  <Step title="Onayla">
+    Açılan pencerede onayla. Vazgeçmek için **Aboneliği koru**'ya tıkla.
+  </Step>
+</Steps>
+
+## Son ödemeyi iade et
+
+İşlemler menüsünden **Son ödemeyi iade et**'e tıkla. İade aboneliği iptal etmez; alıcıdan tekrar ücret alınmaması gerekiyorsa aboneliği de iptal et.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Ödeme gecikti ne demek?">
+    Son yenileme ödemesi alınamadı ve yeniden deneniyor. Ödeme alınamazsa erişim detayda yazan tarihte kaldırılır. Bu abonelikler ana sayfadaki **Yapılacaklar** kartında da görünür.
+  </Accordion>
+  <Accordion title="Alıcı aboneliğini kendisi iptal edebilir mi?">
+    Evet, alıcı mağazadaki hesabından iptal edebilir. Durum **İptal ediliyor** olarak görünür.
+    {/* TODO(652): verify buyer self-cancel flow on the storefront account page */}
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Ürünler" href="/tr/guide/products/products" />
+  <Card title="Siparişler" href="/tr/guide/orders/orders" />
+  <Card title="Paket seçimi" href="/tr/guide/hub/billing-plan" />
+</CardGroup>

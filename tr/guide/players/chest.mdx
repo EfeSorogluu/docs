@@ -1,0 +1,76 @@
+---
+title: "Oyuncu sandığı"
+description: "Oyuncunun teslimat bekleyen ürünlerini gör, hemen teslim et, sandıktan çıkar ya da ödül olarak ürün ekle."
+---
+
+Sandık, oyuncunun satın aldığı ya da hediye aldığı ürünlerin teslim edilene kadar beklediği yerdir. Panelde **Oyuncular › Sandık** menüsünü aç.
+
+<Info>
+  Sandık yalnızca oyun sunucusu satan mağazalarda vardır. Sayfayı görmek için ekip rolünde **Ürünleri Yönet** izni gerekir.
+</Info>
+
+## Bir oyuncunun sandığını aç
+
+<Steps>
+  <Step title="Oyuncuyu seç">
+    **Oyuncu sandığı** sayfasında **Oyuncu** alanına kullanıcı adı ya da e-posta yaz ve listeden oyuncuyu seç.
+  </Step>
+  <Step title="Sandığı incele">
+    Oyuncunun sandığı açılır. Tabloda ürün, durum (**Bekliyor** ya da **Teslim edildi**), fiyat ve eklenme tarihi görünür. Durum filtresiyle yalnızca bekleyenleri gösterebilirsin.
+  </Step>
+</Steps>
+
+Sandığa oyuncu sayfasından da ulaşırsın: [oyuncu sayfasında](/tr/guide/players/players) **Sandık**'a bas.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `players-chest-01`: Bir oyuncunun sandığı, bekleyen ve teslim edilmiş ürünler.
+</Note>
+{/* screenshot: players-chest-01 */}
+
+## Ürünü hemen teslim et
+
+<Steps>
+  <Step title="Ürünü bul">
+    Sandık tablosunda **Bekliyor** durumundaki ürünü bul.
+  </Step>
+  <Step title="Teslim et">
+    Satırdaki **Hemen teslim et**'e bas ve onayla. Teslimat komutları bu oyuncu için hemen çalışır.
+  </Step>
+</Steps>
+
+## Sandığa ürün ekle
+
+Sipariş olmadan sandığa ürün koyabilirsin; örneğin bir etkinlik ödülü için.
+
+<Steps>
+  <Step title="Ürünü seç">
+    **Ürün ekle** bölümünde **Ürün** alanından ürünü ara ve seç.
+  </Step>
+  <Step title="Ekle">
+    **Sandığa ekle**'ye bas. Ürün **Bekliyor** durumuyla sandıkta görünür.
+  </Step>
+</Steps>
+
+## Ürünü sandıktan çıkar
+
+Satırdaki **Çıkar**'a bas ve onayla. Oyuncu bu ürünü kaybeder; para iadesi yapılmaz. İade gerekiyorsa siparişten [iade](/tr/guide/orders/refunds) yap.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Ürün neden sandıkta bekliyor?">
+    Sandıktaki ürünler, oyuncu onları mağazadaki **Sandığım** sayfasından kullanana kadar bekler. Beklemeden teslim etmek için **Hemen teslim et**'i kullan.
+    {/* TODO(652): verify when chest items are delivered automatically vs only on buyer "use" */}
+  </Accordion>
+  <Accordion title="Sandıktan çıkardığım ürünün parası iade edilir mi?">
+    Hayır. Çıkarma yalnızca ürünü kaldırır. Para iadesi için siparişi iade et.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Oyuncular ve müşteriler" href="/tr/guide/players/players" />
+  <Card title="Siparişler" href="/tr/guide/orders/orders" />
+  <Card title="Sunucu bağlama" href="/tr/guide/game-servers/connect-server" />
+</CardGroup>
