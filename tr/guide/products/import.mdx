@@ -1,0 +1,58 @@
+---
+title: "İçe aktarma"
+description: "Kategorilerini, ürünlerini ve kuponlarını Tebex ya da PayNow'dan Crafter'a taşı."
+---
+
+Başka bir platformdan geliyorsan kataloğunu kendi API anahtarınla kopyalayabilirsin. Önce bir önizleme görürsün; her şey taslak olarak oluşturulur, sen inceleyip yayınlarsın. İçe aktarma **Ayarlar › İçe aktarma** sayfasındadır. Ürünleri yönetme izni gerekir.
+
+## Kataloğunu taşı
+
+<Steps>
+  <Step title="Sayfayı aç">
+    **Ayarlar**'da **Satış ve ödemeler** grubundan **İçe aktarma**'ya tıkla.
+  </Step>
+  <Step title="Platformu seç">
+    **Nereden taşıyorsunuz?** bölümünde **Tebex** ya da **PayNow**'ı seç.
+  </Step>
+  <Step title="Anahtarlarını gir">
+    - **Tebex**: **Public token**'ı gir (Tebex paneli → Integrations → API keys). Kuponları da almak için isteğe bağlı **Sunucu gizli anahtarı**'nı gir.
+    - **PayNow**: **API anahtarı**'nı gir (PayNow paneli → Integrations → API keys). Anahtar birden fazla mağazaya erişiyorsa **Mağaza**'yı seç.
+
+    Anahtarın kataloğunu okumak için bir kez kullanılır; hiçbir yerde saklanmaz.
+  </Step>
+  <Step title="Önizlemeyi gör">
+    **Önizlemeyi göster**'e tıkla. Kataloğun okunur; büyük mağazalarda bu bir dakikayı bulabilir.
+  </Step>
+  <Step title="Seçimini yap">
+    Önizlemede kategoriler, ürünler ve kuponlar **Oluşturulacak**, **Daha önce aktarılmış** ya da **Aktarılmayacak** olarak listelenir. **Neler aktarılsın** bölümünde aktarılacakları seç ve içe aktarmayı başlat.
+  </Step>
+  <Step title="İncele ve yayınla">
+    İşlem bitince sonucu gör. Kategoriler ve ürünler gizli, kuponlar kapalı oluşturulur. **Ürünler** ve **Pazarlama › İndirimler** sayfalarında kontrol edip yayınla.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `products-import-01`: İçe aktarma önizlemesi; kategoriler, ürünler ve kuponlar durumlarıyla listelenmiş.
+</Note>
+{/* screenshot: products-import-01 */}
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Tebex'ten aktarılan ürünlerde komut yok.">
+    Tebex paket komutlarını paylaşmadığı için ürünler teslimat komutu olmadan aktarılır. Yayınlamadan önce komutları her ürüne ekle.
+  </Accordion>
+  <Accordion title="Fiyatlar para birimime çevrilir mi?">
+    Hayır. Mağazanın para birimi farklıysa önizlemede uyarı görünür; fiyatlar dönüştürülmeden olduğu gibi kopyalanır.
+  </Accordion>
+  <Accordion title="İçe aktarmayı tekrar çalıştırırsam kopya oluşur mu?">
+    Hayır. Daha önce aktarılanlar atlanır.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Ürünler" href="/tr/guide/products/products" />
+  <Card title="İndirimler" href="/tr/guide/marketing/discounts" />
+</CardGroup>

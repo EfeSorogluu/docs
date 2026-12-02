@@ -1,0 +1,67 @@
+---
+title: "Oyuncu ve müşteri hesabı"
+description: "Oyuncularının ve müşterilerinin vitrinde gördüğü hesap sayfalarını tanı: giriş ve kayıt, profil, siparişler, abonelikler, sandık, lisanslar ve kişisel veriler."
+---
+
+Oyuncuların ve müşterilerin mağazanda bir hesap açar, satın aldıklarını hesaplarından takip eder. Bu sayfalar temadan bağımsız olarak her mağazada vardır; görünümleri temana uyar. Bu sayfa, destek taleplerine cevap verirken ya da ayarları seçerken alıcının ne gördüğünü bilmen için hazırlandı.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `storefront-buyer-account-01`: Vitrinde giriş ve kayıt sayfası (`/auth`), masaüstü.
+</Note>
+{/* screenshot: storefront-buyer-account-01 */}
+
+## Giriş ve kayıt
+
+Alıcılar `/auth` adresinden giriş yapar ya da kayıt olur. Hangi giriş yöntemlerinin (ör. e-posta ve şifre, Discord, Steam) açık olacağını ve kayıt kurallarını **Ayarlar › Oyuncu girişi** (dijital mağazada **Müşteri girişi**) sayfasında seçersin; seçenekler mağazanın oyununa göre listelenir. Şifresini unutan alıcı giriş sayfasındaki bağlantıyla şifresini sıfırlar.
+
+Ayrıntılar: [Oyuncu girişi](/tr/guide/settings/player-sign-in).
+
+## Hesap sayfaları
+
+| Adres | Alıcının gördüğü |
+|---|---|
+| `/profile` | Profil: kullanıcı adı, bakiye, rütbe ve son işlemler |
+| `/profile/settings` | Hesap ayarları: e-posta, şifre, bağlı hesaplar |
+| `/account/orders` | Siparişler: kendi siparişlerinin listesi ve her siparişin ayrıntısı |
+| `/account/subscriptions` | Abonelikler: yinelenen ürünlerin aboneliklerini yönetir |
+| `/chest` | Sandık: satın alıp henüz oyunda teslim almadığı ürünler (yalnızca oyun sunucusu mağazalarında) |
+| `/licenses` | Lisanslar: anahtarla ya da indirmeyle satılan ürünlerin lisansları |
+| `/profile/data-export` | Kişisel verilerini indirme isteği |
+| `/profile/community` | Topluluk gizliliği: topluluk hedeflerinde ve listelerde nasıl görüneceği |
+
+{/* TODO(652): confirm the exact contents of /profile and /profile/settings in starter-v2 (main-profile section) and that /account/subscriptions is shown only when subscriptions are enabled. */}
+
+<Note>
+  Ekran görüntüsü yer tutucusu `storefront-buyer-account-02`: Vitrinde Siparişler sayfası (`/account/orders`), demo alıcı hesabıyla iki sipariş.
+</Note>
+{/* screenshot: storefront-buyer-account-02 */}
+
+## Satın alma ve sipariş desteği
+
+- Alıcı ürünü sepete ekler ve ödeme sayfasında ödemeyi tamamlar. Ödeme sayfasının görünümünü **Ayarlar › Ödeme sayfası**'ndan ayarlarsın. Ayrıntılar: [Ödeme sayfası](/tr/guide/settings/checkout).
+- CrafterPayments ile ödenen siparişlerde alıcıya bir makbuz e-postası gider. Alıcı geçmiş satın alımlarını ödeme e-postasıyla CrafterPayments'ın satın alımlar sayfasından da görebilir.
+- Siparişiyle ilgili sorunu olan alıcı, sipariş numarası ve e-postasıyla Crafter'ın **Sipariş Desteği ve İade Talebi** sayfasından talep açabilir. Talebe önce sen cevap verirsin; çözülmezse son kararı Crafter verir. Ayrıntılar: [Vitrindeki destek sayfaları](/tr/guide/storefront/support-pages).
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Alıcı satın aldığı ürünü oyunda alamadı.">
+    Panelde **Siparişler**'de siparişi aç ve teslimat durumuna bak. Oyun sunucusu mağazalarında ürün, alıcının sandığında bekliyor olabilir; alıcı oyuna girince teslim edilir. Ayrıntılar: [Siparişler](/tr/guide/orders/orders).
+  </Accordion>
+  <Accordion title="Alıcı hesabını nasıl siler ya da verilerini nasıl alır?">
+    Alıcı `/profile/data-export` sayfasından verilerinin bir kopyasını isteyebilir. Hesap silme talepleri için destek talebi açmasını iste.
+    {/* TODO(652): verify buyer self-service account deletion on the storefront. */}
+  </Accordion>
+  <Accordion title="Bir alıcının hesabını panelde nerede görürüm?">
+    **Oyuncular** (dijital mağazada **Müşteriler**) sayfasında. Ayrıntılar: [Oyuncular](/tr/guide/players/players).
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Oyuncu girişi" href="/tr/guide/settings/player-sign-in" />
+  <Card title="Vitrindeki destek sayfaları" href="/tr/guide/storefront/support-pages" />
+  <Card title="Siparişler" href="/tr/guide/orders/orders" />
+  <Card title="Oyuncular" href="/tr/guide/players/players" />
+</CardGroup>

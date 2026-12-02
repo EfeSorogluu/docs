@@ -1,0 +1,64 @@
+---
+title: "Oyuncu raporları"
+description: "Oyuncuların birbirleri hakkında gönderdiği şikâyetleri incele, onayla, reddet ya da sil."
+---
+
+Oyuncular mağazanda birini şikâyet ettiğinde rapor bu sayfaya düşer. Panelde **Oyuncular › Oyuncu raporları** menüsünü aç.
+
+<Info>
+  Sayfayı görmek için ekip rolünde **Raporları Yönet** izni gerekir. Oyuncu raporları paketine dahil değilse sayfa salt okunur olur: mevcut raporları görürsün ama karar veremezsin.
+</Info>
+
+## Raporları incele
+
+<Steps>
+  <Step title="Listeyi aç">
+    **Raporlar** sayfasında her satırda raporlayan, raporlanan kullanıcı, neden (Spam, Taciz, Uygunsuz içerik, Dolandırıcılık, Diğer), durum ve tarih görünür.
+  </Step>
+  <Step title="Duruma göre süz">
+    Durum filtresinden **Bekliyor**, **Onaylandı** ya da **Reddedildi**'yi seç. Yeni gelenleri görmek için **Bekliyor** ile başla.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `players-reports-01`: Raporlar listesi, Bekliyor filtresi seçili.
+</Note>
+{/* screenshot: players-reports-01 */}
+
+## Karar ver
+
+<Steps>
+  <Step title="Tek rapor için">
+    Satırın **İşlemler** menüsünden **Onayla**, **Reddet** ya da **Sil**'i seç.
+  </Step>
+  <Step title="Birden çok rapor için">
+    Raporların kutucuklarını işaretle. Alttaki seçim çubuğunda **Onayla**, **Reddet** ya da **Sil**'e bas. Silme için onay istenir; silinen raporlar geri getirilemez.
+  </Step>
+</Steps>
+
+<Tip>
+  Raporu onaylamak oyuncuyu kendiliğinden cezalandırmaz. Gerekirse oyuncuyu [oyuncu sayfasından](/tr/guide/players/players) yasakla ya da ceza uygulamanı kullan.
+  {/* TODO(652): verify that approving a report has no automatic side effect */}
+</Tip>
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Oyuncular rapor nereden gönderir?">
+    Mağazandaki oyuncu profillerinden. Gelen raporlar bu listeye düşer.
+    {/* TODO(652): confirm the storefront entry point for reports in starter-v2 */}
+  </Accordion>
+  <Accordion title="Raporu silen hesap silinirse ne olur?">
+    Rapor kalır; silinen hesap "Silinmiş hesap" olarak görünür.
+  </Accordion>
+  <Accordion title="Eski 'Uyarılar' sayfası nereye gitti?">
+    Uyarılar ekranı kaldırıldı. Eski bağlantılar bu sayfaya açılır.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Oyuncular ve müşteriler" href="/tr/guide/players/players" />
+  <Card title="Cezalar" href="/tr/guide/players/punishments" />
+</CardGroup>

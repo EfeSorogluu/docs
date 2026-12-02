@@ -1,0 +1,113 @@
+---
+title: "Creator codes"
+description: "Give streamers and partners their own codes and links, share revenue from the sales they bring and record their payouts."
+---
+
+With a creator code, a streamer or partner earns the share you set from the sales they bring. Buyers enter the code at checkout or arrive through the creator's link. In the panel, open **Marketing › Creator Codes**.
+
+<Info>
+  You need the **Manage Coupons** permission in your team role. Recording payouts also needs **Manage Payments**.
+</Info>
+
+## Create a code
+
+<Steps>
+  <Step title="Open the form">
+    On the **Creator codes** page, click **New code**.
+  </Step>
+  <Step title="Enter the code and creator">
+    In **Code and creator**:
+    - **Code**: 3–32 characters; letters, digits, `-` and `_`, not case sensitive (for example `EFE10`).
+    - **Creator name**: shown in your panel and on the creator's page.
+    - **Contact email** and **Internal note**: optional, only your team sees them.
+  </Step>
+  <Step title="Set the share and discount">
+    In **Revenue share and discount**, enter the **Creator share**: between 0% and 50%. 0% only tracks sales. The share is calculated from the order amount after discounts and before tax.
+
+    To also give buyers a discount, turn on **Discount for buyers**, pick **Percentage** or **Fixed amount** and enter the value. A coupon with the same code is created and kept in sync with the code.
+  </Step>
+  <Step title="Save">
+    Leave **Active** on and click **Create code**.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `marketing-creator-codes-new-01`: New creator code page with a 10% share and a 5% buyer discount.
+</Note>
+{/* screenshot: marketing-creator-codes-new-01 */}
+
+## Share the link and the creator's page
+
+<Steps>
+  <Step title="Open the code">
+    Click the code in the list.
+  </Step>
+  <Step title="Copy the link">
+    Copy the link in **Creator link** and send it to the creator. Visitors who open this link are remembered for 30 days; their purchases count for this code.
+  </Step>
+  <Step title="Create the creator's page (optional)">
+    In **Creator's page**, click **Create link**. With this private link the creator sees their sales, earnings and payouts without an account. The link is shown only once for security; copy it right away. Use **Create a new link** to replace it and **Turn off link** to close it.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `marketing-creator-codes-detail-01`: Code page with the Balance, Creator link and Earnings sections.
+</Note>
+{/* screenshot: marketing-creator-codes-detail-01 */}
+
+## Track earnings
+
+The **Balance** section on the code page shows sales, earned, pending, available, paid and owed amounts. In the **Earnings** table each paid order is one row. Refunds and chargebacks reduce earnings automatically.
+
+The **Performance** section on the list page shows the sales all creators brought and the codes that sell the most.
+
+## Set the payout hold
+
+Earnings become available after the refund window, so refunded orders don't end up in a payout. In **Payout hold** on the **Creator codes** page, enter the **Hold period (days)** (0–120) and click **Save**. The new value applies to new earnings.
+
+## Record a payout
+
+<Warning>
+  Crafter does not send money to creators. You pay them yourself (bank transfer, PayPal…), then record the payment in the panel so the balance stays correct.
+</Warning>
+
+<Steps>
+  <Step title="Pay the creator">
+    Pay the creator outside Crafter.
+  </Step>
+  <Step title="Open the record">
+    On the code page, click **Record payout**.
+  </Step>
+  <Step title="Enter the details">
+    Enter the **Amount**, **Method** (Bank transfer, PayPal, Store credit, Other) and **Paid on**. Optionally add a **Reference** and **Note**. The amount can't be more than what you owe.
+  </Step>
+  <Step title="Save">
+    Click **Record payout**. The payout appears in the **Payouts** table and on the creator's page.
+  </Step>
+</Steps>
+
+## Manage codes in bulk
+
+Tick codes in the list and click **Activate**, **Deactivate** or **Delete** in the selection bar. Codes with sales can't be deleted; deactivate them instead. Inactive codes are ignored at checkout.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does Crafter pay the creators?">
+    No. You pay them; the panel only keeps the record.
+  </Accordion>
+  <Accordion title="If I change the share, are old orders affected?">
+    No. Changes apply to new orders.
+  </Accordion>
+  <Accordion title="Why can't I delete a code with sales?">
+    Earnings records are kept. To stop using the code, deactivate it.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Discounts and coupons" href="/en/guide/marketing/discounts" />
+  <Card title="Orders" href="/en/guide/orders/orders" />
+  <Card title="Refunds" href="/en/guide/orders/refunds" />
+</CardGroup>

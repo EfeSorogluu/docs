@@ -1,0 +1,110 @@
+---
+title: "Ödeme sayfası"
+description: "Ödeme sayfasının logosunu, rengini ve görünümünü ayarla; alıcıdan ek bilgi iste ve hazır bloklar ekle."
+---
+
+**Ayarlar › Ödeme sayfası** alıcının ödeme yaptığı CrafterPayments ödeme sayfasının görünümünü belirler. Bu sayfa için **Web Sitesini Yönet** iznin olmalı. Sağdaki **Önizleme** yaptığın değişiklikleri anında gösterir; kart alanı önizlemede yüklenmez.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `settings-checkout-01`: Ödeme sayfası ayarları, solda Marka ve Görünüm bölümleri, sağda önizleme.
+</Note>
+{/* screenshot: settings-checkout-01 */}
+
+## Logoyu ve ana rengi ayarla
+
+<Steps>
+  <Step title="Sayfayı aç">
+    **Ayarlar › Ödeme sayfası**'na git.
+  </Step>
+  <Step title="Logoları seç">
+    **Marka** bölümünde **Logo (açık zemin)** ve **Logo (koyu zemin)** için **Seç**'e bas. PNG, JPEG ya da WebP, en fazla 512 KB; SVG kullanılamaz. Logo seçmezsen mağaza logosu kullanılır; koyu logo yoksa açık logo kullanılır.
+  </Step>
+  <Step title="Ana rengi seç">
+    **Ana renk** alanına `#RRGGBB` biçiminde bir renk yaz ya da **Renk seç** ile seç. Renk zeminde zor okunuyorsa uyarı çıkar ve sana okunabilir bir renk önerilir.
+  </Step>
+</Steps>
+
+## Görünümü seç
+
+**Görünüm** bölümünde şunları ayarlarsın:
+
+- **Tema:** **Cihaza göre**, **Açık** ya da **Koyu**.
+- **Köşeler:** **Keskin**, **Az**, **Orta** ya da **Yuvarlak**.
+- **Yazı tipi:** sistem yazı tipi ya da listedeki yazı tiplerinden biri.
+- **Başlık:** **Logo**, **Logo ve ad** ya da **Mağaza adı**.
+- **"Mağazaya dön" bağlantısı:** alıcıyı mağazanın ana sayfasına götürür.
+- **Alt bağlantılar:** **Kullanım koşulları**, **Gizlilik**, **İade**, **İletişim**. Yalnızca mağazanın yasal sayfaları gösterilir.
+
+Bitince değişiklikleri kaydet. **Ödeme sayfası ayarları kaydedildi.** mesajını görürsün.
+
+## Alıcıdan ek bilgi iste
+
+**Özel alanlar** ödeme sırasında alıcıdan istenen ek bilgilerdir (ör. Discord kullanıcı adı). İletişim bilgilerinin altında gösterilir. Paketine göre **Pro**'da 3, **Business**'ta 10 alan açabilirsin.
+
+<Steps>
+  <Step title="Alan ekle">
+    **Özel alanlar** bölümünde **Alan ekle**'ye bas.
+  </Step>
+  <Step title="Alan tipini ve etiketi seç">
+    **Alan tipi** seç (**Kısa metin**, **Uzun metin**, **Sayı**, **Seçim listesi**, **Onay kutusu**, **Discord kullanıcı adı**). Her mağaza dili için **Etiket** ve isteğe bağlı **Yardım metni** yaz.
+  </Step>
+  <Step title="Anahtar ve kurallar">
+    **Anahtar** webhook ve dışa aktarmada kullanılır; kaydettikten sonra değiştirilemez. **Zorunlu**, en az/en çok karakter ve **Biçim** (ör. **Minecraft adı**, **E-posta**) gibi kuralları seç.
+  </Step>
+  <Step title="Hangi ürünlerde">
+    **Hangi ürünlerde** alanında **Bütün ürünler**, **Seçili ürünler** ya da **Seçili kategoriler**'i seç. Alan yalnızca sepette bu ürünlerden biri varsa gösterilir.
+  </Step>
+  <Step title="Kişisel veri ve görünürlük">
+    Alan kişisel veri istiyorsa **Kişisel veri**'yi aç. **Nerede görünsün** altında **Sipariş detayında**, **Webhook'ta** ve **Makbuzda** seçeneklerini işaretle. Sonra **Uygula**'ya bas.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `settings-checkout-02`: Özel alan düzenleyici, Discord kullanıcı adı alanı, Seçili ürünler kapsamı.
+</Note>
+{/* screenshot: settings-checkout-02 */}
+
+<Warning>
+  Bu alanla topladığın bilgiden sen sorumlusun. Kart bilgisi, şifre, kimlik numarası, sağlık gibi bilgiler istenemez. Gerekmedikçe kişisel veri isteme ve aydınlatma metninde bu alanı belirt.
+</Warning>
+
+## Hazır blok ekle
+
+**Hazır bloklar** ödeme sayfasının sabit yerlerinde gösterilen düz metinlerdir: **Duyuru**, **Güven rozetleri**, **Sıkça sorulan sorular**, **İade özeti** ve **Sipariş notu**.
+
+<Steps>
+  <Step title="Blok ekle">
+    **Hazır bloklar** bölümünde **Blok ekle**'ye bas ve blok türünü seç.
+  </Step>
+  <Step title="Yerini seç">
+    **Yer** olarak **Sayfanın üstü**, **İletişim bilgilerinin altı**, **Ödeme butonunun altı** ya da **Sipariş özetinin altı**'nı seç.
+  </Step>
+  <Step title="Metni yaz">
+    Metni yaz ve **Uygula**'ya bas. Bloklarda bağlantı, HTML ve görsel kullanılamaz.
+  </Step>
+</Steps>
+
+Sipariş notu her pakette, diğer bloklar **Business** paketinde açıktır.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Bu sayfayı neden göremiyorum?">
+    Ödeme sayfası ayarları CrafterPayments ödeme sayfası içindir. Menüde görünmüyorsa mağazan bu ödeme sayfasını henüz kullanmıyordur ya da iznin yoktur.
+  </Accordion>
+  <Accordion title="Alıcının girdiği bilgiyi nerede görürüm?">
+    **Sipariş detayında** seçeneğini işaretlediysen sipariş sayfasında görürsün. Webhook'a da gönderebilirsin. Bkz. [Siparişler](/tr/guide/orders/orders).
+  </Accordion>
+  <Accordion title="Bir alanın anahtarını değiştirmem gerekiyor.">
+    Anahtar değiştirilemez. Alanı silip yeniden ekle; eski siparişlerdeki değerler okunmaya devam eder.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Ödemeler" href="/tr/guide/settings/payments" />
+  <Card title="Görünüm ve marka" href="/tr/guide/settings/branding" />
+  <Card title="Mağaza webhook'ları" href="/tr/guide/settings/webhooks" />
+  <Card title="Yasal metinler" href="/tr/guide/settings/legal" />
+</CardGroup>

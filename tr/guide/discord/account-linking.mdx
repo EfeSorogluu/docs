@@ -1,0 +1,70 @@
+---
+title: "Oyuncuların Discord hesabını bağlaması"
+description: "Oyuncuların Discord hesaplarını mağaza hesabına nasıl bağladığını ve bunun neleri açtığını öğren."
+---
+
+Bir oyuncu Discord hesabını mağaza hesabına bağladığında satın aldığı rütbeleri Discord rolü olarak alır, siparişlerini Discord'dan görür ve istersen Discord ile giriş yapabilir. Bu sayfa, oyuncularına anlatabileceğin adımları içerir.
+
+<Info>
+  Hesap bağlama için **Ayarlar › Discord** sayfasında sunucun bağlı ve **Hesap Eşleştirmeye İzin Ver** açık olmalı. Kapalıysa bot "Hesap bağlama kapalı" yanıtını verir.
+</Info>
+
+## Discord'dan bağla (oyuncu)
+
+<Steps>
+  <Step title="Komutu çalıştır">
+    Oyuncu mağazanın Discord sunucusunda `/hesap-bagla` (İngilizce: `/link-account`) yazar.
+  </Step>
+  <Step title="Bağlantıyı aç">
+    Bot yalnızca oyuncunun görebildiği bir mesajla **Hesabı bağla** düğmesini gönderir. Düğme mağazanın vitrinini açar; bağlantının bir son kullanma zamanı vardır.
+  </Step>
+  <Step title="Vitrinde giriş yap ve bağla">
+    Oyuncu vitrinde hesabına giriş yapar ve profil ayarlarından Discord hesabını bağlar.
+  </Step>
+  <Step title="Sonucu gör">
+    İşlem bitince Discord'daki mesaj kendini günceller: **Hesap bağlandı**, kullanıcı adı ve rol.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `discord-linking-01`: Discord'da `/hesap-bagla` yanıtı ve "Hesabı bağla" düğmesi.
+</Note>
+{/* screenshot: discord-linking-01 */}
+
+## Vitrinden bağla (oyuncu)
+
+<Steps>
+  <Step title="Profil ayarlarını aç">
+    Oyuncu vitrinde giriş yapar ve hesabının profil ayarlarını açar.
+  </Step>
+  <Step title="Discord'u bağla">
+    Discord bağlantısı bölümünden Discord'a yönlendirilir, izni onaylar ve vitrine döner.
+  </Step>
+</Steps>
+{/* TODO(652): add the exact storefront labels from the starter-v2 account page (owned by storefront/buyer-account). */}
+
+## Bağlandıktan sonra
+
+- Satın alınan ürünler ve rütbeler, Discord rolleri uygulamasında seçtiğin Discord rollerini verir.
+- Oyuncu `/siparislerim` (`/my-orders`) ile son siparişlerini görür.
+- **Discord ile Giriş (OAuth2)** açıksa vitrinde Discord düğmesiyle giriş yapabilir.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Oyuncu hesabını başka bir Discord hesabına taşımak istiyor.">
+    Oyuncu vitrinde profil ayarlarından mevcut Discord bağlantısını kaldırıp yeni hesabı bağlayabilir.
+    {/* TODO(652): verify the unlink option on the storefront profile page. */}
+  </Accordion>
+  <Accordion title="Rol neden gelmedi?">
+    Ürün için Discord rolleri uygulamasında bir rol seçili olmalı ve Discord'da botun rolü o rolün üstünde olmalı.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Discord sunucunu bağla" href="/tr/guide/discord/pairing" />
+  <Card title="Discord bot komutları" href="/tr/guide/discord/bot-commands" />
+  <Card title="Vitrinde oyuncu hesabı" href="/tr/guide/storefront/buyer-account" />
+</CardGroup>

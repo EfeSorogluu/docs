@@ -1,0 +1,74 @@
+---
+title: "Kazançlar ve rozetler"
+description: "Tema ve uygulama satışlarından kazancını takip et, ödeme bilgilerini ekle, ödemelerini al ve rozetlerini gör."
+---
+
+Pazarda sattığın tema ve uygulamaların kazancı hesap merkezinde **Geliştirici › Kazançlar** sayfasındadır. Komisyon oranı sayfadaki **Komisyon oranı** kartında yazar.
+
+## Kazancını oku
+
+Sayfanın üstündeki kartlar:
+
+- **Bekleyen:** yeni satışlar. Kartta yazan gün sayısı kadar sonra kullanılabilir olur.
+- **Çekilebilir** ya da **Ödemeye hazır:** ödenebilecek tutar.
+- **Toplam net kazanç:** komisyon sonrası toplam ve satış sayısı.
+
+Başka para biriminde bakiyen varsa ayrı bir satırda gösterilir.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `developer-earnings-01`: Kazançlar sayfası, bakiye kartları ve ödeme geçmişi (örnek tutarlar).
+</Note>
+{/* screenshot: developer-earnings-01 */}
+
+## Ödeme bilgilerini ekle
+
+<Steps>
+  <Step title="Ödeme bilgisi ekle">
+    **Ödeme bilgileri** bölümünde **Ödeme bilgisi ekle**'ye bas.
+  </Step>
+  <Step title="Formu doldur">
+    **Satıcı tipi**ni seç, kimlik ve ödeme hesabı bilgilerini resmi belgelerindeki gibi gir, istenen belgeyi (PDF, PNG ya da JPG) yükle. **Kaydet**'e bas.
+  </Step>
+  <Step title="İncelemeyi bekle">
+    Durum **İnceleniyor** olur, onaylanınca **Onaylandı** yazar. Reddedilirse gerekçesi yazar; düzeltip yeniden gönder. Kimlik ya da hesap bilgisini değiştirirsen bilgiler yeniden incelenir ve inceleme bitene kadar ödeme alamazsın.
+  </Step>
+</Steps>
+
+## Ödemeni al
+
+Ödeme yöntemi hesabının bölgesine göre değişir:
+
+- **Haftalık otomatik ödeme:** **Ödemeye hazır** tutar her çarşamba banka hesabına kendiliğinden gönderilir. Talep oluşturman gerekmez.
+- **Çekim talebi:** **Çekim talebi**'ne bas, en düşük ve en yüksek tutar arasında bir **Tutar** gir ve **Talep et**'e bas.
+
+Vergi formunun süresi dolarsa çekim yapamazsın; panel seni **Ödeme bilgilerine git** ile yenilemeye yönlendirir.
+{/* TODO(652): confirm which accounts get weekly payouts vs withdrawal requests after the LLC switch (payoutMode weekly | manual). */}
+
+## Rozetlerini gör
+
+**Geliştirici › Rozetlerim** sayfası hesap rozetlerini, yayıncı rozetlerini ve sonraki başarı rozetlerine ne kadar yaklaştığını gösterir. Yayıncı rozetleri yayıncı profilinde ve pazardaki tema ve uygulamalarında görünür. İlerleme saatte bir güncellenir.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `developer-earnings-02`: Rozetlerim sayfası, hesap ve yayıncı rozetleri ve ilerleme.
+</Note>
+{/* screenshot: developer-earnings-02 */}
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Satış neden hemen çekilebilir olmuyor?">
+    İade ve itirazlar için satıştan sonra bir bekleme süresi vardır. Süre **Bekleyen** kartında yazar.
+  </Accordion>
+  <Accordion title="Ülkemden ödeme alamıyorum diyor.">
+    Yaptırım kapsamındaki ülkelerden tema satışı ve ödeme alınamaz.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Tema oluştur ve yayımla" href="/tr/guide/developer/themes" />
+  <Card title="Uygulama oluştur ve yayımla" href="/tr/guide/developer/apps" />
+  <Card title="Ücretli uygulamalar" href="/tr/developers/apps/paid-apps" />
+  <Card title="Uygulama ve tema pazarı" href="/tr/guide/marketplace/overview" />
+</CardGroup>

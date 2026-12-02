@@ -1,0 +1,77 @@
+---
+title: "Geliştirici token'ları ve CLI girişi"
+description: "Crafter CLI ile giriş yap, CI için süreli token oluştur ve açık oturumları yönet."
+---
+
+Crafter CLI'ı iki yolla kullanırsın: kendi bilgisayarında `crafter login` ile tarayıcıdan giriş yaparak ya da CI ve otomasyon için bir **geliştirici token'ı** ile. İkisi de hesap merkezinde **Geliştirici** bölümünden yönetilir.
+
+## CLI ile giriş yap
+
+<Steps>
+  <Step title="Komutu çalıştır">
+    Terminalde `crafter login` çalıştır. CLI tarayıcında **Crafter CLI girişi** sayfasını açar.
+  </Step>
+  <Step title="İsteği kontrol et">
+    Sayfada isteyen uygulama, **İstenen izinler** ve **Mağazalar** listelenir. Temayı yayına alma izni isteniyorsa "Bu izin mağazanın canlı temasını değiştirebilir" uyarısı çıkar. Komutu sen çalıştırmadıysan **Reddet**'e bas.
+  </Step>
+  <Step title="Onayla">
+    **Onayla**'ya bas. "Tamamlandı, terminale dönebilirsiniz" yazısını görünce terminale dön.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `developer-tokens-01`: Crafter CLI girişi onay sayfası, izinler ve mağazalar listesi.
+</Note>
+{/* screenshot: developer-tokens-01 */}
+
+Bir giriş en çok 90 gün geçerlidir. Açık girişleri **Geliştirici › CLI oturumları** sayfasında görürsün; birini kapatmak için **Oturumu kapat**'a bas. Kapatılan girişten üretilmiş önizleme bağlantıları da kapanır.
+
+## CI için token oluştur
+
+<Steps>
+  <Step title="Token sayfasını aç">
+    **Geliştirici › Geliştirici token'ları** sayfasında **Token oluştur**'a bas.
+  </Step>
+  <Step title="Bilgileri seç">
+    **Ad** (ör. "GitHub Actions"), **Kapsamlar** (ör. Temaları okuma, Temaları düzenleme, Temayı yayına alma, Pazar yerine gönderme), **Mağazalar** (1 ile 20 arası) ve **Süre** seç. Mağaza listesinde yalnızca tema yetkin olan mağazalar görünür.
+  </Step>
+  <Step title="Kimliğini doğrula">
+    **Devam**'a bas ve doğrulama uygulaması, e-posta kodu, kurtarma kodu ya da şifre ile kimliğini doğrula. Sonra **Doğrula ve oluştur**'a bas.
+  </Step>
+  <Step title="Token'ı kopyala">
+    **Token oluşturuldu** ekranında token'ı kopyala ve güvenli bir yere (ör. CI gizli değişkeni) kaydet. Token bir daha gösterilmez. CI'da `CRAFTER_TOKEN` ortam değişkeni olarak kullan.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `developer-tokens-02`: Geliştirici token'ı oluşturma sayfası, kapsamlar ve mağaza seçimi (örnek mağaza).
+</Note>
+{/* screenshot: developer-tokens-02 */}
+
+<Note>
+  Ekran görüntüsü yer tutucusu `developer-tokens-03`: Geliştirici token'ları listesi, sayaç ve "İptal et" düğmesi (token değerleri maskeli).
+</Note>
+{/* screenshot: developer-tokens-03 */}
+
+## Token'ı iptal et
+
+Listede token'ın satırındaki **İptal et**'e bas ve onayla. Bu token'ı kullanan CI işleri hemen durur; işlem geri alınamaz. En çok 20 etkin token'ın olabilir.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Token'ımı kaybettim.">
+    Token tekrar gösterilmez. Eskisini iptal et ve yenisini oluştur.
+  </Accordion>
+  <Accordion title="Token oluştururken mağaza listesi boş.">
+    Token için en az bir mağazada tema yetkin olmalı. Mağaza sahibinden **Ekip** üzerinden tema yetkisi iste.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Crafter CLI (tema)" href="/tr/developers/themes/cli" />
+  <Card title="Tema yayımlama" href="/tr/guide/developer/themes" />
+  <Card title="Hesap güvenliği" href="/tr/guide/hub/account-security" />
+</CardGroup>

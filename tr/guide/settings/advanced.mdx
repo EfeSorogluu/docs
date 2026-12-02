@@ -1,0 +1,89 @@
+---
+title: "Gelişmiş"
+description: "Mağazayı bakım moduna al, sıfırla ya da sil."
+---
+
+**Ayarlar › Gelişmiş** sayfasında mağazanı ziyaret eden herkesi hemen etkileyen ve geri alınması zor işlemler bulunur. Bakım modu için **Genel Ayarları Yönet** iznin olmalı; mağazayı yalnızca mağaza sahibi sıfırlayabilir ya da silebilir.
+
+## Bakım modunu aç
+
+<Steps>
+  <Step title="Sayfayı aç">
+    **Ayarlar › Gelişmiş**'e git. **Tehlikeli bölge** bölümünde mağazanın şu anki durumu yazar (**Mağaza şu an ziyaretçilere açık**).
+  </Step>
+  <Step title="Bakım modunu aç">
+    **Bakım modu** anahtarını aç. **Bakım modu açılsın mı?** onayında **Bakım modunu aç**'a bas.
+  </Step>
+  <Step title="Sonuç">
+    Mağaza bütün ziyaretçilere kapanır ve satış durur; ziyaretçiler bakım sayfasını görür. Yalnızca yetkili ekip üyeleri mağazaya girebilir. Bakım modunu aynı anahtarla istediğin zaman kapatabilirsin.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `settings-advanced-01`: Gelişmiş sayfası, bakım modu anahtarı ve mağazayı sıfırla/sil satırları.
+</Note>
+{/* screenshot: settings-advanced-01 */}
+
+## Mağazayı sıfırla
+
+Sıfırlama mağazanı boş bir başlangıca döndürür.
+
+<Steps>
+  <Step title="Sıfırla'ya bas">
+    **Mağazayı sıfırla ya da sil** bölümünde **Mağazayı sıfırla** satırındaki **Sıfırla**'ya bas.
+  </Step>
+  <Step title="Neler olacağını oku">
+    **Ne olacak** bölümünde **Silinecekler** (ürünler, kategoriler, kuponlar, kampanyalar, satılmamış ürün kodları, sayfalar, haberler, yardım merkezi, forum kategorileri, başvuru formları, tema ve SEO ayarları) ve **Korunacaklar** (siparişler, ödemeler, faturalar, bakiye ve CrafterPayments hesabı, müşteri hesapları, destek talepleri, alan adları, sunucu bağlantıları, ekip ve işlem kayıtları) listelenir.
+  </Step>
+  <Step title="Onayla">
+    **Mağaza adı** alanına mağazanın adını tam olarak yaz. **Doğrulama kodu** alanına doğrulama uygulamandaki kodu ya da **Kod gönder** ile e-postana gelen 6 haneli kodu gir. **Mağazayı sıfırla**'ya bas.
+  </Step>
+</Steps>
+
+<Warning>
+  Silinen veriler geri getirilemez. Para, sipariş ve müşteri kayıtlarına dokunulmaz.
+</Warning>
+
+## Mağazayı sil
+
+<Steps>
+  <Step title="Sil'e bas">
+    **Mağazayı sil** satırındaki **Sil**'e bas.
+  </Step>
+  <Step title="Neler olacağını oku">
+    Vitrin hemen kapanır, mağaza Mağazalarım listesinden çıkar, alan adları kaldırılır ve paketindeki mağaza hakkı boşa çıkar. Yasal saklama kapsamındaki kayıtlar silinmez.
+  </Step>
+  <Step title="Onayla">
+    Mağaza adını yaz, doğrulama kodunu gir ve **Mağazayı sil**'e bas.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `settings-advanced-02`: Mağazayı sil onay sayfası, silinecekler ve korunacaklar listesi, ad ve kod alanları (gönderilmeden).
+</Note>
+{/* screenshot: settings-advanced-02 */}
+
+Silinen mağaza ekranda yazan gün sayısı boyunca geri alınabilir: bunun için destek ekibine yaz. Bu sürenin sonunda mağaza kalıcı olarak silinir.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Sıfırla ve Sil düğmeleri kapalı görünüyor.">
+    Bu işlemleri yalnızca mağaza sahibi yapabilir ve hesabında iki adımlı doğrulama açık olmalı. Bkz. [Hesap güvenliği](/tr/guide/hub/account-security). Destek oturumunda mağaza sıfırlanamaz ve silinemez.
+  </Accordion>
+  <Accordion title="Çok fazla hatalı deneme uyarısı aldım.">
+    Kodu ya da adı birkaç kez yanlış girdiysen 15 dakika bekleyip tekrar dene.
+  </Accordion>
+  <Accordion title="Hesabımı silmek istiyorum, mağazayı değil.">
+    Hesabını **Hesap** bölümünden silersin. Bkz. [Hesabı silme](/tr/guide/hub/account-delete).
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Mağazalar" href="/tr/guide/hub/stores" />
+  <Card title="Hesap güvenliği" href="/tr/guide/hub/account-security" />
+  <Card title="Paket ve faturalar" href="/tr/guide/hub/billing-plan" />
+  <Card title="Bakiye ve ödemeler" href="/tr/guide/finance/balance-payouts" />
+</CardGroup>

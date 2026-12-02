@@ -1,0 +1,91 @@
+---
+title: "Cora plans and limits"
+description: "See what Cora can do on the Free, Pro and Business plans and the monthly limits."
+---
+
+What Cora can do depends on the store's plan. Limits count **per store** and **per month**. You see the messages you have left in the **Monthly messages** meter at the top of the Cora panel.
+
+## Features by plan
+
+| | Free | Pro | Business |
+|---|---|---|---|
+| Answers from the Crafter docs | Yes | Yes | Yes |
+| Store summary, orders, products, payouts and 30-day sales | Yes | Yes | Yes |
+| Step-by-step help; product, announcement and community goal drafts | Yes | Yes | Yes |
+| Customers, coupons, buyer bans, order history and longer sales history | No | Yes | Yes |
+| Coupon and sale drafts, price and stock updates, theme drafts, store profile and maintenance mode | No | Yes (20 store edits a month) | Yes |
+| Publish the theme, switch themes, vote providers, Discord login, test mode | No | No | Yes, no monthly cap |
+| Refunds and delivery retries | No | No | Yes |
+
+## Default monthly limits
+
+| Limit | Free | Pro | Business |
+|---|---|---|---|
+| Cora messages | 50 | 600 | 3,000 |
+| Messages per minute (per user) | 6 | 6 | 10 |
+| Confirmed actions (drafts or changes) | 10 | 300 | 2,000 |
+| Product drafts in one bulk draft | None | 25 | 100 |
+| Connected AI app (MCP) requests | 1,000 | 20,000 | 100,000 |
+
+These are the default values. The panel shows the store's current limits for its plan. There is also a monthly usage safety cap; when it is reached, the meter shows **Monthly usage limit reached** and Cora stops for that month.
+{/* TODO(652): confirm the defaults with the live plan catalog before publishing (backend plans.config.ts, #566). */}
+
+## Check what you have left
+
+<Steps>
+  <Step title="Open Cora">
+    Select **Cora** in the store admin or open the **Cora** page in the account hub.
+  </Step>
+  <Step title="Read the meter">
+    The meter at the top shows something like "412 of 600 messages left this month" and the **Resets** date. When you are close it shows **Running low**; at zero, **Limit reached**.
+  </Step>
+  <Step title="See your actions left">
+    A draft or change card shows the actions you have left, for example "12 actions left this month".
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `cora-plans-01`: Cora panel with the monthly message meter in the "Running low" state.
+</Note>
+{/* screenshot: cora-plans-01 */}
+
+## Upgrade your plan
+
+<Steps>
+  <Step title="Select upgrade">
+    When you ask for something your plan doesn't include, Cora shows a **Not included in your plan** or **Monthly limit reached** card. Select **Upgrade plan** on the card or at the top of the panel.
+  </Step>
+  <Step title="Pick the plan">
+    The dialog takes you to **Plan and billing**. Choose the new plan and complete the payment.
+  </Step>
+</Steps>
+
+Only the store owner can change the plan. Team members see **Ask the store owner to upgrade the plan.**
+
+<Note>
+  Screenshot placeholder `cora-plans-02`: On the Free plan, Cora's "Available on Pro" upgrade card after a coupon draft request.
+</Note>
+{/* screenshot: cora-plans-02 */}
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Are the limits per account or per store?">
+    Message and action limits are per store. With two stores, each store has its own monthly allowance.
+  </Accordion>
+  <Accordion title="Do cancelled or expired drafts use up actions?">
+    No. An action is only counted when you apply a card with **Confirm**.
+  </Accordion>
+  <Accordion title="What does preview only mean?">
+    Cora can still prepare a change your plan doesn't include, but the card shows **Available on Business: preview only** and you can't confirm it.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Working with Cora" href="/en/guide/cora/overview" />
+  <Card title="Drafts and changes with Cora" href="/en/guide/cora/actions" />
+  <Card title="Plan and billing" href="/en/guide/hub/billing-plan" />
+  <Card title="Trial and plans" href="/en/guide/getting-started/trial" />
+</CardGroup>

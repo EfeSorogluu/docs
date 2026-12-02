@@ -1,0 +1,76 @@
+---
+title: "Player chest"
+description: "See a player's products waiting for delivery, deliver them now, take them out, or add a product as a reward."
+---
+
+The chest is where products a player bought or received as a gift wait until they are delivered. In the panel, open **Players › Chest**.
+
+<Info>
+  The chest only exists in stores that sell for a game server. You need the **Manage Products** permission in your team role.
+</Info>
+
+## Open a player's chest
+
+<Steps>
+  <Step title="Pick a player">
+    On the **Player chest** page, type a username or email in the **Player** field and pick the player from the list.
+  </Step>
+  <Step title="Review the chest">
+    The player's chest opens. The table shows the product, status (**Waiting** or **Delivered**), price and the date it was added. Use the status filter to show waiting items only.
+  </Step>
+</Steps>
+
+You can also reach the chest from the player: on the [player page](/en/guide/players/players), click **Chest**.
+
+<Note>
+  Screenshot placeholder `players-chest-01`: A player's chest with waiting and delivered products.
+</Note>
+{/* screenshot: players-chest-01 */}
+
+## Deliver a product now
+
+<Steps>
+  <Step title="Find the product">
+    Find a product with the **Waiting** status in the chest table.
+  </Step>
+  <Step title="Deliver">
+    Click **Deliver now** on the row and confirm. The delivery commands run for this player right away.
+  </Step>
+</Steps>
+
+## Add a product to the chest
+
+You can put a product in the chest without an order, for example as an event reward.
+
+<Steps>
+  <Step title="Pick the product">
+    In **Add a product**, search for the product in the **Product** field and pick it.
+  </Step>
+  <Step title="Add">
+    Click **Add to chest**. The product appears in the chest with the **Waiting** status.
+  </Step>
+</Steps>
+
+## Take a product out of the chest
+
+Click **Take out** on the row and confirm. The player loses the product; no money is refunded. If a refund is needed, [refund](/en/guide/orders/refunds) the order.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why is the product waiting in the chest?">
+    Products in the chest wait until the player uses them from **My Chest** in your store. To deliver without waiting, use **Deliver now**.
+    {/* TODO(652): verify when chest items are delivered automatically vs only on buyer "use" */}
+  </Accordion>
+  <Accordion title="Is the money refunded when I take a product out?">
+    No. Taking out only removes the product. To refund money, refund the order.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Players and customers" href="/en/guide/players/players" />
+  <Card title="Orders" href="/en/guide/orders/orders" />
+  <Card title="Connect a server" href="/en/guide/game-servers/connect-server" />
+</CardGroup>

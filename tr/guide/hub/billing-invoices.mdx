@@ -1,0 +1,75 @@
+---
+title: "Faturalar ve ödeme yöntemi"
+description: "Paket faturalarını gör, indir ve öde; paket yenilemelerinde kullanılacak kartı ekle ya da değiştir."
+---
+
+**Paket ve faturalar › Faturalar** sayfasında bütün paket faturaların, **Ödeme yöntemi** sayfasında ise paket ücretlerinin alındığı kart durur. Faturaları paket sahibi ve yöneticiler görür; ödeme yöntemini paket sahibi yönetir.
+
+<Info>
+  Bu sayfa Crafter paketinin faturalarını anlatır. Mağazandaki satışların ödemeleri ve kazancın için [Finans](/tr/guide/finance/balance-payouts) bölümüne bak.
+</Info>
+
+## Faturalarını gör ve indir
+
+<Steps>
+  <Step title="Faturalar'ı aç">
+    **Paket ve faturalar** sayfasında soldaki **Faturalar**'a bas. Faturalar en yeniden eskiye listelenir: **Fatura**, **Tarih**, **Tutar** ve **Durum** (**Ödendi**, **Ödenmedi**, **Gecikti**, **İade edildi** gibi).
+  </Step>
+  <Step title="Filtrele">
+    **Fatura durumu** filtresinden **Tüm faturalar**, **Ödenecek** ya da **Ödendi**'yi seç.
+  </Step>
+  <Step title="İndir">
+    Bir faturanın satırındaki indirme düğmesine bas. Birden fazla faturayı işaretleyip toplu olarak da indirebilirsin.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `hub-invoices-01`: **Faturalar** listesi, bir ödenmemiş ve iki ödenmiş fatura.
+</Note>
+{/* screenshot: hub-invoices-01 */}
+
+## Açık bir faturayı öde
+
+Ödenmemiş faturanın satırındaki **Öde** düğmesine bas ve ödeme sayfasında ödemeyi tamamla. Açık bir faturan varsa **Paketin** sayfasının üstünde de **Ödenmemiş fatura** bandı görünür.
+
+## Kart ekle ya da değiştir
+
+<Steps>
+  <Step title="Ödeme yöntemi'ni aç">
+    **Paket ve faturalar** sayfasında soldaki **Ödeme yöntemi**'ne bas.
+  </Step>
+  <Step title="Yeni kart ekle">
+    **Kart ekle** ya da **Kartı değiştir**'e bas. **Yeni kart** ekranında kart bilgilerini gir ve **Kartı kaydet**'e bas. Yeni kart kaydedilir ve varsayılan yapılır.
+  </Step>
+  <Step title="Varsayılan kartı seç">
+    Birden fazla kartın varsa kullanmak istediğin kartın yanındaki **Varsayılan yap**'a bas. Paket yenilemeleri varsayılan karttan alınır.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `hub-invoices-02`: **Ödeme yöntemi** sayfası, kayıtlı bir kart (varsayılan) ve **Kart ekle** düğmesi.
+</Note>
+{/* screenshot: hub-invoices-02 */}
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Faturamı şirketimin adına nasıl alırım?">
+    Şirketinin unvanını, vergi numarasını ve adresini [Fatura bilgileri](/tr/guide/hub/account-addresses) sayfasına ekle ve ödeme sırasında seç. Bireysel alımlarda fatura bilgisi gerekmez.
+  </Accordion>
+  <Accordion title="Kayıtlı kartım yok, paketim nasıl yenilenir?">
+    Otomatik yenilemede kullanılacak kart yoksa yenileme faturası açılır ve ödeme sayfasından ödersin. Kesintisiz yenileme için bir kart ekle.
+  </Accordion>
+  <Accordion title="Kartı neden göremiyorum ya da değiştiremiyorum?">
+    Ödeme yöntemini yalnızca paket sahibi yönetir.
+  </Accordion>
+</AccordionGroup>
+
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Paket ve faturalar" href="/tr/guide/hub/billing-plan" />
+  <Card title="Paketi iptal et ya da yenile" href="/tr/guide/hub/billing-cancel" />
+  <Card title="Fatura bilgileri" href="/tr/guide/hub/account-addresses" />
+</CardGroup>

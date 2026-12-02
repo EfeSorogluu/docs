@@ -1,0 +1,67 @@
+---
+title: "Player and customer account"
+description: "Get to know the account pages your players and customers see on the storefront: login and register, profile, orders, subscriptions, chest, licenses and personal data."
+---
+
+Your players and customers open an account on your store and track what they bought there. These pages exist on every store, whatever the theme; their look follows your theme. This page helps you know what the buyer sees when you answer support requests or choose settings.
+
+<Note>
+  Screenshot placeholder `storefront-buyer-account-01`: The storefront login and register page (`/auth`), desktop.
+</Note>
+{/* screenshot: storefront-buyer-account-01 */}
+
+## Login and register
+
+Buyers log in or register at `/auth`. You choose which sign-in methods are on (for example email and password, Discord, Steam) and the registration rules in **Settings › Player sign-in** (**Customer sign-in** in a digital store); the options depend on your store's game. A buyer who forgot their password resets it with the link on the login page.
+
+Details: [Player sign-in](/en/guide/settings/player-sign-in).
+
+## Account pages
+
+| Address | What the buyer sees |
+|---|---|
+| `/profile` | Profile: username, balance, rank and recent activity |
+| `/profile/settings` | Account settings: email, password, linked accounts |
+| `/account/orders` | Orders: their own orders and each order's details |
+| `/account/subscriptions` | Subscriptions: manage subscriptions to recurring products |
+| `/chest` | Chest: items bought but not yet claimed in game (game-server stores only) |
+| `/licenses` | Licenses: licenses of products sold with a key or a download |
+| `/profile/data-export` | Request a copy of their personal data |
+| `/profile/community` | Community privacy: how they appear in community goals and lists |
+
+{/* TODO(652): confirm the exact contents of /profile and /profile/settings in starter-v2 (main-profile section) and that /account/subscriptions is shown only when subscriptions are enabled. */}
+
+<Note>
+  Screenshot placeholder `storefront-buyer-account-02`: The storefront Orders page (`/account/orders`) with two orders for the demo buyer account.
+</Note>
+{/* screenshot: storefront-buyer-account-02 */}
+
+## Buying and order support
+
+- The buyer adds items to the cart and pays on the checkout page. You set the checkout's look in **Settings › Checkout**. Details: [Checkout](/en/guide/settings/checkout).
+- For orders paid with CrafterPayments, the buyer gets a receipt email. Buyers can also see past purchases on the CrafterPayments purchases page with their checkout email.
+- A buyer with an order problem can open a request on Crafter's **Order Support & Refund Requests** page with the order number and email. You answer first; if it isn't solved, Crafter makes the final decision. Details: [Support pages on your storefront](/en/guide/storefront/support-pages).
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="A buyer didn't receive their item in game.">
+    Open the order in **Orders** and check its delivery status. In game-server stores the item may be waiting in the buyer's chest; it's delivered when the buyer joins the game. Details: [Orders](/en/guide/orders/orders).
+  </Accordion>
+  <Accordion title="How does a buyer delete their account or get their data?">
+    The buyer can request a copy of their data at `/profile/data-export`. For account deletion, ask them to open a support ticket.
+    {/* TODO(652): verify buyer self-service account deletion on the storefront. */}
+  </Accordion>
+  <Accordion title="Where do I see a buyer's account in the panel?">
+    In **Players** (**Customers** in a digital store). Details: [Players](/en/guide/players/players).
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Player sign-in" href="/en/guide/settings/player-sign-in" />
+  <Card title="Support pages on your storefront" href="/en/guide/storefront/support-pages" />
+  <Card title="Orders" href="/en/guide/orders/orders" />
+  <Card title="Players" href="/en/guide/players/players" />
+</CardGroup>

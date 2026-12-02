@@ -1,0 +1,68 @@
+---
+title: "Sipariş iadesi"
+description: "Bir siparişin tamamını ya da bir kısmını mağaza bakiyenden müşteriye iade et."
+---
+
+Bir siparişi mağaza bakiyenden müşteriye iade edebilirsin. İade, sipariş detayındaki **İade başlat** düğmesiyle açılan ayrı bir sayfada yapılır. Ödemeleri yönetme izni gerekir.
+
+## Siparişi iade et
+
+<Steps>
+  <Step title="Siparişi aç">
+    **Siparişler**'de iade edeceğin siparişi aç.
+  </Step>
+  <Step title="İadeyi başlat">
+    **İade başlat**'a tıkla. İade sayfası açılır.
+  </Step>
+  <Step title="Tutarı gir">
+    **İade tutarı** alanına iade edilecek tutarı yaz ya da **Tam tutar** seçeneğini kullan. Alanın altında en fazla ne kadar iade edebileceğin yazar.
+  </Step>
+  <Step title="Gerekçeyi yaz">
+    **İç gerekçe** alanına iadenin nedenini yaz (ör. "yanlış rütbe teslim edildi"). Gerekçeyi yalnızca ekibin görür.
+  </Step>
+  <Step title="Özeti kontrol et">
+    Sağdaki **Özet** tutarı değiştirdikçe güncellenir: **Müşteriye dönecek**, **Bakiyenizden düşecek**, **İade edilmeyen işlem ücreti**, çekilebilir bakiye ve iade sonrası bakiye.
+  </Step>
+  <Step title="Onayla">
+    **İade et**'e tıkla ve açılan pencerede **Şimdi iade et** ile onayla. Bu işlem geri alınamaz.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `orders-refunds-01`: İade sayfası, kısmi tutar girilmiş, Özet kartı dolu.
+</Note>
+{/* screenshot: orders-refunds-01 */}
+
+## İade yapılamadığında
+
+Sayfada **Bu sipariş buradan iade edilemez** ya da **Bu iade yapılamaz** yazıyorsa nedeni de yazar:
+
+- **Siparişte açık bir itiraz var**: iadeyi [iade talebi](/tr/guide/orders/disputes) üzerinden yönet.
+- **Ters ibraz (chargeback) var**: bu sipariş iade edilemez.
+- **Çekilebilir bakiye yetersiz**: bakiyen iadeyi karşılamıyor.
+- **Mutabakat tamamlanmadı**: ödeme yeni alındıysa birkaç dakika sonra tekrar dene.
+- **Hediye kartıyla ya da ücretsiz ödenmiş sipariş**: ödeme sağlayıcısına iade edilecek tutar yok.
+- **Zaten tamamen iade edildi** ya da **devam eden bir iade var**.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="İşlem ücreti de iade edilir mi?">
+    Hayır. İade edilmeyen işlem ücreti özet kartında ayrıca gösterilir ve bakiyenden düşülür.
+  </Accordion>
+  <Accordion title="İade edilen ürün oyuncudan geri alınır mı?">
+    İade, teslim edilen ürünü otomatik geri almaz. Gerekirse sunucunda elle kaldır. Lisans ve hediye kartları iade ile iptal edilir.
+  </Accordion>
+  <Accordion title="Kısmi iade yapabilir miyim?">
+    Evet. Tam tutardan küçük bir tutar gir. Kalan iade edilebilir tutar özette görünür.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Siparişler" href="/tr/guide/orders/orders" />
+  <Card title="İade talepleri" href="/tr/guide/orders/disputes" />
+  <Card title="Bakiye ve ödemeler" href="/tr/guide/finance/balance-payouts" />
+  <Card title="Ücretler" href="/tr/crafterpayments/fees" />
+</CardGroup>

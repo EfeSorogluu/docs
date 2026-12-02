@@ -1,0 +1,127 @@
+---
+title: "Online store and themes"
+description: "Manage your store's themes: customize the live theme, publish a theme from your library, install themes you bought and upload your own."
+---
+
+You choose which theme your storefront shows in **Content › Online store**. The links at the top of the page switch between **Themes**, **Pages** and **App blocks**. You need the theme management permission to open this page.
+
+<Note>
+  Screenshot placeholder `content-online-store-01`: Online store, Themes tab; the active theme card at the top, the theme library below.
+</Note>
+{/* screenshot: content-online-store-01 */}
+
+## Customize the live theme
+
+<Steps>
+  <Step title="Open Online store">
+    In the sidebar, go to **Content › Online store**. The **Active Theme** card shows the name and version of the live theme.
+  </Step>
+  <Step title="Open the editor">
+    Click **Customize**. The theme editor opens; your changes are saved to a draft and stay off the store until you publish them. Details: [Theme editor](/en/guide/content/theme-editor).
+  </Step>
+  <Step title="Check the store">
+    **View Store** opens your storefront in a new tab.
+  </Step>
+</Steps>
+
+## Publish a theme from your library
+
+The library holds themes that are added to your store but not live. Publishing a theme replaces the live theme; the old theme stays in the library.
+
+<Steps>
+  <Step title="Find the theme">
+    Find the theme's card in the **Theme Library** section.
+  </Step>
+  <Step title="Edit it first, if you like">
+    Use **Customize** in the card's menu to prepare the theme in the editor before it goes live. Use **Duplicate** if you want a backup.
+  </Step>
+  <Step title="Publish">
+    Click **Publish Theme** and confirm.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `content-online-store-02`: The menu of a library theme card open (Customize, Duplicate, Delete) and the Publish Theme button.
+</Note>
+{/* screenshot: content-online-store-02 */}
+
+## Install a theme you bought
+
+Themes you bought for this store on the theme store but haven't installed yet are listed under **Purchased themes**.
+
+<Steps>
+  <Step title="Pick the theme">
+    In **Purchased themes**, click **Install** next to the theme.
+  </Step>
+  <Step title="Choose whether to publish">
+    The theme is added to your library as a draft. Click **Publish now** to make it live, or **Later** to decide afterwards.
+  </Step>
+</Steps>
+
+To find a new theme, **Browse the store** at the top of the page opens the theme store in a new tab. Details: [Theme store](/en/guide/marketplace/themes).
+
+## Upload your own theme
+
+You can upload a theme you built, or got from a developer, as a `.zip` file.
+
+<Steps>
+  <Step title="Open the upload page">
+    Click **Upload Custom Theme** next to the **Theme Library** heading.
+  </Step>
+  <Step title="Pick the file">
+    Choose the theme's `.zip` file in **Theme File (.zip)**. Only `.zip` files are accepted.
+  </Step>
+  <Step title="Upload">
+    Click **Upload Theme**. The theme is added to your library; follow the steps above to publish it.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `content-online-store-03`: The custom theme upload page with an empty file field.
+</Note>
+{/* screenshot: content-online-store-03 */}
+
+<Tip>
+  If you develop themes, push them with the Crafter CLI instead of uploading files by hand: [Theme CLI](/en/developers/themes/cli).
+</Tip>
+
+## See your app blocks
+
+The **App blocks** tab lists everything your installed apps add to the storefront:
+
+- **Blocks:** picked under **Add block** in a section that accepts app blocks in the theme editor. They carry the app's icon.
+- **Embeds:** run on every page (for example a chat bubble). You turn them on and off in the app's settings.
+- **Pages:** pages the app serves on your store. Add them to a menu from **App pages** in the theme editor's link picker.
+
+Apps never change your theme files; you decide where their content appears. Click **Manage app** to open an app's settings.
+
+<Note>
+  Screenshot placeholder `content-online-store-04`: The App blocks tab with at least one app (for example LiteBans) listed with its block and page counts.
+</Note>
+{/* screenshot: content-online-store-04 */}
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I lose my editor changes when I publish another theme?">
+    No. Each theme's section layout and settings are saved separately for your store. If you switch back to a theme later, your changes are still there.
+  </Accordion>
+  <Accordion title="What happens when I delete a theme?">
+    It is removed from your library, and you can't undo this. You can't delete the live theme; publish another theme first. If you deleted a theme you bought, you can install it again from **Purchased themes**.
+  </Accordion>
+  <Accordion title="Can I use a theme I bought on another store?">
+    No. Themes are bought per store; buy it again for your other store.
+  </Accordion>
+  <Accordion title="Why can't I edit sections in my old theme?">
+    Section and block editing works in themes built on the v2 structure (such as Crafter's starter themes). Older themes only offer general settings. We recommend switching to one of Crafter's starter themes.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Theme editor" href="/en/guide/content/theme-editor" />
+  <Card title="Theme store" href="/en/guide/marketplace/themes" />
+  <Card title="Starter themes" href="/en/guide/storefront/starter-themes" />
+  <Card title="Install apps" href="/en/guide/apps/app-store" />
+</CardGroup>

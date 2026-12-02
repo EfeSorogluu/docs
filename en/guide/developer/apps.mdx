@@ -1,0 +1,79 @@
+---
+title: "Create and publish an app"
+description: "Create a public or private app in the Developer section, get its credentials and publish versions."
+---
+
+You manage the apps that connect to stores under **Developer › Apps** in the account hub. Technical details (manifest, OAuth, webhooks) are in [App development](/en/developers/apps/overview); this page covers the steps in the panel.
+
+## App types
+
+- **Public:** listed in the app store after review and can be installed by any store.
+- **Private:** installs only on the store you choose, needs no review and isn't listed. You must own that store.
+
+You can create up to 10 apps per account.
+
+## Create an app
+
+<Steps>
+  <Step title="Open the create page">
+    Under **Developer › Apps**, select **Create app**. **Create private app** under **Settings › Apps** in the store admin opens the same page.
+  </Step>
+  <Step title="Enter the details">
+    Fill in **App name**, **App ID** (lowercase letters, digits, dots and dashes; can't be changed later), **App type** and, for a private app, **Store**. Add at least one **Redirect URIs** entry; optionally add **App URL**, **Webhook URL** and **Panel page URL**.
+  </Step>
+  <Step title="Save the credentials">
+    After you create it, the **Client ID** and **Client secret** are shown once. Store them somewhere safe and select **I've saved it**.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `developer-apps-01`: Create app page with the type choice and URL fields (sample values).
+</Note>
+{/* screenshot: developer-apps-01 */}
+
+## Rotate credentials
+
+On the app's page, select **Rotate** in **Credentials**. When you rotate the client secret, the old one stops working immediately; the old webhook secret stays valid for 24 more hours.
+
+## Publish a version
+
+<Steps>
+  <Step title="Create a version">
+    In the app's **Versions** section, select **New version**. Each version carries the manifest, **Store page**, **Screenshots** and pricing.
+  </Step>
+  <Step title="Review the automatic checks">
+    **Automatic checks** list errors and warnings. A version with errors can't be submitted; warnings don't block it.
+  </Step>
+  <Step title="Submit">
+    For a public app, select **Submit for review**; you'll see the Crafter review team's reply in the review thread. For a private app, select **Publish**; the version goes live immediately.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `developer-apps-02`: App version page with automatic checks and "Submit for review".
+</Note>
+{/* screenshot: developer-apps-02 */}
+
+## Watch webhook deliveries
+
+The app's **Webhook deliveries** section shows the latest events sent to your webhook URL, their status (**Delivered**, **Failed**), attempts and the last HTTP status.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="A new version asks for new permissions. What happens?">
+    Stores that installed the app must approve the new permissions again. The automatic checks show this as a warning.
+  </Accordion>
+  <Accordion title="How do I sell a paid app?">
+    You set the price in the version. Details: [Paid apps](/en/developers/apps/paid-apps).
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="App development" href="/en/developers/apps/overview" />
+  <Card title="App publishing rules" href="/en/developers/apps/publishing" />
+  <Card title="Apps and themes marketplace" href="/en/guide/marketplace/overview" />
+  <Card title="Earnings and badges" href="/en/guide/developer/earnings" />
+</CardGroup>

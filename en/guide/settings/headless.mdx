@@ -1,0 +1,88 @@
+---
+title: "Headless & API"
+description: "Manage the API keys and allowed origins you need to use the CrafterPayments checkout from your own site or game."
+---
+
+**Settings › Headless & API** holds the keys and addresses you need to open checkout sessions from your own site or app instead of the storefront. You need the **Manage Website** permission. Live mode limits depend on your plan.
+
+Switch between **Test** and **Live** with the **Mode** picker at the top. Each mode has its own keys and allowed origins. In test mode, sessions can only be paid with the test card (`4242 4242 4242 4242`); in live mode they take real payments.
+
+<Note>
+  Screenshot placeholder `settings-headless-01`: Headless & API page in Test mode with API keys and allowed origins.
+</Note>
+{/* screenshot: settings-headless-01 */}
+
+## Create a secret key
+
+<Steps>
+  <Step title="Pick the mode">
+    Start in **Test** mode. When your integration works, repeat the steps in **Live** mode.
+  </Step>
+  <Step title="Create the key">
+    Under **API keys**, click **Create secret key**. Enter a **Key name** that reminds you where it's used (for example "Web server") and click **Create**.
+  </Step>
+  <Step title="Store the key">
+    On **Your secret key is ready**, click **Copy secret key** and store it safely on your server (for example in an environment variable). Tick **I have copied the key and stored it somewhere safe.** and click **Done**. You won't see this key again.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `settings-headless-02`: Secret key created screen (key value blurred).
+</Note>
+{/* screenshot: settings-headless-02 */}
+
+<Warning>
+  Keep the secret key on your server only. A secret key used from a browser is rejected. In the browser, use only the **Publishable key**.
+</Warning>
+
+## Rotate or revoke a key
+
+- **Rotate:** creates a new key. Choose whether the old key stops working **In 24 hours** (recommended) or **Immediately** (if it leaked).
+- **Revoke:** the key stops working at once. This can't be undone.
+
+The number of active secret keys per mode is limited; if you reach it, revoke one you don't use.
+
+## Add allowed origins
+
+<Steps>
+  <Step title="Enter the origin">
+    Under **Allowed origins**, enter your site in **Add origin** as `https://shop.example.com` (no path). For an app you can also add a scheme such as `mygame://`.
+  </Step>
+  <Step title="Add">
+    Click **Add**. Your store's own domain is already listed as **Automatic (store domain)**. In test mode, `http` is accepted and `localhost` is already allowed.
+  </Step>
+</Steps>
+
+After payment, buyers can only return to these origins, and only these sites can call the API with the publishable key.
+
+## Return signing secret
+
+The **Return signing secret** lets your server verify the signature on the return URL after payment. Click **Show** to see it and **Renew** to change it. After renewing, return URLs signed with the old secret can't be verified; update the value on your server too.
+
+## Follow your usage
+
+**Plan and usage** shows this month's **Checkout sessions per month**, the **Rate limit** and whether **Embedded checkout** is on for your plan. Test mode sessions don't count.
+
+## Quick start
+
+In **Quick start**, pick a **Code language** and copy sample code for the three steps: create a session, redirect to checkout, verify the webhook signature. Full guide: [Payments (headless) quick start](/en/developers/payments/quickstart).
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why can't I see this page?">
+    Headless & API is only shown in stores that run on CrafterPayments, to people with the **Manage Website** permission.
+  </Accordion>
+  <Accordion title="I reached this month's session limit. What happens?">
+    No new live sessions can be created until the month ends. The limit depends on your plan; the reset date is shown in the section. See [Plans and limits](/en/developers/payments/plans-and-limits).
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Payments (headless)" href="/en/developers/payments/overview" />
+  <Card title="Keys and modes" href="/en/developers/payments/keys-and-modes" />
+  <Card title="Store webhooks" href="/en/guide/settings/webhooks" />
+  <Card title="Checkout" href="/en/guide/settings/checkout" />
+</CardGroup>

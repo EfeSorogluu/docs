@@ -1,0 +1,74 @@
+---
+title: "Kod kullanımı"
+description: "Oyuncuların mağazada kullanarak bakiye ya da ürün kazandığı kodlar oluştur; tek tek ya da toplu."
+---
+
+Kullanım kodu (redeem code), oyuncunun mağazada girerek bakiye, ürün ya da ikisini birden kazandığı bir koddur. Etkinlik ödülleri ve çekilişler için kullanılır. Panelde **Pazarlama › Kod Kullanımı** menüsünü aç.
+
+<Info>
+  Kodları yönetmek için ekip rolünde **Hediye Kodlarını Yönet** izni gerekir. Kullanım kodları paketine dahil değilse sayfa salt okunur olur.
+</Info>
+
+## Tek bir kod oluştur
+
+<Steps>
+  <Step title="Formu aç">
+    **Kod Kullanımı** sayfasında **Oluştur**'a bas ve **Tekli** sekmesinde kal.
+  </Step>
+  <Step title="Ödülü seç">
+    **Tür** olarak **Bakiye**, **Ürün** ya da **Her İkisi**'ni seç. **Kod** alanına kodu yaz (ör. `CRAFTER-2024`).
+  </Step>
+  <Step title="Ödülü gir">
+    Bakiye verirsen **Ödül** alanına tutarı, ürün verirsen **Ürünler** alanından ürünleri seç.
+  </Step>
+  <Step title="Sınırları gir ve kaydet">
+    **Kullanım Limiti** gir (0 = sınırsız) ve kaydet.
+  </Step>
+</Steps>
+
+## Toplu kod oluştur
+
+<Steps>
+  <Step title="Toplu sekmesini aç">
+    **Oluştur**'a bas ve **Toplu** sekmesine geç.
+  </Step>
+  <Step title="Miktarı seç">
+    **Miktar** alanına kaç kod oluşturulacağını yaz (en fazla 100). Her kodun yalnızca bir kez kullanılması için **Tek Kullanımlık**'ı aç.
+  </Step>
+  <Step title="Ödülü gir ve kaydet">
+    **Tür** ve ödülü tek koddaki gibi seç ve kaydet. Kodlar rastgele oluşturulur ve listede görünür.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `marketing-redeem-codes-new-01`: Toplu kod oluşturma paneli, 20 tek kullanımlık kod.
+</Note>
+{/* screenshot: marketing-redeem-codes-new-01 */}
+
+## Kodları yönet
+
+Listede kod, ödül, kullanım ve durum görünür. Satırın menüsünden kodu **Aktifleştir**, **Pasifleştir** ya da **Sil**.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `marketing-redeem-codes-list-01`: Kod Kullanımı listesi.
+</Note>
+{/* screenshot: marketing-redeem-codes-list-01 */}
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Kullanım kodu ile kupon arasındaki fark ne?">
+    Kupon, ödeme sırasında fiyatı düşürür. Kullanım kodu ise satın alma olmadan bakiye ya da ürün verir.
+  </Accordion>
+  <Accordion title="Oyuncular kodu nerede kullanır?">
+    Mağazadaki kod kullanma sayfasında.
+    {/* TODO(652): confirm the storefront route for redeeming codes in starter-v2 */}
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="İndirimler ve kuponlar" href="/tr/guide/marketing/discounts" />
+  <Card title="Hediye kartları" href="/tr/guide/products/gift-cards" />
+</CardGroup>

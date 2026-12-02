@@ -1,0 +1,123 @@
+---
+title: "Orders"
+description: "Find orders, check payment and delivery status, retry delivery and add notes for your team."
+---
+
+Every order placed in your store is on the **Orders** page. Here you search and filter orders, retry deliveries, export to CSV and add seller notes on the order detail. You need the manage payments permission.
+
+## Find an order
+
+<Steps>
+  <Step title="Open Orders">
+    Click **Orders** in the left menu. The list is sorted newest first.
+  </Step>
+  <Step title="Search">
+    Type the order number, player name (username in digital stores) or email in the search box. Emails match in full or masked form (ay***z@example.com); part of an email does not match.
+  </Step>
+  <Step title="Filter">
+    Use the **Status**, **Payment**, **Delivery** and **Date** filters. **Filter by product** finds the orders of one product and **Coupon code (exact match)** finds the orders that used a coupon. **Clear filters** resets them all.
+  </Step>
+  <Step title="Switch to test orders">
+    Orders placed while the store is in test mode are kept apart. In **Order mode**, pick **Live orders** or **Test orders**. Test orders took no real payment and carry a **Test** badge.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `orders-list-01`: Orders list with orders in different statuses and the filter bar visible.
+</Note>
+{/* screenshot: orders-list-01 */}
+
+### Order statuses
+
+| Status | Meaning |
+|---|---|
+| Awaiting payment | The buyer has not finished paying. |
+| Processing | Payment received, delivery in progress. |
+| Completed | Paid and delivered. |
+| Needs attention | Delivery failed or needs review. |
+| Payment failed | The payment did not go through. |
+| Canceled | The order was canceled. |
+| Refunded | The amount was refunded to the buyer. |
+
+## Review an order
+
+<Steps>
+  <Step title="Open the order">
+    Click a row in the list. The order detail opens.
+  </Step>
+  <Step title="Check products and amounts">
+    **Products** shows quantities and unit prices. **Amounts** shows the subtotal, coupon discount, tax, what the customer paid, **Deducted from your payout** (commission, transaction fee) and **Net to you**.
+  </Step>
+  <Step title="See customer and payment details">
+    **Customer** shows the player name and email; personal data is masked. **Payment** shows the payment method, its status and any refund or dispute.
+  </Step>
+  <Step title="Follow the delivery">
+    **Delivery** shows the target servers and the **Command history**: each command's status (Pending, Queued, Sent, Acknowledged, Delivered, Failed), attempts and error message.
+  </Step>
+  <Step title="Read the history">
+    **History** lists everything that happened to the order, oldest first: creation, payment, commands, refunds, disputes and notes.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `orders-detail-01`: Order detail with a completed in-game delivery, command history and a seller note.
+</Note>
+{/* screenshot: orders-detail-01 */}
+
+## Retry a delivery
+
+If a command did not reach the server (for example the server was offline), you can retry the delivery.
+
+<Steps>
+  <Step title="Open the order">
+    Open the order whose delivery failed. You can filter the list by **Needs attention**.
+  </Step>
+  <Step title="Retry">
+    Click **Retry delivery**. The result appears on screen. If it still fails, the system tries again automatically within a few minutes.
+  </Step>
+</Steps>
+
+For several orders, select the rows in the list and click **Retry delivery** in the bulk bar at the bottom. Orders that cannot be retried are skipped and listed in the result.
+
+You cannot retry when: the delivery stopped halfway and needs review (check on the server what the player received), the order is on a risk hold, it was refunded, it is unpaid, it is a test order, or it has no commands to deliver.
+
+## Add a seller note
+
+<Steps>
+  <Step title="Write the note">
+    On the order detail, type your note in **Seller notes**.
+  </Step>
+  <Step title="Save">
+    Click **Add note** or press Ctrl+Enter (⌘+Enter). Only your team sees notes; customers never do.
+  </Step>
+</Steps>
+
+## Export orders
+
+Select orders in the list and click **Export CSV** in the bulk bar. CSV export depends on your plan; if your plan does not include it, an upgrade link appears.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="A player says they didn't get their item. What should I do?">
+    Open the order and check **Delivery › Command history**. If a command failed, make sure the server is connected and click **Retry delivery**. If the status is needs review, first check in game what was given.
+  </Accordion>
+  <Accordion title="How do I refund an order?">
+    Click **Start refund** on the order detail. Details: [Refund an order](/en/guide/orders/refunds).
+  </Accordion>
+  <Accordion title="Why can't I see the customer's full email?">
+    Personal data is masked in the panel. You can still search with the full or masked email.
+  </Accordion>
+  <Accordion title="Do test orders count toward my balance?">
+    No. Test orders never count toward revenue, payouts or statistics, and their deliveries are simulated.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Refund an order" href="/en/guide/orders/refunds" />
+  <Card title="Refund requests" href="/en/guide/orders/disputes" />
+  <Card title="Transactions" href="/en/guide/orders/transactions" />
+  <Card title="Connect a server" href="/en/guide/game-servers/connect-server" />
+</CardGroup>

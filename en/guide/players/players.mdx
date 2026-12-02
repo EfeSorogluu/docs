@@ -1,0 +1,161 @@
+---
+title: "Players and customers"
+description: "Find the players who signed up in your store, edit their accounts, give balance and ranks, ban or delete them."
+---
+
+Everyone who creates an account in your store is listed on the **Players** page. In stores that only sell digital products the same page is called **Customers**; the steps are the same. In the panel, open **Players** (or **Customers**).
+
+<Info>
+  You need the **Manage Users** permission in your team role to see this page. The Support role can view players but not change them.
+</Info>
+
+## Find a player
+
+<Steps>
+  <Step title="Open the list">
+    Each row on the **Players** page shows the username, email status, balance, rank and sign-up date. The list is split into pages; use the page buttons at the bottom.
+  </Step>
+  <Step title="Search or filter">
+    Type a username, email or Minecraft name in the search box. Pick **Banned** in the status filter to see banned accounts only. In Minecraft stores, the **Verified Minecraft** filter shows players who verified their Minecraft account.
+  </Step>
+  <Step title="Sort">
+    Click the username, balance or sign-up date column header to change the order.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `players-list-01`: Players list with the search box and filters visible.
+</Note>
+{/* screenshot: players-list-01 */}
+
+<Note>
+  Screenshot placeholder `players-list-02`: The same page in a digital store, titled Customers in the header and menu.
+</Note>
+{/* screenshot: players-list-02 */}
+
+## Download players as CSV
+
+<Steps>
+  <Step title="Select rows">
+    Tick the players you want to download. A selection bar opens at the bottom.
+  </Step>
+  <Step title="Download">
+    Click **Download CSV**. The file is saved by your browser. If your plan doesn't include exports, you see a message saying so.
+  </Step>
+</Steps>
+
+## Add a player
+
+<Steps>
+  <Step title="Open the form">
+    Click **Add player** (**Add customer** in digital stores) at the top right.
+  </Step>
+  <Step title="Enter the account details">
+    Fill in **Username** and **Email**. Then choose how the player signs in:
+    - **Send an invite email**: the player gets a link to set their own password. The link works once and is valid for 72 hours.
+    - **Set the password myself**: use this when the player can't access their email; share the password with them in a safe way.
+  </Step>
+  <Step title="Give a rank and balance">
+    In **Rank and balance**, pick a **Rank**. Optionally enter a **Starting balance**; it is 0 if you leave it empty.
+  </Step>
+  <Step title="Save">
+    Click **Add player**. The player can sign in to your store right away.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `players-new-01`: Add player page with the invite email option selected.
+</Note>
+{/* screenshot: players-new-01 */}
+
+## The player page
+
+Click a row to open the player's page. Status badges (Banned, Invite pending, 2FA on, Email not verified) are shown at the top. The page has these sections:
+
+- **Overview**: balance, rank, sign-up date and sign-up method.
+- **Account**: email and new password. The username can't be changed because deliveries use it. Changing the password doesn't notify the player.
+- **Linked accounts**: the Minecraft, Steam, Discord, Hytale and other accounts the player linked. Only the player can change them.
+- **KVKK / data requests**: notify installed apps when the player asks for their data (see below).
+
+<Note>
+  Screenshot placeholder `players-detail-01`: Player page with the Overview and Linked accounts sections.
+</Note>
+{/* screenshot: players-detail-01 */}
+
+### Add balance
+
+<Steps>
+  <Step title="Open the balance page">
+    On the player page, click **Add balance**.
+  </Step>
+  <Step title="Enter the amount">
+    Enter the amount in your store currency. For gifts and refunds, turn off **Count as revenue** so the amount doesn't show up as revenue in your reports.
+  </Step>
+  <Step title="Save">
+    Click **Add balance**.
+  </Step>
+</Steps>
+
+### Change the rank
+
+<Steps>
+  <Step title="Open the rank page">
+    On the player page, click **Change rank**.
+  </Step>
+  <Step title="Pick a rank and save">
+    Pick a rank from the list and click **Save rank**. You manage ranks under [Settings › Player ranks](/en/guide/settings/player-ranks).
+  </Step>
+</Steps>
+
+### Other actions
+
+The **More** menu on the player page or on a list row has these actions:
+
+| Action | What it does |
+|---|---|
+| **Mark email verified** | Treats the email address as verified without the link in the email. |
+| **Turn off 2FA** | The player signs in with their password only until they set up 2FA again. |
+| **Ban** / **Lift ban** | A banned player can't sign in or buy anything until you lift the ban. |
+| **Delete** | Deletes the account, balance and chest. Orders stay in your records. This can't be undone. |
+
+For a player with a pending invite, **Resend invite** is also shown; once a new invite is sent, older links stop working.
+
+### Send a data request to apps
+
+<Steps>
+  <Step title="Find the section">
+    Scroll to **KVKK / data requests** on the player page.
+  </Step>
+  <Step title="Send the request">
+    Click **Send data request to apps** and confirm. Installed apps with access to customer data are notified.
+  </Step>
+  <Step title="Follow the status">
+    The **Request history** table shows the status for each app: Queued, Sending, Delivered, Failed or No address.
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I change a player's username?">
+    No. The username is used in delivery commands, so it can't be changed in the panel.
+  </Accordion>
+  <Accordion title="What is the difference between banning a player and a buyer ban?">
+    **Ban** closes the player's account: they can't even sign in. [Buyer bans](/en/guide/players/buyer-bans) only block purchases, and also work by email, IP or game id.
+  </Accordion>
+  <Accordion title="Does the balance I add show up as revenue?">
+    Yes, if **Count as revenue** is on. Turn it off for gifts and refunds.
+  </Accordion>
+  <Accordion title="Why does the menu say 'Customers' instead of 'Players'?">
+    If your store only sells digital products, the panel says "customer" instead of game terms. The page is the same.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Player chest" href="/en/guide/players/chest" />
+  <Card title="Buyer bans" href="/en/guide/players/buyer-bans" />
+  <Card title="Player ranks" href="/en/guide/settings/player-ranks" />
+  <Card title="Orders" href="/en/guide/orders/orders" />
+</CardGroup>

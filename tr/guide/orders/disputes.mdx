@@ -1,0 +1,96 @@
+---
+title: "İade talepleri"
+description: "Alıcıların siparişleri için açtığı iade ve destek taleplerini süresi içinde yanıtla, çöz ya da iade öner."
+---
+
+Alıcı bir siparişle ilgili sorun yaşarsa (ürün teslim edilmedi, eksik teslim, mükerrer ödeme gibi) mağazandan iade ya da destek talebi açar. Bu talepler **Siparişler › İade Talepleri** sayfasındadır. Talebi 3 gün içinde çözmezsen talep otomatik olarak Crafter'a devredilir. Ödemeleri yönetme izni gerekir.
+
+## Talebi yanıtla
+
+<Steps>
+  <Step title="Talepleri aç">
+    Sol menüde **Siparişler**'i genişlet ve **İade Talepleri**'ne tıkla. **Kalan süre** sütunu her talep için yanıt süreni gösterir.
+  </Step>
+  <Step title="Talebi incele">
+    Bir talepte **İncele**'ye tıkla. **Talep bilgileri** bölümünde talep tipi, sipariş numarası, tutar ve alıcı yer alır. **Mesajlar ve olaylar** bölümü yazışmayı gösterir.
+  </Step>
+  <Step title="Alıcıya yaz">
+    **Yanıtın** alanına mesajını yaz ve gönder. Yanıtını alıcı görür; talep Crafter'daysa Crafter destek ekibi de görür.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `orders-disputes-01`: İade talepleri listesi; Mağazada ve Crafter'da durumlarında talepler, kalan süre sütunu.
+</Note>
+{/* screenshot: orders-disputes-01 */}
+
+## Çözüldü olarak işaretle
+
+Sorunu çözdüysen (ör. ürünü yeniden teslim ettiysen):
+
+<Steps>
+  <Step title="Çözümü başlat">
+    Talep detayında **Çözüldü olarak işaretle**'ye tıkla.
+  </Step>
+  <Step title="Not yaz">
+    **Çözüm notu** alanına sorunu nasıl çözdüğünü yaz. Not alıcıya iletilir.
+  </Step>
+  <Step title="Onayla">
+    **Çözüldü olarak işaretle**'ye tıkla. Alıcı 7 gün içinde bu karara itiraz ederek talebi Crafter'a taşıyabilir.
+  </Step>
+</Steps>
+
+## İade öner
+
+İadeyi sen yapmazsın; önerin Crafter'a iletilir ve kararı Crafter verir.
+
+<Steps>
+  <Step title="Öneriyi başlat">
+    Talep detayında **İade öner**'e tıkla.
+  </Step>
+  <Step title="İade türünü seç">
+    **Tam iade** ya da **Kısmi iade**'yi seç. Kısmi iadede tutarı gir; tutar 0'dan büyük ve sipariş tutarından küçük olmalı.
+  </Step>
+  <Step title="Açıklama yaz ve gönder">
+    **Açıklama** alanına gerekçeni yaz ve **Öneriyi gönder**'e tıkla. Talep Crafter'a devredilir. Crafter'daki bir talepte önerini **İade önerisini güncelle** ile değiştirebilirsin.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `orders-disputes-02`: Talep detayı; süre kartı, mesajlar ve İade öner / Çözüldü olarak işaretle düğmeleri.
+</Note>
+{/* screenshot: orders-disputes-02 */}
+
+## Talep durumları ve süreler
+
+| Durum | Anlamı |
+|---|---|
+| Mağazada | Talep senin yanıtını bekliyor. **Yanıt süren (3 gün)** işler. |
+| Crafter'da | Süre doldu, iade önerdin ya da alıcı itiraz etti. Crafter 5 iş günü içinde karar verir. |
+| Tam iade / Kısmi iade | Crafter iadeye karar verdi. |
+| Reddedildi | Crafter talebi reddetti. |
+| Kapandı | Çözüldü olarak işaretlendi ya da alıcı talebi geri çekti. |
+
+Talep tipleri: teslim edilmedi, hatalı veya eksik teslim, mükerrer ödeme, yetkisiz işlem, mağaza kapandı, haksız ban ve kullanılmamış bakiye iadesi. Kullanılmamış bakiye iadesi doğrudan Crafter'da incelenir.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="3 gün içinde yanıt vermezsem ne olur?">
+    Talep otomatik olarak Crafter'a devredilir. Yine de yanıt yazabilir ve iade önerebilirsin, ama karar Crafter'ındır.
+  </Accordion>
+  <Accordion title="İade benim bakiyemden mi düşer?">
+    Crafter iadeye karar verirse iade tutarı mağaza bakiyenden düşer. Ayrıntılar için [Ücretler](/tr/crafterpayments/fees) sayfasına bak.
+  </Accordion>
+  <Accordion title="Açık talebi olan bir siparişi Siparişler'den iade edebilir miyim?">
+    Hayır. Açık bir talep varsa iadeyi talep üzerinden yönetmen gerekir.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Siparişler" href="/tr/guide/orders/orders" />
+  <Card title="Sipariş iadesi" href="/tr/guide/orders/refunds" />
+  <Card title="Ana sayfa: Yapılacaklar" href="/tr/guide/home/overview" />
+</CardGroup>

@@ -1,0 +1,68 @@
+---
+title: "E-posta şablonları"
+description: "Mağazanın gönderdiği sistem e-postalarının tasarımını düzenle ya da kampanyalar için kendi şablonunu oluştur."
+---
+
+Mağazan sipariş onayı, şifre sıfırlama gibi e-postaları sistem şablonlarıyla gönderir. Bu şablonları kendi markana göre düzenleyebilir, kampanyalar için yeni şablonlar oluşturabilirsin. Panelde **Pazarlama › E-posta şablonları** menüsünü aç.
+
+<Info>
+  Şablonları yönetmek için ekip rolünde **Genel Ayarları Yönet** izni gerekir.
+</Info>
+
+## Sistem şablonunu düzenle
+
+<Steps>
+  <Step title="Şablonu aç">
+    **E-posta şablonları** listesinde **Sistem Şablonu** türündeki şablona bas (ör. sipariş onayı).
+  </Step>
+  <Step title="Konuyu ve içeriği düzenle">
+    **E-Posta Konusu**'nu ve HTML içeriği düzenle; HTML ve satır içi CSS desteklenir. **Dinamik Değişkenler** listesinde bir değişkene basınca şablona eklenir (ör. Kullanıcı Adı, Site Adı, Sipariş Numarası).
+  </Step>
+  <Step title="Önizle ve test et">
+    **E-Posta Canlı Önizleme** alanında masaüstü ve mobil görünüme bak. **Test Gönder** ile e-postayı bir adrese gönder.
+  </Step>
+  <Step title="Kaydet">
+    **Şablonu Kaydet**'e bas.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `marketing-email-templates-edit-01`: Şablon düzenleyici, değişkenler ve canlı önizleme.
+</Note>
+{/* screenshot: marketing-email-templates-edit-01 */}
+
+<Tip>
+  Değişikliklerini geri almak için **Varsayılana Döndür**'e bas. Şablon Crafter'ın orijinal içeriğine döner.
+</Tip>
+
+## Kendi şablonunu oluştur
+
+<Steps>
+  <Step title="Yeni şablon aç">
+    **Şablon oluştur**'a bas.
+  </Step>
+  <Step title="Bilgileri gir">
+    **Şablon Başlığı**, isteğe bağlı **Şablon Slug** ve **E-Posta Konusu** gir.
+  </Step>
+  <Step title="Düzenle">
+    **Oluştur ve Düzenle**'ye bas. Şablon düzenleyici açılır; içeriği sistem şablonundaki gibi düzenle ve kaydet.
+  </Step>
+</Steps>
+
+Kendi şablonların listede **Özel** rozetiyle görünür ve kampanya oluştururken **Şablondan başla** listesinde çıkar.
+
+## Toplu sil ya da sıfırla
+
+Listede şablonların kutucuklarını işaretle ve seçim çubuğundaki düğmeye bas. Kendi şablonların silinir, sistem şablonları varsayılan içeriğine döner. Bu işlem geri alınamaz.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `marketing-email-templates-list-01`: E-posta şablonları listesi, sistem ve özel şablonlar.
+</Note>
+{/* screenshot: marketing-email-templates-list-01 */}
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="E-posta kampanyaları" href="/tr/guide/marketing/email-campaigns" />
+  <Card title="E-posta ayarları" href="/tr/guide/settings/email" />
+</CardGroup>

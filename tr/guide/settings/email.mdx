@@ -1,0 +1,74 @@
+---
+title: "E-posta"
+description: "Mağazanın gönderdiği e-postaların gönderici adını, yanıt adresini ve kendi alan adını ayarla."
+---
+
+**Ayarlar › E-posta** sayfası mağazanın oyunculara gönderdiği e-postaları yönetir. Şifre sıfırlama, iki adımlı doğrulama kodları, üyelik doğrulama ve sipariş bildirimleri bu servisle kendiliğinden gönderilir. Bu sayfa için **Genel Ayarları Yönet** iznin olmalı.
+
+Kampanyalar, şablonlar ve sepet hatırlatmaları **Pazarlama** bölümündedir. Bkz. [E-posta kampanyaları](/tr/guide/marketing/email-campaigns).
+
+## Göndericiyi ayarla
+
+<Steps>
+  <Step title="Sayfayı aç">
+    **Ayarlar › E-posta**'ya git. **Gönderici** bölümünde e-posta servisinin durumu görünür. Kurulum yapmadıysan **Crafter gönderim servisi açık** yazar; e-postaların hiçbir ayar yapmadan Crafter sunucularından gider.
+  </Step>
+  <Step title="Gönderici adı ve yanıt adresi">
+    **Gönderici adı** gelen kutusunda görünen addır (ör. "Örnek Ağ"). **Yanıt adresi**, oyuncular e-postayı yanıtladığında yanıtın gideceği adrestir.
+  </Step>
+  <Step title="Sistem e-postaları">
+    **Sistem e-postaları** anahtarı kapalıyken bütün giden e-postalar duraklatılır. Normalde açık bırak.
+  </Step>
+  <Step title="Kaydet">
+    **Ayarları Kaydet**'e bas.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `settings-email-01`: E-posta sayfası, Gönderici bölümü, Crafter gönderim servisi açık.
+</Note>
+{/* screenshot: settings-email-01 */}
+
+## Kendi alan adından e-posta gönder
+
+E-postalarını kendi alan adından (ör. `@ornekag.com`) gönderebilirsin. Bu bölüm paketine bağlıdır; paketinde yoksa yükseltme kartı görürsün.
+
+<Steps>
+  <Step title="Alan adını yaz">
+    **E-posta alan adı** bölümünde **Alan Adınız (Domain)** alanına alan adını yaz ve **DNS Kayıtlarını Oluştur**'a bas.
+  </Step>
+  <Step title="DNS kayıtlarını ekle">
+    Tablodaki CNAME ve TXT kayıtlarını alan adı sağlayıcının DNS paneline ekle. Her satırı **Kopyala** ile alabilirsin.
+  </Step>
+  <Step title="Doğrula">
+    **DNS Kayıtlarını Doğrula**'ya bas. Kayıtların yayılması genellikle 1–5 dakika sürer (en fazla 24 saat). Doğrulanınca e-postaların bu alan adından gönderilir.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `settings-email-02`: E-posta alan adı bölümü, DNS kayıt tablosu, bir kayıt doğrulandı, biri bekleniyor.
+</Note>
+{/* screenshot: settings-email-02 */}
+
+Alan adını kaldırmak için **Özel alan adını kaldır**'a bas. E-postaların yeniden Crafter sunucularından gönderilir.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Cloudflare kullanıyorum. Nelere dikkat etmeliyim?">
+    Alan adın Cloudflare'deyse DNS tablosunun altında **Cloudflare Kullanıcıları İçin Kritik Not:** başlıklı bir not çıkar. Kayıtları eklerken bu nottaki adımı izle.
+    {/* TODO(652): the note body comes from the backend; quote it here once confirmed */}
+  </Accordion>
+  <Accordion title="E-posta şablonlarını nereden değiştiririm?">
+    **Pazarlama › E-posta şablonları** sayfasından. Bkz. [E-posta şablonları](/tr/guide/marketing/email-templates).
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="E-posta kampanyaları" href="/tr/guide/marketing/email-campaigns" />
+  <Card title="E-posta şablonları" href="/tr/guide/marketing/email-templates" />
+  <Card title="Sepet hatırlatmaları" href="/tr/guide/marketing/cart-reminders" />
+  <Card title="Alan adları" href="/tr/guide/settings/domains" />
+</CardGroup>

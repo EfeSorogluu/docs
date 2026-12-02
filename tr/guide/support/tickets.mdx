@@ -1,0 +1,85 @@
+---
+title: "Destek talepleri"
+description: "Oyuncularından ve müşterilerinden gelen talepleri gör, yanıtla, ekibine ata ve kapat."
+---
+
+Biri mağazan üzerinden sana ulaştığında talep **Destek** gelen kutusuna düşer. Panelde **Destek** menüsünü aç.
+
+<Info>
+  Talepleri görmek için ekip rolünde talep izinlerinden biri gerekir: **Destek Taleplerini Yönet**, **Talepleri Yanıtla**, **Talepleri Kapat** ya da **Talepleri Ata**. Ücretsiz pakette aylık talep sınırı vardır; sayfanın üstünde "Bu ay 37 / 100 talep" gibi bir satır görürsün.
+</Info>
+
+## Gelen kutusunu kullan
+
+<Steps>
+  <Step title="Talepleri listele">
+    **Destek** sayfasında her satırda konu, kategori, durum, atanan kişi, son hareket ve açılış tarihi görünür.
+  </Step>
+  <Step title="Süz ve ara">
+    Durum filtresinden **Açık**, **Yanıtlandı**, **İşlemde** ya da **Kapalı**'yı, kategori filtresinden bir kategori seç. Arama kutusuyla konuya göre ara.
+  </Step>
+  <Step title="Toplu kapat ya da aç">
+    Taleplerin kutucuklarını işaretle ve alttaki seçim çubuğunda **Kapat** ya da **Yeniden aç**'a bas.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `support-tickets-list-01`: Destek gelen kutusu, Açık filtresi seçili.
+</Note>
+{/* screenshot: support-tickets-list-01 */}
+
+## Bir talebi yanıtla
+
+<Steps>
+  <Step title="Talebi aç">
+    Listede talebe bas. Mesajlar sırayla görünür; yetkili mesajları **Yetkili** etiketiyle işaretlenir.
+  </Step>
+  <Step title="Yanıtını yaz">
+    Alttaki kutuya yanıtını yaz. Dosya eklemek için ataş simgesine bas: PNG, JPG, WEBP ya da PDF, en fazla 10 MB.
+  </Step>
+  <Step title="Gönder">
+    **Yanıt Gönder**'e bas. Talebin durumu **Yanıtlandı** olur.
+  </Step>
+</Steps>
+
+<Tip>
+  Hazır yanıtların varsa yanıt kutusunun üstünde düğme olarak görünür. Birine basınca o yanıt talebe hemen gönderilir. Hazır yanıtları [Hazır yanıtlar](/tr/guide/support/templates) sayfasında oluşturursun.
+</Tip>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `support-ticket-detail-01`: Talep detayı, mesajlar, hazır yanıt düğmeleri ve sağdaki talep bilgileri.
+</Note>
+{/* screenshot: support-ticket-detail-01 */}
+
+## Durumu değiştir, ata ve kapat
+
+Talep sayfasındaki **Talep Bilgileri** alanında:
+
+- **Durum**: **Açık**, **Yanıtlandı**, **İşlemde** ya da **Kapalı**'yı seç.
+- **Kategori**: oyuncunun talep açarken seçtiği kategori görünür.
+- **Atanan**: talebi bir ya da daha fazla ekip üyesine ata.
+- **Talebi Kapat**: talebi kapatır. Kapalı bir talebi yeniden açmak için **Talebi yeniden aç**'a bas.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Aylık talep sınırına ulaşınca ne olur?">
+    Ücretsiz pakette sınır dolunca sayfanın üstünde uyarı görünür. Sınır her ay sıfırlanır; daha fazlası için paketini yükselt.
+    {/* TODO(652): verify what buyers see when the monthly ticket limit is reached */}
+  </Accordion>
+  <Accordion title="Hazır yanıt düğmeleri neden kilitli?">
+    Hazır yanıtlar talep otomasyonunun parçasıdır. Paketine dahil değilse düğmelerin yanında paket rozeti görünür.
+  </Accordion>
+  <Accordion title="Talepleri Discord'dan da yanıtlayabilir miyim?">
+    Discord botu destek talepleri için komutlar sunar. Ayrıntı için [Discord bot komutları](/tr/guide/discord/bot-commands) sayfasına bak.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Hazır yanıtlar" href="/tr/guide/support/templates" />
+  <Card title="Talep kategorileri" href="/tr/guide/support/categories" />
+  <Card title="Mağaza destek sayfaları" href="/tr/guide/storefront/support-pages" />
+  <Card title="Ekip" href="/tr/guide/hub/team" />
+</CardGroup>

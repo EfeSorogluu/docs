@@ -1,0 +1,89 @@
+---
+title: "Cora ile taslak ve değişiklikler"
+description: "Cora'nın hazırladığı taslakları ve değişiklikleri incele, onayla ya da vazgeç."
+---
+
+Cora mağazanda bir şeyi kendi başına değiştirmez. Bir ürün, kupon, kampanya ya da ayar değişikliği istediğinde sohbette bir **işlem kartı** hazırlar; değişiklik ancak sen **Onayla**'ya bastığında uygulanır. Yapılan her işlem **Analiz › Cora işlemleri** sayfasına kaydedilir.
+
+## İşlem türleri
+
+- **Taslak:** Yeni bir kayıt oluşturur ama yayımlamaz. Ürünler gizli, kuponlar pasif, duyurular taslakta, kampanyalar kapalı ve hedefler pasif kalır. Örnekler: ürün taslağı, toplu ürün taslağı, kupon taslağı, duyuru taslağı, kampanya taslağı, topluluk hedefi taslağı, yeni kategori, tema bölümü taslağı.
+- **Değişiklik:** Var olan bir kaydı günceller. Örnekler: ürün fiyatı ya da stoğu, mağaza bilgileri, bakım modu, aktif tema, oy sağlayıcısı, Discord ile giriş, test modu, teslimatı yeniden deneme, iade.
+- **Kaldırma:** Bir şeyi siler ya da kapatır (taslağı silme, kuponu kapatma). Kart kırmızı görünür.
+
+Hangi işlemlerin paketinde olduğunu [Cora paketleri ve sınırları](/tr/guide/cora/plans-and-limits) sayfasında gör.
+
+## Bir taslağı onayla
+
+<Steps>
+  <Step title="Cora'dan iste">
+    Örneğin "Hafta sonu için %15 indirimli bir kampanya taslağı hazırla" yaz.
+  </Step>
+  <Step title="Kartı incele">
+    Cora bir kart gösterir: başlıkta ne yapılacağı (ör. **Kampanya taslağı: Hafta Sonu**), altında **Değişiklikler** tablosunda her alan için **Önce** ve **Sonra** değeri. Toplu ürün taslağında ilk beş ürün ve "ve N tane daha" yazar. **Onaylamadan önce kontrol et** başlığı altında uyarılar varsa oku.
+  </Step>
+  <Step title="Onayla ya da vazgeç">
+    Doğruysa **Onayla**'ya bas; kart **Uygulanıyor…** sonra **Tamamlandı** olur. İstemiyorsan **Vazgeç**'e bas. Kart, üstünde yazan süre içinde onaylanmazsa **Süresi doldu** olur; Cora'dan yeniden hazırlamasını iste.
+  </Step>
+  <Step title="Kaydı panelde aç">
+    Tamamlanan kartta **Ürünleri aç**, **Kuponları aç**, **Kampanyaları aç** ya da **Tema editörünü aç** gibi bir bağlantı çıkar. Taslağı oradan kontrol edip yayımla.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `cora-actions-01`: Cora panelinde "Onayını bekliyor" durumunda bir kupon taslağı kartı, Önce/Sonra tablosu ve kalan süre.
+</Note>
+{/* screenshot: cora-actions-01 */}
+
+<Note>
+  Ekran görüntüsü yer tutucusu `cora-actions-02`: "Tamamlandı" durumunda bir ürün fiyatı değişikliği kartı ve "Ürünleri aç" bağlantısı.
+</Note>
+{/* screenshot: cora-actions-02 */}
+
+## Tema düzenlemeleri
+
+Cora temanın ayarlarını ve bölümlerini (gösterme, gizleme, taşıma, içerik) bir **tema taslağı** olarak değiştirir. Canlı vitrin, sen temayı yayımlayana kadar değişmez. Kartta **Tema editörünü aç**'a basarak önizlemeyi gör ve editörden yayımla. Business pakette Cora'dan **Tema değişikliklerini yayınla** işlemini de isteyebilirsin.
+
+## Yapılan işlemleri gör
+
+<Steps>
+  <Step title="Kaydı aç">
+    Mağaza panelinde **Analiz › Cora işlemleri** sayfasını aç. Bu sayfayı görmek için kayıtları görüntüleme yetkin olmalı.
+  </Step>
+  <Step title="İşlemi incele">
+    Liste Cora'nın ve bağlı AI uygulamalarının (**MCP uygulaması**) yaptığı taslak ve değişiklikleri en yeniden eskiye gösterir: kim istedi, ne değişti, sonuç.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `cora-actions-03`: Analiz › Cora işlemleri listesi, Cora ve MCP kaynaklı birkaç satır.
+</Note>
+{/* screenshot: cora-actions-03 */}
+
+## Bağlı AI uygulamaları (MCP)
+
+Claude gibi MCP destekleyen AI uygulamalarını mağazana bağlayabilirsin. Bağlama, bir uygulama kurmak gibi izin ekranından yapılır; ekranda bu uygulamanın Crafter tarafından incelenmediği belirtilir. MCP uygulamaları aynı paket kurallarına ve aylık işlem hakkına tabidir; Ücretsiz pakette yalnızca okuma yapabilirler.
+{/* TODO(652): document the exact steps to connect an MCP client once the connect entry point in the panel is final. */}
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Cora onayım olmadan bir şey değiştirebilir mi?">
+    Hayır. Her yazma işlemi bir kartla gelir ve yalnızca **Onayla**'ya bastığında uygulanır.
+  </Accordion>
+  <Accordion title="Onayladığım bir değişikliği nasıl geri alırım?">
+    Cora işlemleri geri alma düğmesi sunmaz. Kaydı panelde açıp (ör. **Ürünleri aç**) eski değeri elle gir ya da Cora'dan tersini hazırlamasını iste.
+  </Accordion>
+  <Accordion title="Kart neden Başarısız oldu?">
+    Kartın altında nedeni yazar; örneğin ürün bulunamadı, aynı kodda kupon var ya da bu ayki işlem hakkın doldu.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Cora ile çalışmak" href="/tr/guide/cora/overview" />
+  <Card title="Cora paketleri ve sınırları" href="/tr/guide/cora/plans-and-limits" />
+  <Card title="Cora işlemleri" href="/tr/guide/analytics/cora-actions" />
+  <Card title="Tema editörü" href="/tr/guide/content/theme-editor" />
+</CardGroup>

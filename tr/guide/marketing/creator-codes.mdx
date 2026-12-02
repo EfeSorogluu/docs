@@ -1,0 +1,113 @@
+---
+title: "İçerik üretici kodları"
+description: "Yayıncılara ve iş ortaklarına kendi kodlarını ve bağlantılarını ver, getirdikleri satışlardan pay ayır ve ödemelerini kaydet."
+---
+
+İçerik üretici koduyla bir yayıncı ya da iş ortağı, getirdiği satışlardan belirlediğin payı kazanır. Alıcılar kodu ödeme sayfasında girer ya da içerik üreticinin bağlantısıyla gelir. Panelde **Pazarlama › İçerik Üretici Kodları** menüsünü aç.
+
+<Info>
+  Kodları yönetmek için ekip rolünde **Kuponları Yönet** izni gerekir. Ödeme kaydetmek için ayrıca **Ödemeleri Yönet** izni gerekir.
+</Info>
+
+## Kod oluştur
+
+<Steps>
+  <Step title="Formu aç">
+    **İçerik üretici kodları** sayfasında **Yeni kod**'a bas.
+  </Step>
+  <Step title="Kodu ve içerik üreticiyi gir">
+    **Kod ve içerik üretici** bölümünde:
+    - **Kod**: 3–32 karakter; harf, rakam, `-` ve `_` kullanılabilir, büyük-küçük harf fark etmez (ör. `EFE10`).
+    - **İçerik üretici adı**: panelinde ve içerik üreticinin sayfasında görünür.
+    - **İletişim e-postası** ve **İç not**: isteğe bağlı, yalnızca ekibin görür.
+  </Step>
+  <Step title="Payı ve indirimi belirle">
+    **Gelir payı ve indirim** bölümünde **İçerik üretici payı**'nı gir: %0 ile %50 arası. %0 yalnızca satışları takip eder. Pay, indirimlerden sonraki sipariş tutarından, vergiden önce hesaplanır.
+
+    Alıcıya da indirim vermek istersen **Alıcıya indirim**'i aç, **Yüzde** ya da **Sabit tutar** seç ve değeri gir. Aynı kodla bir kupon oluşturulur ve kodla birlikte güncel tutulur.
+  </Step>
+  <Step title="Kaydet">
+    **Aktif** açık kalsın ve **Kodu oluştur**'a bas.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `marketing-creator-codes-new-01`: Yeni içerik üretici kodu sayfası, %10 pay ve %5 alıcı indirimi.
+</Note>
+{/* screenshot: marketing-creator-codes-new-01 */}
+
+## Bağlantıyı ve içerik üretici sayfasını paylaş
+
+<Steps>
+  <Step title="Kodu aç">
+    Listede koda bas.
+  </Step>
+  <Step title="Bağlantıyı kopyala">
+    **İçerik üretici bağlantısı** bölümündeki bağlantıyı kopyala ve içerik üreticiye gönder. Bu bağlantıyı açan ziyaretçi 30 gün hatırlanır; yaptığı alışverişler bu koda sayılır.
+  </Step>
+  <Step title="İçerik üretici sayfası oluştur (isteğe bağlı)">
+    **İçerik üretici sayfası** bölümünde **Bağlantı oluştur**'a bas. İçerik üretici bu özel bağlantıyla hesap açmadan satışlarını, kazançlarını ve ödemelerini görür. Bağlantı güvenlik için yalnızca bir kez gösterilir; hemen kopyala. Bağlantıyı değiştirmek için **Yeni bağlantı oluştur**'u, kapatmak için **Bağlantıyı kapat**'ı kullan.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `marketing-creator-codes-detail-01`: Kod sayfası, Bakiye, İçerik üretici bağlantısı ve Kazançlar bölümleri.
+</Note>
+{/* screenshot: marketing-creator-codes-detail-01 */}
+
+## Kazançları takip et
+
+Kod sayfasındaki **Bakiye** bölümünde satış, kazanç, beklemede, serbest kalan, ödenen ve ödenecek tutarlar görünür. **Kazançlar** tablosunda her ödenen sipariş bir satırdır. İade ve ters ibraz kazancı kendiliğinden düşürür.
+
+Listedeki **Performans** bölümü, tüm içerik üreticilerin getirdiği satışları ve en çok satış getiren kodları gösterir.
+
+## Ödeme bekleme süresini ayarla
+
+Kazançlar iade süresinden sonra serbest kalır; böylece iade edilen siparişler ödemeye girmez. **İçerik üretici kodları** sayfasındaki **Ödeme bekleme süresi** bölümünde **Bekleme süresi (gün)** değerini (0–120) gir ve **Kaydet**'e bas. Yeni değer yeni kazançlara uygulanır.
+
+## Ödeme kaydet
+
+<Warning>
+  Crafter içerik üreticilere para göndermez. Ödemeyi sen yaparsın (havale, PayPal…), sonra bakiye doğru kalsın diye panelde kaydedersin.
+</Warning>
+
+<Steps>
+  <Step title="Ödemeyi yap">
+    İçerik üreticiye ödemeyi Crafter dışında yap.
+  </Step>
+  <Step title="Kaydı aç">
+    Kod sayfasında **Ödeme kaydet**'e bas.
+  </Step>
+  <Step title="Bilgileri gir">
+    **Tutar**, **Yöntem** (Banka havalesi, PayPal, Mağaza bakiyesi, Diğer) ve **Ödeme tarihi** gir. İstersen **Açıklama** ve **Not** ekle. Tutar, ödemen gerekenden fazla olamaz.
+  </Step>
+  <Step title="Kaydet">
+    **Ödemeyi kaydet**'e bas. Ödeme **Ödemeler** tablosunda ve içerik üreticinin sayfasında görünür.
+  </Step>
+</Steps>
+
+## Kodları toplu yönet
+
+Listede kodların kutucuklarını işaretle ve seçim çubuğunda **Aktifleştir**, **Pasifleştir** ya da **Sil**'e bas. Satışı olan kodlar silinmez; onları pasifleştir. Pasif kodlar ödeme sayfasında dikkate alınmaz.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="İçerik üretici ödemesini Crafter mı yapar?">
+    Hayır. Ödemeyi sen yaparsın; panel yalnızca kaydını tutar.
+  </Accordion>
+  <Accordion title="Payı değiştirirsem eski siparişler etkilenir mi?">
+    Hayır. Değişiklikler yeni siparişlere uygulanır.
+  </Accordion>
+  <Accordion title="Satışı olan bir kodu neden silemiyorum?">
+    Kazanç kayıtları korunur. Kodu kullanımdan kaldırmak için pasifleştir.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="İndirimler ve kuponlar" href="/tr/guide/marketing/discounts" />
+  <Card title="Siparişler" href="/tr/guide/orders/orders" />
+  <Card title="İadeler" href="/tr/guide/orders/refunds" />
+</CardGroup>

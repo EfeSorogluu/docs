@@ -1,0 +1,72 @@
+---
+title: "Discord bot commands"
+description: "Learn the Crafter Discord bot's slash commands and who can use them."
+---
+
+The Crafter bot works with Discord slash commands. Command names follow your Discord app language: `/link` in English Discord, `/esle` in Turkish Discord. The tables list both. Commands only work in servers linked to your store.
+
+## Setup commands (server admins)
+
+| English | Turkish | What it does | Who can use it |
+|---|---|---|---|
+| `/link code:<CODE>` | `/esle kod:<KOD>` | Links the server to your store with the code from **Settings › Discord**. Without a code it shows the link status. | Administrator |
+| `/unlink` | `/esle-kes` | Removes the link between the server and the store. | Administrator |
+| `/setup link code:<CODE>` | `/kurulum esle kod:<KOD>` | Same as `/link`. | Manage Server permission |
+| `/setup sales-channel channel:<#channel> [staff-log:<#channel>]` | `/kurulum satis-kanali kanal:<#kanal> [yetkili-log:<#kanal>]` | Chooses the channel for new purchase cards. The optional staff channel gets failed deliveries. | Manage Server permission |
+| `/setup status` | `/kurulum durum` | Shows what is set up on the server: store, plan, sales channel, role sync, Sign in with Discord, account linking, bot appearance. | Manage Server permission |
+
+The bot must be able to view the channel and send messages in it; otherwise it replies that it can't post there.
+
+<Note>
+  Screenshot placeholder `discord-commands-01`: The `/setup status` reply card in Discord (sample server "Example Network").
+</Note>
+{/* screenshot: discord-commands-01 */}
+
+## Staff commands
+
+| English | Turkish | What it does |
+|---|---|---|
+| `/order id:<no>` | `/siparis numara:<no>` | Shows an order of the store: player, date, total, items and delivery status. Use **Retry delivery** and **Open in panel** on the card. |
+
+To use the order command, your Discord account must be linked to the Crafter account you use in the panel, and that account needs the **Payments** permission on the store.
+
+<Note>
+  Screenshot placeholder `discord-commands-02`: The `/order` reply card in Discord, "Paid · delivered" status and buttons.
+</Note>
+{/* screenshot: discord-commands-02 */}
+
+## Player commands
+
+| English | Turkish | What it does |
+|---|---|---|
+| `/link-account` | `/hesap-bagla` | Sends a link to connect the Discord account to the store account. |
+| `/my-orders` | `/siparislerim` | Shows your latest orders on this store. The account must be linked first. |
+| `/profile [user]` | `/profil [kullanıcı]` | Shows a member's store profile (username, role). Shows you if left empty. |
+| `/help` | `/yardim` | Lists the Crafter bot commands on this server. |
+
+## Purchase cards
+
+When you choose a channel with `/setup sales-channel`, every new purchase is posted there as a card. If a delivery fails, the card also goes to the staff channel if you set one.
+{/* TODO(652): the bot says buyer name and price can be changed under Settings › Discord; no such toggle found in the panel on development. Verify before publishing. */}
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="The commands don't show up in Discord.">
+    The bot may not be in your server, or it was added without the commands permission. Invite the bot again from the panel.
+  </Accordion>
+  <Accordion title="`/order` says I don't have access.">
+    Link your Discord account to the Crafter account you use in the panel and make sure you have the **Payments** permission on the store.
+  </Accordion>
+  <Accordion title="Why are the commands different in the Crafter community server?">
+    Crafter's own community server has support ticket commands. They only work there and don't appear in store servers.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Connect your Discord server" href="/en/guide/discord/pairing" />
+  <Card title="Players linking their Discord account" href="/en/guide/discord/account-linking" />
+  <Card title="Orders" href="/en/guide/orders/orders" />
+</CardGroup>

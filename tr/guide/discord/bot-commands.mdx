@@ -1,0 +1,72 @@
+---
+title: "Discord bot komutları"
+description: "Crafter Discord botunun eğik çizgi (slash) komutlarını ve kimlerin kullanabileceğini öğren."
+---
+
+Crafter botu Discord'un eğik çizgi komutlarıyla çalışır. Komut adları Discord uygulamanın diline göre görünür: Türkçe Discord'da `/esle`, İngilizce Discord'da `/link`. Aşağıdaki tabloda ikisi de var. Komutlar yalnızca mağazana bağlı sunucularda çalışır.
+
+## Kurulum komutları (sunucu yöneticileri)
+
+| Türkçe | İngilizce | Ne yapar | Kim kullanabilir |
+|---|---|---|---|
+| `/esle kod:<KOD>` | `/link code:<CODE>` | Sunucuyu panelde **Ayarlar › Discord**'daki kodla mağazana bağlar. Kodsuz çalıştırırsan bağlantı durumunu gösterir. | Yönetici |
+| `/esle-kes` | `/unlink` | Sunucunun mağazayla bağlantısını kaldırır. | Yönetici |
+| `/kurulum esle kod:<KOD>` | `/setup link code:<CODE>` | `/esle` ile aynıdır. | Sunucuyu Yönet izni |
+| `/kurulum satis-kanali kanal:<#kanal> [yetkili-log:<#kanal>]` | `/setup sales-channel channel:<#channel> [staff-log:<#channel>]` | Yeni satın alma kartlarının gönderileceği kanalı seçer. İsteğe bağlı yetkili kanalına başarısız teslimatlar düşer. | Sunucuyu Yönet izni |
+| `/kurulum durum` | `/setup status` | Sunucuda nelerin kurulu olduğunu gösterir: mağaza, paket, satış kanalı, rol eşitleme, Discord ile giriş, hesap bağlama, bot görünümü. | Sunucuyu Yönet izni |
+
+Bot, seçtiğin kanalı görebilmeli ve oraya mesaj gönderebilmelidir; yoksa "Bu kanala yazamıyorum" yanıtını verir.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `discord-commands-01`: Discord'da `/kurulum durum` yanıt kartı (örnek sunucu "Örnek Ağ").
+</Note>
+{/* screenshot: discord-commands-01 */}
+
+## Yetkili komutları
+
+| Türkçe | İngilizce | Ne yapar |
+|---|---|---|
+| `/siparis numara:<no>` | `/order id:<no>` | Mağazanın bir siparişini gösterir: oyuncu, tarih, tutar, ürünler, teslimat durumu. Karttaki **Teslimatı yeniden dene** ve **Panelde aç** düğmelerini kullanabilirsin. |
+
+Sipariş komutunu kullanmak için Discord hesabın, paneldeki Crafter hesabına bağlı olmalı ve bu hesabın mağazada **Ödemeler** yetkisi olmalı.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `discord-commands-02`: Discord'da `/siparis` yanıt kartı, "Ödendi · teslim edildi" durumu ve düğmeler.
+</Note>
+{/* screenshot: discord-commands-02 */}
+
+## Oyuncu komutları
+
+| Türkçe | İngilizce | Ne yapar |
+|---|---|---|
+| `/hesap-bagla` | `/link-account` | Discord hesabını mağaza hesabına bağlamak için bir bağlantı gönderir. |
+| `/siparislerim` | `/my-orders` | Bu mağazadaki son siparişlerini gösterir. Önce hesap bağlanmış olmalı. |
+| `/profil [kullanıcı]` | `/profile [user]` | Bir üyenin mağaza profilini (kullanıcı adı, rol) gösterir. Boş bırakılırsa seni gösterir. |
+| `/yardim` | `/help` | Bu sunucudaki Crafter bot komutlarını listeler. |
+
+## Satın alma kartları
+
+`/kurulum satis-kanali` ile bir kanal seçtiğinde her yeni satın alma o kanala kart olarak düşer. Teslimat başarısız olursa kart, seçtiysen yetkili kanalına da gönderilir.
+{/* TODO(652): the bot says buyer name and price can be changed under Settings › Discord; no such toggle found in the panel on development. Verify before publishing. */}
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Komutlar Discord'da görünmüyor.">
+    Bot sunucuna eklenmemiş ya da eklenirken komut izni verilmemiş olabilir. Botu panelden yeniden davet et.
+  </Accordion>
+  <Accordion title="`/siparis` 'Buna erişimin yok' diyor.">
+    Discord hesabını panelde kullandığın Crafter hesabına bağla ve mağazada **Ödemeler** yetkin olduğundan emin ol.
+  </Accordion>
+  <Accordion title="Crafter topluluk sunucusundaki komutlar neden farklı?">
+    Crafter'ın kendi topluluk sunucusunda destek talebi komutları vardır. Bunlar yalnızca o sunucuda çalışır, mağaza sunucularında görünmez.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Discord sunucunu bağla" href="/tr/guide/discord/pairing" />
+  <Card title="Oyuncuların Discord hesabını bağlaması" href="/tr/guide/discord/account-linking" />
+  <Card title="Siparişler" href="/tr/guide/orders/orders" />
+</CardGroup>

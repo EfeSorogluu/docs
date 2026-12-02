@@ -1,0 +1,76 @@
+---
+title: "Player ranks"
+description: "Create the player ranks shown on your storefront and in game, choose the default rank and map ranks to Discord roles."
+---
+
+**Settings › Player ranks** manages your players' ranks: colour, default rank and Discord role mapping. Rank products, LuckPerms and Discord use this list. In digital-only stores this page is called **Customer roles**. You need the **Manage Roles** or **Manage Permissions** permission.
+
+<Info>
+  Player ranks have no panel permissions. Who can do what in the panel is managed under **Team › Roles**. See [Roles and permissions](/en/guide/hub/team-roles).
+</Info>
+
+## Create a rank
+
+<Steps>
+  <Step title="Open the page">
+    Go to **Settings › Player ranks** and click **New rank**.
+  </Step>
+  <Step title="Enter the details">
+    Enter a **Role Name** (for example "VIP") and pick a **Color**. Turn on **Make Default** if new players should get this rank.
+  </Step>
+  <Step title="Map a Discord role">
+    If your Discord server is connected, choose a Discord role under **Discord Server Role Mapping**. Players with this rank get that role automatically when they link their Discord account.
+  </Step>
+  <Step title="Save">
+    Save the rank. The list shows how many players have each rank.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `settings-player-ranks-01`: Ranks list with the Default badge and player counts.
+</Note>
+{/* screenshot: settings-player-ranks-01 */}
+
+<Note>
+  Screenshot placeholder `settings-player-ranks-02`: Rank edit page with colour and Discord role mapping.
+</Note>
+{/* screenshot: settings-player-ranks-02 */}
+
+## Delete a rank
+
+<Steps>
+  <Step title="Click Delete">
+    Choose **Delete** from the rank's row menu.
+  </Step>
+  <Step title="Move players">
+    If players have this rank, choose a rank under **Move to**; they are moved there.
+  </Step>
+  <Step title="Confirm">
+    Confirm the deletion. This can't be undone.
+  </Step>
+</Steps>
+
+The default rank can't be deleted; make another rank the default first.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="How do I sell a rank?">
+    Create a product that grants the rank on delivery. See [Products](/en/guide/products/products) and [Tier groups](/en/guide/products/tier-groups).
+  </Accordion>
+  <Accordion title="How do I map a rank to a LuckPerms group in game?">
+    Install the LuckPerms app. See [Crafter apps](/en/guide/apps/first-party).
+  </Accordion>
+  <Accordion title="How do I change a player's rank by hand?">
+    Open the player on the **Players** page and change their rank. See [Players](/en/guide/players/players).
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Roles and permissions (team)" href="/en/guide/hub/team-roles" />
+  <Card title="Discord pairing" href="/en/guide/discord/pairing" />
+  <Card title="Players" href="/en/guide/players/players" />
+  <Card title="Crafter apps" href="/en/guide/apps/first-party" />
+</CardGroup>

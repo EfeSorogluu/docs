@@ -1,0 +1,58 @@
+---
+title: "Import"
+description: "Move your categories, products and coupons from Tebex or PayNow to Crafter."
+---
+
+If you are coming from another platform, you can copy your catalog with your own API key. You see a preview first; everything is created as a draft, and you review and publish. Import is on **Settings › Import**. You need the manage products permission.
+
+## Move your catalog
+
+<Steps>
+  <Step title="Open the page">
+    In **Settings**, click **Import** in the **Sales & payments** group.
+  </Step>
+  <Step title="Pick the platform">
+    In **Where are you moving from?**, choose **Tebex** or **PayNow**.
+  </Step>
+  <Step title="Enter your keys">
+    - **Tebex**: enter the **Public token** (Tebex panel → Integrations → API keys). To include coupons, also enter the optional **Server secret**.
+    - **PayNow**: enter the **API key** (PayNow panel → Integrations → API keys). If the key can see more than one store, pick the **Store**.
+
+    Your key is used once to read your catalog and is never stored.
+  </Step>
+  <Step title="Show the preview">
+    Click **Show preview**. Your catalog is read; for large stores this can take up to a minute.
+  </Step>
+  <Step title="Choose what to import">
+    The preview lists categories, products and coupons as **Will be created**, **Already imported** or **Not imported**. Pick what to bring over in **What to import** and start the import.
+  </Step>
+  <Step title="Review and publish">
+    When it finishes, check the result. Categories and products are created hidden and coupons disabled. Review them in **Products** and **Marketing › Discounts**, then publish.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `products-import-01`: Import preview listing categories, products and coupons with their statuses.
+</Note>
+{/* screenshot: products-import-01 */}
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Products imported from Tebex have no commands.">
+    Tebex does not share package commands, so products arrive without delivery commands. Add the commands to each product before you publish.
+  </Accordion>
+  <Accordion title="Are prices converted to my currency?">
+    No. If your store uses a different currency, the preview warns you; prices are copied as they are.
+  </Accordion>
+  <Accordion title="Does running the import again create duplicates?">
+    No. Items imported before are skipped.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Products" href="/en/guide/products/products" />
+  <Card title="Discounts" href="/en/guide/marketing/discounts" />
+</CardGroup>

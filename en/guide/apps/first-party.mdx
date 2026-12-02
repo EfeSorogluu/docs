@@ -1,0 +1,88 @@
+---
+title: "Crafter apps"
+description: "Install and set up Crafter's official apps: LiteBans, AdvancedBan, LuckPerms, AuthMe and Discord roles."
+---
+
+Crafter offers common game-server integrations as its own apps. These apps are free, carry the "by Crafter" label and are supported by Crafter. They replace the old **Modules** screens.
+
+| App | What it does | Game |
+|---|---|---|
+| **LiteBans** | Shows LiteBans punishments (bans, mutes, kicks, warnings) in the panel and on a public punishments page on your store | Minecraft |
+| **AdvancedBan** | Shows AdvancedBan punishments in the panel and on your store | Minecraft |
+| **LuckPerms** | Syncs store roles with LuckPerms groups in both directions | Minecraft |
+| **AuthMe** | Keeps store accounts and AuthMe accounts in step; players use one account in game and on your store | Minecraft |
+| **Discord roles** | Gives players the Discord roles that match their store roles | All games |
+
+<Note>
+  Screenshot placeholder `apps-first-party-01`: The app store filtered to official "by Crafter" apps.
+</Note>
+{/* screenshot: apps-first-party-01 */}
+
+## Install the app
+
+<Steps>
+  <Step title="Find the app">
+    In **Apps**, click **Browse the store** and open the app.
+  </Step>
+  <Step title="Install">
+    Click **Install on your store**, pick your store, approve the permissions in the panel and click **Install**. Details: [Install apps](/en/guide/apps/app-store).
+  </Step>
+  <Step title="Open">
+    The app shows under **Apps** in the sidebar. Click its name to open the app's page.
+  </Step>
+</Steps>
+
+## Choose the database connection
+
+LiteBans, AdvancedBan, LuckPerms and AuthMe read the plugin's MySQL or MariaDB database. The app's **Settings** tab offers two options:
+
+- **Crafter database (default):** uses the database Crafter hosts for your game server. You don't enter any connection details.
+- **External MySQL:** if you use your own database, enter its host, username and password. The password is write-only in the panel; it isn't shown after you save. Test the connection before saving.
+
+{/* TODO(652): copy the exact tab and field labels from the embedded app pages (crafter-apps), they are not in the CMS messages. */}
+
+<Note>
+  Screenshot placeholder `apps-first-party-02`: The LiteBans app's Settings tab with the Crafter database selected and the test button.
+</Note>
+{/* screenshot: apps-first-party-02 */}
+
+## Settings per app
+
+<AccordionGroup>
+  <Accordion title="LiteBans and AdvancedBan">
+    In the **Settings** tab, turn the app on and choose the database. The **Punishments** tab lists bans, mutes, kicks and warnings page by page; search by player name, UUID, staff name or reason. A public punishments page that matches your theme opens on your store; add it to the menu from **App pages** in the theme editor's link picker. Install only the app for the plugin your server uses.
+  </Accordion>
+  <Accordion title="LuckPerms">
+    Map each store role to a LuckPerms group. When a player buys a role, the role expires or you change it in the panel, their primary group in game is updated. When a player signs in on your store, they get the role of their in-game group. You can find a player by name or UUID and change their primary group. Owner and staff accounts are never changed.
+  </Accordion>
+  <Accordion title="AuthMe">
+    In the **Settings** tab, turn the app on and choose the database, the table name and the password format that matches AuthMe's hashing setting. A player who registers on your store gets an AuthMe account, and a player who registers in game reaches your store; password changes go both ways. The **Sync** tab lists accounts that couldn't be matched, with the reason. The owner account is always protected.
+  </Accordion>
+  <Accordion title="Discord roles">
+    First connect your Discord server to your store in **Settings › Discord**; the app doesn't need a separate connection. Then map store roles to Discord roles. When a player gets a store role, they get the Discord role too; when they link their Discord account, roles are given in both directions. Details: [Discord connection](/en/guide/discord/pairing).
+  </Accordion>
+</AccordionGroup>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Were my old Modules settings moved?">
+    {/* TODO(652): confirm the backend migration carried existing module settings into the apps for all five. */}
+    Yes. Your existing settings were moved to the apps; old Modules links send you to **Apps**.
+  </Accordion>
+  <Accordion title="The punishments list is empty or says it's unavailable.">
+    The app can't reach the database. Test the connection in the **Settings** tab. If your store has no Crafter database, or the database is shared with other stores, the screen shows a warning; choose an external database in that case.
+  </Accordion>
+  <Accordion title="Do these apps store my players' data?">
+    No. The apps don't keep player data on their side; they read it from your store's database when needed.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Install apps" href="/en/guide/apps/app-store" />
+  <Card title="Installed apps" href="/en/guide/apps/installed" />
+  <Card title="Connect a server" href="/en/guide/game-servers/connect-server" />
+  <Card title="Discord connection" href="/en/guide/discord/pairing" />
+</CardGroup>

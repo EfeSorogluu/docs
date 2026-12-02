@@ -1,0 +1,152 @@
+---
+title: "Theme editor"
+description: "Edit your storefront pages with sections and blocks, change theme settings, publish your changes and roll back to an earlier version when needed."
+---
+
+The theme editor is where you design your storefront without code. Open it with **Customize** on a theme in **Content › Online store**. Section and block editing works in themes built on the v2 structure (such as [Crafter's starter themes](/en/guide/storefront/starter-themes)).
+
+The editor has three parts: the page structure on the left (**Sections**, **Theme settings**, **Accessibility** and **Apps** tabs), the live preview in the middle and the settings of the selected item on the right. On a phone, switch between them with the **Sections**, **Preview** and **Settings** buttons at the bottom.
+
+<Note>
+  Screenshot placeholder `content-theme-editor-01`: The editor with the Home page open; section tree on the left, preview in the middle, Hero settings on the right.
+</Note>
+{/* screenshot: content-theme-editor-01 */}
+
+## Pick the page to edit
+
+<Steps>
+  <Step title="Open the page selector">
+    Click the page selector in the top bar (it reads like **Page: Home**).
+  </Step>
+  <Step title="Pick the page">
+    Pages are grouped under **General**, **Store**, **Content**, **Account** and **Other**. For pages such as a product, a category or a blog post, also pick the record to preview.
+  </Step>
+</Steps>
+
+## Add, move and hide sections
+
+Every page has three areas: **Header**, **Template** (the page content) and **Footer**. The header and footer are shared by all pages.
+
+<Steps>
+  <Step title="Add a section">
+    Click **Add section** under an area and pick a section from the list. An area holds up to 25 sections.
+  </Step>
+  <Step title="Add blocks">
+    Use **Add block** under a section to add headings, buttons, images and more. App blocks also show up here, with the app's icon.
+  </Step>
+  <Step title="Reorder">
+    Drag a section, or pick **Move up** / **Move down** in its actions menu. With the keyboard, use Alt and the arrow keys.
+  </Step>
+  <Step title="Hide, duplicate, delete">
+    Pick **Hide**, **Duplicate** or **Delete** in the actions menu. Hidden sections don't show on the store but keep their settings.
+  </Step>
+  <Step title="Change its settings">
+    Click a section or block and change its text, images, colors or links in the right panel. You can also double-click text in the preview to edit it in place.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `content-theme-editor-02`: The Add section list open, with the search box and section groups visible.
+</Note>
+{/* screenshot: content-theme-editor-02 */}
+
+<Tip>
+  With **Inspect mode** on (top bar), clicking a section in the preview selects it. With it off, links in the preview work and you can browse between pages.
+</Tip>
+
+## Change theme settings
+
+The **Theme settings** tab holds settings that apply to every page, such as colors, fonts, corners and spacing. Type in the search box to find a setting (for example "color"). To go back to the defaults, pick **Reset theme settings** in the **More actions** menu in the top bar.
+
+## Preview on other devices
+
+Use the device buttons in the top bar to switch between **Desktop**, **Tablet** and **Mobile**.
+
+## Publish your changes
+
+Every change is saved to the draft automatically within a few seconds (**Draft saved**). The draft stays off the store until you publish it.
+
+<Steps>
+  <Step title="Click Publish">
+    Click **Publish** in the top bar. A summary shows which sections were added, removed or changed.
+  </Step>
+  <Step title="If the theme isn't live">
+    If the theme you're editing isn't live, the changes are saved to the theme. Tick **Make this theme live** to publish the theme at the same time.
+  </Step>
+  <Step title="Confirm">
+    Click **Publish** in the summary. The changes appear on your live store right away.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `content-theme-editor-03`: The Publish changes dialog with a summary of added and changed sections.
+</Note>
+{/* screenshot: content-theme-editor-03 */}
+
+## Create a separate template for a page
+
+If you want some products, categories or pages to look different, create a template just for them.
+
+<Steps>
+  <Step title="Create the template">
+    Open the page type in the page selector and click **New template**. Enter a **Template name** (lowercase letters, digits, - and _) and click **Create**. The current version of the template is copied.
+  </Step>
+  <Step title="Assign it">
+    In the **Used by** card on the left panel, click **Manage** and pick the products, categories or pages that should use the template. Anything not assigned uses the default template.
+  </Step>
+</Steps>
+
+## Roll back to an earlier version
+
+Every publish is stored as a version; the last 30 versions are kept.
+
+<Steps>
+  <Step title="Open the version history">
+    Pick **Version history** in the **More actions** menu.
+  </Step>
+  <Step title="Inspect a version">
+    Pick a version in the list to see what changed in that publish and preview it.
+  </Step>
+  <Step title="Restore to draft">
+    Click **Restore to draft** and confirm with **Restore**. The version is written to your draft; the live store doesn't change until you click **Publish** in the editor.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `content-theme-editor-04`: The version history with several versions, one labelled as currently live.
+</Note>
+{/* screenshot: content-theme-editor-04 */}
+
+## Check accessibility
+
+In the **Accessibility** tab, click **Check**. The previewed page and the theme settings are checked against WCAG 2.1 AA, and any errors and warnings are listed.
+
+## Edit the code
+
+To change Liquid, CSS or JavaScript files directly, pick **More actions › Edit code**. Go back with **Visual editor**. Code changes can break a theme, so we recommend backing up the theme with **Duplicate** first.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I need to click Save?">
+    No. The editor saves your changes to the draft automatically. Click **Publish** to show them on the store.
+  </Accordion>
+  <Accordion title="What does the conflict warning mean?">
+    The draft was changed in another tab or by a teammate. **Load latest version** takes their changes; **Save mine** overwrites them with yours.
+  </Accordion>
+  <Accordion title="I deleted a section by mistake.">
+    In the same session, bring it back with **Undo** in the top bar. If you already published, restore an earlier version from the version history.
+  </Accordion>
+  <Accordion title="How do I add a page to the menu?">
+    Open the link picker in the menu setting of the header section. System pages, your own pages, categories and app pages are listed, and you can also enter a custom address.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Online store and themes" href="/en/guide/content/online-store" />
+  <Card title="Customize your storefront" href="/en/guide/storefront/customize" />
+  <Card title="Pages" href="/en/guide/content/pages" />
+  <Card title="Theme development" href="/en/developers/themes/structure" />
+</CardGroup>

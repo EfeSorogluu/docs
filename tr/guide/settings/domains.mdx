@@ -1,0 +1,106 @@
+---
+title: "Alan adları"
+description: "Platform adresini değiştir, kendi alan adını bağla ve birincil adres yap."
+---
+
+**Ayarlar › Alan adları** sayfasında mağazanın açıldığı adresleri yönetirsin. Değişiklik yapmak için **Alan Adlarını Yönet** ya da **Web Sitesini Yönet** iznin olmalı; yalnızca görüntüleme iznin varsa sayfa **Salt Okunur** açılır.
+
+Sayfada üç bölüm vardır:
+
+- **Birincil Adres:** ziyaretçilerin mağazanı açtığı ana adres.
+- **Platform Adresi:** mağazana otomatik verilen kalıcı adres. Silinemez, yalnızca alt alan adı değiştirilebilir.
+- **Özel Alan Adları:** kendi alan adın (ör. `ornekag.com`). Bu bölüm paketine bağlıdır; paketinde yoksa bölümde yükseltme kartı görürsün.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `settings-domains-01`: Alan adları sayfası, birincil adres, platform adresi ve bağlı bir özel alan adı.
+</Note>
+{/* screenshot: settings-domains-01 */}
+
+## Platform adresini değiştir
+
+<Steps>
+  <Step title="Değiştir'e bas">
+    **Platform Adresi** kartında **Değiştir**'e bas.
+  </Step>
+  <Step title="Yeni alt alan adını yaz">
+    **Yeni Alt Alan Adı** alanına adresi yaz. 3–40 karakter; küçük harf, rakam ve tire kullanabilirsin. Tire ile başlayamaz ya da bitemez. Önizlemede tam adresi ve kullanılabilir olup olmadığını görürsün.
+  </Step>
+  <Step title="Onayla">
+    **Değiştir**'e bas.
+  </Step>
+</Steps>
+
+<Warning>
+  Eski platform adresi hemen çalışmayı durdurur. Bu adresi kullanan bağlantılar ve ziyaretçiler mağazana ulaşamaz.
+</Warning>
+
+## Kendi alan adını bağla
+
+<Steps>
+  <Step title="Alan adını ekle">
+    **Özel Alan Adları** bölümünde **Alan Adı Ekle**'ye bas. **Alan Adı** alanına `ornekag.com` ya da `magaza.ornekag.com` yaz ve **Alan Adı Ekle**'ye bas. Kök alan adı girersen kök ve `www` kaydı birlikte oluşturulur.
+  </Step>
+  <Step title="DNS kayıtlarını ekle">
+    Alan adının satırında **DNS Yapılandırma Talimatları** tablosu açılır. Alan adı sağlayıcının (ör. Cloudflare, GoDaddy, Namecheap) DNS paneline tablodaki **Kayıt Türü**, **Kayıt Adı / Host** ve **Hedef Değer** bilgileriyle kayıtları ekle. Her değeri **Kopyala** ile alabilirsin.
+  </Step>
+  <Step title="Doğrulamayı bekle">
+    Kayıtlar yayıldığında durum **DNS Bekleniyor**'dan **SSL Hazırlanıyor**'a, sonra **Bağlı**'ya geçer. Beklemek istemezsen **Şimdi Kontrol Et**'e bas.
+  </Step>
+  <Step title="Birincil adres">
+    Alan adın aktif olunca otomatik olarak birincil adres yapılır. O zamana kadar mağazan platform adresinde kesintisiz açılır. Birden fazla alan adın varsa birini **Birincil Yap** ile seçebilirsin.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `settings-domains-02`: Yeni eklenmiş özel alan adı, DNS Bekleniyor durumu ve DNS talimatları tablosu.
+</Note>
+{/* screenshot: settings-domains-02 */}
+
+<Tip>
+  Birçok DNS sağlayıcısı kök alan adı (`@`) için CNAME kabul etmez. Sağlayıcında ALIAS, ANAME ya da CNAME Flattening kullan ya da kök adresi `www`'ye yönlendir.
+</Tip>
+
+## Başka mağazada kayıtlı alan adını devral
+
+Eklediğin alan adı başka bir mağazada kayıtlıysa **Sahipliğimi doğrula** seçeneği çıkar.
+
+<Steps>
+  <Step title="Doğrulamayı başlat">
+    **Sahipliğimi doğrula**'ya bas. Sana bir TXT kaydı verilir.
+  </Step>
+  <Step title="TXT kaydını ekle">
+    Kaydı alan adı sağlayıcının DNS paneline olduğu gibi ekle.
+  </Step>
+  <Step title="Doğrula">
+    Kayıt yayıldıktan sonra **Doğrula**'ya bas. Bu birkaç dakika, bazen birkaç saat sürebilir. Doğrulanınca alan adı bu mağazaya taşınır; ardından DNS yönlendirmesini yukarıdaki gibi yap.
+  </Step>
+</Steps>
+
+Bekleyen doğrulamalar sayfada **Sahiplik doğrulaması bekleyenler** başlığıyla listelenir; **Devam et** ile kaldığın yerden sürdürürsün.
+
+## Alan adını kaldır
+
+Alan adının satırında **Kaldır**'a bas ve onayla. Kaldırdığın alan adı birincil adresse mağazan otomatik olarak platform adresine döner.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Alan adımın yanında bir uyarı ve tarih var. Ne yapmalıyım?">
+    DNS kaydı mağazana yönlenmiyorsa, paketinin süresi dolduysa ya da alan adı paket limitinin dışında kaldıysa uyarı çıkar. Uyarıdaki adımı (DNS kaydını düzelt, paketi yenile ya da yükselt) yap. Durum düzelmezse alan adı yazan tarihte mağazandan kaldırılır; mağazan platform adresinden açılmaya devam eder.
+  </Accordion>
+  <Accordion title="Kaç alan adı ekleyebilirim?">
+    Sınır paketine bağlıdır ve **Özel Alan Adları** bölümünde **Limit** olarak yazar.
+  </Accordion>
+  <Accordion title="SSL sertifikası almam gerekiyor mu?">
+    Hayır. DNS doğrulandıktan sonra SSL otomatik hazırlanır.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Paket ve faturalar" href="/tr/guide/hub/billing-plan" />
+  <Card title="E-posta" href="/tr/guide/settings/email" />
+  <Card title="SEO" href="/tr/guide/settings/seo" />
+  <Card title="Headless ve API" href="/tr/guide/settings/headless" />
+</CardGroup>
