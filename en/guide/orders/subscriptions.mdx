@@ -6,9 +6,8 @@ description: "See the buyers subscribed to your recurring products, cancel a sub
 If you sell a product as **Recurring (subscription)**, the buyer is charged automatically every period until they cancel. Subscribed buyers are on **Orders › Subscriptions**. You need the manage payments permission.
 
 <Info>
-  Subscriptions are available only in stores that sell with CrafterPayments, on the Pro or Business plan. On the Free plan the subscription option in the product form is locked.
+  Subscriptions are available on the Pro and Business plans. On the Free plan the subscription option in the product form is locked.
 </Info>
-{/* TODO(652): SUBSCRIPTIONS_ENABLED = LLC mode only; confirm wording once prod switches to LLC */}
 
 ## Create a subscription product
 
@@ -72,8 +71,7 @@ Click **Refund last charge** in the actions menu. A refund does not cancel the s
     The last renewal charge failed and is being retried. If it still fails, access is removed on the date shown on the detail. These subscriptions also show up in the **To do** card on Home.
   </Accordion>
   <Accordion title="Can the buyer cancel on their own?">
-    Yes, the buyer can cancel from their account in your store. The status then shows **Canceling**.
-    {/* TODO(652): verify buyer self-cancel flow on the storefront account page */}
+    Yes. On the **Subscriptions** page of their account in your store (`/account/subscriptions`) the buyer can cancel, resume a canceled subscription before the period ends and update their card. A canceled subscription runs until the end of the period and shows as **Canceling** in the panel.
   </Accordion>
 </AccordionGroup>
 

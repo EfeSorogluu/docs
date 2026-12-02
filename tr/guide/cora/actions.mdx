@@ -44,6 +44,28 @@ Hangi işlemlerin paketinde olduğunu [Cora paketleri ve sınırları](/tr/guide
 
 Cora temanın ayarlarını ve bölümlerini (gösterme, gizleme, taşıma, içerik) bir **tema taslağı** olarak değiştirir. Canlı vitrin, sen temayı yayımlayana kadar değişmez. Kartta **Tema editörünü aç**'a basarak önizlemeyi gör ve editörden yayımla. Business pakette Cora'dan **Tema değişikliklerini yayınla** işlemini de isteyebilirsin.
 
+Cora bir tema düzenlemesi yaptığında yanıtında vitrinin önizleme bağlantısını da paylaşır; canlı mağazayı bozmadan değişikliği bu bağlantıdan görürsün. Tema sen kartı onaylamadan önce başka biri tarafından değiştirildiyse kartta **Tema bu arada değişti. Cora'dan değişikliği yeniden hazırlamasını iste.** yazar. Pro'da tema taslakları hazırlanır, yayınlama Business'tadır.
+
+## Mağaza ayarlarını değiştir
+
+Cora bazı mağaza ayarlarını da senin onayınla değiştirir. Kartta ayarın şimdiki ve yeni değeri yan yana yazar; **Onayla**'ya basınca uygulanır, **Ayarları aç** ilgili ayar sayfasını açar.
+
+| Kart | Paket |
+|---|---|
+| **Mağaza bilgilerini güncelle** (ad, açıklama, sosyal bağlantılar) | Pro ve Business |
+| **Bakım modunu aç** / **Bakım modunu kapat** | Pro ve Business |
+| **Aktif temayı … yap** | Business |
+| Oy sağlayıcısını açma ya da kapatma | Business |
+| **Discord ile girişi aç** / **kapat** | Business |
+| **Test modunu aç** / **kapat** (yalnızca mağaza sahibi) | Business |
+
+Bakım modu ve test modu kartları ne olacağını da yazar: bakım modu açıkken ziyaretçiler bakım sayfasını görür ve satın alma yapamaz; test modu açıkken ödeme sayfan yalnızca test kartlarını kabul eder. Mağazanın alan adını ve uygulamaları Cora değiştirmez. Pro'da her onaylanan mağaza düzenlemesi aylık 20 hakkından düşer.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `cora-actions-04`: Cora'da **Bakım modunu aç** kartı, şimdiki ve yeni değer, **Onayla** ve **Ayarları aç** düğmeleri.
+</Note>
+{/* screenshot: cora-actions-04 */}
+
 ## Yapılan işlemleri gör
 
 <Steps>
@@ -63,7 +85,7 @@ Cora temanın ayarlarını ve bölümlerini (gösterme, gizleme, taşıma, içer
 ## Bağlı AI uygulamaları (MCP)
 
 Claude gibi MCP destekleyen AI uygulamalarını mağazana bağlayabilirsin. Bağlama, bir uygulama kurmak gibi izin ekranından yapılır; ekranda bu uygulamanın Crafter tarafından incelenmediği belirtilir. MCP uygulamaları aynı paket kurallarına ve aylık işlem hakkına tabidir; Ücretsiz pakette yalnızca okuma yapabilirler.
-{/* TODO(652): document the exact steps to connect an MCP client once the connect entry point in the panel is final. */}
+Bağlantıyı AI uygulamasının kendi ayarlarından başlatırsın; Crafter giriş ve izin ekranı açılır, mağazanı seçip izin verirsin. Bağladığın uygulamanın yaptıkları **Analiz › Cora işlemleri** listesinde **MCP uygulaması** kaynağıyla görünür. Uygulamaya göre kurulum adımları geliştirici dokümanlarına eklenecek.
 
 ## Sık sorulan sorular
 

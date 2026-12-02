@@ -56,8 +56,7 @@ Alan adını kaldırmak için **Özel alan adını kaldır**'a bas. E-postaları
 
 <AccordionGroup>
   <Accordion title="Cloudflare kullanıyorum. Nelere dikkat etmeliyim?">
-    Alan adın Cloudflare'deyse DNS tablosunun altında **Cloudflare Kullanıcıları İçin Kritik Not:** başlıklı bir not çıkar. Kayıtları eklerken bu nottaki adımı izle.
-    {/* TODO(652): the note body comes from the backend; quote it here once confirmed */}
+    Alan adın Cloudflare'deyse DNS tablosunun altında **Cloudflare Kullanıcıları İçin Kritik Not:** başlıklı bir not çıkar: kayıtları girdikten sonra DNS yayılımı için 1-2 dakika bekle, sonra **DNS Kayıtlarını Doğrula**'ya bas. Cloudflare'de CNAME kaydı eklersen proxy'yi kapat (gri bulut, "DNS only"). Kayıtlar hâlâ görünmüyorsa birkaç dakika sonra yeniden dene.
   </Accordion>
   <Accordion title="E-posta şablonlarını nereden değiştiririm?">
     **Pazarlama › E-posta şablonları** sayfasından. Bkz. [E-posta şablonları](/tr/guide/marketing/email-templates).

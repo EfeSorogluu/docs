@@ -46,8 +46,13 @@ Sipariş komutunu kullanmak için Discord hesabın, paneldeki Crafter hesabına 
 
 ## Satın alma kartları
 
-`/kurulum satis-kanali` ile bir kanal seçtiğinde her yeni satın alma o kanala kart olarak düşer. Teslimat başarısız olursa kart, seçtiysen yetkili kanalına da gönderilir.
-{/* TODO(652): the bot says buyer name and price can be changed under Settings › Discord; no such toggle found in the panel on development. Verify before publishing. */}
+`/kurulum satis-kanali` ile bir kanal seçtiğinde mağaza olayları o kanala düşer:
+
+- **Yeni satın alma:** ürünlerle birlikte bir kart. Kartta alıcının adı görünür; tutar gösterilmez.
+- **İade:** sipariş iade edilince aynı kanala kısa bir not düşer (sipariş numarası, ürün adları ve adetleri; tutar yok).
+- **Başarısız teslimat:** seçtiysen yetkili kanalına sipariş numarasıyla bir uyarı gider; `/siparis` ile siparişi açıp **Teslimatı yeniden dene**'ye basabilirsin.
+
+Kanalı değiştirmek için komutu yeni kanalla yeniden çalıştır; `/kurulum durum` hangi kanalların seçili olduğunu gösterir. Hesabını bağlamış bir oyuncu sunucudan çıkıp geri girerse rolleri yeniden verilir.
 
 ## Sık sorulan sorular
 

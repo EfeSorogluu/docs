@@ -69,8 +69,7 @@ Listede kampanya, durum (**Taslak**, **Planlandı**, **Gönderiliyor**, **Tamaml
 
 <AccordionGroup>
   <Accordion title="Aylık e-posta kotam dolunca ne olur?">
-    Kota, kampanyalar ve sepet hatırlatmaları için ortaktır. Kotan dolarsa yeni gönderimler bir sonraki aya kadar bekler ya da paketini yükseltirsin.
-    {/* TODO(652): verify behaviour when the monthly email quota runs out mid-send */}
+    Kota mağaza başına takvim ayı (UTC) içindir: Pro'da 5.000, Business'ta 50.000 e-posta. Kampanyalar ve sepet hatırlatmaları aynı kotayı kullanır. Kampanya başlamadan önce kontrol edilir: bu ay gönderilenlerle kampanyanın alıcı sayısı kotayı aşıyorsa kampanya başlamaz ve uyarı görürsün; başlamış bir gönderim yarıda kesilmez. Kota dolunca sepet hatırlatmaları ay sonuna kadar gönderilmez.
   </Accordion>
   <Accordion title="Kampanyamı göndermeden önce test edebilir miyim?">
     Şablonu [E-posta şablonları](/tr/guide/marketing/email-templates) sayfasında oluşturup **Test Gönder** ile kendine gönderebilirsin.

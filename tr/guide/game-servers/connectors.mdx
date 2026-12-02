@@ -7,17 +7,16 @@ Crafter, satın alımları oyun sunucusuna bir bağlayıcı (eklenti) ile teslim
 
 ## Oyunlar
 
-| Oyun | Sunucu yazılımı | Kurulum yeri | Bağlantı komutu (konsol) |
-|---|---|---|---|
-| Minecraft | Paper, Spigot; Velocity, BungeeCord/Waterfall proxy | `plugins/` | `/crafter connect <KOD>` |
-| Rust | uMod/Oxide ya da Carbon | `oxide/plugins/` ya da `carbon/plugins/` | `crafter.connect <KOD>` |
-| Counter-Strike 2 | Metamod:Source + CounterStrikeSharp | `game/csgo/addons/counterstrikesharp/plugins/CrafterConnector/` | `css_crafter_connect <KOD>` |
-| Unturned | OpenMod 3.x | `OpenMod/plugins/` | `crafter connect <KOD>` |
-| Hytale | Hytale dedicated server 0.7.7+ (Java 25) | `mods/` | `crafter connect <KOD>` |
-| Garry's Mod | Dedicated server | `garrysmod/addons/` | Panelde gösterilir |
+| Oyun | Durum | Sunucu yazılımı | Kurulum yeri | Bağlantı komutu (konsol) |
+|---|---|---|---|---|
+| Minecraft | Kullanılabilir (eklenti 2.1.0) | Paper, Spigot; Velocity, BungeeCord/Waterfall proxy | `plugins/` | `/crafter connect <KOD>` |
+| Rust | Yakında | uMod/Oxide ya da Carbon | `oxide/plugins/` ya da `carbon/plugins/` | `crafter.connect <KOD>` |
+| Counter-Strike 2 | Yakında | Metamod:Source + CounterStrikeSharp | `game/csgo/addons/counterstrikesharp/plugins/CrafterConnector/` | `css_crafter_connect <KOD>` |
+| Unturned | Yakında | OpenMod 3.x | `OpenMod/plugins/` | `crafter connect <KOD>` |
+| Garry's Mod | Yakında | Dedicated server (WebSocket için GWSockets modülü önerilir) | `garrysmod/addons/` | `crafter_connect <KOD>` |
+| Hytale | Beta | Hytale dedicated server 0.7.7+ (Java 25) | `mods/` | `crafter connect <KOD>` |
 
-Bir oyunun bağlayıcısı henüz açılmadıysa panelde **Yakında** etiketiyle görünür. ARK, The Forest, DayZ, Valheim, Empyrion, FiveM, Roblox, MTA:SA ve SA-MP planlanan oyunlardır.
-{/* TODO(652): confirm which launch games have their connector flag on in production (#641) and the Garry's Mod connect command. */}
+Rust, CS2, Unturned ve Garry's Mod bağlayıcıları (1.1.0) son testlerden geçiyor; açılana kadar panelde **Yakında** etiketiyle görünür ve yeni sunucu bağlanamaz. Hytale **Beta** etiketiyle açıktır: teslimat çalışır, ancak oyun ve bağlayıcı hâlâ değişebilir. ARK, The Forest, DayZ, Valheim, Empyrion, FiveM, Roblox, MTA:SA ve SA-MP planlanan oyunlardır.
 
 <Note>
   Ekran görüntüsü yer tutucusu `game-connectors-01`: Sunucu bağla, oyun seçim listesi; mevcut ve "Yakında" oyunlar.
@@ -49,6 +48,9 @@ Bir oyunun bağlayıcısı henüz açılmadıysa panelde **Yakında** etiketiyle
   </Accordion>
   <Accordion title="Hytale">
     `connect`, `status` ve `reload` yalnızca konsoldan çalışır. Oyuncular hesaplarını `/crafter link` ile bağlayabilir.
+  </Accordion>
+  <Accordion title="Garry's Mod">
+    Eklentiyi `garrysmod/addons/crafter_connector/` olarak kur. Bağlantı için konsolda `crafter_connect <KOD>` (ya da `crafter_link <KOD>`) çalıştır; durum için `crafter_status`, yeniden yükleme için `crafter_reload`. GWSockets modülü yoksa bağlayıcı HTTP ile çalışır. Oyuncular Steam ile giriş yapar ya da vitrinde Steam hesabını bağlar; oyunda `!crafter link` bunu hatırlatır. Komutlarda `{steamid64}`, eski biçimli SteamID için `{steamid}` (`STEAM_0:Y:Z`, ULX ile uyumlu) ve `{userid}` kullanabilirsin.
   </Accordion>
 </AccordionGroup>
 

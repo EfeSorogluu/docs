@@ -46,8 +46,13 @@ To use the order command, your Discord account must be linked to the Crafter acc
 
 ## Purchase cards
 
-When you choose a channel with `/setup sales-channel`, every new purchase is posted there as a card. If a delivery fails, the card also goes to the staff channel if you set one.
-{/* TODO(652): the bot says buyer name and price can be changed under Settings › Discord; no such toggle found in the panel on development. Verify before publishing. */}
+When you choose a channel with `/setup sales-channel`, store events are posted there:
+
+- **New purchase:** a card with the items. The card shows the buyer's name; the amount isn't shown.
+- **Refund:** when an order is refunded, a short note goes to the same channel (order number, item names and quantities; no amount).
+- **Failed delivery:** if you set a staff channel, an alert with the order number goes there; open the order with `/order` and press **Retry delivery**.
+
+To change the channel, run the command again with the new channel; `/setup status` shows which channels are set. If a player who linked their account leaves the server and joins again, they get their roles back.
 
 ## Frequently asked questions
 

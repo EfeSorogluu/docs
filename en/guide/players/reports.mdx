@@ -38,15 +38,13 @@ When a player reports someone in your store, the report lands on this page. In t
 
 <Tip>
   Approving a report doesn't punish the player automatically. If needed, ban the player from the [player page](/en/guide/players/players) or use your punishment app.
-  {/* TODO(652): verify that approving a report has no automatic side effect */}
 </Tip>
 
 ## Frequently asked questions
 
 <AccordionGroup>
   <Accordion title="Where do players send reports from?">
-    From player profiles in your store. New reports land in this list.
-    {/* TODO(652): confirm the storefront entry point for reports in starter-v2 */}
+    Reports are sent by signed-in players. The starter theme has no ready-made report form; you can add one to your theme with the Crafter SDK's reports module ([SDK](/en/developers/sdk)). New reports land in this list. The **Report product** link on product pages is something else: those reports go to Crafter, not to this list.
   </Accordion>
   <Accordion title="What happens when the reporting account is deleted?">
     The report stays; the deleted account is shown as "Deleted account".
