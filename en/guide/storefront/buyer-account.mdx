@@ -20,16 +20,16 @@ Details: [Player sign-in](/en/guide/settings/player-sign-in).
 
 | Address | What the buyer sees |
 |---|---|
-| `/profile` | Profile: username, balance, rank and recent activity |
-| `/profile/settings` | Account settings: email, password, linked accounts |
-| `/account/orders` | Orders: their own orders and each order's details |
-| `/account/subscriptions` | Subscriptions: manage subscriptions to recurring products |
-| `/chest` | Chest: items bought but not yet claimed in game (game-server stores only) |
-| `/licenses` | Licenses: licenses of products sold with a key or a download |
-| `/profile/data-export` | Request a copy of their personal data |
-| `/profile/community` | Community privacy: how they appear in community goals and lists |
+| `/profile` | **My account**: member since, **Balance** and **Top up balance**, **Profile wall**, a link to **Orders**, **Download your data** and **Community privacy**. In the Game Server Starter, the player also connects or removes their Minecraft account (Microsoft) here. |
+| `/profile/settings` | The connected accounts page; it sends signed-out visitors to sign in. The Discord `/link-account` link opens here. In the starter themes it shows the same content as **My account**. |
+| `/account/orders` | **Orders**: their own orders and each order's details, receipt and invoice |
+| `/account/subscriptions` | Subscriptions to recurring products; the buyer cancels, resumes or updates their card. Shown only when your plan includes recurring products. |
+| `/chest` | Chest: items bought but not yet claimed in game (Game Server Starter) |
+| `/licenses` | Licenses: key, status, activations, expiry and downloads (Digital Products Starter) |
+| `/profile/data-export` | **Download your data**: a copy of their personal data |
+| `/profile/community` | **Community privacy**: how they appear in community goals and lists |
 
-{/* TODO(652): confirm the exact contents of /profile and /profile/settings in starter-v2 (main-profile section) and that /account/subscriptions is shown only when subscriptions are enabled. */}
+A signed-out buyer who opens one of these pages is sent to the sign-in page first.
 
 <Note>
   Screenshot placeholder `storefront-buyer-account-02`: The storefront Orders page (`/account/orders`) with two orders for the demo buyer account.
@@ -49,8 +49,7 @@ Details: [Player sign-in](/en/guide/settings/player-sign-in).
     Open the order in **Orders** and check its delivery status. In game-server stores the item may be waiting in the buyer's chest; it's delivered when the buyer joins the game. Details: [Orders](/en/guide/orders/orders).
   </Accordion>
   <Accordion title="How does a buyer delete their account or get their data?">
-    The buyer can request a copy of their data at `/profile/data-export`. For account deletion, ask them to open a support ticket.
-    {/* TODO(652): verify buyer self-service account deletion on the storefront. */}
+    The buyer gets a copy of their data with **Download your data** on **My account** (`/profile/data-export`). There is no button on the storefront to delete their own account; the buyer opens a support ticket with you. In the panel, open the buyer in **Players** (**Customers** in a digital store) and click **Delete**: the account, balance and chest are deleted, and orders stay in your records. This can't be undone.
   </Accordion>
   <Accordion title="Where do I see a buyer's account in the panel?">
     In **Players** (**Customers** in a digital store). Details: [Players](/en/guide/players/players).

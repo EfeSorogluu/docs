@@ -56,8 +56,7 @@ To remove the domain, click **Remove custom domain**. Your emails go out from Cr
 
 <AccordionGroup>
   <Accordion title="I use Cloudflare. What should I watch out for?">
-    If your domain is on Cloudflare, a **Critical Note for Cloudflare Users:** appears under the DNS table. Follow that note when you add the records.
-    {/* TODO(652): the note body comes from the backend; quote it here once confirmed */}
+    If your domain is on Cloudflare, a **Critical Note for Cloudflare Users:** appears under the DNS table. It says to wait 1–2 minutes for DNS propagation after you add the records, then click **Verify DNS Records**. If you add a CNAME record in Cloudflare, turn the proxy off (grey cloud, "DNS only"). If they still aren't found, try again in a few minutes.
   </Accordion>
   <Accordion title="Where do I change email templates?">
     On **Marketing › Email templates**. See [Email templates](/en/guide/marketing/email-templates).

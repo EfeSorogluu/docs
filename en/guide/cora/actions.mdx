@@ -44,6 +44,28 @@ See which actions your plan includes in [Cora plans and limits](/en/guide/cora/p
 
 Cora changes the theme's settings and sections (show, hide, move, content) as a **theme draft**. Your live storefront doesn't change until you publish the theme. Select **Open the theme editor** on the card to see the preview and publish from the editor. On Business you can also ask Cora to **Publish theme changes**.
 
+When Cora makes a theme edit, its reply also shares a storefront preview link, so you can see the change without touching the live store. If someone changed the theme before you confirmed the card, the card says **The theme was changed in the meantime. Ask Cora to prepare the change again.** On Pro, Cora prepares theme drafts; publishing is on Business.
+
+## Change store settings
+
+Cora can also change some store settings after you confirm. The card shows the current and the new value side by side; **Confirm** applies it and **Open settings** opens the related settings page.
+
+| Card | Plan |
+|---|---|
+| **Update the store profile** (name, description, social links) | Pro and Business |
+| **Turn on maintenance mode** / **Turn off maintenance mode** | Pro and Business |
+| **Switch the active theme to …** | Business |
+| Turning a vote provider on or off | Business |
+| Turning Sign in with Discord on or off | Business |
+| Turning test mode on or off (store owner only) | Business |
+
+The maintenance and test mode cards also say what happens: while maintenance mode is on, visitors see the maintenance page and cannot buy; while test mode is on, your checkout takes test cards only. Cora never changes the store's domain or its apps. On Pro, each confirmed store edit uses one of your 20 store edits a month.
+
+<Note>
+  Screenshot placeholder `cora-actions-04`: Cora's **Turn on maintenance mode** card with the current and new value, **Confirm** and **Open settings**.
+</Note>
+{/* screenshot: cora-actions-04 */}
+
 ## See the actions taken
 
 <Steps>
@@ -63,7 +85,7 @@ Cora changes the theme's settings and sections (show, hide, move, content) as a 
 ## Connected AI apps (MCP)
 
 You can connect AI apps that support MCP, such as Claude, to your store. You connect them through a consent screen, like installing an app; the screen says the app has not been reviewed by Crafter. MCP apps follow the same plan rules and monthly action allowance; on Free they can only read.
-{/* TODO(652): document the exact steps to connect an MCP client once the connect entry point in the panel is final. */}
+You start the connection from the AI app's own settings; the Crafter sign-in and consent screen opens, where you pick your store and allow access. What the connected app does shows in **Analytics › Cora actions** with the source **MCP app**. Per-app setup steps will be added to the developer docs.
 
 ## Frequently asked questions
 

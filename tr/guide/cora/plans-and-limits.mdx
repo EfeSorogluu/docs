@@ -24,11 +24,11 @@ Cora'nın yapabildikleri mağazanın paketine bağlıdır. Sınırlar **mağaza 
 | Cora mesajı | 50 | 600 | 3.000 |
 | Dakikada mesaj (kullanıcı başına) | 6 | 6 | 10 |
 | Onaylanan işlem (taslak ya da değişiklik) | 10 | 300 | 2.000 |
+| Mağaza düzenlemesi (tema taslağı, mağaza bilgileri, bakım modu ve diğer mağaza ayarları) | Yok | 20 | Sınırsız |
 | Tek seferde toplu ürün taslağı | Yok | 25 | 100 |
 | Bağlı AI uygulaması (MCP) isteği | 1.000 | 20.000 | 100.000 |
 
-Bunlar varsayılan değerlerdir. Mağazanın güncel sınırları paketine göre panelde gösterilir. Bunlara ek olarak aylık bir kullanım güvenlik sınırı vardır; buna ulaşılırsa sayaçta **Aylık kullanım sınırına ulaşıldı** yazar ve Cora o ay için durur.
-{/* TODO(652): confirm the defaults with the live plan catalog before publishing (backend plans.config.ts, #566). */}
+Bu değerler güncel paket kataloğundan gelir. Mağaza düzenlemeleri de işlem hakkından düşer; Pro'daki 20 düzenleme sınırı her takvim ayının başında (UTC) yenilenir. Mağazanın güncel sınırları paketine göre panelde gösterilir. Bunlara ek olarak aylık bir kullanım güvenlik sınırı vardır; buna ulaşılırsa sayaçta **Aylık kullanım sınırına ulaşıldı** yazar ve Cora o ay için durur.
 
 ## Kalan hakkını gör
 
@@ -40,7 +40,7 @@ Bunlar varsayılan değerlerdir. Mağazanın güncel sınırları paketine göre
     Üstteki sayaç "Bu ay 600 mesajdan 412 kaldı" gibi kalan hakkı ve **yenilenir** tarihini gösterir. Hak azalınca **Azalıyor**, bitince **Sınıra ulaşıldı** yazar.
   </Step>
   <Step title="İşlem hakkını gör">
-    Bir taslak ya da değişiklik kartında kalan işlem hakkın "Bu ay 12 işlem hakkı kaldı" diye yazar.
+    Bir taslak ya da değişiklik kartında kalan işlem hakkın "Bu ay 12 işlem hakkı kaldı" diye yazar. Pro'da bir mağaza düzenlemesi kartında bunun yerine **Bu ay 20 mağaza düzenleme hakkın kaldı** gibi kalan düzenleme hakkın görünür.
   </Step>
 </Steps>
 

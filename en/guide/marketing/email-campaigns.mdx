@@ -69,8 +69,7 @@ The list shows the campaign, status (**Draft**, **Scheduled**, **Sending**, **Co
 
 <AccordionGroup>
   <Accordion title="What happens when my monthly email quota runs out?">
-    The quota is shared by campaigns and cart reminders. When it runs out, new sends wait until next month, or you upgrade your plan.
-    {/* TODO(652): verify behaviour when the monthly email quota runs out mid-send */}
+    The quota is per store per calendar month (UTC): 5,000 emails on Pro, 50,000 on Business. Campaigns and cart reminders share it. It's checked before a campaign starts: if this month's sends plus the campaign's recipients would go over the quota, the campaign doesn't start and you see a warning; a send that has started is never cut off. Once the quota is used up, cart reminders stop until the month ends.
   </Accordion>
   <Accordion title="Can I test my campaign before sending?">
     Create the template on the [Email templates](/en/guide/marketing/email-templates) page and send it to yourself with **Send Test**.

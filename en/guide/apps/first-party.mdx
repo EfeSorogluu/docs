@@ -34,12 +34,12 @@ Crafter offers common game-server integrations as its own apps. These apps are f
 
 ## Choose the database connection
 
-LiteBans, AdvancedBan, LuckPerms and AuthMe read the plugin's MySQL or MariaDB database. The app's **Settings** tab offers two options:
+LiteBans, AdvancedBan, LuckPerms and AuthMe read the plugin's MySQL or MariaDB database. The app's **Settings** tab offers two options under **Database**:
 
-- **Crafter database (default):** uses the database Crafter hosts for your game server. You don't enter any connection details.
-- **External MySQL:** if you use your own database, enter its host, username and password. The password is write-only in the panel; it isn't shown after you save. Test the connection before saving.
+- **Crafter database (recommended)** (in AuthMe: **The store's Crafter database (recommended)**): uses the database Crafter hosts for your store. You don't enter any connection details; when it's ready, the page says "The Crafter database is ready."
+- **External database (advanced)** (in AuthMe: **My own database (advanced)**): if your plugin uses another MySQL server, fill in **Host**, **Port**, **Database name**, **Username** and **Password**. The password isn't shown after you save; leave it empty to keep the current one.
 
-{/* TODO(652): copy the exact tab and field labels from the embedded app pages (crafter-apps), they are not in the CMS messages. */}
+Press **Test connection** before you save. When it works, the tables it found are listed. To start over, use **Reset settings** (in AuthMe: **Turn off AuthMe and delete settings**).
 
 <Note>
   Screenshot placeholder `apps-first-party-02`: The LiteBans app's Settings tab with the Crafter database selected and the test button.
@@ -50,16 +50,16 @@ LiteBans, AdvancedBan, LuckPerms and AuthMe read the plugin's MySQL or MariaDB d
 
 <AccordionGroup>
   <Accordion title="LiteBans and AdvancedBan">
-    In the **Settings** tab, turn the app on and choose the database. The **Punishments** tab lists bans, mutes, kicks and warnings page by page; search by player name, UUID, staff name or reason. A public punishments page that matches your theme opens on your store; add it to the menu from **App pages** in the theme editor's link picker. Install only the app for the plugin your server uses.
+    In the **Settings** tab, choose the database and turn on **Show the punishment list on the store**. The **Punishments** tab lists bans, mutes, kicks and warnings page by page; search by player name, UUID, staff name or reason. AdvancedBan also lists **Notes**; notes are shown only in the panel, never on the store. A public punishments page that matches your theme opens on your store; add it to the menu from **App pages** in the theme editor's link picker. Install only the app for the plugin your server uses.
   </Accordion>
   <Accordion title="LuckPerms">
-    Map each store role to a LuckPerms group. When a player buys a role, the role expires or you change it in the panel, their primary group in game is updated. When a player signs in on your store, they get the role of their in-game group. You can find a player by name or UUID and change their primary group. Owner and staff accounts are never changed.
+    There are three tabs: **Players**, **Role sync** and **Settings**. In **Settings**, turn on **LuckPerms module on**, choose the database and, if needed, enter the **Table prefix**. In **Role sync**, turn on **Sync store roles with LuckPerms groups** and use **Add mapping** to map each store role to a LuckPerms group. When a player buys a role, the role expires or you change it in the panel, their primary group in game is updated. When a player signs in on your store, they get the role of their in-game group. In the **Players** tab, find a player by name or UUID and use **Change primary group**. Owner and staff accounts are never changed.
   </Accordion>
   <Accordion title="AuthMe">
-    In the **Settings** tab, turn the app on and choose the database, the table name and the password format that matches AuthMe's hashing setting. A player who registers on your store gets an AuthMe account, and a player who registers in game reaches your store; password changes go both ways. The **Sync** tab lists accounts that couldn't be matched, with the reason. The owner account is always protected.
+    In the **Settings** tab, turn on **Turn on AuthMe sync** and choose the database, the **AuthMe table name** and the **Password format** that matches AuthMe's hashing setting. When you save, the first sync starts in the background. A player who registers on your store gets an AuthMe account, and a player who registers in game reaches your store; password changes go both ways. The **Sync** tab shows the status and the last full sync, lets you start one with **Sync now**, and lists **AuthMe accounts that could not be synced** with the reason. The owner account is always protected.
   </Accordion>
   <Accordion title="Discord roles">
-    First connect your Discord server to your store in **Settings › Discord**; the app doesn't need a separate connection. Then map store roles to Discord roles. When a player gets a store role, they get the Discord role too; when they link their Discord account, roles are given in both directions. Details: [Discord connection](/en/guide/discord/pairing).
+    First connect your Discord server to your store in **Settings › Discord**; the app doesn't need a separate connection. Then turn on **Discord role sync on** and use **Add mapping** to map store roles to Discord roles. With **Update Discord roles when store roles change** on, role changes reach Discord too. Team roles are never given. When a player gets a store role, they get the Discord role too; when they link their Discord account, roles are given in both directions. Details: [Discord connection](/en/guide/discord/pairing).
   </Accordion>
 </AccordionGroup>
 
@@ -67,8 +67,7 @@ LiteBans, AdvancedBan, LuckPerms and AuthMe read the plugin's MySQL or MariaDB d
 
 <AccordionGroup>
   <Accordion title="Were my old Modules settings moved?">
-    {/* TODO(652): confirm the backend migration carried existing module settings into the apps for all five. */}
-    Yes. Your existing settings were moved to the apps; old Modules links send you to **Apps**.
+    Yes. Crafter moves the LiteBans, AdvancedBan, LuckPerms, AuthMe and Discord module settings into the matching app. Moved apps start on the **Crafter database**; passwords are not copied. If the old module used your own database, choose **External database (advanced)** in the app's **Settings** tab and enter the details again. If the app asks for a new permission, approve it in the panel. Old Modules links send you to **Apps**.
   </Accordion>
   <Accordion title="The punishments list is empty or says it's unavailable.">
     The app can't reach the database. Test the connection in the **Settings** tab. If your store has no Crafter database, or the database is shared with other stores, the screen shows a warning; choose an external database in that case.

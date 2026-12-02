@@ -24,11 +24,11 @@ What Cora can do depends on the store's plan. Limits count **per store** and **p
 | Cora messages | 50 | 600 | 3,000 |
 | Messages per minute (per user) | 6 | 6 | 10 |
 | Confirmed actions (drafts or changes) | 10 | 300 | 2,000 |
+| Store edits (theme drafts, store profile, maintenance mode and other store settings) | None | 20 | Unlimited |
 | Product drafts in one bulk draft | None | 25 | 100 |
 | Connected AI app (MCP) requests | 1,000 | 20,000 | 100,000 |
 
-These are the default values. The panel shows the store's current limits for its plan. There is also a monthly usage safety cap; when it is reached, the meter shows **Monthly usage limit reached** and Cora stops for that month.
-{/* TODO(652): confirm the defaults with the live plan catalog before publishing (backend plans.config.ts, #566). */}
+These values come from the current plan catalog. Store edits also use an action; Pro's 20 store edits reset at the start of each calendar month (UTC). The panel shows the store's current limits for its plan. There is also a monthly usage safety cap; when it is reached, the meter shows **Monthly usage limit reached** and Cora stops for that month.
 
 ## Check what you have left
 
@@ -40,7 +40,7 @@ These are the default values. The panel shows the store's current limits for its
     The meter at the top shows something like "412 of 600 messages left this month" and the **Resets** date. When you are close it shows **Running low**; at zero, **Limit reached**.
   </Step>
   <Step title="See your actions left">
-    A draft or change card shows the actions you have left, for example "12 actions left this month".
+    A draft or change card shows the actions you have left, for example "12 actions left this month". On Pro, a store edit card shows the store edits left instead, for example **20 store edits left this month**.
   </Step>
 </Steps>
 

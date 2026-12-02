@@ -10,7 +10,7 @@ Pazarda sattığın tema ve uygulamaların kazancı hesap merkezinde **Geliştir
 Sayfanın üstündeki kartlar:
 
 - **Bekleyen:** yeni satışlar. Kartta yazan gün sayısı kadar sonra kullanılabilir olur.
-- **Çekilebilir** ya da **Ödemeye hazır:** ödenebilecek tutar.
+- **Ödemeye hazır:** bir sonraki çarşamba ödenecek tutar.
 - **Toplam net kazanç:** komisyon sonrası toplam ve satış sayısı.
 
 Başka para biriminde bakiyen varsa ayrı bir satırda gösterilir.
@@ -20,29 +20,27 @@ Başka para biriminde bakiyen varsa ayrı bir satırda gösterilir.
 </Note>
 {/* screenshot: developer-earnings-01 */}
 
-## Ödeme bilgilerini ekle
+## Ödeme başvurunu tamamla
+
+Tema ve uygulama kazancını CrafterPayments ile alırsın. Başvuru, mağaza ödemelerindeki başvuruyla aynı adımlardan oluşur.
 
 <Steps>
-  <Step title="Ödeme bilgisi ekle">
-    **Ödeme bilgileri** bölümünde **Ödeme bilgisi ekle**'ye bas.
+  <Step title="Başvuruyu başlat">
+    **Geliştirici › Kazançlar** sayfasındaki **Ödeme başvurusu** kartında başvuruyu başlatan düğmeye bas. **Ödeme kurulumu** sayfası açılır.
   </Step>
-  <Step title="Formu doldur">
-    **Satıcı tipi**ni seç, kimlik ve ödeme hesabı bilgilerini resmi belgelerindeki gibi gir, istenen belgeyi (PDF, PNG ya da JPG) yükle. **Kaydet**'e bas.
+  <Step title="Adımları tamamla">
+    Kimliğini doğrula, yalnızca eksik bilgileri tamamla, banka hesabını ekle ve vergi formunu imzala. Yarıda bırakırsan kaldığın yerden devam edersin.
   </Step>
-  <Step title="İncelemeyi bekle">
-    Durum **İnceleniyor** olur, onaylanınca **Onaylandı** yazar. Reddedilirse gerekçesi yazar; düzeltip yeniden gönder. Kimlik ya da hesap bilgisini değiştirirsen bilgiler yeniden incelenir ve inceleme bitene kadar ödeme alamazsın.
+  <Step title="Onayı bekle">
+    Başvuru çoğunlukla kendiliğinden onaylanır; incelemeye düşerse sonuç e-postayla bildirilir. Karttaki durum her adımda güncellenir.
   </Step>
 </Steps>
 
 ## Ödemeni al
 
-Ödeme yöntemi hesabının bölgesine göre değişir:
+**Ödemeye hazır** tutar her çarşamba banka hesabına kendiliğinden gönderilir; çekim talebi oluşturman gerekmez. Ödeme geçmişi **Haftalık ödeme** bölümünde, para birimi başına ayrı bakiye satırlarıyla görünür.
 
-- **Haftalık otomatik ödeme:** **Ödemeye hazır** tutar her çarşamba banka hesabına kendiliğinden gönderilir. Talep oluşturman gerekmez.
-- **Çekim talebi:** **Çekim talebi**'ne bas, en düşük ve en yüksek tutar arasında bir **Tutar** gir ve **Talep et**'e bas.
-
-Vergi formunun süresi dolarsa çekim yapamazsın; panel seni **Ödeme bilgilerine git** ile yenilemeye yönlendirir.
-{/* TODO(652): confirm which accounts get weekly payouts vs withdrawal requests after the LLC switch (payoutMode weekly | manual). */}
+Vergi formunun süresi dolarsa ya da sözleşmenin yeni sürümünü onaylaman gerekirse ödeme bekletilir; kart seni ne yapman gerektiğine yönlendirir.
 
 ## Rozetlerini gör
 
@@ -56,7 +54,7 @@ Vergi formunun süresi dolarsa çekim yapamazsın; panel seni **Ödeme bilgileri
 ## Sık sorulan sorular
 
 <AccordionGroup>
-  <Accordion title="Satış neden hemen çekilebilir olmuyor?">
+  <Accordion title="Satış neden hemen ödemeye hazır olmuyor?">
     İade ve itirazlar için satıştan sonra bir bekleme süresi vardır. Süre **Bekleyen** kartında yazar.
   </Accordion>
   <Accordion title="Ülkemden ödeme alamıyorum diyor.">

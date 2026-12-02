@@ -16,10 +16,10 @@ Bir oyuncu Discord hesabını mağaza hesabına bağladığında satın aldığ�
     Oyuncu mağazanın Discord sunucusunda `/hesap-bagla` (İngilizce: `/link-account`) yazar.
   </Step>
   <Step title="Bağlantıyı aç">
-    Bot yalnızca oyuncunun görebildiği bir mesajla **Hesabı bağla** düğmesini gönderir. Düğme mağazanın vitrinini açar; bağlantının bir son kullanma zamanı vardır.
+    Bot yalnızca oyuncunun görebildiği bir mesajla **Hesabı bağla** düğmesini gönderir. Düğme vitrindeki hesap ayarları sayfasını (`/profile/settings`) açar.
   </Step>
   <Step title="Vitrinde giriş yap ve bağla">
-    Oyuncu vitrinde hesabına giriş yapar ve profil ayarlarından Discord hesabını bağlar.
+    Giriş yapmamışsa vitrin önce giriş sayfasını açar. Oyuncu giriş yapar, hesap ayarlarında Discord hesabını bağlar ve Discord'daki izni onaylar.
   </Step>
   <Step title="Sonucu gör">
     İşlem bitince Discord'daki mesaj kendini günceller: **Hesap bağlandı**, kullanıcı adı ve rol.
@@ -33,15 +33,7 @@ Bir oyuncu Discord hesabını mağaza hesabına bağladığında satın aldığ�
 
 ## Vitrinden bağla (oyuncu)
 
-<Steps>
-  <Step title="Profil ayarlarını aç">
-    Oyuncu vitrinde giriş yapar ve hesabının profil ayarlarını açar.
-  </Step>
-  <Step title="Discord'u bağla">
-    Discord bağlantısı bölümünden Discord'a yönlendirilir, izni onaylar ve vitrine döner.
-  </Step>
-</Steps>
-{/* TODO(652): add the exact storefront labels from the starter-v2 account page (owned by storefront/buyer-account). */}
+Oyuncu Discord komutunu kullanmadan da vitrinde giriş yapıp hesap ayarlarını (`/profile/settings`) açarak Discord hesabını bağlayabilir. Bağlantı düğmesinin yeri ve adı temana göre değişir.
 
 ## Bağlandıktan sonra
 
@@ -53,8 +45,7 @@ Bir oyuncu Discord hesabını mağaza hesabına bağladığında satın aldığ�
 
 <AccordionGroup>
   <Accordion title="Oyuncu hesabını başka bir Discord hesabına taşımak istiyor.">
-    Oyuncu vitrinde profil ayarlarından mevcut Discord bağlantısını kaldırıp yeni hesabı bağlayabilir.
-    {/* TODO(652): verify the unlink option on the storefront profile page. */}
+    Oyuncu vitrinde hesap ayarlarından mevcut Discord bağlantısını kaldırıp yeni hesabı bağlar. Temanda bu seçenek yoksa oyuncudan Crafter desteğine yazmasını iste; panelde bir oyuncunun Discord bağlantısını kaldıran bir düğme yoktur.
   </Accordion>
   <Accordion title="Rol neden gelmedi?">
     Ürün için Discord rolleri uygulamasında bir rol seçili olmalı ve Discord'da botun rolü o rolün üstünde olmalı.

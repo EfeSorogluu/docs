@@ -16,10 +16,10 @@ When a player links their Discord account to their store account, they get the r
     In the store's Discord server, the player types `/link-account` (Turkish: `/hesap-bagla`).
   </Step>
   <Step title="Open the link">
-    The bot sends a message only the player can see, with a **Link account** button. The button opens the store's storefront; the link expires after a while.
+    The bot sends a message only the player can see, with a **Link account** button. The button opens the account settings page on your storefront (`/profile/settings`).
   </Step>
   <Step title="Sign in and link on the storefront">
-    The player signs in on the storefront and connects Discord in their profile settings.
+    If they aren't signed in, the storefront shows the sign-in page first. The player signs in, connects their Discord account in account settings and approves the permission in Discord.
   </Step>
   <Step title="See the result">
     When done, the Discord message updates itself: **Account linked**, with the username and role.
@@ -33,15 +33,7 @@ When a player links their Discord account to their store account, they get the r
 
 ## Link from the storefront (player)
 
-<Steps>
-  <Step title="Open profile settings">
-    The player signs in on the storefront and opens their account's profile settings.
-  </Step>
-  <Step title="Connect Discord">
-    From the Discord connection section they are sent to Discord, approve, and return to the storefront.
-  </Step>
-</Steps>
-{/* TODO(652): add the exact storefront labels from the starter-v2 account page (owned by storefront/buyer-account). */}
+Without the Discord command, the player can sign in on your storefront, open account settings (`/profile/settings`) and connect their Discord account there. Where the button sits and what it's called depends on your theme.
 
 ## After linking
 
@@ -53,8 +45,7 @@ When a player links their Discord account to their store account, they get the r
 
 <AccordionGroup>
   <Accordion title="A player wants to move to another Discord account.">
-    The player can remove the current Discord link in their storefront profile settings and link the new account.
-    {/* TODO(652): verify the unlink option on the storefront profile page. */}
+    The player removes the current Discord link in their storefront account settings and links the new account. If your theme doesn't offer this, ask the player to contact Crafter support; the panel has no button to remove a player's Discord link.
   </Accordion>
   <Accordion title="Why didn't the role arrive?">
     A role must be chosen for the product in the Discord roles app, and the bot's role must be above that role in Discord.

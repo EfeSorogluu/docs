@@ -3,9 +3,16 @@ title: "Starter themes"
 description: "Get to know Crafter's starter themes: which theme a new store opens with, which pages and sections come ready, and how to switch themes."
 ---
 
-Crafter's starter themes are free themes built and maintained by Crafter. They all share the same v2 core, so every page is edited with sections and blocks in the theme editor. When you create a new store, it opens with a starter theme and is ready to sell right away.
+Crafter's starter themes are free themes built and maintained by Crafter. They all share the same v2 core, so every page is edited with sections and blocks in the theme editor. When you create a new store, the default theme is installed and published; you can add and publish the starter theme that fits what you sell at any time.
 
-{/* TODO(652): verify which starter variants (Minecraft, Rust/Steam, FiveM, digital) are live on the theme marketplace and whether a new store gets the variant matching its game (#510 is in Dev Test). */}
+The theme store has two starter themes. Both are free and carry the "Crafter official" badge:
+
+| Theme | For | Highlights |
+|---|---|---|
+| **Crafter Game Server Starter** | Game server stores (Minecraft, Rust, FiveM, Roblox, CS2) | Player sign-in (Microsoft for Minecraft Java and Bedrock, Steam and other providers), a server list with one-click copy addresses and live player counts, rank cards, chest, vote page, a public punishment list, a Discord section |
+| **Crafter Digital Products Starter** | Licence, software and digital product sellers | Pricing plans, licence keys and downloads in the customer account (**Licenses** page), a release notes page, a product page with a "What's included" section |
+
+Both support 20 languages, customer currencies, and light and dark mode.
 
 <Note>
   Screenshot placeholder `storefront-starter-themes-01`: The theme store listing the starter themes labelled "By Crafter".
@@ -56,8 +63,7 @@ In the **Theme settings** tab you change: **Colors (light)**, **Colors (dark)**,
     Yes. Developers can copy a starter theme with the Crafter CLI and build on it: [Theme development](/en/developers/themes/structure).
   </Accordion>
   <Accordion title="I sell digital products. Will game sections show?">
-    {/* TODO(652): verify digital-store behaviour of game-only sections (server status, vote, punishments) in the starter. */}
-    Game-server pages (such as server categories) aren't used if your store doesn't sell for a game server. Hide or delete sections you don't need in the editor.
+    Use **Crafter Digital Products Starter**; it has no server list, chest, vote or punishment sections. If you use the Game Server Starter, game sections show a short "nothing yet" message when there's no data. Hide or delete sections you don't need in the editor.
   </Accordion>
 </AccordionGroup>
 

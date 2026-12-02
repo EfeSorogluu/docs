@@ -6,9 +6,8 @@ description: "Yinelenen ürünlerine abone olan alıcıları gör, aboneliği ip
 Bir ürünü **Yinelenen (abonelik)** olarak satarsan alıcı iptal edene kadar her dönem otomatik ücretlendirilir. Abone olan alıcılar **Siparişler › Abonelikler** sayfasındadır. Ödemeleri yönetme izni gerekir.
 
 <Info>
-  Abonelikler yalnızca CrafterPayments ile satış yapan mağazalarda ve Pro ya da Business paketinde kullanılabilir. Ücretsiz pakette ürün formundaki abonelik seçeneği kilitlidir.
+  Abonelikler Pro ve Business paketlerinde kullanılabilir. Ücretsiz pakette ürün formundaki abonelik seçeneği kilitlidir.
 </Info>
-{/* TODO(652): SUBSCRIPTIONS_ENABLED = LLC mode only; confirm wording once prod switches to LLC */}
 
 ## Abonelikli ürün oluştur
 
@@ -72,8 +71,7 @@ Bir ürünü **Yinelenen (abonelik)** olarak satarsan alıcı iptal edene kadar 
     Son yenileme ödemesi alınamadı ve yeniden deneniyor. Ödeme alınamazsa erişim detayda yazan tarihte kaldırılır. Bu abonelikler ana sayfadaki **Yapılacaklar** kartında da görünür.
   </Accordion>
   <Accordion title="Alıcı aboneliğini kendisi iptal edebilir mi?">
-    Evet, alıcı mağazadaki hesabından iptal edebilir. Durum **İptal ediliyor** olarak görünür.
-    {/* TODO(652): verify buyer self-cancel flow on the storefront account page */}
+    Evet. Alıcı mağazandaki hesabının **Abonelikler** sayfasından (`/account/subscriptions`) aboneliğini iptal edebilir, iptal ettiği aboneliği dönem bitmeden yeniden başlatabilir ve kartını güncelleyebilir. İptal edilen abonelik dönem sonuna kadar sürer ve panelde **İptal ediliyor** olarak görünür.
   </Accordion>
 </AccordionGroup>
 
