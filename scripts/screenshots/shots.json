@@ -1,0 +1,1133 @@
+[
+{
+"id": "analytics-activity-log-01",
+"path": "/stores/{storeMc}/logs",
+"owner": "tester1"
+},
+{
+"id": "analytics-cora-actions-01",
+"path": "/stores/{storeMc}/logs/ai",
+"owner": "tester1"
+},
+{
+"id": "analytics-reports-01",
+"path": "/stores/{storeMc}/statistics",
+"owner": "tester1"
+},
+{
+"id": "analytics-reports-02",
+"path": "/stores/{storeDigital}/statistics#revenue",
+"owner": "tester3"
+},
+{
+"id": "apps-app-store-01",
+"path": "/stores/{storeMc}/apps",
+"owner": "tester1"
+},
+{
+"id": "apps-app-store-02",
+"path": "/apps/authorize?{consent",
+"owner": "tester1",
+"skip": "needs OAuth consent params from a demo app install"
+},
+{
+"id": "apps-app-store-03",
+"path": "/stores/{storeMc}/apps/{paidAppId}/purchase",
+"owner": "tester1"
+},
+{
+"id": "apps-app-store-04",
+"path": "/stores/{storeMc}/apps/crafter.litebans/open",
+"owner": "tester1"
+},
+{
+"id": "apps-first-party-01",
+"path": "https://dev-apps.crafter.net.tr/{lang}",
+"owner": "tester1"
+},
+{
+"id": "apps-first-party-02",
+"path": "/stores/{storeMc}/apps/crafter.litebans/open",
+"owner": "tester1"
+},
+{
+"id": "apps-installed-01",
+"path": "/stores/{storeMc}/apps",
+"owner": "tester1",
+"act": [
+"click",
+"İzinler|Permissions"
+]
+},
+{
+"id": "apps-installed-02",
+"path": "/stores/{storeMc}/apps",
+"owner": "tester1"
+},
+{
+"id": "content-forum-01",
+"path": "/stores/{storeMc}/content/forum",
+"owner": "tester1"
+},
+{
+"id": "content-forum-02",
+"path": "/stores/{storeMc}/content/forum/settings",
+"owner": "tester1"
+},
+{
+"id": "content-help-center-01",
+"path": "/stores/{storeMc}/content/help-center",
+"owner": "tester1"
+},
+{
+"id": "content-help-center-02",
+"path": "/stores/{storeMc}/content/help-center/articles/new",
+"owner": "tester1"
+},
+{
+"id": "content-online-store-01",
+"path": "/stores/{storeMc}/store/themes",
+"owner": "tester1"
+},
+{
+"id": "content-online-store-02",
+"path": "/stores/{storeMc}/store/themes",
+"owner": "tester1"
+},
+{
+"id": "content-online-store-03",
+"path": "/stores/{storeMc}/store/themes/upload",
+"owner": "tester1"
+},
+{
+"id": "content-online-store-04",
+"path": "/stores/{storeMc}/store/themes/app-blocks",
+"owner": "tester1"
+},
+{
+"id": "content-pages-01",
+"path": "/stores/{storeMc}/content/pages",
+"owner": "tester1"
+},
+{
+"id": "content-pages-02",
+"path": "/stores/{storeMc}/content/pages/new",
+"owner": "tester1"
+},
+{
+"id": "content-posts-01",
+"path": "/stores/{storeMc}/content/posts",
+"owner": "tester1"
+},
+{
+"id": "content-posts-02",
+"path": "/stores/{storeMc}/content/posts/new",
+"owner": "tester1"
+},
+{
+"id": "content-theme-editor-01",
+"path": "/editor/{starterThemeId}?store={storeMc}",
+"owner": "tester1"
+},
+{
+"id": "content-theme-editor-02",
+"path": "/editor/{starterThemeId}?store={storeMc}",
+"owner": "tester1",
+"act": [
+"click",
+"Bölüm ekle|Add section"
+],
+"skip": "the dev theme editor has no section list or publish dialog yet (settings-based editor)"
+},
+{
+"id": "content-theme-editor-03",
+"path": "/editor/{starterThemeId}?store={storeMc}",
+"owner": "tester1",
+"act": [
+"click",
+"^(Yayınla|Publish)"
+],
+"skip": "the dev theme editor has no section list or publish dialog yet (settings-based editor)"
+},
+{
+"id": "content-theme-editor-04",
+"path": "/editor/{starterThemeId}/versions?store={storeMc}",
+"owner": "tester1"
+},
+{
+"id": "cora-actions-01",
+"path": "/stores/{storeMc}/overview",
+"owner": "tester1",
+"act": [
+"coraAsk",
+"YAZ10 adında %10 indirimli bir kupon taslağı hazırla",
+"Draft a coupon called SUMMER10 with 10% off"
+]
+},
+{
+"id": "cora-actions-02",
+"path": "/stores/{storeMc}/store/products",
+"owner": "tester1",
+"skip": "would change a product price"
+},
+{
+"id": "cora-actions-04",
+"path": "/stores/{storeMc}/overview",
+"owner": "tester1",
+"skip": "would draft a maintenance-mode change"
+},
+{
+"id": "cora-actions-03",
+"path": "/stores/{storeMc}/logs/ai",
+"owner": "tester1"
+},
+{
+"id": "cora-overview-01",
+"path": "/cora",
+"owner": "tester1"
+},
+{
+"id": "cora-overview-02",
+"path": "/cora",
+"owner": "tester1",
+"act": [
+"coraAsk",
+"Son 30 günün satışlarını grafikle göster",
+"Show my sales for the last 30 days as a chart"
+]
+},
+{
+"id": "cora-overview-03",
+"path": "/stores/{storeMc}/overview",
+"owner": "tester1",
+"act": [
+"cora"
+]
+},
+{
+"id": "cora-plans-01",
+"path": "/stores/{storeMc}/overview",
+"owner": "tester1",
+"act": [
+"cora"
+]
+},
+{
+"id": "cora-plans-02",
+"path": "/stores/{storeDigital}/overview",
+"owner": "tester3"
+},
+{
+"id": "developer-apps-01",
+"path": "/developer/apps/new",
+"owner": "tester1"
+},
+{
+"id": "developer-apps-02",
+"path": "/developer/apps/{appId}/versions/{version}",
+"owner": "tester1"
+},
+{
+"id": "developer-earnings-01",
+"path": "/developer/earnings",
+"owner": "tester1"
+},
+{
+"id": "developer-earnings-02",
+"path": "/developer/badges",
+"owner": "tester1"
+},
+{
+"id": "developer-overview-01",
+"path": "/developer",
+"owner": "tester1"
+},
+{
+"id": "developer-themes-01",
+"path": "/developer/themes",
+"owner": "tester1"
+},
+{
+"id": "developer-themes-02",
+"path": "/developer/themes/{themeId}",
+"owner": "tester1"
+},
+{
+"id": "developer-tokens-01",
+"path": "/auth/cli?…",
+"owner": "tester1",
+"skip": "needs a live CLI sign-in request"
+},
+{
+"id": "developer-tokens-02",
+"path": "/developer/tokens/new",
+"owner": "tester1"
+},
+{
+"id": "developer-tokens-03",
+"path": "/developer/tokens",
+"owner": "tester1"
+},
+{
+"id": "discord-linking-01",
+"path": "(Discord",
+"owner": "tester1",
+"skip": "Discord client, not a web page"
+},
+{
+"id": "discord-commands-01",
+"path": "(Discord",
+"owner": "tester1",
+"skip": "Discord client, not a web page"
+},
+{
+"id": "discord-commands-02",
+"path": "(Discord",
+"owner": "tester1",
+"skip": "Discord client, not a web page"
+},
+{
+"id": "discord-pairing-01",
+"path": "/stores/{storeMc}/settings/discord",
+"owner": "tester1"
+},
+{
+"id": "discord-pairing-02",
+"path": "/stores/{storeMc}/settings/discord",
+"owner": "tester1"
+},
+{
+"id": "discord-pairing-03",
+"path": "/stores/{storeMc}/settings/discord",
+"owner": "tester1"
+},
+{
+"id": "discord-pairing-04",
+"path": "/stores/{storeMc}/settings/discord/webhooks/new",
+"owner": "tester1"
+},
+{
+"id": "finance-balance-payouts-01",
+"path": "/stores/{storeMc}/finance",
+"owner": "tester1"
+},
+{
+"id": "finance-balance-payouts-02",
+"path": "/stores/{storeMc}/finance",
+"owner": "tester1"
+},
+{
+"id": "finance-payout-setup-01",
+"path": "/stores/{storeMc}/finance/payout-setup",
+"owner": "tester1"
+},
+{
+"id": "finance-payout-setup-02",
+"path": "/stores/{storeMc}/finance/payout-setup",
+"owner": "tester1"
+},
+{
+"id": "finance-statements-01",
+"path": "/stores/{storeMc}/finance/statements",
+"owner": "tester1"
+},
+{
+"id": "finance-statements-02",
+"path": "/stores/{storeMc}/finance/statements/{withdrawalId}",
+"owner": "tester1"
+},
+{
+"id": "game-connect-01",
+"path": "/stores/{storeMc}/settings/servers/connect",
+"owner": "tester1"
+},
+{
+"id": "game-connect-02",
+"path": "/stores/{storeMc}/settings/servers/connect",
+"owner": "tester1",
+"act": [
+"clickSeq",
+"Minecraft",
+"Devam|Continue|İleri|Next",
+"Devam|Continue|İleri|Next"
+]
+},
+{
+"id": "game-connect-03",
+"path": "/stores/{storeMc}/settings/servers/connect",
+"owner": "tester1",
+"skip": "needs a live game server connection"
+},
+{
+"id": "game-connect-04",
+"path": "/stores/{storeMc}/settings/servers",
+"owner": "tester1"
+},
+{
+"id": "game-connectors-01",
+"path": "/stores/{storeMc}/settings/servers/connect",
+"owner": "tester1"
+},
+{
+"id": "start-onboarding-01",
+"path": "/onboarding",
+"owner": "tester1"
+},
+{
+"id": "start-onboarding-02",
+"path": "/onboarding",
+"owner": "tester1",
+"skip": "onboarding steps would create a store"
+},
+{
+"id": "start-onboarding-03",
+"path": "/onboarding",
+"owner": "tester1",
+"skip": "onboarding steps would create a store"
+},
+{
+"id": "start-onboarding-04",
+"path": "/onboarding",
+"owner": "tester1",
+"skip": "plan step needs a fresh account with unused trial"
+},
+{
+"id": "start-onboarding-05",
+"path": "/onboarding",
+"owner": "tester1",
+"skip": "would create a throwaway store"
+},
+{
+"id": "start-tour-01",
+"path": "/stores",
+"owner": "tester1",
+"act": [
+"userMenu"
+]
+},
+{
+"id": "start-tour-02",
+"path": "/stores/{storeMc}/store/discounts",
+"owner": "tester1"
+},
+{
+"id": "start-tour-03",
+"path": "/stores/{storeMc}/overview",
+"owner": "tester1",
+"act": [
+"mobileMenu"
+]
+},
+{
+"id": "start-tour-04",
+"path": "/stores/{storeMc}/overview",
+"owner": "tester1",
+"act": [
+"cmdk",
+"kupon",
+"coupon"
+]
+},
+{
+"id": "start-signup-01",
+"path": "out:/auth/sign-up",
+"owner": "tester1"
+},
+{
+"id": "start-signup-02",
+"path": "/auth/sign-up",
+"owner": "tester1",
+"skip": "would submit a real sign-up"
+},
+{
+"id": "start-signin-01",
+"path": "out:/auth/sign-in",
+"owner": "tester1"
+},
+{
+"id": "start-signin-02",
+"path": "/auth/passkey",
+"owner": "tester1",
+"skip": "passkey offer needs a fresh sign-in flow without passkeys"
+},
+{
+"id": "start-trial-01",
+"path": "/billing/change-plan",
+"owner": "tester1"
+},
+{
+"id": "start-trial-02",
+"path": "/stores/{storeDigital}/store/creator-codes",
+"owner": "tester3"
+},
+{
+"id": "home-live-view-01",
+"path": "/stores/{storeMc}/live",
+"owner": "tester1"
+},
+{
+"id": "home-live-view-02",
+"path": "/stores/{storeDigital}/live",
+"owner": "tester3"
+},
+{
+"id": "home-notifications-01",
+"path": "/stores/{storeMc}/notifications",
+"owner": "tester1"
+},
+{
+"id": "home-overview-01",
+"path": "/stores/{storeMc}/overview",
+"owner": "tester1"
+},
+{
+"id": "home-overview-02",
+"path": "/stores/{storeMc}/overview",
+"owner": "tester1"
+},
+{
+"id": "hub-addresses-01",
+"path": "/account/addresses/new",
+"owner": "tester1"
+},
+{
+"id": "hub-addresses-02",
+"path": "/account/addresses",
+"owner": "tester1"
+},
+{
+"id": "hub-delete-01",
+"path": "/account/profile",
+"owner": "tester1",
+"act": [
+"scroll",
+"Verilerin|Your data"
+]
+},
+{
+"id": "hub-delete-02",
+"path": "/account/delete",
+"owner": "tester1"
+},
+{
+"id": "hub-notifications-01",
+"path": "/account/notifications",
+"owner": "tester1"
+},
+{
+"id": "hub-connections-01",
+"path": "/account/connections",
+"owner": "tester1"
+},
+{
+"id": "hub-account-01",
+"path": "/account/profile",
+"owner": "tester1"
+},
+{
+"id": "hub-security-01",
+"path": "/account/security",
+"owner": "tester1"
+},
+{
+"id": "hub-security-02",
+"path": "/account/security/authenticator",
+"owner": "tester1"
+},
+{
+"id": "hub-security-03",
+"path": "/account/security",
+"owner": "tester1",
+"act": [
+"scroll",
+"Geçiş anahtar|Passkey"
+]
+},
+{
+"id": "hub-cancel-01",
+"path": "/billing/cancel",
+"owner": "tester1"
+},
+{
+"id": "hub-invoices-01",
+"path": "/billing/invoices",
+"owner": "tester1"
+},
+{
+"id": "hub-invoices-02",
+"path": "/billing/payment-method",
+"owner": "tester1"
+},
+{
+"id": "hub-billing-01",
+"path": "/billing",
+"owner": "tester1"
+},
+{
+"id": "hub-billing-02",
+"path": "/billing/change-plan",
+"owner": "tester1"
+},
+{
+"id": "hub-stores-01",
+"path": "/stores",
+"owner": "tester1"
+},
+{
+"id": "hub-roles-01",
+"path": "/team/roles?store={storeMc}",
+"owner": "tester1"
+},
+{
+"id": "hub-roles-02",
+"path": "/team/roles/new?store={storeMc}",
+"owner": "tester1"
+},
+{
+"id": "hub-roles-03",
+"path": "/team/members/{memberId}/permissions?store={storeMc}",
+"owner": "tester1"
+},
+{
+"id": "hub-team-01",
+"path": "/team",
+"owner": "tester1"
+},
+{
+"id": "hub-team-02",
+"path": "/team/invite",
+"owner": "tester1"
+},
+{
+"id": "hub-team-03",
+"path": "/invite",
+"owner": "tester1",
+"skip": "needs an invited second account"
+},
+{
+"id": "start-index-01",
+"path": "/stores/{storeMc}/overview",
+"owner": "tester1"
+},
+{
+"id": "marketing-cart-reminders-01",
+"path": "/stores/{storeMc}/marketing/email/cart-reminders",
+"owner": "tester1"
+},
+{
+"id": "marketing-community-goals-new-01",
+"path": "/stores/{storeMc}/store/community-goals/new",
+"owner": "tester1"
+},
+{
+"id": "marketing-community-goals-list-01",
+"path": "/stores/{storeMc}/store/community-goals",
+"owner": "tester1"
+},
+{
+"id": "marketing-creator-codes-new-01",
+"path": "/stores/{storeMc}/store/creator-codes/new",
+"owner": "tester1"
+},
+{
+"id": "marketing-creator-codes-detail-01",
+"path": "/stores/{storeMc}/store/creator-codes/{id}",
+"owner": "tester1"
+},
+{
+"id": "marketing-discounts-new-01",
+"path": "/stores/{storeMc}/store/discounts",
+"owner": "tester1",
+"act": [
+"click",
+"^(İndirim oluştur|Yeni indirim|Create discount|New discount|Oluştur|Create)"
+]
+},
+{
+"id": "marketing-discounts-list-01",
+"path": "/stores/{storeMc}/store/discounts",
+"owner": "tester1"
+},
+{
+"id": "marketing-email-campaigns-new-01",
+"path": "/stores/{storeMc}/marketing/email/new",
+"owner": "tester1"
+},
+{
+"id": "marketing-email-campaigns-new-02",
+"path": "/stores/{storeMc}/marketing/email/new",
+"owner": "tester1"
+},
+{
+"id": "marketing-email-campaigns-detail-01",
+"path": "/stores/{storeMc}/marketing/email/{campaignId}",
+"owner": "tester1",
+"skip": "needs a campaign while sending"
+},
+{
+"id": "marketing-email-templates-edit-01",
+"path": "/stores/{storeMc}/marketing/email/templates/{identifier}",
+"owner": "tester1"
+},
+{
+"id": "marketing-email-templates-list-01",
+"path": "/stores/{storeMc}/marketing/email/templates",
+"owner": "tester1"
+},
+{
+"id": "marketing-redeem-codes-new-01",
+"path": "/stores/{storeMc}/store/redeem-codes",
+"owner": "tester1",
+"act": [
+"click",
+"Toplu|Bulk"
+]
+},
+{
+"id": "marketing-redeem-codes-list-01",
+"path": "/stores/{storeMc}/store/redeem-codes",
+"owner": "tester1"
+},
+{
+"id": "marketing-sales-new-01",
+"path": "/stores/{storeMc}/store/sales/new",
+"owner": "tester1"
+},
+{
+"id": "marketing-sales-list-01",
+"path": "/stores/{storeMc}/store/sales",
+"owner": "tester1"
+},
+{
+"id": "marketing-vote-rewards-new-01",
+"path": "/stores/{storeMc}/marketing/vote/new",
+"owner": "tester1"
+},
+{
+"id": "marketing-vote-rewards-list-01",
+"path": "/stores/{storeMc}/marketing/vote",
+"owner": "tester1"
+},
+{
+"id": "marketplace-overview-01",
+"path": "https://dev-apps.crafter.net.tr/{lang}",
+"owner": "tester1"
+},
+{
+"id": "marketplace-overview-02",
+"path": "/stores/{storeMc}/reviews/app/crafter.litebans",
+"owner": "tester1"
+},
+{
+"id": "marketplace-themes-01",
+"path": "themeDetail",
+"owner": "tester1"
+},
+{
+"id": "marketplace-themes-02",
+"path": "/stores/{storeMc}/store/themes/{paidThemeId}/add",
+"owner": "tester1"
+},
+{
+"id": "marketplace-themes-03",
+"path": "/stores/{storeMc}/store/themes/{paidThemeId}/add",
+"owner": "tester1"
+},
+{
+"id": "orders-disputes-01",
+"path": "/stores/{storeMc}/store/disputes",
+"owner": "tester1"
+},
+{
+"id": "orders-disputes-02",
+"path": "/stores/{storeMc}/store/disputes/{disputeId}",
+"owner": "tester1"
+},
+{
+"id": "orders-list-01",
+"path": "/stores/{storeMc}/orders",
+"owner": "tester1"
+},
+{
+"id": "orders-detail-01",
+"path": "/stores/{storeMc}/orders/{orderId}",
+"owner": "tester1"
+},
+{
+"id": "orders-refunds-01",
+"path": "/stores/{storeMc}/orders/{orderId}/refund",
+"owner": "tester1"
+},
+{
+"id": "orders-subscriptions-01",
+"path": "/stores/{storeMc}/store/subscriptions",
+"owner": "tester1"
+},
+{
+"id": "orders-transactions-01",
+"path": "/stores/{storeMc}/store/payments",
+"owner": "tester1"
+},
+{
+"id": "orders-transactions-02",
+"path": "/stores/{storeMc}/store/payments/{paymentId}",
+"owner": "tester1"
+},
+{
+"id": "players-buyer-bans-new-01",
+"path": "/stores/{storeMc}/buyer-bans/new",
+"owner": "tester1"
+},
+{
+"id": "players-buyer-bans-list-01",
+"path": "/stores/{storeMc}/buyer-bans",
+"owner": "tester1"
+},
+{
+"id": "players-chest-01",
+"path": "/stores/{storeMc}/users/{userId}/chest",
+"owner": "tester1"
+},
+{
+"id": "players-list-01",
+"path": "/stores/{storeMc}/users",
+"owner": "tester1"
+},
+{
+"id": "players-list-02",
+"path": "/stores/{storeDigital}/users",
+"owner": "tester3"
+},
+{
+"id": "players-new-01",
+"path": "/stores/{storeMc}/users/new",
+"owner": "tester1"
+},
+{
+"id": "players-detail-01",
+"path": "/stores/{storeMc}/users/{userId}",
+"owner": "tester1"
+},
+{
+"id": "players-punishments-01",
+"path": "/stores/{storeMc}/apps",
+"owner": "tester1"
+},
+{
+"id": "players-reports-01",
+"path": "/stores/{storeMc}/reports?status=pending",
+"owner": "tester1"
+},
+{
+"id": "players-staff-forms-new-01",
+"path": "/stores/{storeMc}/staff-forms/new",
+"owner": "tester1"
+},
+{
+"id": "players-staff-forms-application-01",
+"path": "/stores/{storeMc}/staff-forms/{formId}/applications/{applicationId}",
+"owner": "tester1"
+},
+{
+"id": "products-categories-01",
+"path": "/stores/{storeMc}/store/categories",
+"owner": "tester1",
+"act": [
+"click",
+"^(Yeni kategori|Kategori ekle|New category|Add category|Kategori oluştur|Create category)"
+]
+},
+{
+"id": "products-gift-cards-01",
+"path": "/stores/{storeMc}/settings/gifts",
+"owner": "tester1"
+},
+{
+"id": "products-gift-cards-02",
+"path": "/stores/{storeMc}/store/gift-cards",
+"owner": "tester1"
+},
+{
+"id": "products-import-01",
+"path": "/stores/{storeMc}/settings/import",
+"owner": "tester1"
+},
+{
+"id": "products-licenses-01",
+"path": "/stores/{storeDigital}/store/licenses",
+"owner": "tester3"
+},
+{
+"id": "products-products-01",
+"path": "/stores/{storeMc}/store/products/new",
+"owner": "tester1"
+},
+{
+"id": "products-products-02",
+"path": "/stores/{storeMc}/store/products/{productId}",
+"owner": "tester1"
+},
+{
+"id": "products-products-03",
+"path": "/stores/{storeMc}/store/products",
+"owner": "tester1"
+},
+{
+"id": "products-reviews-01",
+"path": "/stores/{storeMc}/reviews/theme/{themeId}",
+"owner": "tester1"
+},
+{
+"id": "products-tier-groups-01",
+"path": "/stores/{storeMc}/store/tier-groups/{groupId}",
+"owner": "tester1"
+},
+{
+"id": "settings-advanced-01",
+"path": "/stores/{storeMc}/settings/advanced",
+"owner": "tester1"
+},
+{
+"id": "settings-advanced-02",
+"path": "/stores/{storeMc}/settings/advanced/delete",
+"owner": "tester1"
+},
+{
+"id": "settings-branding-01",
+"path": "/stores/{storeMc}/settings/branding",
+"owner": "tester1"
+},
+{
+"id": "settings-branding-02",
+"path": "/stores/{storeMc}/settings/branding",
+"owner": "tester1"
+},
+{
+"id": "settings-checkout-01",
+"path": "/stores/{storeMc}/settings/checkout",
+"owner": "tester1"
+},
+{
+"id": "settings-checkout-02",
+"path": "/stores/{storeMc}/settings/checkout",
+"owner": "tester1"
+},
+{
+"id": "settings-domains-01",
+"path": "/stores/{storeMc}/settings/domains",
+"owner": "tester1"
+},
+{
+"id": "settings-domains-02",
+"path": "/stores/{storeMc}/settings/domains",
+"owner": "tester1"
+},
+{
+"id": "settings-email-01",
+"path": "/stores/{storeMc}/settings/mailing",
+"owner": "tester1"
+},
+{
+"id": "settings-email-02",
+"path": "/stores/{storeMc}/settings/mailing",
+"owner": "tester1"
+},
+{
+"id": "settings-general-01",
+"path": "/stores/{storeMc}/settings/general",
+"owner": "tester1"
+},
+{
+"id": "settings-general-02",
+"path": "/stores/{storeMc}/settings/general",
+"owner": "tester1"
+},
+{
+"id": "settings-headless-01",
+"path": "/stores/{storeMc}/settings/headless?mode=test",
+"owner": "tester1"
+},
+{
+"id": "settings-headless-02",
+"path": "/stores/{storeMc}/settings/headless/keys/new",
+"owner": "tester1"
+},
+{
+"id": "settings-index-01",
+"path": "/stores/{storeMc}/settings",
+"owner": "tester1"
+},
+{
+"id": "settings-index-02",
+"path": "/stores/{storeMc}/settings/general",
+"owner": "tester1"
+},
+{
+"id": "settings-index-03",
+"path": "/stores/{storeMc}/settings/general",
+"owner": "tester1",
+"act": [
+"dirty"
+]
+},
+{
+"id": "settings-languages-01",
+"path": "/stores/{storeMc}/settings/languages",
+"owner": "tester1"
+},
+{
+"id": "settings-languages-02",
+"path": "/stores/{storeMc}/settings/translations?language=en&type=product",
+"owner": "tester1"
+},
+{
+"id": "settings-languages-03",
+"path": "/stores/{storeMc}/settings/translations/edit?type=product&id={productId}&language=en",
+"owner": "tester1"
+},
+{
+"id": "settings-legal-01",
+"path": "/stores/{storeMc}/settings/legal",
+"owner": "tester1"
+},
+{
+"id": "settings-payments-01",
+"path": "/stores/{storeMc}/settings/payment",
+"owner": "tester1"
+},
+{
+"id": "settings-payments-02",
+"path": "/stores/{storeDigital}/settings/payment",
+"owner": "tester3"
+},
+{
+"id": "settings-payments-03",
+"path": "/stores/{storeMc}/settings/payment",
+"owner": "tester1"
+},
+{
+"id": "settings-payments-04",
+"path": "/stores/{storeMc}/settings/payment",
+"owner": "tester1"
+},
+{
+"id": "settings-player-ranks-01",
+"path": "/stores/{storeMc}/settings/team",
+"owner": "tester1"
+},
+{
+"id": "settings-player-ranks-02",
+"path": "/stores/{storeMc}/settings/team/{roleId}",
+"owner": "tester1"
+},
+{
+"id": "settings-player-sign-in-01",
+"path": "/stores/{storeMc}/settings/security",
+"owner": "tester1"
+},
+{
+"id": "settings-player-sign-in-02",
+"path": "/stores/{storeMc}/settings/security",
+"owner": "tester1"
+},
+{
+"id": "settings-sales-01",
+"path": "/stores/{storeMc}/settings/store",
+"owner": "tester1"
+},
+{
+"id": "settings-seo-01",
+"path": "/stores/{storeMc}/settings/seo",
+"owner": "tester1"
+},
+{
+"id": "settings-seo-02",
+"path": "/stores/{storeMc}/settings/seo",
+"owner": "tester1"
+},
+{
+"id": "settings-webhooks-01",
+"path": "/stores/{storeMc}/settings/webhooks/new",
+"owner": "tester1"
+},
+{
+"id": "settings-webhooks-02",
+"path": "/stores/{storeMc}/settings/webhooks/{endpointId}",
+"owner": "tester1"
+},
+{
+"id": "storefront-buyer-account-01",
+"path": "sf:/auth/sign-in",
+"owner": "tester1"
+},
+{
+"id": "storefront-buyer-account-02",
+"path": "https://{storeMcSubdomain}-dev.craftercms.xyz/account/orders",
+"owner": "tester1",
+"skip": "needs a signed-in buyer with orders"
+},
+{
+"id": "storefront-customize-01",
+"path": "sf:/",
+"owner": "tester1"
+},
+{
+"id": "storefront-customize-02",
+"path": "/editor/{starterThemeId}?store={storeMc}",
+"owner": "tester1",
+"act": [
+"click",
+"Ana Sayfa \\(İçerik\\)|Home Page \\(Content\\)|^Ana Sayfa|^Home"
+]
+},
+{
+"id": "storefront-starter-themes-01",
+"path": "https://dev-themes.crafter.net.tr/{lang}",
+"owner": "tester1"
+},
+{
+"id": "storefront-support-pages-01",
+"path": "https://{storeMcSubdomain}-dev.craftercms.xyz/support",
+"owner": "tester1",
+"skip": "needs a signed-in buyer with tickets"
+},
+{
+"id": "storefront-support-pages-02",
+"path": "https://dev.crafter.net.tr/{lang}/support/order",
+"owner": "tester1"
+},
+{
+"id": "support-categories-list-01",
+"path": "/stores/{storeMc}/tickets/categories",
+"owner": "tester1"
+},
+{
+"id": "support-templates-new-01",
+"path": "/stores/{storeMc}/tickets/templates/new",
+"owner": "tester1"
+},
+{
+"id": "support-tickets-list-01",
+"path": "/stores/{storeMc}/tickets?status=open",
+"owner": "tester1"
+},
+{
+"id": "support-ticket-detail-01",
+"path": "/stores/{storeMc}/tickets/{ticketId}",
+"owner": "tester1"
+},
+{
+"id": "sf-product",
+"path": "sfProduct",
+"owner": "tester1",
+"extra": true,
+"skip": "storefront has no visible products in the demo store; adding one is blocked until the store accepts the acceptable use policy"
+},
+{
+"id": "sf-checkout",
+"path": "sfCheckout",
+"owner": "tester1",
+"extra": true,
+"skip": "storefront has no visible products in the demo store; adding one is blocked until the store accepts the acceptable use policy"
+}
+]
