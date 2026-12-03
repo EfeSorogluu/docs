@@ -1,0 +1,84 @@
+---
+title: "E-posta kampanyaları"
+description: "Oyuncularına ve müşterilerine toplu e-posta hazırla, ileri bir tarihe planla, gönder ve gönderimi takip et."
+---
+
+E-posta kampanyasıyla seçtiğin kitleye toplu duyuru, indirim ya da bülten gönderirsin. Panelde **Pazarlama › E-posta kampanyaları** menüsünü aç.
+
+<Info>
+  Kampanyaları yönetmek için ekip rolünde **Genel Ayarları Yönet** izni gerekir. Gönderilen e-postalar paketindeki aylık e-posta kotasından düşer. Gönderici adı ve e-posta alan adı [Ayarlar › E-posta](/tr/guide/settings/email) sayfasındadır.
+</Info>
+
+## Kampanya oluştur
+
+Kampanya üç adımlık bir akışla hazırlanır.
+
+<Steps>
+  <Step title="Hedef kitle">
+    **E-posta kampanyaları** sayfasında **Kampanya oluştur**'a bas. **Kampanya adı**'nı gir (yalnızca panelde görünür) ve **Hedef kitle** seç:
+    - **Tüm Kullanıcılar**: mağazanda hesabı olan herkes.
+    - **Bakiye Yükleyenler (Müşteriler)**: en az bir başarılı ödemesi ya da bakiye yüklemesi olanlar.
+    - **Harcama Yapmayanlar**: kayıt olmuş ama hiç harcama yapmamış olanlar.
+    - **İnaktifler (30 Gündür Girmeyenler)**: son 30 günde giriş yapmamış olanlar.
+    - **Özel Rol / Yetki**: belirli bir rütbeye sahip olanlar.
+
+    Seçtiğin kitlede kaç alıcı olduğu sayılır ve gösterilir.
+  </Step>
+  <Step title="İçerik">
+    **E-posta konusu**'nu yaz. İstersen **Şablondan başla** listesinden bir şablon seç. **HTML tasarımı** alanında e-postayı düzenle; değişken düğmelerine basarak kullanıcı adı, site adı gibi değişkenleri imlecin olduğu yere ekle. Önizlemeyle e-postanın nasıl görüneceğine bak.
+  </Step>
+  <Step title="Planla ve gözden geçir">
+    **Taslak olarak kaydet**'i seçersen kampanya hazır olduğunda kampanya sayfasından gönderirsin. **Planla**'yı seçersen **Gün** ve **Saat** gir; kampanya o anda kendiliğinden gönderilir. Son olarak **Taslağı kaydet** ya da **Kampanyayı planla**'ya bas.
+  </Step>
+</Steps>
+
+<Frame caption="Yeni kampanya akışı, Hedef kitle adımı ve kitle sayısı.">
+  <img src="/images/guide/tr/marketing-email-campaigns-new-01.webp" alt="Yeni kampanya akışı, Hedef kitle adımı ve kitle sayısı." />
+</Frame>
+
+<Frame caption="Yeni kampanya akışı, İçerik adımı ve önizleme.">
+  <img src="/images/guide/tr/marketing-email-campaigns-new-02.webp" alt="Yeni kampanya akışı, İçerik adımı ve önizleme." />
+</Frame>
+
+## Kampanyayı hemen gönder
+
+<Steps>
+  <Step title="Kampanyayı aç">
+    Listede taslak kampanyaya bas.
+  </Step>
+  <Step title="Gönderimi başlat">
+    **Gönderimi Başlat**'a bas ve onayla. E-postalar arka planda küçük gruplar halinde gönderilir.
+  </Step>
+  <Step title="Takip et">
+    Kampanya sayfasında alıcı, gönderilen ve başarısız sayıları görünür. Gerekirse **Gönderimi Durdur**'a bas; henüz gönderilmemiş e-postalar gönderilmez, gönderilenler geri alınamaz.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `marketing-email-campaigns-detail-01`: Kampanya sayfası, gönderim sürüyor.
+</Note>
+{/* screenshot: marketing-email-campaigns-detail-01 */}
+
+## Kampanyaları yönet
+
+Listede kampanya, durum (**Taslak**, **Planlandı**, **Gönderiliyor**, **Tamamlandı**, **İptal edildi**, **Başarısız**), hedef kitle, gönderilen sayısı ve tarih görünür. Birden çok kampanyayı silmek ya da gönderimini durdurmak için kutucuklarını işaretle ve seçim çubuğunu kullan.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Aylık e-posta kotam dolunca ne olur?">
+    Kota mağaza başına takvim ayı (UTC) içindir: Pro'da 5.000, Business'ta 50.000 e-posta. Kampanyalar ve sepet hatırlatmaları aynı kotayı kullanır. Kampanya başlamadan önce kontrol edilir: bu ay gönderilenlerle kampanyanın alıcı sayısı kotayı aşıyorsa kampanya başlamaz ve uyarı görürsün; başlamış bir gönderim yarıda kesilmez. Kota dolunca sepet hatırlatmaları ay sonuna kadar gönderilmez.
+  </Accordion>
+  <Accordion title="Kampanyamı göndermeden önce test edebilir miyim?">
+    Şablonu [E-posta şablonları](/tr/guide/marketing/email-templates) sayfasında oluşturup **Test Gönder** ile kendine gönderebilirsin.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="E-posta şablonları" href="/tr/guide/marketing/email-templates" />
+  <Card title="Sepet hatırlatmaları" href="/tr/guide/marketing/cart-reminders" />
+  <Card title="E-posta ayarları" href="/tr/guide/settings/email" />
+  <Card title="Paket ve faturalar" href="/tr/guide/hub/billing-plan" />
+</CardGroup>

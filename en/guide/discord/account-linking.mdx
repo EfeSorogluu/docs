@@ -1,0 +1,61 @@
+---
+title: "Players linking their Discord account"
+description: "How players link their Discord account to their store account and what it unlocks."
+---
+
+When a player links their Discord account to their store account, they get the ranks they buy as Discord roles, see their orders from Discord and, if you allow it, sign in with Discord. This page has steps you can share with your players.
+
+<Info>
+  For account linking, your server must be connected under **Settings › Discord** and **Allow Account Linking** must be on. If it is off, the bot replies "Account linking is off".
+</Info>
+
+## Link from Discord (player)
+
+<Steps>
+  <Step title="Run the command">
+    In the store's Discord server, the player types `/link-account` (Turkish: `/hesap-bagla`).
+  </Step>
+  <Step title="Open the link">
+    The bot sends a message only the player can see, with a **Link account** button. The button opens the account settings page on your storefront (`/profile/settings`).
+  </Step>
+  <Step title="Sign in and link on the storefront">
+    If they aren't signed in, the storefront shows the sign-in page first. The player signs in, connects their Discord account in account settings and approves the permission in Discord.
+  </Step>
+  <Step title="See the result">
+    When done, the Discord message updates itself: **Account linked**, with the username and role.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `discord-linking-01`: The `/link-account` reply in Discord with the "Link account" button.
+</Note>
+{/* screenshot: discord-linking-01 */}
+
+## Link from the storefront (player)
+
+Without the Discord command, the player can sign in on your storefront, open account settings (`/profile/settings`) and connect their Discord account there. Where the button sits and what it's called depends on your theme.
+
+## After linking
+
+- Purchased products and ranks give the Discord roles you chose in the Discord roles app.
+- The player sees their latest orders with `/my-orders` (`/siparislerim`).
+- If **Discord Login (OAuth2)** is on, they can sign in on the storefront with the Discord button.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="A player wants to move to another Discord account.">
+    The player removes the current Discord link in their storefront account settings and links the new account. If your theme doesn't offer this, ask the player to contact Crafter support; the panel has no button to remove a player's Discord link.
+  </Accordion>
+  <Accordion title="Why didn't the role arrive?">
+    A role must be chosen for the product in the Discord roles app, and the bot's role must be above that role in Discord.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Connect your Discord server" href="/en/guide/discord/pairing" />
+  <Card title="Discord bot commands" href="/en/guide/discord/bot-commands" />
+  <Card title="Player account on the storefront" href="/en/guide/storefront/buyer-account" />
+</CardGroup>

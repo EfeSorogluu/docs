@@ -1,0 +1,92 @@
+---
+title: "Vitrindeki destek sayfaları"
+description: "Alıcılarının yardım alabildiği sayfaları tanı ve açık tut: destek talepleri, yardım merkezi, forum, başvurular ve sipariş desteği."
+---
+
+Alıcıların yardımı mağazandaki şu sayfalardan alır. Her sayfanın içeriğini panelden yönetirsin; görünümü temandan gelir ve tema editöründe düzenlenir.
+
+| Vitrindeki adres | Ne işe yarar | Panelde yönettiğin yer |
+|---|---|---|
+| `/support` | Destek talepleri: alıcı talep açar (`/support/new`) ve cevapları takip eder | **Destek** |
+| `/help` | Yardım merkezi: kategoriler, makaleler ve SSS | **İçerik › Yardım Merkezi** |
+| `/forum` | Topluluk forumu | **İçerik › Forum** |
+| `/applications` | Yetkili başvuru formları | **Oyuncular › Yetkili Başvuruları** |
+| `/legal` | Yasal metinler (kullanım şartları, gizlilik, iade) | **Ayarlar › Yasal metinler** |
+
+<Note>
+  Ekran görüntüsü yer tutucusu `storefront-support-pages-01`: Vitrinde Destek sayfası (`/support`), giriş yapmış demo alıcının iki talebi.
+</Note>
+{/* screenshot: storefront-support-pages-01 */}
+
+## Alıcı destek talebini nasıl açar
+
+<Steps>
+  <Step title="Destek sayfasına gider">
+    Alıcı mağazanda giriş yapar ve menüdeki Destek bağlantısıyla `/support` sayfasını açar.
+  </Step>
+  <Step title="Talep açar">
+    Yeni talep oluşturur, kategoriyi seçer ve mesajını yazar.
+  </Step>
+  <Step title="Cevabını görür">
+    Sen panelde **Destek**'ten cevap verdiğinde cevap talebin sayfasında görünür.
+  </Step>
+</Steps>
+
+Talepleri nasıl cevaplayacağın: [Destek talepleri](/tr/guide/support/tickets).
+
+## Destek sayfalarını menüye ekle
+
+<Steps>
+  <Step title="Editörü aç">
+    **İçerik › Online mağaza**'da **Özelleştir**'e bas.
+  </Step>
+  <Step title="Menüyü düzenle">
+    **Üst bilgi** ya da **Alt bilgi** bölümündeki menü ayarında bağlantı seçiciyi aç. **Sistem Sayfaları** altından **Destek**, **Yardım Merkezi**, **Forum** ya da **Başvurular**'ı seç.
+  </Step>
+  <Step title="Yayınla">
+    **Yayınla**'ya bas.
+  </Step>
+</Steps>
+
+## Sipariş desteği ve iade talepleri (CrafterPayments)
+
+CrafterPayments ile ödenen siparişlerde satıcı Crafter'dır. Alıcı bir siparişle ilgili sorun yaşarsa Crafter'ın **Sipariş Desteği ve İade Talebi** sayfasından talep açabilir:
+
+<Steps>
+  <Step title="Siparişi bulur">
+    Alıcı sipariş numarasını ve ödemede kullandığı e-postayı girer.
+  </Step>
+  <Step title="Doğrular">
+    E-postasına gelen 6 haneli kodu girer.
+  </Step>
+  <Step title="Talep açar">
+    Siparişini görür ve sorunu ya da iade isteğini yazar.
+  </Step>
+</Steps>
+
+Talebe önce sen cevap verirsin; talepler panelde **Siparişler › İade Talepleri**'nde görünür. Çözülmezse son kararı Crafter verir. Ayrıntılar: [İade talepleri](/tr/guide/orders/disputes).
+
+<Note>
+  Ekran görüntüsü yer tutucusu `storefront-support-pages-02`: Crafter sitesinde Sipariş Desteği ve İade Talebi sayfası, "Siparişinizi bulun" adımı boş form.
+</Note>
+{/* screenshot: storefront-support-pages-02 */}
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Destek talepleri Discord'a da gelebilir mi?">
+    Evet, Discord botunu bağladıysan. Ayrıntılar: [Discord bağlantısı](/tr/guide/discord/pairing).
+  </Accordion>
+  <Accordion title="Alıcı giriş yapmadan talep açabilir mi?">
+    Hayır. Mağazandaki destek talepleri hesap gerektirir; giriş yapmamış alıcı **Destek** sayfasında "Destek taleplerini görmek için giriş yap." bağlantısını görür. Sipariş sorunları için alıcı giriş yapmadan sipariş desteği sayfasını kullanabilir.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Destek talepleri" href="/tr/guide/support/tickets" />
+  <Card title="Yardım merkezi" href="/tr/guide/content/help-center" />
+  <Card title="Forum" href="/tr/guide/content/forum" />
+  <Card title="İade talepleri" href="/tr/guide/orders/disputes" />
+</CardGroup>

@@ -1,0 +1,82 @@
+---
+title: "Diller ve çeviriler"
+description: "Vitrinin hangi dillerde açılacağını seç ve ürün, sayfa ve tema metinlerini çevir."
+---
+
+Vitrinin dillerini **Ayarlar › Diller**'de seçer, içeriklerin çevirilerini **Ayarlar › Çeviriler**'de yaparsın. İki sayfa için de **Genel Ayarları Yönet** ya da **Web Sitesini Yönet** iznin olmalı.
+
+## Vitrin dillerini seç
+
+<Steps>
+  <Step title="Diller sayfasını aç">
+    **Ayarlar › Diller**'e git.
+  </Step>
+  <Step title="Varsayılan dili seç">
+    **Varsayılan dil** mağazanın açıldığı dildir; bir çeviri eksikse bu dile düşülür. Varsayılan dil adreste önek almaz (ör. `/store`).
+  </Step>
+  <Step title="Diğer dilleri ekle">
+    **Diğer diller** alanında **Dil ekle**'ye bas ve dilleri seç. Diğer diller önekle açılır (ör. `/en/store`). Tarayıcı dili bu dillerden biri olan ziyaretçi ilk girişte o dile yönlendirilir; vitrindeki dil seçiciyle değiştirebilir. Seçebileceğin dil sayısı sayfada yazar.
+  </Step>
+  <Step title="Kaydet">
+    Altta beliren çubuktaki **Kaydet**'e bas.
+  </Step>
+</Steps>
+
+<Frame caption="Diller sayfası, Türkçe varsayılan, İngilizce ve Almanca ekli, Çeviri durumu bölümü görünür.">
+  <img src="/images/guide/tr/settings-languages-01.webp" alt="Diller sayfası, Türkçe varsayılan, İngilizce ve Almanca ekli, Çeviri durumu bölümü görünür." />
+</Frame>
+
+**Çeviri durumu** bölümü her dil için iki bilgi gösterir: **Tema** etkin temanın metinlerinin o dile çevrilmiş oranıdır; eksikler varsayılan dilde görünür. **Platform** ödeme ve sistem sayfalarıdır; o dilde hazır değilse İngilizce gösterilir.
+
+## İçerikleri çevir
+
+<Steps>
+  <Step title="Çeviriler sayfasını aç">
+    **Ayarlar › Çeviriler**'e git. Mağazan yalnızca tek dilde açıksa önce bir dil daha eklemen istenir.
+  </Step>
+  <Step title="Filtrele">
+    **Dil**, **İçerik türü** (ör. **Ürünler**, **Kategoriler**, **Sayfalar**, **Tema metinleri**) ve **Durum** (**Eksik**, **Güncel değil**, **Çevrildi**) filtreleriyle listeyi daralt. Başlıkta arama yapabilirsin.
+  </Step>
+  <Step title="Bir kaydı çevir">
+    Bir satıra tıkla. Solda orijinal metni, sağda çeviri alanlarını görürsün. Çeviriyi yaz ve kaydet. Boş bıraktığın alanın çevirisi silinir ve vitrinde orijinal metin gösterilir.
+  </Step>
+  <Step title="Listeye dön">
+    **Çevirilere dön** bağlantısıyla filtrelerin korunarak listeye dönersin.
+  </Step>
+</Steps>
+
+<Frame caption="Çeviriler listesi, İngilizce ve Ürünler filtresi, durum rozetleri.">
+  <img src="/images/guide/tr/settings-languages-02.webp" alt="Çeviriler listesi, İngilizce ve Ürünler filtresi, durum rozetleri." />
+</Frame>
+
+<Frame caption="Çeviri düzenleyici, solda orijinal, sağda çeviri alanları.">
+  <img src="/images/guide/tr/settings-languages-03.webp" alt="Çeviri düzenleyici, solda orijinal, sağda çeviri alanları." />
+</Frame>
+
+## Crafter AI ile otomatik çevir
+
+**Crafter AI otomatik çeviri** kartında **Otomatik çevir**'e basarsan Crafter AI seçili dil için eksik ve güncel olmayan metinlere çeviri önerisi hazırlar. Öneriler hazır oldukça listede **Otomatik çeviri** rozetiyle görünür. Önerileri gözden geçirip kaydedebilirsin; işlemi **Durdur** ile kesebilirsin.
+
+## Tema metinlerini değiştir
+
+**İçerik türü** olarak **Tema metinleri**'ni seçersen sepet, ödeme ve hesap gibi temanın sabit metinlerini değiştirebilirsin. Değiştirdiğin metin o dilde temanın metninin yerine geçer; boş bırakırsan temanın metni kullanılır. Bu seçenek yalnızca dil dosyası olan yeni nesil temalarda çalışır.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title='Bir çeviri neden "Güncel değil" görünüyor?'>
+    Orijinal metin, çeviriyi yaptıktan sonra değişmiştir. Çeviriyi açıp gözden geçir ve yeniden kaydet.
+  </Accordion>
+  <Accordion title="Ödeme sayfası benim dilimde değil, neden?">
+    Ödeme ve sistem sayfalarının o dilde çevirisi henüz yoksa İngilizce gösterilir. Diller sayfasındaki **Platform** durumu bunu gösterir.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Genel" href="/tr/guide/settings/general" />
+  <Card title="Tema düzenleyici" href="/tr/guide/content/theme-editor" />
+  <Card title="Cora ve Crafter AI" href="/tr/guide/cora/overview" />
+  <Card title="Ürünler" href="/tr/guide/products/products" />
+</CardGroup>

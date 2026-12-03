@@ -1,0 +1,76 @@
+---
+title: "Tema oluştur ve pazarda yayımla"
+description: "Geliştirici bölümünde tema oluştur, dosyalarını yükle, sürümünü incelemeye gönder ve fiyatlandır."
+---
+
+Pazarda satmak ya da ücretsiz paylaşmak istediğin temaları hesap merkezinde **Geliştirici › Temalarım** sayfasından yönetirsin. Tema yapısı ve CLI komutları için [Tema geliştirme](/tr/developers/themes/structure) dokümanlarına bak.
+
+## Tema oluştur
+
+<Steps>
+  <Step title="Yeni tema">
+    **Geliştirici › Temalarım**'da **Yeni tema**'ya bas.
+  </Step>
+  <Step title="Bilgileri gir">
+    **Tema adı**, **Kategori** ve **Açıklama** alanlarını doldur. Açıklamada başlık, paragraf, liste ve bağlantı kullanabilirsin. Fiyat alanlarına **Türkiye fiyatı (TL)** ve **Yurt dışı fiyatı (USD)** gir; ücretsiz tema için ikisine de 0 yaz. İstersen **Gelişmiş: EUR ve GBP fiyatı** ve **İndirim** ekle.
+  </Step>
+  <Step title="Oluştur">
+    **Oluştur**'a bas. Tema **Taslak** durumunda oluşur; sürümü incelemeden geçince pazarda yayımlanır.
+  </Step>
+</Steps>
+
+<Frame caption="Temalarım listesi, sayaçlar (Toplam, Yayında, İncelemede, Taslak).">
+  <img src="/images/guide/tr/developer-themes-01.webp" alt="Temalarım listesi, sayaçlar (Toplam, Yayında, İncelemede, Taslak)." />
+</Frame>
+
+## Dosyaları yükle
+
+İki yolun var:
+
+- **Panelden:** temanın **Dosyalar** sekmesinde **ZIP seç ve yükle**. ZIP çalışma kopyasının tamamını değiştirir: ZIP'te olmayan dosyalar silinir. En çok 50 MB, dosya başına 10 MB.
+- **CLI ile:** `crafter` CLI ile dosyaları it. Bkz. [Crafter CLI](/tr/developers/themes/cli).
+
+Yüklemeden sonra uyumluluk kontrolleri sorunları gösterir (ör. temada gizli anahtar ya da izinli olmayan bir kaynaktan yüklenen script).
+
+## Sürümü incelemeye gönder
+
+<Steps>
+  <Step title="Sürüm yayımla">
+    Temanın **Sürümler** sekmesinde **Sürüm yayımla**'ya bas, sürüm notunu yaz ve gönder.
+  </Step>
+  <Step title="İncelemeyi takip et">
+    Sürüm **İncelemede** olur. Crafter İnceleme Ekibi sürümün sayfasında yanıt verir. **Değişiklik istendi** ise düzeltip yeni sürüm gönder; **Reddedildi** ise ret gerekçesini oku.
+  </Step>
+  <Step title="Yayında">
+    Onaylanan sürüm **Yayında** olur ve tema **Pazar yerinde** etiketini alır.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `developer-themes-02`: Tema detayı, Sürümler sekmesi; bir sürüm incelemede, biri yayında.
+</Note>
+{/* screenshot: developer-themes-02 */}
+
+## Temayı sil ya da listeden kaldır
+
+Temanın **Silme ve listeden kaldırma** bölümünü kullan. Satışı ya da yayımlanmış sürümü olan tema silinemez; yalnızca listeden kaldırılabilir.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Alıcı hangi fiyatı görür?">
+    Türkiye'deki alıcılar TL fiyatını, diğer ülkelerdeki alıcılar USD fiyatını kendi para biriminde görür. Ülke ödemede kart ve fatura ülkesinden belirlenir.
+  </Accordion>
+  <Accordion title="Temamı kendi mağazamda denemek istiyorum.">
+    CLI ile mağazanda bir geliştirme teması oluşturup önizleyebilirsin. Bkz. [Crafter CLI](/tr/developers/themes/cli).
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Tema yayımlama kuralları" href="/tr/developers/themes/publishing" />
+  <Card title="Theme Check" href="/tr/developers/themes/theme-check" />
+  <Card title="Tema pazarı" href="/tr/guide/marketplace/themes" />
+  <Card title="Kazançlar ve rozetler" href="/tr/guide/developer/earnings" />
+</CardGroup>

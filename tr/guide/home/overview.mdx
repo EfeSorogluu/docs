@@ -1,0 +1,72 @@
+---
+title: "Ana sayfa"
+description: "Mağazanın seçtiğin dönemdeki durumunu, bekleyen işleri ve en çok satan ürünleri tek ekranda gör."
+---
+
+Ana sayfa, mağaza paneline girdiğinde ilk açılan ekrandır. Panelde **Ana sayfa** menüsündedir. Gelirini, ilgilenmen gereken siparişleri, yanıt bekleyen talepleri ve sonraki ödemeni bir bakışta gösterir. Görmek için web sitesi, ödeme ya da ayar yönetimi izinlerinden biri gerekir; her kart yalnızca izin verdiğin verileri gösterir.
+
+## Dönemi seç
+
+<Steps>
+  <Step title="Ana sayfayı aç">
+    Sol menüde **Ana sayfa**'ya tıkla. Mağaza seçerken açılan ilk ekran da budur.
+  </Step>
+  <Step title="Dönemi değiştir">
+    Sağ üstteki tarih seçiciden hazır dönemlerden birini (bugün, 7 gün, 30 gün, 90 gün, bu ay) seç ya da özel bir aralık belirle. Varsayılan dönem son 30 gündür.
+  </Step>
+  <Step title="Kartları oku">
+    Üstteki kartlar seçtiğin döneme göre güncellenir:
+    - **Gelir**: dönemin geliri ve önceki döneme göre değişim. Tıklayınca **Analiz › Raporlar**'daki gelir bölümü açılır.
+    - **İlgilenilmesi gereken siparişler**: teslimat bekleyen ve başarısız siparişler. Tıklayınca sipariş listesi bu filtreyle açılır.
+    - **Yanıt bekleyen talepler**: açık destek talepleri ve en eskisinin ne zaman açıldığı.
+    - **Sonraki ödeme**: bir sonraki haftalık ödemenin tahmini tutarı. Tıklayınca **Finans** açılır.
+  </Step>
+</Steps>
+
+<Frame caption="Ana sayfa, son 30 gün, kartlar, Yapılacaklar ve En çok satanlar dolu.">
+  <img src="/images/guide/tr/home-overview-01.webp" alt="Ana sayfa, son 30 gün, kartlar, Yapılacaklar ve En çok satanlar dolu." />
+</Frame>
+
+Dönem adres çubuğunda saklanır (`?period=7d` gibi). Sayfayı yer imlerine ekleyebilir ya da ekip arkadaşınla paylaşabilirsin.
+
+## Yapılacakları bitir
+
+**Yapılacaklar** kartı dikkatini bekleyen işleri listeler. Her satır ilgili sayfaya götürür:
+
+- **Sunucu bağlı değil**: bağlanana kadar o sunucuya teslimat yapılamaz. **Ayarlar › Sunucular** açılır.
+- **İade talebine yanıt ver**: ilk yanıt süren dolmadan talebi yanıtla. **Siparişler › İade Talepleri** açılır.
+- **Abonelik yenilemesi başarısız**: alıcının ödeme yöntemini güncellemesi bekleniyor. **Siparişler › Abonelikler** gecikmiş ödemeler filtresiyle açılır.
+- **Kampanya bitiyor**: süresi dolmak üzere olan indirim kampanyası. Uzatmak için kampanyayı düzenle.
+
+Bekleyen iş yoksa kartta **Bekleyen iş yok** yazar.
+
+<Frame caption="Yapılacaklar kartı; bağlı olmayan bir sunucu ve yanıt bekleyen bir iade talebi.">
+  <img src="/images/guide/tr/home-overview-02.webp" alt="Yapılacaklar kartı; bağlı olmayan bir sunucu ve yanıt bekleyen bir iade talebi." />
+</Frame>
+
+## En çok satanları incele
+
+**En çok satanlar** kartı dönemin en çok satan ürünlerini satış adedi ve toplam içindeki payıyla gösterir. **Tümü**'ne tıklayınca **Analiz › Raporlar**'daki ürünler bölümü açılır. Sağ üstteki **Ürün ekle** düğmesiyle doğrudan yeni ürün sayfasına geçebilirsin.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Bazı kartları neden göremiyorum?">
+    Kartlar rolünün izinlerine göre gösterilir. Örneğin gelir ve sonraki ödeme için ödeme yönetimi izni gerekir. Mağaza sahibinden rolüne izin eklemesini iste.
+  </Accordion>
+  <Accordion title="Test modundaki siparişler ana sayfada sayılır mı?">
+    Hayır. Test siparişleri gelire, istatistiklere ve ödemelere girmez.
+  </Accordion>
+  <Accordion title="Rakamlar ne sıklıkla güncellenir?">
+    Sayfayı her açtığında güncel veriler yüklenir. Anlık ziyaretçi ve sepetler için **Canlı görünüm**'ü kullan.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Canlı görünüm" href="/tr/guide/home/live-view" />
+  <Card title="Siparişler" href="/tr/guide/orders/orders" />
+  <Card title="Raporlar" href="/tr/guide/analytics/reports" />
+  <Card title="Bakiye ve ödemeler" href="/tr/guide/finance/balance-payouts" />
+</CardGroup>

@@ -1,0 +1,71 @@
+---
+title: "SEO"
+description: "Control how your store pages look in search results and link previews."
+---
+
+In **Settings › SEO** you edit the title format, sharing image, sitemap and the search details of each storefront page. You need the **Manage General Settings** or **Manage SEO Settings** permission.
+
+## Set the global SEO settings
+
+<Steps>
+  <Step title="Open SEO">
+    Go to **Settings › SEO**. **General Settings** is selected in the **SEO Pages** list.
+  </Step>
+  <Step title="Set the title format">
+    Enter the page title format in **Default Title Format** (for example `{page_title} | {site.name}`). Optionally fill in **Twitter Site Username**.
+  </Step>
+  <Step title="Choose the sharing image">
+    In **Default Open Graph (OG)**, enter an image URL or pick one from the library. It is used in link previews when a page has no image of its own.
+  </Step>
+  <Step title="Sitemap and robots.txt">
+    In **Crawler & Sitemap**, turn on **Enable Sitemap (sitemap.xml)** and change **Sitemap Cache TTL (seconds)** if needed. In **Custom robots.txt Rules**, add only your own rules; the sitemap address is added for you.
+  </Step>
+  <Step title="Save">
+    Save your changes.
+  </Step>
+</Steps>
+
+<Frame caption="SEO page with General Settings selected, title format and OG image.">
+  <img src="/images/guide/en/settings-seo-01.webp" alt="SEO page with General Settings selected, title format and OG image." />
+</Frame>
+
+## Edit a page's SEO details
+
+<Steps>
+  <Step title="Pick the page">
+    Choose a storefront page from **SEO Pages** (for example **Home Page**, **Store**, **↳ Store Product**, **Forum**).
+  </Step>
+  <Step title="Enter the meta details">
+    In **Page Meta Information**, fill in **Meta Title** and **Meta Description**. Empty fields fall back to the global settings.
+  </Step>
+  <Step title="Image and robots tag">
+    Pick a page-specific image under **Social Media (OG)**. Under **Advanced**, the **Robots Tag** decides whether search engines index the page (for example **Do Not Index, Follow (noindex, follow)**).
+  </Step>
+  <Step title="Check the preview">
+    **Google Search Preview** shows how the page will look in search results. Check it and save.
+  </Step>
+</Steps>
+
+<Frame caption="Home Page selected with meta fields filled in and the Google preview.">
+  <img src="/images/guide/en/settings-seo-02.webp" alt="Home Page selected with meta fields filled in and the Google preview." />
+</Frame>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Where does the store description come from?">
+    If a page has no description of its own, the store description from **Settings › General** is used.
+  </Accordion>
+  <Accordion title="How do I change the SEO details of one product?">
+    Open the product in **Products** and fill in **Meta Title**, **Meta Description** and **Robots (e.g. index, follow)** in the **SEO Settings** section; you can also choose a share image. Fields you leave empty use the **↳ Store Product** setting here.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="General" href="/en/guide/settings/general" />
+  <Card title="Domains" href="/en/guide/settings/domains" />
+  <Card title="Products" href="/en/guide/products/products" />
+  <Card title="Pages" href="/en/guide/content/pages" />
+</CardGroup>

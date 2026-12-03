@@ -1,0 +1,83 @@
+---
+title: "Subscriptions"
+description: "See the buyers subscribed to your recurring products, cancel a subscription or refund the last charge."
+---
+
+If you sell a product as **Recurring (subscription)**, the buyer is charged automatically every period until they cancel. Subscribed buyers are on **Orders › Subscriptions**. You need the manage payments permission.
+
+<Info>
+  Subscriptions are available on the Pro and Business plans. On the Free plan the subscription option in the product form is locked.
+</Info>
+
+## Create a subscription product
+
+<Steps>
+  <Step title="Open the product">
+    In **Products**, create a new product or open an existing one.
+  </Step>
+  <Step title="Turn on Recurring">
+    In **Pricing and category**, turn on **Recurring (subscription)**.
+  </Step>
+  <Step title="Pick the period">
+    In **Bill every**, pick the number and the period (month or year). The price must be above zero.
+  </Step>
+  <Step title="Save">
+    Save the product. For a subscription that grants a rank, the rank stays while the subscription is paid and is removed when it ends; you don't need a rank duration.
+  </Step>
+</Steps>
+
+## Manage subscriptions
+
+<Steps>
+  <Step title="Open the list">
+    Expand **Orders** in the left menu and click **Subscriptions**. You see the buyer, product, price, status, next charge or end date, and card.
+  </Step>
+  <Step title="Filter">
+    Search by username or pick a **Status** (Active, Past due, Canceling, Canceled, Expired).
+  </Step>
+  <Step title="See details">
+    Use the row's actions menu and click **View details**. You see the current period, next charge, failed charge attempts and every payment of the subscription.
+  </Step>
+</Steps>
+
+<Frame caption="Subscriptions list with active, past due and canceling subscriptions.">
+  <img src="/images/guide/en/orders-subscriptions-01.webp" alt="Subscriptions list with active, past due and canceling subscriptions." />
+</Frame>
+
+## Cancel a subscription
+
+<Steps>
+  <Step title="Open the actions menu">
+    On the subscription row or detail, open the menu and pick a cancel option (**Cancel subscription** on the detail).
+  </Step>
+  <Step title="Pick how to cancel">
+    - **Cancel at period end**: the subscription does not renew; the buyer keeps access until the end of the period.
+    - **Cancel immediately**: the subscription ends now and the rank is removed within a minute. No automatic refund is made.
+  </Step>
+  <Step title="Confirm">
+    Confirm in the dialog. To back out, click **Keep subscription**.
+  </Step>
+</Steps>
+
+## Refund the last charge
+
+Click **Refund last charge** in the actions menu. A refund does not cancel the subscription; if the buyer must not be charged again, cancel it too.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What does Past due mean?">
+    The last renewal charge failed and is being retried. If it still fails, access is removed on the date shown on the detail. These subscriptions also show up in the **To do** card on Home.
+  </Accordion>
+  <Accordion title="Can the buyer cancel on their own?">
+    Yes. On the **Subscriptions** page of their account in your store (`/account/subscriptions`) the buyer can cancel, resume a canceled subscription before the period ends and update their card. A canceled subscription runs until the end of the period and shows as **Canceling** in the panel.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Products" href="/en/guide/products/products" />
+  <Card title="Orders" href="/en/guide/orders/orders" />
+  <Card title="Choosing a plan" href="/en/guide/hub/billing-plan" />
+</CardGroup>

@@ -1,0 +1,75 @@
+---
+title: "Developer tokens and CLI sign-in"
+description: "Sign in with Crafter CLI, create time-limited tokens for CI and manage open sessions."
+---
+
+You use Crafter CLI in two ways: on your own computer by signing in through the browser with `crafter login`, or with a **developer token** for CI and automation. Both are managed in the **Developer** section of the account hub.
+
+## Sign in with the CLI
+
+<Steps>
+  <Step title="Run the command">
+    Run `crafter login` in your terminal. The CLI opens the **Crafter CLI sign-in** page in your browser.
+  </Step>
+  <Step title="Check the request">
+    The page lists the requesting client, **Requested permissions** and **Stores**. If it asks to publish themes, you see "This permission can change the store's live theme". If you didn't run the command, select **Deny**.
+  </Step>
+  <Step title="Approve">
+    Select **Approve**. When you see "Done, you can return to your terminal", go back to the terminal.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `developer-tokens-01`: Crafter CLI sign-in approval page with permissions and stores.
+</Note>
+{/* screenshot: developer-tokens-01 */}
+
+A sign-in is valid for at most 90 days. You see open sign-ins under **Developer › CLI sessions**; select **Sign out session** to close one. Preview links created from that sign-in are closed too.
+
+## Create a token for CI
+
+<Steps>
+  <Step title="Open tokens">
+    Under **Developer › Developer tokens**, select **Create token**.
+  </Step>
+  <Step title="Choose the details">
+    Choose a **Name** (for example "GitHub Actions"), **Scopes** (for example Read themes, Edit themes, Publish themes, Submit to marketplace), **Stores** (1 to 20) and **Lifetime**. Only stores where you have theme access are listed.
+  </Step>
+  <Step title="Verify your identity">
+    Select **Continue** and verify with your authenticator app, an email code, a recovery code or your password. Then select **Verify and create**.
+  </Step>
+  <Step title="Copy the token">
+    On **Token created**, copy the token and store it somewhere safe (for example a CI secret). It won't be shown again. Use it in CI as the `CRAFTER_TOKEN` environment variable.
+  </Step>
+</Steps>
+
+<Frame caption="Create developer token page with scopes and store selection (sample store).">
+  <img src="/images/guide/en/developer-tokens-02.webp" alt="Create developer token page with scopes and store selection (sample store)." />
+</Frame>
+
+<Frame caption="Developer tokens list with the counter and “Revoke” (token values masked).">
+  <img src="/images/guide/en/developer-tokens-03.webp" alt="Developer tokens list with the counter and “Revoke” (token values masked)." />
+</Frame>
+
+## Revoke a token
+
+Select **Revoke** on the token's row and confirm. CI jobs using the token stop working right away; this can't be undone. You can have at most 20 active tokens.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="I lost my token.">
+    The token is never shown again. Revoke the old one and create a new one.
+  </Accordion>
+  <Accordion title="The store list is empty when I create a token.">
+    You need theme access in at least one store. Ask the store owner for theme access under **Team**.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Crafter CLI (themes)" href="/en/developers/themes/cli" />
+  <Card title="Publish a theme" href="/en/guide/developer/themes" />
+  <Card title="Account security" href="/en/guide/hub/account-security" />
+</CardGroup>

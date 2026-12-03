@@ -1,0 +1,61 @@
+---
+title: "Oyuncu raporları"
+description: "Oyuncuların birbirleri hakkında gönderdiği şikâyetleri incele, onayla, reddet ya da sil."
+---
+
+Oyuncular mağazanda birini şikâyet ettiğinde rapor bu sayfaya düşer. Panelde **Oyuncular › Oyuncu raporları** menüsünü aç.
+
+<Info>
+  Sayfayı görmek için ekip rolünde **Raporları Yönet** izni gerekir. Oyuncu raporları paketine dahil değilse sayfa salt okunur olur: mevcut raporları görürsün ama karar veremezsin.
+</Info>
+
+## Raporları incele
+
+<Steps>
+  <Step title="Listeyi aç">
+    **Raporlar** sayfasında her satırda raporlayan, raporlanan kullanıcı, neden (Spam, Taciz, Uygunsuz içerik, Dolandırıcılık, Diğer), durum ve tarih görünür.
+  </Step>
+  <Step title="Duruma göre süz">
+    Durum filtresinden **Bekliyor**, **Onaylandı** ya da **Reddedildi**'yi seç. Yeni gelenleri görmek için **Bekliyor** ile başla.
+  </Step>
+</Steps>
+
+<Frame caption="Raporlar listesi, Bekliyor filtresi seçili.">
+  <img src="/images/guide/tr/players-reports-01.webp" alt="Raporlar listesi, Bekliyor filtresi seçili." />
+</Frame>
+
+## Karar ver
+
+<Steps>
+  <Step title="Tek rapor için">
+    Satırın **İşlemler** menüsünden **Onayla**, **Reddet** ya da **Sil**'i seç.
+  </Step>
+  <Step title="Birden çok rapor için">
+    Raporların kutucuklarını işaretle. Alttaki seçim çubuğunda **Onayla**, **Reddet** ya da **Sil**'e bas. Silme için onay istenir; silinen raporlar geri getirilemez.
+  </Step>
+</Steps>
+
+<Tip>
+  Raporu onaylamak oyuncuyu kendiliğinden cezalandırmaz. Gerekirse oyuncuyu [oyuncu sayfasından](/tr/guide/players/players) yasakla ya da ceza uygulamanı kullan.
+</Tip>
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Oyuncular rapor nereden gönderir?">
+    Raporları giriş yapmış oyuncular gönderir. Starter temasında hazır bir rapor formu yoktur; formu temana Crafter SDK'nın rapor modülüyle ekleyebilirsin ([SDK](/tr/developers/sdk)). Gelen raporlar bu listeye düşer. Ürün sayfalarındaki **Ürünü bildir** bağlantısı ayrı bir şeydir: o bildirimler Crafter'a gider, bu listeye gelmez.
+  </Accordion>
+  <Accordion title="Raporu silen hesap silinirse ne olur?">
+    Rapor kalır; silinen hesap "Silinmiş hesap" olarak görünür.
+  </Accordion>
+  <Accordion title="Eski 'Uyarılar' sayfası nereye gitti?">
+    Uyarılar ekranı kaldırıldı. Eski bağlantılar bu sayfaya açılır.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Oyuncular ve müşteriler" href="/tr/guide/players/players" />
+  <Card title="Cezalar" href="/tr/guide/players/punishments" />
+</CardGroup>

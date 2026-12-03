@@ -1,0 +1,66 @@
+---
+title: "Licenses"
+description: "See the licenses of products sold with a key, a file or a webhook, manage activations and revoke licenses."
+---
+
+Every product you sell with a license key, a downloadable file or a webhook creates a license for the buyer. Licenses are on **Products › Licenses**. You need the manage products permission.
+
+## Find a license
+
+<Steps>
+  <Step title="Open the page">
+    Expand **Products** in the left menu and click **Licenses**.
+  </Step>
+  <Step title="Search and filter">
+    Search by the full license key, customer ID, order ID or license ID. Use the **Product** and **Status** (Active, Revoked, Expired) filters.
+  </Step>
+  <Step title="Open the license">
+    Click a row. **License details** shows the key source (uploaded stock or generated), creation and expiry dates, download count and any revocation reason.
+  </Step>
+</Steps>
+
+<Frame caption="Licenses list with active and revoked licenses and the activations column.">
+  <img src="/images/guide/en/products-licenses-01.webp" alt="Licenses list with active and revoked licenses and the activations column." />
+</Frame>
+
+## Remove an activation
+
+If a buyer wants to use their license on a new device but reached the activation limit:
+
+<Steps>
+  <Step title="Open the license">
+    Scroll to **Activations** on the license detail.
+  </Step>
+  <Step title="Remove">
+    Click **Remove** next to the device and confirm with **Remove activation**. The customer can use that slot on another device.
+  </Step>
+</Steps>
+
+## Revoke a license
+
+<Steps>
+  <Step title="Start">
+    Click **Revoke license** on the license detail. A separate confirmation page opens.
+  </Step>
+  <Step title="Confirm">
+    Confirm. The license becomes **Revoked** and fails verification.
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="When are licenses revoked automatically?">
+    When the order is refunded or a chargeback is opened. The reason shows on the detail.
+  </Accordion>
+  <Accordion title="Where do I set the activation limit?">
+    In the product's **Activation limit** field. Leave it empty for unlimited.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Products" href="/en/guide/products/products" />
+  <Card title="Refund an order" href="/en/guide/orders/refunds" />
+</CardGroup>

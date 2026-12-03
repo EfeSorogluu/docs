@@ -1,0 +1,67 @@
+---
+title: "İndirimler ve kuponlar"
+description: "Alıcıların ödeme sayfasında gireceği kupon kodlarını oluştur: sepet indirimi, ürün indirimi ya da ücretsiz ürün."
+---
+
+Kupon, alıcının ödeme sayfasında girdiği bir koddur. Panelde **Pazarlama › İndirimler** menüsünü aç. **Pazarlama** başlığına basınca da bu sayfa açılır.
+
+<Info>
+  Kuponları yönetmek için ekip rolünde **Kuponları Yönet** izni gerekir. **Sepet İndirimi** her pakette açıktır. **Ürün İndirimi**, **Ücretsiz Ürün** ve en az sepet tutarı gelişmiş kupon özelliğidir; paketine dahil değilse bu seçenekler paket rozetiyle kilitli görünür.
+</Info>
+
+## Kupon oluştur
+
+<Steps>
+  <Step title="Formu aç">
+    **İndirimler** sayfasında **Oluştur**'a bas. **İndirim Oluştur** paneli açılır.
+  </Step>
+  <Step title="Kodu ve türü seç">
+    **Kod** alanına alıcının gireceği kodu yaz (ör. `YAZ20`). **Tür** olarak birini seç:
+    - **Sepet İndirimi**: tüm sepete uygulanır.
+    - **Ürün İndirimi**: yalnızca seçtiğin ürüne uygulanır.
+    - **Ücretsiz Ürün**: alıcının sepetine seçtiğin ürün ücretsiz eklenir.
+  </Step>
+  <Step title="İndirimi gir">
+    Sepet ya da ürün indiriminde **İndirim Türü** olarak **Yüzde** ya da **Sabit**'i seç ve **İndirim Değeri**'ni gir. Sabit tutar mağaza para birimindedir. Ürün indiriminde ürünü, ücretsiz üründe verilecek ürünü listeden seç.
+  </Step>
+  <Step title="Kısıtlamaları ayarla (isteğe bağlı)">
+    **Kısıtlamalar** bölümünde **Min. Sepet Tutarı** ve **Kullanım Sınırı** gir.
+  </Step>
+  <Step title="Kaydet">
+    Kaydet'e bas. Kupon listede görünür ve hemen kullanılabilir.
+  </Step>
+</Steps>
+
+<Frame caption="İndirim Oluştur paneli, Sepet İndirimi ve yüzde seçili.">
+  <img src="/images/guide/tr/marketing-discounts-new-01.webp" alt="İndirim Oluştur paneli, Sepet İndirimi ve yüzde seçili." />
+</Frame>
+
+## Kuponları yönet
+
+Listede kod, tür, indirim, en az sepet, kullanım, durum ve oluşturulma tarihi görünür. Kod aramasıyla bir kuponu bul. Satırın menüsünden **Düzenle** ya da **Sil**'i seç.
+
+<Frame caption="İndirimler listesi, birkaç kupon.">
+  <img src="/images/guide/tr/marketing-discounts-list-01.webp" alt="İndirimler listesi, birkaç kupon." />
+</Frame>
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Paketim düşünce gelişmiş kuponlarım ne olur?">
+    Mevcut gelişmiş kuponlar listede kalır ve çalışmaya devam eder, ama düzenleyemezsin.
+  </Accordion>
+  <Accordion title="Kupon, kampanyadaki ürünlere uygulanır mı?">
+    Varsayılan olarak hayır. Bir [indirim kampanyasında](/tr/guide/marketing/sales) **İndirimli ürünlerde kupona izin ver** seçeneğini açarsan uygulanır.
+  </Accordion>
+  <Accordion title="Kupon ile içerik üretici kodu arasındaki fark ne?">
+    [İçerik üretici kodu](/tr/guide/marketing/creator-codes) satışları bir içerik üreticiye bağlar ve ona gelir payı ayırır. İstersen alıcıya indirim de verir.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="İndirim kampanyaları" href="/tr/guide/marketing/sales" />
+  <Card title="İçerik üretici kodları" href="/tr/guide/marketing/creator-codes" />
+  <Card title="Kod kullanımı" href="/tr/guide/marketing/redeem-codes" />
+</CardGroup>

@@ -1,0 +1,122 @@
+---
+title: "Connect your Discord server"
+description: "Add the Crafter Discord bot to your server, pair it with your store, and set up Discord sign-in and notifications."
+---
+
+The Crafter Discord bot connects your Discord server to your store. Once connected, your players can sign in with Discord, link their accounts, get the ranks they buy as Discord roles, and purchases can be posted to a channel. The setting is in the panel under **Settings › Discord**.
+
+<Info>
+  You need to be an administrator of the Discord server to add the bot. To see this page in the panel you need permission to manage settings.
+</Info>
+
+## Pair your server
+
+<Steps>
+  <Step title="Open Discord settings">
+    In the store admin, open **Settings › Discord**. The **Crafter Discord bot** section shows **Waiting for your Discord server**.
+  </Step>
+  <Step title="Add the bot to your server">
+    Select **Add Bot to Server**. In the Discord window, choose your server and approve the permissions. If you'll use role sync, move the bot's role above the roles it gives in your Discord server settings.
+  </Step>
+  <Step title="Copy the pairing command">
+    Copy the command in step two with **Copy Command**. In the English panel it looks like `/link CRF-XXXXXX` (Turkish panel: `/esle CRF-XXXXXX`). If the code expires, select the refresh button.
+  </Step>
+  <Step title="Run the command in Discord">
+    Paste the command in any text channel of your server and send it. The bot replies "Server linked".
+  </Step>
+  <Step title="See the connection in the panel">
+    The panel checks every few seconds; once connected it shows the server name and **Server ID**.
+  </Step>
+</Steps>
+
+<Frame caption="Settings › Discord waiting for pairing, with “Add Bot to Server” and the copyable command.">
+  <img src="/images/guide/en/discord-pairing-01.webp" alt="Settings › Discord waiting for pairing, with “Add Bot to Server” and the copyable command." />
+</Frame>
+
+<Frame caption="Settings › Discord with a connected server, the Features section and the Bot appearance card.">
+  <img src="/images/guide/en/discord-pairing-02.webp" alt="Settings › Discord with a connected server, the Features section and the Bot appearance card." />
+</Frame>
+
+## Turn on features
+
+<Steps>
+  <Step title="Choose features">
+    In **Features**, turn on what you need:
+    - **Discord Login (OAuth2):** players sign in on your storefront with the Discord button.
+    - **Allow Account Linking:** players link their Discord accounts in their profile settings.
+  </Step>
+  <Step title="Set up roles">
+    Select **Manage roles** on the **Roles** row. You choose which product or rank gives which Discord role in the Discord roles app. If the app isn't installed, select **Get the app**.
+  </Step>
+  <Step title="Save">
+    Select **Save Settings**. To stop the bot completely, use **Turn off bot**.
+  </Step>
+</Steps>
+
+## Change the bot's appearance
+
+On Pro and higher plans the bot can appear in Discord with your store's name and image.
+
+<Steps>
+  <Step title="Fill in Bot appearance">
+    In the **Bot appearance** card, fill in **Bot name**, **Avatar**, **Banner**, **About** and **Message color**. **Preview** on the right shows the result.
+  </Step>
+  <Step title="Apply">
+    Select **Save and apply**. The card shows **Applied in Discord**. To go back, use **Switch back to Crafter appearance**.
+  </Step>
+</Steps>
+
+<Frame caption="Bot appearance card with a sample store name and avatar in the preview.">
+  <img src="/images/guide/en/discord-pairing-03.webp" alt="Bot appearance card with a sample store name and avatar in the preview." />
+</Frame>
+
+## Send notifications with a webhook
+
+You can also send store events to a Discord channel with a webhook, without the bot.
+
+<Steps>
+  <Step title="Create a webhook in Discord">
+    In Discord, open the channel settings, go to **Integrations › Webhooks**, create a webhook and copy its URL.
+  </Step>
+  <Step title="Add it in the panel">
+    Under **Settings › Discord › Webhooks**, select **Add Webhook**. Fill in **Webhook Name**, **Webhook URL** and **Event** (for example "Store: Product Sale").
+  </Step>
+  <Step title="Design the message">
+    Fill in **Message Content** and **Embeds**. Use **Show Variables** to add variables such as `{username}`. **Discord Preview** shows how the message will look.
+  </Step>
+  <Step title="Test and save">
+    Use **Test Webhook** to send a test message to the channel, then save.
+  </Step>
+</Steps>
+
+<Frame caption="New webhook page with the embed builder and Discord preview.">
+  <img src="/images/guide/en/discord-pairing-04.webp" alt="New webhook page with the embed builder and Discord preview." />
+</Frame>
+
+## Switch servers or disconnect
+
+- **Connect another server:** add the bot to your new server and run the command there. Once the new server is connected, the old one is disconnected.
+- **Disconnect Server:** after the confirmation, Discord sign-in, role sync and notifications stop for this server. You can also run `/unlink` in Discord.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="The bot can't give roles.">
+    The bot's role may be below the roles it should give. In your Discord server settings, move the bot's role near the top of the **Roles** list.
+  </Accordion>
+  <Accordion title="It says the link code is invalid.">
+    The code may have expired. Select refresh in the panel and copy the new command.
+  </Accordion>
+  <Accordion title="I can't change the bot's appearance.">
+    This is available on Pro and higher plans. The bot also needs the "Change Nickname" permission in Discord.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Discord bot commands" href="/en/guide/discord/bot-commands" />
+  <Card title="Players linking their Discord account" href="/en/guide/discord/account-linking" />
+  <Card title="Player sign-in" href="/en/guide/settings/player-sign-in" />
+  <Card title="First-party apps" href="/en/guide/apps/first-party" />
+</CardGroup>

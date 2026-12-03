@@ -1,0 +1,130 @@
+---
+title: "Products"
+description: "Create a product, set its price and delivery, add purchase rules and manage products in bulk."
+---
+
+Everything you sell is a product: in-game ranks and items, license keys, downloadable files or services your own system delivers. Products are on the **Products** page. You need the manage products permission.
+
+## Create a product
+
+<Steps>
+  <Step title="Open the new product page">
+    Click **Products** in the left menu, then **Create** at the top right. The **Add product** button on Home opens the same page.
+  </Step>
+  <Step title="Enter the basics">
+    In **Basics**, enter the product's **Name**, **Description** and **Image**.
+  </Step>
+  <Step title="Set the price and category">
+    In **Pricing and category**, type the price and pick the category the product appears in. Card payments have a minimum of 1 unit (for example 1 USD); a cheaper product cannot be bought on its own. To sell a subscription, turn on **Recurring (subscription)** here ([Subscriptions](/en/guide/orders/subscriptions)).
+  </Step>
+  <Step title="Pick the delivery type">
+    In **Delivery**, choose how the product reaches the buyer (see the table below).
+  </Step>
+  <Step title="Set stock and visibility">
+    In **Stock and visibility**, enter a stock count or choose **Unlimited Stock**. Turn on **Show in store** to put the product on sale. A product with stock 0 cannot be bought.
+  </Step>
+  <Step title="Add options and rules (optional)">
+    In **Options and purchase rules**, add variables that ask the buyer for information, and purchase limits.
+  </Step>
+  <Step title="Create">
+    Click **Create** at the bottom of the page (or **Cancel** to stop). Once the product is created, its own edit page opens. When you change something later, a **You have unsaved changes** bar appears at the bottom; click **Save** to keep the changes or **Discard** to undo them. If you set a field back to its old value, the bar goes away on its own. If you try to leave without saving, the panel asks first.
+  </Step>
+</Steps>
+
+<Frame caption="New product page with Basics and Pricing and category filled.">
+  <img src="/images/guide/en/products-products-01.webp" alt="New product page with Basics and Pricing and category filled." />
+</Frame>
+
+### Delivery types
+
+| Type | What happens |
+|---|---|
+| **In-game command** | A command runs on your server after purchase. Use **Add server** to pick one or more servers and write one command per line. You can use variables such as `%username%`. |
+| **License key / code** | The buyer gets the code by email and in their account. Choose **I'll upload my own codes** to upload a code pool, or **Let Crafter generate them** to create a unique key for every sale. |
+| **Downloadable file** | The buyer downloads the file through a short-lived, secure link in their account. You can set a **Download limit (per license)**. |
+| **Webhook delivery** | A signed notification goes to your system after each sale and your system delivers. Pick the **Endpoint to notify**. |
+
+The in-game command option only appears in stores that sell for game servers.
+
+<Frame caption="Delivery section with In-game command selected, one server and two commands added.">
+  <img src="/images/guide/en/products-products-02.webp" alt="Delivery section with In-game command selected, one server and two commands added." />
+</Frame>
+
+## Add codes or files
+
+<Tabs>
+  <Tab title="Import codes">
+    On a license key / code product, click **Import codes**. Pick a .csv or .txt file (up to 5 MB) or paste the codes, one per line. Stock updates automatically from the code pool.
+  </Tab>
+  <Tab title="Upload a file version">
+    On a downloadable file product, after saving, click **Upload new version** in **File versions**. Enter the file and a version number (for example 1.2.0), add a note if you like and tick **Make current version**. Customers always download the current version; older versions are kept. Use **Edit note** to change a version's note.
+  </Tab>
+</Tabs>
+
+## Ask the buyer for information (variables)
+
+<Steps>
+  <Step title="Add a variable">
+    In **Variables**, click **Add variable**.
+  </Step>
+  <Step title="Pick a label and type">
+    Enter the label the buyer sees (for example "Player name") and pick the type.
+  </Step>
+  <Step title="Use it in a command">
+    Use the buyer's value in your delivery command by the variable's name. For safety the value is always a single word: only letters, digits and `_ . -`.
+  </Step>
+</Steps>
+
+## Set purchase rules
+
+In **Purchase rules**:
+
+- **Limit per buyer**: how many times one buyer may buy the product, and the period (Lifetime, Per day, Per week, Per month).
+- **Requires another product first**: only buyers who already own the products you pick can buy this one.
+
+In game-server stores, **Role Granted on Purchase** gives the buyer's account a website role automatically, **Let the buyer choose the server** leaves the server choice to the buyer, and **Require a verified Minecraft account** delivers only to a Microsoft-verified account. For some games, the **Game selling rules** require you to pick what the product gives (rank, cosmetic, in-game item and so on).
+
+## Manage products in bulk
+
+<Steps>
+  <Step title="Select products">
+    In the **Products** list, tick the boxes at the start of the rows. You can search by product name or filter by category.
+  </Step>
+  <Step title="Pick an action">
+    In the bar at the bottom, choose **Publish**, **Hide**, **Move selected to** (change category), **Price** or **Delete**.
+  </Step>
+</Steps>
+
+<Frame caption="Products list with three products selected and the bulk bar open.">
+  <img src="/images/guide/en/products-products-03.webp" alt="Products list with three products selected and the bulk bar open." />
+</Frame>
+
+## Copy a product
+
+In the product list, pick **Copy** in the row's actions menu, choose the category for the copy and confirm.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I sell crates or wheels with random rewards?">
+    If a product contains random rewards, you must tick **Contains random rewards (crate, loot box, wheel)**. These products cannot be sold with CrafterPayments.
+  </Accordion>
+  <Accordion title="Why doesn't my product show in the store?">
+    Check that **Show in store** is on, stock is above 0 and the product is in a published category.
+  </Accordion>
+  <Accordion title="Does deleting a product affect past orders?">
+    No. A deleted product leaves the store, but past orders stay as they are.
+  </Accordion>
+  <Accordion title="How does a buyer's app verify a license key?">
+    Products with license keys show a **License verification API** section with the endpoint and product ID. Your app sends the key to that endpoint to verify it.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Categories" href="/en/guide/products/categories" />
+  <Card title="Tier groups" href="/en/guide/products/tier-groups" />
+  <Card title="Licenses" href="/en/guide/products/licenses" />
+  <Card title="Import" href="/en/guide/products/import" />
+</CardGroup>

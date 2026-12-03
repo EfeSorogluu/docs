@@ -1,0 +1,85 @@
+---
+title: "Crafter uygulamaları"
+description: "Crafter'ın resmî uygulamalarını kur ve ayarla: LiteBans, AdvancedBan, LuckPerms, AuthMe ve Discord rolleri."
+---
+
+Crafter, oyun sunucuları için sık kullanılan entegrasyonları kendi uygulamaları olarak sunar. Bu uygulamalar ücretsizdir, "Crafter tarafından" etiketini taşır ve Crafter tarafından desteklenir. Eski **Modüller** ekranlarının yerini aldılar.
+
+| Uygulama | Ne yapar | Oyun |
+|---|---|---|
+| **LiteBans** | LiteBans cezalarını (yasak, susturma, atma, uyarı) panelde ve mağazandaki herkese açık cezalar sayfasında gösterir | Minecraft |
+| **AdvancedBan** | AdvancedBan cezalarını panelde ve mağazada gösterir | Minecraft |
+| **LuckPerms** | Mağaza rollerini LuckPerms gruplarıyla iki yönde eşitler | Minecraft |
+| **AuthMe** | Mağaza hesaplarını ve AuthMe hesaplarını eşit tutar; oyuncu tek hesapla hem oyunda hem mağazada giriş yapar | Minecraft |
+| **Discord rolleri** | Mağaza rollerine karşılık gelen Discord rollerini verir | Tüm oyunlar |
+
+<Frame caption="Uygulama mağazasında “Crafter tarafından” filtresiyle resmî uygulamalar.">
+  <img src="/images/guide/tr/apps-first-party-01.webp" alt="Uygulama mağazasında “Crafter tarafından” filtresiyle resmî uygulamalar." />
+</Frame>
+
+## Uygulamayı kur
+
+<Steps>
+  <Step title="Uygulamayı bul">
+    **Uygulamalar**'da **Mağazaya göz at**'a bas ve uygulamayı aç.
+  </Step>
+  <Step title="Kur">
+    **Mağazana kur**'a bas, mağazanı seç ve panelde izinleri onaylayıp **Kur**'a bas. Ayrıntılar: [Uygulama kur](/tr/guide/apps/app-store).
+  </Step>
+  <Step title="Aç">
+    Uygulama yan menüde **Uygulamalar** altında görünür. Adına basarak uygulamanın sayfasını aç.
+  </Step>
+</Steps>
+
+## Veritabanı bağlantısını seç
+
+LiteBans, AdvancedBan, LuckPerms ve AuthMe, eklentinin MySQL ya da MariaDB veritabanını okur. Uygulamanın **Ayarlar** sekmesinde **Veritabanı** altında iki seçenek vardır:
+
+- **Crafter veritabanı (önerilen)** (AuthMe'de **Mağazanın Crafter veritabanı (önerilen)**): Crafter'ın mağazan için barındırdığı veritabanı kullanılır. Bağlantı bilgisi girmen gerekmez; hazırsa "Crafter veritabanı hazır." yazar.
+- **Harici veritabanı (gelişmiş)** (AuthMe'de **Kendi veritabanım (gelişmiş)**): Eklentin başka bir MySQL sunucusuna bağlıysa **Sunucu adresi**, **Port**, **Veritabanı adı**, **Kullanıcı adı** ve **Şifre** alanlarını doldur. Şifre kaydedildikten sonra gösterilmez; değiştirmek istemiyorsan boş bırak.
+
+Kaydetmeden önce **Bağlantıyı dene**'ye bas. Başarılıysa bulunan tablolar listelenir. Ayarları baştan almak için **Ayarları sıfırla**'yı (AuthMe'de **AuthMe'yi kapat ve ayarları sil**) kullan.
+
+<Frame caption="LiteBans uygulamasının Ayarlar sekmesi; Crafter veritabanı seçili, test düğmesi.">
+  <img src="/images/guide/tr/apps-first-party-02.webp" alt="LiteBans uygulamasının Ayarlar sekmesi; Crafter veritabanı seçili, test düğmesi." />
+</Frame>
+
+## Uygulamaya göre ayarlar
+
+<AccordionGroup>
+  <Accordion title="LiteBans ve AdvancedBan">
+    **Ayarlar** sekmesinde veritabanını seç ve **Ceza listesini mağazada göster**'i aç. **Cezalar** sekmesinde yasakları, susturmaları, atmaları ve uyarıları sayfa sayfa görür; oyuncu adı, UUID, yetkili adı ya da sebebe göre ararsın. AdvancedBan'de **Notlar** da listelenir; notlar yalnızca panelde görünür, mağazada gösterilmez. Mağazanda temana uyan herkese açık bir cezalar sayfası açılır; tema editöründe bağlantı seçicinin **Uygulama sayfaları** bölümünden menüye ekleyebilirsin. İki uygulamadan yalnızca sunucunda kullandığın eklentininkini kur.
+  </Accordion>
+  <Accordion title="LuckPerms">
+    Üç sekme vardır: **Oyuncular**, **Rol senkronu** ve **Ayarlar**. **Ayarlar**'da **LuckPerms modülü açık**'ı aç, veritabanını ve gerekiyorsa **Tablo öneki**'ni gir. **Rol senkronu**'nda **Mağaza rollerini LuckPerms gruplarıyla eşitle**'yi aç ve **Eşleştirme ekle** ile her mağaza rolünü bir LuckPerms grubuyla eşle. Oyuncu bir rol satın aldığında, rolün süresi bittiğinde ya da panelden rolü değiştiğinde oyundaki ana grubu güncellenir. Oyuncu mağazada giriş yaptığında oyundaki grubunun rolünü alır. **Oyuncular** sekmesinde oyuncuyu ad ya da UUID ile bulup **Ana grubu değiştir** ile ana grubunu değiştirebilirsin. Sahip ve yetkili hesapları hiçbir zaman değiştirilmez.
+  </Accordion>
+  <Accordion title="AuthMe">
+    **Ayarlar** sekmesinde **AuthMe senkronizasyonunu aç**'ı aç; veritabanını, **AuthMe tablo adı**'nı ve AuthMe'deki şifreleme yöntemiyle aynı olan **Şifre biçimi**'ni seç. Kaydettiğinde ilk senkronizasyon arka planda başlar. Mağazada kayıt olan oyuncunun AuthMe hesabı oluşur, oyunda kayıt olan oyuncu mağazaya aktarılır; şifre değişiklikleri iki yönde de geçer. **Senkronizasyon** sekmesinde durumu ve son tam senkronizasyonu görür, **Şimdi senkronize et** ile elle başlatırsın; **Eşitlenemeyen AuthMe kayıtları** listesi eşleşemeyen hesapları nedeniyle gösterir. Sahip hesabı her zaman korunur.
+  </Accordion>
+  <Accordion title="Discord rolleri">
+    Önce Discord sunucunu **Ayarlar › Discord**'dan mağazana bağla; uygulama ayrı bir bağlantı istemez. Sonra **Discord rol senkronu açık**'ı aç ve **Eşleştirme ekle** ile mağaza rollerini Discord rolleriyle eşle. **Mağaza rolleri değiştiğinde Discord rollerini güncelle** açıksa rol değişiklikleri Discord'a da geçer. Ekip rolleri hiçbir zaman verilmez. Oyuncu bir mağaza rolü aldığında Discord rolünü de alır; Discord hesabını bağladığında roller iki yönde aktarılır. Ayrıntılar: [Discord bağlantısı](/tr/guide/discord/pairing).
+  </Accordion>
+</AccordionGroup>
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Eski Modüller sayfasındaki ayarlarım taşındı mı?">
+    Evet. Crafter, LiteBans, AdvancedBan, LuckPerms, AuthMe ve Discord modüllerinin ayarlarını ilgili uygulamaya taşır. Taşınan uygulamalar **Crafter veritabanı** ile başlar; şifreler taşınmaz. Eski modülde kendi veritabanını kullanıyorsan uygulamanın **Ayarlar** sekmesinde **Harici veritabanı (gelişmiş)**'ı seçip bilgileri yeniden gir. Uygulama yeni bir izin isterse panelde onayla. Eski Modüller bağlantıları seni **Uygulamalar**'a yönlendirir.
+  </Accordion>
+  <Accordion title='Cezalar listesi boş ya da "kullanılamıyor" diyor.'>
+    Uygulama veritabanına ulaşamıyor. **Ayarlar** sekmesinde bağlantıyı test et. Mağazanın bir Crafter veritabanı yoksa ya da veritabanı başka mağazalarla paylaşılıyorsa ekranda bir uyarı görünür; bu durumda harici veritabanını seç.
+  </Accordion>
+  <Accordion title="Bu uygulamalar oyuncularımın verilerini saklar mı?">
+    Hayır. Uygulamalar oyuncu verilerini kendi taraflarında saklamaz; gerektiğinde mağazanın veritabanından okur.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Uygulama kur" href="/tr/guide/apps/app-store" />
+  <Card title="Kurulu uygulamalar" href="/tr/guide/apps/installed" />
+  <Card title="Sunucu bağla" href="/tr/guide/game-servers/connect-server" />
+  <Card title="Discord bağlantısı" href="/tr/guide/discord/pairing" />
+</CardGroup>

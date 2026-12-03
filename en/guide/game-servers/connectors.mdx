@@ -1,0 +1,62 @@
+---
+title: "Supported games and connectors"
+description: "See which games Crafter delivers to, the server software you need, and the connect command."
+---
+
+Crafter delivers purchases to your game server through a connector (plugin). You connect the same way in every game: get a code under **Settings › Servers › Connect a server** in the panel and run it in the server console with the connector's command. The panel shows the right download link and command for the game you choose.
+
+## Games
+
+| Game | Status | Server software | Install folder | Connect command (console) |
+|---|---|---|---|---|
+| Minecraft | Available (plugin 2.1.0) | Paper, Spigot; Velocity, BungeeCord/Waterfall proxy | `plugins/` | `/crafter connect <CODE>` |
+| Rust | Coming soon | uMod/Oxide or Carbon | `oxide/plugins/` or `carbon/plugins/` | `crafter.connect <CODE>` |
+| Counter-Strike 2 | Coming soon | Metamod:Source + CounterStrikeSharp | `game/csgo/addons/counterstrikesharp/plugins/CrafterConnector/` | `css_crafter_connect <CODE>` |
+| Unturned | Coming soon | OpenMod 3.x | `OpenMod/plugins/` | `crafter connect <CODE>` |
+| Garry's Mod | Coming soon | Dedicated server (the GWSockets module is recommended for WebSocket) | `garrysmod/addons/` | `crafter_connect <CODE>` |
+| Hytale | Beta | Hytale dedicated server 0.7.7+ (Java 25) | `mods/` | `crafter connect <CODE>` |
+
+The Rust, CS2, Unturned and Garry's Mod connectors (1.1.0) are in final testing; until they open, the panel shows them as **Coming soon** and new servers can't connect. Hytale is open as **Beta**: delivery works, but the game and the connector may still change. ARK, The Forest, DayZ, Valheim, Empyrion, FiveM, Roblox, MTA:SA and SA-MP are planned.
+
+<Frame caption="Connect a server, the game list with available and “Coming soon” games.">
+  <img src="/images/guide/en/game-connectors-01.webp" alt="Connect a server, the game list with available and “Coming soon” games." />
+</Frame>
+
+## Common to all connectors
+
+- The code is valid for 15 minutes and works once. Run the command in the **server console**.
+- The connector saves the server token in its own file. Never share that file.
+- The server needs outbound HTTPS and WebSocket (443) access to the Crafter API. If WebSocket is blocked, the connector switches to HTTP by itself.
+- By default, commands run while the player is on the server; if the player is offline, they are queued.
+- Check the connection in the console with the status command (for example Minecraft `/crafter status`, Rust `crafter.status`, CS2 `css_crafter_status`).
+
+## Game notes
+
+<AccordionGroup>
+  <Accordion title="Minecraft">
+    With a proxy (Velocity, BungeeCord), install the plugin on the proxy and run the command in the proxy console. On Paper/Spigot, players can open the in-game store with `/crafter magaza` and the chest with `/crafter sandik`. Details: [Minecraft](/en/game-servers/minecraft).
+  </Accordion>
+  <Accordion title="Rust">
+    On Oxide, put the optional `Oxide.Ext.CrafterConnect.dll` extension in `RustDedicated_Data/Managed/` and restart the server for WebSocket. Carbon doesn't need the extension.
+  </Accordion>
+  <Accordion title="Counter-Strike 2">
+    An empty CS2 server hibernates and commands wait until someone joins. For commands that don't need a player, set `sv_hibernate_when_empty 0`.
+  </Accordion>
+  <Accordion title="Unturned">
+    RocketMod isn't supported directly; run RocketMod plugins through the OpenMod bridge.
+  </Accordion>
+  <Accordion title="Hytale">
+    `connect`, `status` and `reload` only work from the console. Players can link their accounts with `/crafter link`.
+  </Accordion>
+  <Accordion title="Garry's Mod">
+    Install the addon as `garrysmod/addons/crafter_connector/`. To connect, run `crafter_connect <CODE>` (or `crafter_link <CODE>`) in the console; use `crafter_status` for the status and `crafter_reload` to reload. Without the GWSockets module, the connector uses HTTP. Players sign in with Steam or link Steam on your storefront; `!crafter link` in game reminds them. In commands you can use `{steamid64}`, `{steamid}` for the legacy SteamID (`STEAM_0:Y:Z`, works with ULX) and `{userid}`.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Connect your game server" href="/en/guide/game-servers/connect-server" />
+  <Card title="CrafterConnect (developers)" href="/en/developers/crafterconnect" />
+  <Card title="Request a game" href="https://discord.crafter.net.tr" />
+</CardGroup>

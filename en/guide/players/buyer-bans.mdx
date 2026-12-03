@@ -1,0 +1,72 @@
+---
+title: "Buyer bans"
+description: "Stop specific accounts, emails, IP addresses and game ids from buying in your store."
+---
+
+A buyer ban stops someone from checking out in your store. A banned buyer only sees a generic message; the reason is visible to your staff only. Adds and removals are recorded in the store logs. In the panel, open **Players › Buyer bans**.
+
+<Info>
+  You need the **Manage Bans** permission in your team role.
+</Info>
+
+## Add a ban
+
+<Steps>
+  <Step title="Open the form">
+    On the **Buyer bans** page, click **Add ban**.
+  </Step>
+  <Step title="Choose who to ban">
+    In **Who to ban**, pick a type in **Ban by** and enter the value:
+    - **Player account**: search your store's players by name or email and pick one.
+    - **Email**: purchases with this email are blocked.
+    - **IP address or range**: a single IPv4/IPv6 address, or a range no wider than /16 (IPv4) or /32 (IPv6), for example `203.0.113.0/24`.
+    - **Minecraft UUID** or **Hytale UUID**: with or without dashes.
+    - **Steam ID**: the 17-digit SteamID64 that starts with 7656119.
+  </Step>
+  <Step title="Add a reason and duration">
+    In **Reason and duration**, optionally write a **Reason**; it is never shown to the buyer. For **Duration**, pick **Permanent** or **Until a date**; the end time must be in the future.
+  </Step>
+  <Step title="Save">
+    Click **Add ban**. If the buyer is already banned, you see a message.
+  </Step>
+</Steps>
+
+<Frame caption="Add buyer ban page with the IP address type selected.">
+  <img src="/images/guide/en/players-buyer-bans-new-01.webp" alt="Add buyer ban page with the IP address type selected." />
+</Frame>
+
+## Find and remove bans
+
+<Steps>
+  <Step title="Search">
+    Search by value or pick a type in the filter. The table shows the type, value, reason, end and who added it. Ended bans are marked **Expired**.
+  </Step>
+  <Step title="Remove">
+    Click **Remove ban** on the row and confirm. To remove several bans, tick them and use the remove button in the selection bar.
+  </Step>
+</Steps>
+
+<Frame caption="Buyer bans list with bans of different types.">
+  <img src="/images/guide/en/players-buyer-bans-list-01.webp" alt="Buyer bans list with bans of different types." />
+</Frame>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What does a banned buyer see?">
+    A generic message at checkout. The reason and the fact that they are banned are not shown.
+  </Accordion>
+  <Accordion title="Does a buyer ban also close the account?">
+    No, it only blocks purchases. To close the account fully, use **Ban** on the [player page](/en/guide/players/players).
+  </Accordion>
+  <Accordion title="Why can't I ban an IP range wider than /16?">
+    Very wide ranges also block innocent buyers. The widest accepted range is /16 for IPv4 and /32 for IPv6.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Players and customers" href="/en/guide/players/players" />
+  <Card title="Activity log" href="/en/guide/analytics/activity-log" />
+</CardGroup>

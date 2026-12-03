@@ -1,0 +1,65 @@
+---
+title: "Player and customer account"
+description: "Get to know the account pages your players and customers see on the storefront: login and register, profile, orders, subscriptions, chest, licenses and personal data."
+---
+
+Your players and customers open an account on your store and track what they bought there. These pages exist on every store, whatever the theme; their look follows your theme. This page helps you know what the buyer sees when you answer support requests or choose settings.
+
+<Frame caption="The storefront login and register page (/auth), desktop.">
+  <img src="/images/guide/en/storefront-buyer-account-01.webp" alt="The storefront login and register page (/auth), desktop." />
+</Frame>
+
+## Login and register
+
+Buyers log in or register at `/auth`. You choose which sign-in methods are on (for example email and password, Discord, Steam) and the registration rules in **Settings › Player sign-in** (**Customer sign-in** in a digital store); the options depend on your store's game. A buyer who forgot their password resets it with the link on the login page.
+
+Details: [Player sign-in](/en/guide/settings/player-sign-in).
+
+## Account pages
+
+| Address | What the buyer sees |
+|---|---|
+| `/profile` | **My account**: member since, **Balance** and **Top up balance**, **Profile wall**, a link to **Orders**, **Download your data** and **Community privacy**. In the Game Server Starter, the player also connects or removes their Minecraft account (Microsoft) here. |
+| `/profile/settings` | The connected accounts page; it sends signed-out visitors to sign in. The Discord `/link-account` link opens here. In the starter themes it shows the same content as **My account**. |
+| `/account/orders` | **Orders**: their own orders and each order's details, receipt and invoice |
+| `/account/subscriptions` | Subscriptions to recurring products; the buyer cancels, resumes or updates their card. Shown only when your plan includes recurring products. |
+| `/chest` | Chest: items bought but not yet claimed in game (Game Server Starter) |
+| `/licenses` | Licenses: key, status, activations, expiry and downloads (Digital Products Starter) |
+| `/profile/data-export` | **Download your data**: a copy of their personal data |
+| `/profile/community` | **Community privacy**: how they appear in community goals and lists |
+
+A signed-out buyer who opens one of these pages is sent to the sign-in page first.
+
+<Note>
+  Screenshot placeholder `storefront-buyer-account-02`: The storefront Orders page (`/account/orders`) with two orders for the demo buyer account.
+</Note>
+{/* screenshot: storefront-buyer-account-02 */}
+
+## Buying and order support
+
+- The buyer adds items to the cart and pays on the checkout page. You set the checkout's look in **Settings › Checkout**. Details: [Checkout](/en/guide/settings/checkout).
+- For orders paid with CrafterPayments, the buyer gets a receipt email. Buyers can also see past purchases on the CrafterPayments purchases page with their checkout email.
+- A buyer with an order problem can open a request on Crafter's **Order Support & Refund Requests** page with the order number and email. You answer first; if it isn't solved, Crafter makes the final decision. Details: [Support pages on your storefront](/en/guide/storefront/support-pages).
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="A buyer didn't receive their item in game.">
+    Open the order in **Orders** and check its delivery status. In game-server stores the item may be waiting in the buyer's chest; it's delivered when the buyer joins the game. Details: [Orders](/en/guide/orders/orders).
+  </Accordion>
+  <Accordion title="How does a buyer delete their account or get their data?">
+    The buyer gets a copy of their data with **Download your data** on **My account** (`/profile/data-export`). There is no button on the storefront to delete their own account; the buyer opens a support ticket with you. In the panel, open the buyer in **Players** (**Customers** in a digital store) and click **Delete**: the account, balance and chest are deleted, and orders stay in your records. This can't be undone.
+  </Accordion>
+  <Accordion title="Where do I see a buyer's account in the panel?">
+    In **Players** (**Customers** in a digital store). Details: [Players](/en/guide/players/players).
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Player sign-in" href="/en/guide/settings/player-sign-in" />
+  <Card title="Support pages on your storefront" href="/en/guide/storefront/support-pages" />
+  <Card title="Orders" href="/en/guide/orders/orders" />
+  <Card title="Players" href="/en/guide/players/players" />
+</CardGroup>

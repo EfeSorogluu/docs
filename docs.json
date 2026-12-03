@@ -20,33 +20,155 @@
               {
                 "group": "Başlangıç",
                 "pages": [
-                  "tr/introduction",
-                  "tr/quickstart"
+                  "tr/guide/index",
+                  "tr/guide/getting-started/sign-up",
+                  "tr/guide/getting-started/onboarding",
+                  "tr/guide/getting-started/trial",
+                  "tr/guide/getting-started/panel-tour"
                 ]
               },
               {
-                "group": "Kurulum ve ayarlar",
+                "group": "Mağazalar ve hesap",
                 "pages": [
-                  "tr/web-features/configuration/settings/general",
-                  "tr/web-features/configuration/settings/store",
-                  "tr/web-features/configuration/settings/servers",
-                  "tr/web-features/configuration/settings/security",
-                  "tr/integrations/cloudflare-turnstile",
-                  "tr/web-features/configuration/settings/legal",
-                  "tr/web-features/configuration/settings/seo",
-                  "tr/web-features/configuration/settings/smtp-mailing",
-                  "tr/web-features/configuration/settings/discord",
-                  "tr/web-features/configuration/audit-logs"
+                  "tr/guide/hub/stores",
+                  "tr/guide/hub/billing-plan",
+                  "tr/guide/hub/billing-invoices",
+                  "tr/guide/hub/billing-cancel",
+                  "tr/guide/hub/team",
+                  "tr/guide/hub/team-roles",
+                  "tr/guide/hub/account-profile",
+                  "tr/guide/hub/account-security",
+                  "tr/guide/hub/account-addresses",
+                  "tr/guide/hub/account-notifications",
+                  "tr/guide/hub/account-delete"
+                ]
+              },
+              {
+                "group": "Ana sayfa",
+                "pages": [
+                  "tr/guide/home/overview",
+                  "tr/guide/home/live-view",
+                  "tr/guide/home/notifications"
+                ]
+              },
+              {
+                "group": "Siparişler",
+                "pages": [
+                  "tr/guide/orders/orders",
+                  "tr/guide/orders/refunds",
+                  "tr/guide/orders/subscriptions",
+                  "tr/guide/orders/disputes",
+                  "tr/guide/orders/transactions"
                 ]
               },
               {
                 "group": "Ürünler",
                 "pages": [
-                  "tr/web-features/store/products",
-                  "tr/web-features/store/categories",
-                  "tr/web-features/store/discounts",
-                  "tr/web-features/store/redeem-codes",
-                  "tr/web-features/store/chests"
+                  "tr/guide/products/products",
+                  "tr/guide/products/categories",
+                  "tr/guide/products/tier-groups",
+                  "tr/guide/products/licenses",
+                  "tr/guide/products/gift-cards",
+                  "tr/guide/products/import"
+                ]
+              },
+              {
+                "group": "Oyuncular ve müşteriler",
+                "pages": [
+                  "tr/guide/players/players",
+                  "tr/guide/players/chest",
+                  "tr/guide/players/reports",
+                  "tr/guide/players/staff-forms",
+                  "tr/guide/players/buyer-bans",
+                  "tr/guide/players/punishments"
+                ]
+              },
+              {
+                "group": "Destek",
+                "pages": [
+                  "tr/guide/support/tickets",
+                  "tr/guide/support/templates",
+                  "tr/guide/support/categories"
+                ]
+              },
+              {
+                "group": "Pazarlama",
+                "pages": [
+                  "tr/guide/marketing/discounts",
+                  "tr/guide/marketing/sales",
+                  "tr/guide/marketing/creator-codes",
+                  "tr/guide/marketing/community-goals",
+                  "tr/guide/marketing/redeem-codes",
+                  "tr/guide/marketing/email-campaigns",
+                  "tr/guide/marketing/email-templates",
+                  "tr/guide/marketing/cart-reminders",
+                  "tr/guide/marketing/vote-rewards"
+                ]
+              },
+              {
+                "group": "İçerik",
+                "pages": [
+                  "tr/guide/content/online-store",
+                  "tr/guide/content/theme-editor",
+                  "tr/guide/content/pages",
+                  "tr/guide/content/posts",
+                  "tr/guide/content/help-center",
+                  "tr/guide/content/forum"
+                ]
+              },
+              {
+                "group": "Uygulamalar",
+                "pages": [
+                  "tr/guide/apps/app-store",
+                  "tr/guide/apps/installed",
+                  "tr/guide/apps/first-party"
+                ]
+              },
+              {
+                "group": "Analiz",
+                "pages": [
+                  "tr/guide/analytics/reports",
+                  "tr/guide/analytics/activity-log",
+                  "tr/guide/analytics/cora-actions"
+                ]
+              },
+              {
+                "group": "Finans",
+                "pages": [
+                  "tr/guide/finance/balance-payouts",
+                  "tr/guide/finance/payout-setup",
+                  "tr/guide/finance/statements"
+                ]
+              },
+              {
+                "group": "Ayarlar",
+                "pages": [
+                  "tr/guide/settings/index",
+                  "tr/guide/settings/general",
+                  "tr/guide/settings/branding",
+                  "tr/guide/settings/languages",
+                  "tr/guide/settings/domains",
+                  "tr/guide/settings/seo",
+                  "tr/guide/settings/legal",
+                  "tr/guide/settings/payments",
+                  "tr/guide/settings/sales",
+                  "tr/guide/settings/checkout",
+                  "tr/guide/settings/webhooks",
+                  "tr/guide/settings/player-sign-in",
+                  "tr/guide/settings/player-ranks",
+                  "tr/guide/settings/email",
+                  "tr/guide/settings/vote",
+                  "tr/guide/settings/headless",
+                  "tr/guide/settings/advanced",
+                  {
+                    "group": "Ek kılavuzlar",
+                    "pages": [
+                      "tr/integrations/store-webhooks-signature",
+                      "tr/integrations/cloudflare-turnstile",
+                      "tr/integrations/vote-integrations",
+                      "tr/integrations/fatura-entegrasyon"
+                    ]
+                  }
                 ]
               },
               {
@@ -60,101 +182,44 @@
                 ]
               },
               {
-                "group": "Ödemeler",
+                "group": "Cora",
                 "pages": [
-                  "tr/web-features/store/payments",
-                  "tr/web-features/configuration/settings/payment",
-                  "tr/integrations/payment/crafter-payments",
-                  "tr/integrations/store-webhooks-signature",
-                  "tr/integrations/payment",
-                  "tr/integrations/payment/PayTR",
-                  "tr/integrations/payment/Iyzico",
-                  "tr/integrations/payment/Shopier",
-                  "tr/integrations/payment/Stripe",
-                  "tr/integrations/payment/tosla-akode",
-                  "tr/integrations/payment/XSolla",
-                  "tr/web-features/configuration/settings/invoice",
-                  "tr/integrations/fatura-entegrasyon"
+                  "tr/guide/cora/overview",
+                  "tr/guide/cora/plans-and-limits",
+                  "tr/guide/cora/actions"
                 ]
               },
               {
-                "group": "Paketler ve hesap",
+                "group": "Marketplace",
                 "pages": [
-                  "tr/account/plans-and-workspace"
+                  "tr/guide/marketplace/overview",
+                  "tr/guide/marketplace/themes",
+                  "tr/guide/products/reviews"
                 ]
               },
               {
-                "group": "Destek talepleri",
+                "group": "Discord",
                 "pages": [
-                  "tr/web-features/communication/tickets/list",
-                  "tr/web-features/communication/tickets/templates"
+                  "tr/guide/discord/pairing",
+                  "tr/guide/discord/bot-commands",
+                  "tr/guide/discord/account-linking"
                 ]
               },
               {
-                "group": "Temalar ve editör",
+                "group": "Oyun sunucuları",
                 "pages": [
-                  "tr/web-features/content/theme-library",
-                  "tr/web-features/content/pages"
+                  "tr/guide/game-servers/connect-server",
+                  "tr/guide/game-servers/connectors",
+                  "tr/game-servers/minecraft"
                 ]
               },
               {
-                "group": "Kullanıcılar ve yetkililer",
+                "group": "Vitrin",
                 "pages": [
-                  "tr/web-features/user-management/users",
-                  "tr/web-features/user-management/roles",
-                  "tr/web-features/user-management/reports",
-                  "tr/web-features/user-management/applications",
-                  "tr/web-features/user-management/punishments"
-                ]
-              },
-              {
-                "group": "Oyun entegrasyonları",
-                "pages": [
-                  "tr/game-servers/minecraft",
-                  "tr/web-features/configuration/modules/authme",
-                  "tr/web-features/configuration/modules/discord-bot",
-                  "tr/web-features/configuration/modules/punishments",
-                  "tr/web-features/configuration/settings/vote-providers",
-                  "tr/integrations/vote-integrations",
-                  {
-                    "group": "Diğer oyunlar (geliştirme aşamasında)",
-                    "pages": [
-                      "tr/game-servers/rust",
-                      "tr/game-servers/fivem",
-                      "tr/game-servers/cs2",
-                      "tr/game-servers/ark-survival-evolved-ascended",
-                      "tr/game-servers/day-z",
-                      "tr/game-servers/empyrion",
-                      "tr/game-servers/mta-sa",
-                      "tr/game-servers/sa-mp",
-                      "tr/game-servers/the-forest",
-                      "tr/game-servers/unturned",
-                      "tr/game-servers/valheim",
-                      "tr/game-servers/custom-request"
-                    ]
-                  }
-                ]
-              },
-              {
-                "group": "Topluluk modülleri",
-                "pages": [
-                  "tr/web-features/content/posts",
-                  {
-                    "group": "Forum",
-                    "pages": [
-                      "tr/web-features/content/forum/categories",
-                      "tr/web-features/content/forum/topics",
-                      "tr/web-features/content/forum/moderation"
-                    ]
-                  },
-                  {
-                    "group": "Yardım Merkezi",
-                    "pages": [
-                      "tr/web-features/content/help-center/articles",
-                      "tr/web-features/content/help-center/categories",
-                      "tr/web-features/content/help-center/faq"
-                    ]
-                  }
+                  "tr/guide/storefront/starter-themes",
+                  "tr/guide/storefront/customize",
+                  "tr/guide/storefront/buyer-account",
+                  "tr/guide/storefront/support-pages"
                 ]
               }
             ]
@@ -166,6 +231,16 @@
                 "group": "Başlangıç",
                 "pages": [
                   "tr/developers/index"
+                ]
+              },
+              {
+                "group": "Geliştirici paneli",
+                "pages": [
+                  "tr/guide/developer/overview",
+                  "tr/guide/developer/tokens",
+                  "tr/guide/developer/apps",
+                  "tr/guide/developer/themes",
+                  "tr/guide/developer/earnings"
                 ]
               },
               {
@@ -257,35 +332,157 @@
             "tab": "User Guide",
             "groups": [
               {
-                "group": "Getting Started",
+                "group": "Getting started",
                 "pages": [
-                  "en/introduction",
-                  "en/quickstart"
+                  "en/guide/index",
+                  "en/guide/getting-started/sign-up",
+                  "en/guide/getting-started/onboarding",
+                  "en/guide/getting-started/trial",
+                  "en/guide/getting-started/panel-tour"
                 ]
               },
               {
-                "group": "Setup & Settings",
+                "group": "Stores hub and account",
                 "pages": [
-                  "en/web-features/configuration/settings/general",
-                  "en/web-features/configuration/settings/store",
-                  "en/web-features/configuration/settings/servers",
-                  "en/web-features/configuration/settings/security",
-                  "en/integrations/cloudflare-turnstile",
-                  "en/web-features/configuration/settings/legal",
-                  "en/web-features/configuration/settings/seo",
-                  "en/web-features/configuration/settings/smtp-mailing",
-                  "en/web-features/configuration/settings/discord",
-                  "en/web-features/configuration/audit-logs"
+                  "en/guide/hub/stores",
+                  "en/guide/hub/billing-plan",
+                  "en/guide/hub/billing-invoices",
+                  "en/guide/hub/billing-cancel",
+                  "en/guide/hub/team",
+                  "en/guide/hub/team-roles",
+                  "en/guide/hub/account-profile",
+                  "en/guide/hub/account-security",
+                  "en/guide/hub/account-addresses",
+                  "en/guide/hub/account-notifications",
+                  "en/guide/hub/account-delete"
+                ]
+              },
+              {
+                "group": "Home",
+                "pages": [
+                  "en/guide/home/overview",
+                  "en/guide/home/live-view",
+                  "en/guide/home/notifications"
+                ]
+              },
+              {
+                "group": "Orders",
+                "pages": [
+                  "en/guide/orders/orders",
+                  "en/guide/orders/refunds",
+                  "en/guide/orders/subscriptions",
+                  "en/guide/orders/disputes",
+                  "en/guide/orders/transactions"
                 ]
               },
               {
                 "group": "Products",
                 "pages": [
-                  "en/web-features/store/products",
-                  "en/web-features/store/categories",
-                  "en/web-features/store/discounts",
-                  "en/web-features/store/redeem-codes",
-                  "en/web-features/store/chests"
+                  "en/guide/products/products",
+                  "en/guide/products/categories",
+                  "en/guide/products/tier-groups",
+                  "en/guide/products/licenses",
+                  "en/guide/products/gift-cards",
+                  "en/guide/products/import"
+                ]
+              },
+              {
+                "group": "Players and customers",
+                "pages": [
+                  "en/guide/players/players",
+                  "en/guide/players/chest",
+                  "en/guide/players/reports",
+                  "en/guide/players/staff-forms",
+                  "en/guide/players/buyer-bans",
+                  "en/guide/players/punishments"
+                ]
+              },
+              {
+                "group": "Support",
+                "pages": [
+                  "en/guide/support/tickets",
+                  "en/guide/support/templates",
+                  "en/guide/support/categories"
+                ]
+              },
+              {
+                "group": "Marketing",
+                "pages": [
+                  "en/guide/marketing/discounts",
+                  "en/guide/marketing/sales",
+                  "en/guide/marketing/creator-codes",
+                  "en/guide/marketing/community-goals",
+                  "en/guide/marketing/redeem-codes",
+                  "en/guide/marketing/email-campaigns",
+                  "en/guide/marketing/email-templates",
+                  "en/guide/marketing/cart-reminders",
+                  "en/guide/marketing/vote-rewards"
+                ]
+              },
+              {
+                "group": "Content",
+                "pages": [
+                  "en/guide/content/online-store",
+                  "en/guide/content/theme-editor",
+                  "en/guide/content/pages",
+                  "en/guide/content/posts",
+                  "en/guide/content/help-center",
+                  "en/guide/content/forum"
+                ]
+              },
+              {
+                "group": "Apps",
+                "pages": [
+                  "en/guide/apps/app-store",
+                  "en/guide/apps/installed",
+                  "en/guide/apps/first-party"
+                ]
+              },
+              {
+                "group": "Analytics",
+                "pages": [
+                  "en/guide/analytics/reports",
+                  "en/guide/analytics/activity-log",
+                  "en/guide/analytics/cora-actions"
+                ]
+              },
+              {
+                "group": "Finance",
+                "pages": [
+                  "en/guide/finance/balance-payouts",
+                  "en/guide/finance/payout-setup",
+                  "en/guide/finance/statements"
+                ]
+              },
+              {
+                "group": "Settings",
+                "pages": [
+                  "en/guide/settings/index",
+                  "en/guide/settings/general",
+                  "en/guide/settings/branding",
+                  "en/guide/settings/languages",
+                  "en/guide/settings/domains",
+                  "en/guide/settings/seo",
+                  "en/guide/settings/legal",
+                  "en/guide/settings/payments",
+                  "en/guide/settings/sales",
+                  "en/guide/settings/checkout",
+                  "en/guide/settings/webhooks",
+                  "en/guide/settings/player-sign-in",
+                  "en/guide/settings/player-ranks",
+                  "en/guide/settings/email",
+                  "en/guide/settings/vote",
+                  "en/guide/settings/headless",
+                  "en/guide/settings/advanced",
+                  {
+                    "group": "More guides",
+                    "pages": [
+                      "en/integrations/store-webhooks-signature",
+                      "en/integrations/cloudflare-turnstile",
+                      "en/integrations/vote-integrations",
+                      "en/integrations/fatura-entegrasyon"
+                    ]
+                  }
                 ]
               },
               {
@@ -299,101 +496,44 @@
                 ]
               },
               {
-                "group": "Payments",
+                "group": "Cora",
                 "pages": [
-                  "en/web-features/store/payments",
-                  "en/web-features/configuration/settings/payment",
-                  "en/integrations/payment/crafter-payments",
-                  "en/integrations/store-webhooks-signature",
-                  "en/integrations/payment",
-                  "en/integrations/payment/PayTR",
-                  "en/integrations/payment/Iyzico",
-                  "en/integrations/payment/Shopier",
-                  "en/integrations/payment/Stripe",
-                  "en/integrations/payment/tosla-akode",
-                  "en/integrations/payment/XSolla",
-                  "en/web-features/configuration/settings/invoice",
-                  "en/integrations/fatura-entegrasyon"
+                  "en/guide/cora/overview",
+                  "en/guide/cora/plans-and-limits",
+                  "en/guide/cora/actions"
                 ]
               },
               {
-                "group": "Plans & Account",
+                "group": "Marketplace",
                 "pages": [
-                  "en/account/plans-and-workspace"
+                  "en/guide/marketplace/overview",
+                  "en/guide/marketplace/themes",
+                  "en/guide/products/reviews"
                 ]
               },
               {
-                "group": "Support Tickets",
+                "group": "Discord",
                 "pages": [
-                  "en/web-features/communication/tickets/list",
-                  "en/web-features/communication/tickets/templates"
+                  "en/guide/discord/pairing",
+                  "en/guide/discord/bot-commands",
+                  "en/guide/discord/account-linking"
                 ]
               },
               {
-                "group": "Themes & Editor",
+                "group": "Game servers",
                 "pages": [
-                  "en/web-features/content/theme-library",
-                  "en/web-features/content/pages"
+                  "en/guide/game-servers/connect-server",
+                  "en/guide/game-servers/connectors",
+                  "en/game-servers/minecraft"
                 ]
               },
               {
-                "group": "Users & Staff",
+                "group": "Storefront",
                 "pages": [
-                  "en/web-features/user-management/users",
-                  "en/web-features/user-management/roles",
-                  "en/web-features/user-management/reports",
-                  "en/web-features/user-management/applications",
-                  "en/web-features/user-management/punishments"
-                ]
-              },
-              {
-                "group": "Game Integrations",
-                "pages": [
-                  "en/game-servers/minecraft",
-                  "en/web-features/configuration/modules/authme",
-                  "en/web-features/configuration/modules/discord-bot",
-                  "en/web-features/configuration/modules/punishments",
-                  "en/web-features/configuration/settings/vote-providers",
-                  "en/integrations/vote-integrations",
-                  {
-                    "group": "Other Games (in development)",
-                    "pages": [
-                      "en/game-servers/rust",
-                      "en/game-servers/fivem",
-                      "en/game-servers/cs2",
-                      "en/game-servers/ark-survival-evolved-ascended",
-                      "en/game-servers/day-z",
-                      "en/game-servers/empyrion",
-                      "en/game-servers/mta-sa",
-                      "en/game-servers/sa-mp",
-                      "en/game-servers/the-forest",
-                      "en/game-servers/unturned",
-                      "en/game-servers/valheim",
-                      "en/game-servers/custom-request"
-                    ]
-                  }
-                ]
-              },
-              {
-                "group": "Community Modules",
-                "pages": [
-                  "en/web-features/content/posts",
-                  {
-                    "group": "Forum",
-                    "pages": [
-                      "en/web-features/content/forum/categories",
-                      "en/web-features/content/forum/topics",
-                      "en/web-features/content/forum/moderation"
-                    ]
-                  },
-                  {
-                    "group": "Help Center",
-                    "pages": [
-                      "en/web-features/content/help-center/articles",
-                      "en/web-features/content/help-center/categories",
-                      "en/web-features/content/help-center/faq"
-                    ]
-                  }
+                  "en/guide/storefront/starter-themes",
+                  "en/guide/storefront/customize",
+                  "en/guide/storefront/buyer-account",
+                  "en/guide/storefront/support-pages"
                 ]
               }
             ]
@@ -405,6 +545,16 @@
                 "group": "Getting Started",
                 "pages": [
                   "en/developers/index"
+                ]
+              },
+              {
+                "group": "Developer panel",
+                "pages": [
+                  "en/guide/developer/overview",
+                  "en/guide/developer/tokens",
+                  "en/guide/developer/apps",
+                  "en/guide/developer/themes",
+                  "en/guide/developer/earnings"
                 ]
               },
               {
@@ -510,9 +660,491 @@
   },
   "footer": {
     "socials": {
-      "github": "https://github.com/EfeSorogluu",
+      "github": "https://github.com/crafterhq",
       "instagram": "https://instagram.com/crafter.net.tr"
     }
   },
-  "description": "Official documentation for Crafter — Web CMS, Webstore and Management Platform for Minecraft and game servers."
+  "description": "Official documentation for Crafter — Web CMS, Webstore and Management Platform for Minecraft and game servers.",
+  "redirects": [
+    {
+      "source": "/tr/account/plans-and-workspace",
+      "destination": "/tr/guide/getting-started/trial"
+    },
+    {
+      "source": "/tr/integrations/payment",
+      "destination": "/tr/guide/settings/payments"
+    },
+    {
+      "source": "/tr/integrations/payment/crafter-payments",
+      "destination": "/tr/crafterpayments/overview"
+    },
+    {
+      "source": "/tr/introduction",
+      "destination": "/tr/guide/index"
+    },
+    {
+      "source": "/tr/quickstart",
+      "destination": "/tr/guide/getting-started/onboarding"
+    },
+    {
+      "source": "/tr/web-features/communication/tickets/list",
+      "destination": "/tr/guide/support/tickets"
+    },
+    {
+      "source": "/tr/web-features/communication/tickets/templates",
+      "destination": "/tr/guide/support/templates"
+    },
+    {
+      "source": "/tr/web-features/configuration/audit-logs",
+      "destination": "/tr/guide/analytics/activity-log"
+    },
+    {
+      "source": "/tr/web-features/configuration/modules/authme",
+      "destination": "/tr/guide/apps/first-party"
+    },
+    {
+      "source": "/tr/web-features/configuration/modules/discord-bot",
+      "destination": "/tr/guide/discord/pairing"
+    },
+    {
+      "source": "/tr/web-features/configuration/modules/punishments",
+      "destination": "/tr/guide/apps/first-party"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/discord",
+      "destination": "/tr/guide/discord/pairing"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/general",
+      "destination": "/tr/guide/settings/general"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/invoice",
+      "destination": "/tr/guide/finance/statements"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/legal",
+      "destination": "/tr/guide/settings/legal"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/payment",
+      "destination": "/tr/guide/settings/payments"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/security",
+      "destination": "/tr/guide/settings/player-sign-in"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/seo",
+      "destination": "/tr/guide/settings/seo"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/servers",
+      "destination": "/tr/guide/game-servers/connect-server"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/smtp-mailing",
+      "destination": "/tr/guide/settings/email"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/store",
+      "destination": "/tr/guide/settings/sales"
+    },
+    {
+      "source": "/tr/web-features/configuration/settings/vote-providers",
+      "destination": "/tr/guide/marketing/vote-rewards"
+    },
+    {
+      "source": "/tr/web-features/content/forum/categories",
+      "destination": "/tr/guide/content/forum"
+    },
+    {
+      "source": "/tr/web-features/content/forum/moderation",
+      "destination": "/tr/guide/content/forum"
+    },
+    {
+      "source": "/tr/web-features/content/forum/topics",
+      "destination": "/tr/guide/content/forum"
+    },
+    {
+      "source": "/tr/web-features/content/help-center/articles",
+      "destination": "/tr/guide/content/help-center"
+    },
+    {
+      "source": "/tr/web-features/content/help-center/categories",
+      "destination": "/tr/guide/content/help-center"
+    },
+    {
+      "source": "/tr/web-features/content/help-center/faq",
+      "destination": "/tr/guide/content/help-center"
+    },
+    {
+      "source": "/tr/web-features/content/pages",
+      "destination": "/tr/guide/content/pages"
+    },
+    {
+      "source": "/tr/web-features/content/posts",
+      "destination": "/tr/guide/content/posts"
+    },
+    {
+      "source": "/tr/web-features/content/theme-library",
+      "destination": "/tr/guide/content/online-store"
+    },
+    {
+      "source": "/tr/web-features/store/categories",
+      "destination": "/tr/guide/products/categories"
+    },
+    {
+      "source": "/tr/web-features/store/chests",
+      "destination": "/tr/guide/players/chest"
+    },
+    {
+      "source": "/tr/web-features/store/discounts",
+      "destination": "/tr/guide/marketing/discounts"
+    },
+    {
+      "source": "/tr/web-features/store/payments",
+      "destination": "/tr/guide/orders/transactions"
+    },
+    {
+      "source": "/tr/web-features/store/products",
+      "destination": "/tr/guide/products/products"
+    },
+    {
+      "source": "/tr/web-features/store/redeem-codes",
+      "destination": "/tr/guide/marketing/redeem-codes"
+    },
+    {
+      "source": "/tr/web-features/user-management/applications",
+      "destination": "/tr/guide/players/staff-forms"
+    },
+    {
+      "source": "/tr/web-features/user-management/punishments",
+      "destination": "/tr/guide/players/punishments"
+    },
+    {
+      "source": "/tr/web-features/user-management/reports",
+      "destination": "/tr/guide/players/reports"
+    },
+    {
+      "source": "/tr/web-features/user-management/roles",
+      "destination": "/tr/guide/hub/team-roles"
+    },
+    {
+      "source": "/tr/web-features/user-management/users",
+      "destination": "/tr/guide/players/players"
+    },
+    {
+      "source": "/tr/game-servers/ark-survival-evolved-ascended",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/cs2",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/custom-request",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/day-z",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/empyrion",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/fivem",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/mta-sa",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/rust",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/sa-mp",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/the-forest",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/unturned",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/game-servers/valheim",
+      "destination": "/tr/guide/game-servers/connectors"
+    },
+    {
+      "source": "/tr/integrations/payment/Iyzico",
+      "destination": "/tr/guide/settings/payments"
+    },
+    {
+      "source": "/tr/integrations/payment/PayTR",
+      "destination": "/tr/guide/settings/payments"
+    },
+    {
+      "source": "/tr/integrations/payment/Shopier",
+      "destination": "/tr/guide/settings/payments"
+    },
+    {
+      "source": "/tr/integrations/payment/Stripe",
+      "destination": "/tr/guide/settings/payments"
+    },
+    {
+      "source": "/tr/integrations/payment/XSolla",
+      "destination": "/tr/guide/settings/payments"
+    },
+    {
+      "source": "/tr/integrations/payment/tosla-akode",
+      "destination": "/tr/guide/settings/payments"
+    },
+    {
+      "source": "/en/account/plans-and-workspace",
+      "destination": "/en/guide/getting-started/trial"
+    },
+    {
+      "source": "/en/integrations/payment",
+      "destination": "/en/guide/settings/payments"
+    },
+    {
+      "source": "/en/integrations/payment/crafter-payments",
+      "destination": "/en/crafterpayments/overview"
+    },
+    {
+      "source": "/en/introduction",
+      "destination": "/en/guide/index"
+    },
+    {
+      "source": "/en/quickstart",
+      "destination": "/en/guide/getting-started/onboarding"
+    },
+    {
+      "source": "/en/web-features/communication/tickets/list",
+      "destination": "/en/guide/support/tickets"
+    },
+    {
+      "source": "/en/web-features/communication/tickets/templates",
+      "destination": "/en/guide/support/templates"
+    },
+    {
+      "source": "/en/web-features/configuration/audit-logs",
+      "destination": "/en/guide/analytics/activity-log"
+    },
+    {
+      "source": "/en/web-features/configuration/modules/authme",
+      "destination": "/en/guide/apps/first-party"
+    },
+    {
+      "source": "/en/web-features/configuration/modules/discord-bot",
+      "destination": "/en/guide/discord/pairing"
+    },
+    {
+      "source": "/en/web-features/configuration/modules/punishments",
+      "destination": "/en/guide/apps/first-party"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/discord",
+      "destination": "/en/guide/discord/pairing"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/general",
+      "destination": "/en/guide/settings/general"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/invoice",
+      "destination": "/en/guide/finance/statements"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/legal",
+      "destination": "/en/guide/settings/legal"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/payment",
+      "destination": "/en/guide/settings/payments"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/security",
+      "destination": "/en/guide/settings/player-sign-in"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/seo",
+      "destination": "/en/guide/settings/seo"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/servers",
+      "destination": "/en/guide/game-servers/connect-server"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/smtp-mailing",
+      "destination": "/en/guide/settings/email"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/store",
+      "destination": "/en/guide/settings/sales"
+    },
+    {
+      "source": "/en/web-features/configuration/settings/vote-providers",
+      "destination": "/en/guide/marketing/vote-rewards"
+    },
+    {
+      "source": "/en/web-features/content/forum/categories",
+      "destination": "/en/guide/content/forum"
+    },
+    {
+      "source": "/en/web-features/content/forum/moderation",
+      "destination": "/en/guide/content/forum"
+    },
+    {
+      "source": "/en/web-features/content/forum/topics",
+      "destination": "/en/guide/content/forum"
+    },
+    {
+      "source": "/en/web-features/content/help-center/articles",
+      "destination": "/en/guide/content/help-center"
+    },
+    {
+      "source": "/en/web-features/content/help-center/categories",
+      "destination": "/en/guide/content/help-center"
+    },
+    {
+      "source": "/en/web-features/content/help-center/faq",
+      "destination": "/en/guide/content/help-center"
+    },
+    {
+      "source": "/en/web-features/content/pages",
+      "destination": "/en/guide/content/pages"
+    },
+    {
+      "source": "/en/web-features/content/posts",
+      "destination": "/en/guide/content/posts"
+    },
+    {
+      "source": "/en/web-features/content/theme-library",
+      "destination": "/en/guide/content/online-store"
+    },
+    {
+      "source": "/en/web-features/store/categories",
+      "destination": "/en/guide/products/categories"
+    },
+    {
+      "source": "/en/web-features/store/chests",
+      "destination": "/en/guide/players/chest"
+    },
+    {
+      "source": "/en/web-features/store/discounts",
+      "destination": "/en/guide/marketing/discounts"
+    },
+    {
+      "source": "/en/web-features/store/payments",
+      "destination": "/en/guide/orders/transactions"
+    },
+    {
+      "source": "/en/web-features/store/products",
+      "destination": "/en/guide/products/products"
+    },
+    {
+      "source": "/en/web-features/store/redeem-codes",
+      "destination": "/en/guide/marketing/redeem-codes"
+    },
+    {
+      "source": "/en/web-features/user-management/applications",
+      "destination": "/en/guide/players/staff-forms"
+    },
+    {
+      "source": "/en/web-features/user-management/punishments",
+      "destination": "/en/guide/players/punishments"
+    },
+    {
+      "source": "/en/web-features/user-management/reports",
+      "destination": "/en/guide/players/reports"
+    },
+    {
+      "source": "/en/web-features/user-management/roles",
+      "destination": "/en/guide/hub/team-roles"
+    },
+    {
+      "source": "/en/web-features/user-management/users",
+      "destination": "/en/guide/players/players"
+    },
+    {
+      "source": "/en/game-servers/ark-survival-evolved-ascended",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/cs2",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/custom-request",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/day-z",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/empyrion",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/fivem",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/mta-sa",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/rust",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/sa-mp",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/the-forest",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/unturned",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/game-servers/valheim",
+      "destination": "/en/guide/game-servers/connectors"
+    },
+    {
+      "source": "/en/integrations/payment/Iyzico",
+      "destination": "/en/guide/settings/payments"
+    },
+    {
+      "source": "/en/integrations/payment/PayTR",
+      "destination": "/en/guide/settings/payments"
+    },
+    {
+      "source": "/en/integrations/payment/Shopier",
+      "destination": "/en/guide/settings/payments"
+    },
+    {
+      "source": "/en/integrations/payment/Stripe",
+      "destination": "/en/guide/settings/payments"
+    },
+    {
+      "source": "/en/integrations/payment/XSolla",
+      "destination": "/en/guide/settings/payments"
+    },
+    {
+      "source": "/en/integrations/payment/tosla-akode",
+      "destination": "/en/guide/settings/payments"
+    }
+  ]
 }

@@ -1,0 +1,83 @@
+---
+title: "Store webhooks"
+description: "Send order, delivery and subscription events to your own system as signed requests."
+---
+
+**Settings › Store webhooks** manages endpoints that receive a signed POST request when the events you choose happen. You need the **Manage Webhooks** permission.
+
+Order events (`order.*`) are on **Pro** and higher plans. Webhook delivery (`delivery.requested`) is available on every plan.
+
+## Add an endpoint
+
+<Steps>
+  <Step title="Open the page">
+    Go to **Settings › Store webhooks** and click **Add** under **Endpoints**.
+  </Step>
+  <Step title="Enter the address">
+    Enter your system's `https` address in **Address (URL)**. Optionally add a **Description (optional)** (for example "Order system").
+  </Step>
+  <Step title="Choose events">
+    Pick at least one event under **Events**: order paid, order refunded, delivery requested, subscription created, renewed, cancelled or past due. Events your plan doesn't include are shown locked.
+  </Step>
+  <Step title="Keep it active and add">
+    Leave **Active** on and click **Add**.
+  </Step>
+  <Step title="Save the signing secret">
+    The **Signing secret** window opens. Click **Copy**, store the secret somewhere safe, tick **I've saved the secret somewhere safe.** and click **I've saved it**. The secret is not shown again.
+  </Step>
+</Steps>
+
+<Frame caption="Add endpoint form with the address and events selected.">
+  <img src="/images/guide/en/settings-webhooks-01.webp" alt="Add endpoint form with the address and events selected." />
+</Frame>
+
+## Watch and test deliveries
+
+<Steps>
+  <Step title="Open the endpoint">
+    Click an endpoint in the list. You see its **Status**, **Events** and **Delivery history**.
+  </Step>
+  <Step title="Send a test">
+    Click **Send test** to send a sample request. The result (for example **Test delivered (HTTP 200).**) is shown, and the delivery is listed with a **Test** badge.
+  </Step>
+  <Step title="Resend a failed delivery">
+    In **Delivery history**, click **Resend** on a failed row.
+  </Step>
+</Steps>
+
+<Frame caption="Endpoint detail with delivery history showing delivered and failed rows.">
+  <img src="/images/guide/en/settings-webhooks-02.webp" alt="Endpoint detail with delivery history showing delivered and failed rows." />
+</Frame>
+
+A failed delivery is retried up to 6 times (immediately, +1 min, +5 min, +30 min, +2 h, +6 h). Each attempt times out after 10 seconds; a 2xx response counts as delivered.
+
+## Rotate the secret or delete an endpoint
+
+- **Rotate secret:** the old secret stops working immediately; the new one is shown only once.
+- **Delete:** pending retries stop; delivery history is kept.
+
+## Verify the signature
+
+Every request is signed with the `X-Crafter-Signature` header. Reject requests whose signature doesn't match. Code samples and the signature format: [Store webhook signature](/en/integrations/store-webhooks-signature).
+
+If an endpoint still receives the old format (`sha256=`), its row shows a **Legacy format** notice. Click **Switch to the new format now** to switch; the secret is renewed.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="How many endpoints can I add?">
+    The limit is shown in the list (for example "2 of 5 endpoints in use."). If you've reached it, delete one to add another.
+  </Accordion>
+  <Accordion title="What is webhook delivery?">
+    Your own system delivers the product. When it sells, the `delivery.requested` event is sent. You choose the delivery method on the product page. See [Products](/en/guide/products/products).
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Store webhook signature" href="/en/integrations/store-webhooks-signature" />
+  <Card title="Headless & API" href="/en/guide/settings/headless" />
+  <Card title="Subscriptions" href="/en/guide/orders/subscriptions" />
+  <Card title="App webhooks" href="/en/developers/apps/webhooks" />
+</CardGroup>

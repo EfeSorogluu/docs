@@ -1,0 +1,70 @@
+---
+title: "Kazançlar ve rozetler"
+description: "Tema ve uygulama satışlarından kazancını takip et, ödeme bilgilerini ekle, ödemelerini al ve rozetlerini gör."
+---
+
+Pazarda sattığın tema ve uygulamaların kazancı hesap merkezinde **Geliştirici › Kazançlar** sayfasındadır. Komisyon oranı sayfadaki **Komisyon oranı** kartında yazar.
+
+## Kazancını oku
+
+Sayfanın üstündeki kartlar:
+
+- **Bekleyen:** yeni satışlar. Kartta yazan gün sayısı kadar sonra kullanılabilir olur.
+- **Ödemeye hazır:** bir sonraki çarşamba ödenecek tutar.
+- **Toplam net kazanç:** komisyon sonrası toplam ve satış sayısı.
+
+Başka para biriminde bakiyen varsa ayrı bir satırda gösterilir.
+
+<Frame caption="Kazançlar sayfası, bakiye kartları ve ödeme geçmişi (örnek tutarlar).">
+  <img src="/images/guide/tr/developer-earnings-01.webp" alt="Kazançlar sayfası, bakiye kartları ve ödeme geçmişi (örnek tutarlar)." />
+</Frame>
+
+## Ödeme başvurunu tamamla
+
+Tema ve uygulama kazancını CrafterPayments ile alırsın. Başvuru, mağaza ödemelerindeki başvuruyla aynı adımlardan oluşur.
+
+<Steps>
+  <Step title="Başvuruyu başlat">
+    **Geliştirici › Kazançlar** sayfasındaki **Ödeme başvurusu** kartında başvuruyu başlatan düğmeye bas. **Ödeme kurulumu** sayfası açılır.
+  </Step>
+  <Step title="Adımları tamamla">
+    Kimliğini doğrula, yalnızca eksik bilgileri tamamla, banka hesabını ekle ve vergi formunu imzala. Yarıda bırakırsan kaldığın yerden devam edersin.
+  </Step>
+  <Step title="Onayı bekle">
+    Başvuru çoğunlukla kendiliğinden onaylanır; incelemeye düşerse sonuç e-postayla bildirilir. Karttaki durum her adımda güncellenir.
+  </Step>
+</Steps>
+
+## Ödemeni al
+
+**Ödemeye hazır** tutar her çarşamba banka hesabına kendiliğinden gönderilir; çekim talebi oluşturman gerekmez. Ödeme geçmişi **Haftalık ödeme** bölümünde, para birimi başına ayrı bakiye satırlarıyla görünür.
+
+Vergi formunun süresi dolarsa ya da sözleşmenin yeni sürümünü onaylaman gerekirse ödeme bekletilir; kart seni ne yapman gerektiğine yönlendirir.
+
+## Rozetlerini gör
+
+**Geliştirici › Rozetlerim** sayfası hesap rozetlerini, yayıncı rozetlerini ve sonraki başarı rozetlerine ne kadar yaklaştığını gösterir. Yayıncı rozetleri yayıncı profilinde ve pazardaki tema ve uygulamalarında görünür. İlerleme saatte bir güncellenir.
+
+<Frame caption="Rozetlerim sayfası, hesap ve yayıncı rozetleri ve ilerleme.">
+  <img src="/images/guide/tr/developer-earnings-02.webp" alt="Rozetlerim sayfası, hesap ve yayıncı rozetleri ve ilerleme." />
+</Frame>
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Satış neden hemen ödemeye hazır olmuyor?">
+    İade ve itirazlar için satıştan sonra bir bekleme süresi vardır. Süre **Bekleyen** kartında yazar.
+  </Accordion>
+  <Accordion title="Ülkemden ödeme alamıyorum diyor.">
+    Yaptırım kapsamındaki ülkelerden tema satışı ve ödeme alınamaz.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Tema oluştur ve yayımla" href="/tr/guide/developer/themes" />
+  <Card title="Uygulama oluştur ve yayımla" href="/tr/guide/developer/apps" />
+  <Card title="Ücretli uygulamalar" href="/tr/developers/apps/paid-apps" />
+  <Card title="Uygulama ve tema pazarı" href="/tr/guide/marketplace/overview" />
+</CardGroup>

@@ -1,0 +1,85 @@
+---
+title: "Roles and permissions"
+description: "Edit the built-in roles, create your own team roles, and give a person a permission beyond their role or remove one."
+---
+
+Team roles decide what your teammates can do in each store. Manage them on **Team › Roles**; use the **Store** picker at the top to choose which store's roles you're looking at. People who manage the team edit roles.
+
+## Built-in and custom roles
+
+- **Built-in roles** come with every store (for example admin, moderator, support). You can rename them and change their permissions; they don't count toward your plan limit.
+- **Custom roles** are roles you create for your team. How many you can have depends on your plan; they are locked on Free.
+
+<Frame caption="Roles list with built-in roles and two custom roles, permission and people counts.">
+  <img src="/images/guide/en/hub-roles-01.webp" alt="Roles list with built-in roles and two custom roles, permission and people counts." />
+</Frame>
+
+## Create a role
+
+<Steps>
+  <Step title="Click New role">
+    On **Team › Roles**, click **New role**.
+  </Step>
+  <Step title="Name and colour">
+    Enter a **Role name** (for example "Events team") and pick a **Colour**.
+  </Step>
+  <Step title="Choose permissions">
+    Under **Permissions**, open the areas: **Store and products**, **Players and moderation**, **Support**, **Content**, **Settings**, **Payments**. Turn on a whole area or pick individual permissions under the details.
+  </Step>
+  <Step title="Save">
+    Click **Create role**. You assign the role to members on [Team](/en/guide/hub/team).
+  </Step>
+</Steps>
+
+<Frame caption="The role editor with the Support area open and permissions selected.">
+  <img src="/images/guide/en/hub-roles-02.webp" alt="The role editor with the Support area open and permissions selected." />
+</Frame>
+
+## Edit or delete a role
+
+Click a role in the list to open **Edit role**. Changes apply to everyone with this role in this store. If you renamed a built-in role, **Use the default name** brings back its original name.
+
+To delete, click **Delete role** at the bottom. If people have the role (pending invites included), choose a role under **Move to**; they move to that role. This can't be undone.
+
+## Per-person permissions
+
+On the Business plan you can give a person an extra permission beyond their role, or remove a permission their role has.
+
+<Steps>
+  <Step title="Open the member">
+    In **Team › Members**, open the person and click **Open per-store permissions**.
+  </Step>
+  <Step title="Change permissions">
+    On **Permissions**, each box shows the person's effective permission. Turning off a permission that comes from the role removes it from this person (**Removed**); turning on a permission outside the role adds it (**Added**).
+  </Step>
+  <Step title="Save">
+    Click **Save permissions**. The change applies to the person's session right away. Use **Reset to role defaults** to undo everything.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `hub-roles-03`: The per-person **Permissions** page with "From role", "Added" and "Removed" labels.
+</Note>
+{/* screenshot: hub-roles-03 */}
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why can't I turn a permission on?">
+    You can't give a permission you don't have yourself. Some permissions belong only to the store owner. You also can't change your own permissions or the store owner's.
+  </Accordion>
+  <Accordion title="Can I create custom roles on Free?">
+    No. Keep using the built-in roles, or upgrade your plan for your own roles.
+  </Accordion>
+  <Accordion title="Are player ranks the same as team roles?">
+    No. Team roles are panel permissions. Ranks given to players (VIP, colour, LuckPerms) are in **Settings › Player ranks**.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Team" href="/en/guide/hub/team" />
+  <Card title="Player ranks" href="/en/guide/settings/player-ranks" />
+  <Card title="Trial and plans" href="/en/guide/getting-started/trial" />
+</CardGroup>

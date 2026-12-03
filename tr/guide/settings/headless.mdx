@@ -1,0 +1,86 @@
+---
+title: "Headless ve API"
+description: "Kendi sitende ya da oyununda CrafterPayments ödeme sayfasını kullanmak için API anahtarlarını ve izinli adresleri yönet."
+---
+
+**Ayarlar › Headless ve API** sayfası, vitrini kullanmadan kendi sitenden ya da uygulamandan ödeme oturumu açmak için gereken anahtarları ve adresleri içerir. Bu sayfa için **Web Sitesini Yönet** iznin olmalı. Canlı mod sınırları paketine göre belirlenir.
+
+Sayfanın üstündeki **Mod** seçicisiyle **Test** ve **Canlı** arasında geçersin. Her modun anahtarları ve izinli adresleri ayrıdır. Test modunda oturumlar yalnızca test kartıyla (`4242 4242 4242 4242`) ödenir; canlı modda gerçek ödeme alınır.
+
+<Frame caption="Headless ve API sayfası, Test modu seçili, API anahtarları ve izinli adresler.">
+  <img src="/images/guide/tr/settings-headless-01.webp" alt="Headless ve API sayfası, Test modu seçili, API anahtarları ve izinli adresler." />
+</Frame>
+
+## Gizli anahtar oluştur
+
+<Steps>
+  <Step title="Modu seç">
+    Önce **Test** modunda başla. Entegrasyonun çalışınca aynı adımları **Canlı** modda tekrarla.
+  </Step>
+  <Step title="Anahtarı oluştur">
+    **API anahtarları** bölümünde **Gizli anahtar oluştur**'a bas. **Anahtar adı** alanına anahtarı nerede kullandığını hatırlatacak bir ad yaz (ör. "Web sunucusu") ve **Oluştur**'a bas.
+  </Step>
+  <Step title="Anahtarı kaydet">
+    **Gizli anahtarın hazır** ekranında **Gizli anahtarı kopyala**'ya bas ve anahtarı sunucunda güvenli bir yere (ör. ortam değişkeni) kaydet. **Anahtarı kopyaladım ve güvenli bir yere kaydettim.** kutusunu işaretleyip **Tamam**'a bas. Bu anahtarı bir daha göremezsin.
+  </Step>
+</Steps>
+
+<Frame caption="Gizli anahtar oluşturuldu ekranı (anahtar değeri bulanık).">
+  <img src="/images/guide/tr/settings-headless-02.webp" alt="Gizli anahtar oluşturuldu ekranı (anahtar değeri bulanık)." />
+</Frame>
+
+<Warning>
+  Gizli anahtar yalnızca sunucunda durmalı. Tarayıcıdan kullanılan gizli anahtar reddedilir. Tarayıcıda yalnızca **Yayınlanabilir anahtar**'ı kullan.
+</Warning>
+
+## Anahtarı döndür ya da iptal et
+
+- **Döndür:** yeni bir anahtar oluşturur. Eski anahtarın **24 saat sonra** (önerilen) ya da **Hemen** (anahtar sızdıysa) çalışmaz olmasını seçersin.
+- **İptal et:** anahtar hemen çalışmaz olur. Bu işlem geri alınamaz.
+
+Her modda etkin gizli anahtar sayısı sınırlıdır; sınıra ulaştıysan kullanmadığın birini iptal et.
+
+## İzinli adresleri ekle
+
+<Steps>
+  <Step title="Adresi yaz">
+    **İzinli adresler** bölümünde **Adres ekle** alanına sitenin adresini `https://shop.example.com` biçiminde (yol olmadan) yaz. Uygulama için `mygame://` gibi bir şema da ekleyebilirsin.
+  </Step>
+  <Step title="Ekle">
+    **Ekle**'ye bas. Mağazanın kendi alan adı **Otomatik (mağaza alan adı)** olarak zaten listededir. Test modunda `http` de kabul edilir ve `localhost` zaten izinlidir.
+  </Step>
+</Steps>
+
+Ödemeden sonra yalnızca bu adreslere dönülebilir ve yayınlanabilir anahtarla yalnızca bu sitelerden istek atılabilir.
+
+## Dönüş imza sırrı
+
+**Dönüş imza sırrı**, ödeme sonrası sitene dönüş adresindeki imzayı sunucunda doğrulamak içindir. **Göster** ile görüp **Yenile** ile değiştirebilirsin. Yenilediğinde eski sırla imzalanmış dönüş adresleri doğrulanamaz; sunucundaki değeri de güncelle.
+
+## Kullanımını takip et
+
+**Paket ve kullanım** bölümü bu ayki **Aylık ödeme oturumu** kullanımını, **İstek sınırı**'nı ve **Gömülü ödeme sayfası**'nın paketinde açık olup olmadığını gösterir. Test modu oturumları sınıra sayılmaz.
+
+## Hızlı başlangıç
+
+**Hızlı başlangıç** bölümünde **Kod dili** seçip üç adımın örnek kodunu kopyalayabilirsin: oturum oluştur, ödeme sayfasına yönlendir, webhook imzasını doğrula. Ayrıntılı rehber: [Ödemeler (headless) hızlı başlangıç](/tr/developers/payments/quickstart).
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Bu sayfayı neden göremiyorum?">
+    Headless ve API ayarları yalnızca CrafterPayments ile çalışan mağazalarda ve **Web Sitesini Yönet** izni olan kişilere görünür.
+  </Accordion>
+  <Accordion title="Bu ayın oturum sınırına ulaştım. Ne olur?">
+    Ay sonuna kadar yeni canlı oturum oluşturulamaz. Sınır paketine göre değişir; sıfırlanma tarihi bölümde yazar. Bkz. [Paketler ve sınırlar](/tr/developers/payments/plans-and-limits).
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Ödemeler (headless)" href="/tr/developers/payments/overview" />
+  <Card title="Anahtarlar ve modlar" href="/tr/developers/payments/keys-and-modes" />
+  <Card title="Mağaza webhook'ları" href="/tr/guide/settings/webhooks" />
+  <Card title="Ödeme sayfası" href="/tr/guide/settings/checkout" />
+</CardGroup>

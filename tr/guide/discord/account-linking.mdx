@@ -1,0 +1,61 @@
+---
+title: "Oyuncuların Discord hesabını bağlaması"
+description: "Oyuncuların Discord hesaplarını mağaza hesabına nasıl bağladığını ve bunun neleri açtığını öğren."
+---
+
+Bir oyuncu Discord hesabını mağaza hesabına bağladığında satın aldığı rütbeleri Discord rolü olarak alır, siparişlerini Discord'dan görür ve istersen Discord ile giriş yapabilir. Bu sayfa, oyuncularına anlatabileceğin adımları içerir.
+
+<Info>
+  Hesap bağlama için **Ayarlar › Discord** sayfasında sunucun bağlı ve **Hesap Eşleştirmeye İzin Ver** açık olmalı. Kapalıysa bot "Hesap bağlama kapalı" yanıtını verir.
+</Info>
+
+## Discord'dan bağla (oyuncu)
+
+<Steps>
+  <Step title="Komutu çalıştır">
+    Oyuncu mağazanın Discord sunucusunda `/hesap-bagla` (İngilizce: `/link-account`) yazar.
+  </Step>
+  <Step title="Bağlantıyı aç">
+    Bot yalnızca oyuncunun görebildiği bir mesajla **Hesabı bağla** düğmesini gönderir. Düğme vitrindeki hesap ayarları sayfasını (`/profile/settings`) açar.
+  </Step>
+  <Step title="Vitrinde giriş yap ve bağla">
+    Giriş yapmamışsa vitrin önce giriş sayfasını açar. Oyuncu giriş yapar, hesap ayarlarında Discord hesabını bağlar ve Discord'daki izni onaylar.
+  </Step>
+  <Step title="Sonucu gör">
+    İşlem bitince Discord'daki mesaj kendini günceller: **Hesap bağlandı**, kullanıcı adı ve rol.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `discord-linking-01`: Discord'da `/hesap-bagla` yanıtı ve "Hesabı bağla" düğmesi.
+</Note>
+{/* screenshot: discord-linking-01 */}
+
+## Vitrinden bağla (oyuncu)
+
+Oyuncu Discord komutunu kullanmadan da vitrinde giriş yapıp hesap ayarlarını (`/profile/settings`) açarak Discord hesabını bağlayabilir. Bağlantı düğmesinin yeri ve adı temana göre değişir.
+
+## Bağlandıktan sonra
+
+- Satın alınan ürünler ve rütbeler, Discord rolleri uygulamasında seçtiğin Discord rollerini verir.
+- Oyuncu `/siparislerim` (`/my-orders`) ile son siparişlerini görür.
+- **Discord ile Giriş (OAuth2)** açıksa vitrinde Discord düğmesiyle giriş yapabilir.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Oyuncu hesabını başka bir Discord hesabına taşımak istiyor.">
+    Oyuncu vitrinde hesap ayarlarından mevcut Discord bağlantısını kaldırıp yeni hesabı bağlar. Temanda bu seçenek yoksa oyuncudan Crafter desteğine yazmasını iste; panelde bir oyuncunun Discord bağlantısını kaldıran bir düğme yoktur.
+  </Accordion>
+  <Accordion title="Rol neden gelmedi?">
+    Ürün için Discord rolleri uygulamasında bir rol seçili olmalı ve Discord'da botun rolü o rolün üstünde olmalı.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Discord sunucunu bağla" href="/tr/guide/discord/pairing" />
+  <Card title="Discord bot komutları" href="/tr/guide/discord/bot-commands" />
+  <Card title="Vitrinde oyuncu hesabı" href="/tr/guide/storefront/buyer-account" />
+</CardGroup>

@@ -1,0 +1,108 @@
+---
+title: "Checkout"
+description: "Set the logo, colour and look of your checkout page, ask buyers for extra details and add ready-made blocks."
+---
+
+**Settings › Checkout** controls the look of the CrafterPayments checkout page where buyers pay. You need the **Manage Website** permission. The **Preview** on the right shows your changes right away; the card field doesn't load in the preview.
+
+<Frame caption="Checkout settings with the Brand and Look sections on the left and the preview on the right.">
+  <img src="/images/guide/en/settings-checkout-01.webp" alt="Checkout settings with the Brand and Look sections on the left and the preview on the right." />
+</Frame>
+
+## Set the logo and accent colour
+
+<Steps>
+  <Step title="Open the page">
+    Go to **Settings › Checkout**.
+  </Step>
+  <Step title="Choose logos">
+    In **Brand**, click **Choose** for **Logo (light background)** and **Logo (dark background)**. Use PNG, JPEG or WebP up to 512 KB; SVG isn't supported. Without a logo, your store logo is used; without a dark logo, the light one is used.
+  </Step>
+  <Step title="Choose the accent colour">
+    Enter a colour as `#RRGGBB` in **Accent colour** or use **Pick a colour**. If the colour is hard to read on the background, you get a warning and a readable suggestion.
+  </Step>
+</Steps>
+
+## Choose the look
+
+In **Look** you set:
+
+- **Theme:** **Match device**, **Light** or **Dark**.
+- **Corners:** **Sharp**, **Slight**, **Medium** or **Round**.
+- **Font:** the system font or one of the listed fonts.
+- **Header:** **Logo**, **Logo and name** or **Store name**.
+- **"Back to store" link:** always takes the buyer to your store's home page.
+- **Footer links:** **Terms**, **Privacy**, **Refunds**, **Contact**. Only your store's legal pages are shown.
+
+Save when you're done. You see **Checkout settings saved.**
+
+## Ask buyers for extra details
+
+**Custom fields** ask the buyer for extra information at checkout (for example a Discord username). They appear below the contact details. Depending on your plan you can turn on 3 fields on **Pro** and 10 on **Business**.
+
+<Steps>
+  <Step title="Add a field">
+    In **Custom fields**, click **Add field**.
+  </Step>
+  <Step title="Field type and label">
+    Pick a **Field type** (**Short text**, **Long text**, **Number**, **Dropdown**, **Checkbox**, **Discord username**). Enter a **Label** and optional **Help text** for each store language.
+  </Step>
+  <Step title="Key and rules">
+    The **Key** is used in webhooks and exports and can't be changed after saving. Set rules such as **Required**, minimum/maximum length and **Format** (for example **Minecraft name**, **Email**).
+  </Step>
+  <Step title="Show for">
+    Under **Show for**, choose **All products**, **Selected products** or **Selected categories**. The field only appears when one of these is in the cart.
+  </Step>
+  <Step title="Personal data and visibility">
+    If the field asks for personal data, turn on **Personal data**. Under **Where it appears**, tick **Order details**, **Webhooks** and **Receipt** as needed. Then click **Apply**.
+  </Step>
+</Steps>
+
+<Frame caption="Custom field editor with a Discord username field scoped to selected products.">
+  <img src="/images/guide/en/settings-checkout-02.webp" alt="Custom field editor with a Discord username field scoped to selected products." />
+</Frame>
+
+<Warning>
+  You are responsible for what you collect with these fields. Card details, passwords, ID numbers, health data and similar can't be requested. Don't ask for personal data unless you need it, and mention the field in your privacy notice.
+</Warning>
+
+## Add a ready-made block
+
+**Ready-made blocks** are plain texts shown in fixed places on the checkout page: **Announcement**, **Trust badges**, **Frequently asked questions**, **Refund summary** and **Order note**.
+
+<Steps>
+  <Step title="Add a block">
+    In **Ready-made blocks**, click **Add block** and choose the type.
+  </Step>
+  <Step title="Choose the place">
+    For **Place**, pick **Top of the page**, **Below contact details**, **Below the pay button** or **Below the order summary**.
+  </Step>
+  <Step title="Write the text">
+    Write the text and click **Apply**. Blocks can't contain links, HTML or images.
+  </Step>
+</Steps>
+
+The order note is available on every plan; the other blocks are on **Business**.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why can't I see this page?">
+    Checkout settings are for the CrafterPayments checkout page. If the menu doesn't show it, your store isn't on this checkout yet or you don't have the permission.
+  </Accordion>
+  <Accordion title="Where do I see what the buyer entered?">
+    If you ticked **Order details**, it is on the order page. You can also send it in webhooks. See [Orders](/en/guide/orders/orders).
+  </Accordion>
+  <Accordion title="I need to change a field's key.">
+    Keys can't be changed. Delete the field and add it again; values on older orders stay readable.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Payments" href="/en/guide/settings/payments" />
+  <Card title="Appearance & brand" href="/en/guide/settings/branding" />
+  <Card title="Store webhooks" href="/en/guide/settings/webhooks" />
+  <Card title="Legal pages" href="/en/guide/settings/legal" />
+</CardGroup>

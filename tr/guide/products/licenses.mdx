@@ -1,0 +1,66 @@
+---
+title: "Lisanslar"
+description: "Lisans anahtarı, dosya ya da webhook ile satılan ürünlerin lisanslarını gör, aktivasyonları yönet ve lisansı iptal et."
+---
+
+Lisans anahtarı, indirilebilir dosya ya da webhook ile sattığın her ürün için alıcıya bir lisans oluşturulur. Lisanslar **Ürünler › Lisanslar** sayfasındadır. Ürünleri yönetme izni gerekir.
+
+## Lisansı bul
+
+<Steps>
+  <Step title="Sayfayı aç">
+    Sol menüde **Ürünler**'i genişlet ve **Lisanslar**'a tıkla.
+  </Step>
+  <Step title="Ara ve filtrele">
+    Arama kutusuna tam lisans anahtarını, müşteri id'sini, sipariş id'sini ya da lisans id'sini yaz. **Ürün** ve **Durum** (Aktif, İptal edildi, Süresi doldu) filtrelerini kullan.
+  </Step>
+  <Step title="Lisansı aç">
+    Bir satıra tıkla. **Lisans bilgileri** bölümünde anahtar kaynağı (stoktan ya da otomatik üretildi), oluşturma ve bitiş tarihi, indirme sayısı ve varsa iptal sebebi görünür.
+  </Step>
+</Steps>
+
+<Frame caption="Lisanslar listesi; aktif ve iptal edilmiş lisanslar, aktivasyon sütunu.">
+  <img src="/images/guide/tr/products-licenses-01.webp" alt="Lisanslar listesi; aktif ve iptal edilmiş lisanslar, aktivasyon sütunu." />
+</Frame>
+
+## Aktivasyonu kaldır
+
+Alıcı lisansını yeni bir cihazda kullanmak istiyor ama aktivasyon sınırına ulaştıysa:
+
+<Steps>
+  <Step title="Lisansı aç">
+    Lisans detayında **Aktivasyonlar** bölümüne in.
+  </Step>
+  <Step title="Kaldır">
+    İlgili cihazın yanındaki **Kaldır**'a tıkla ve **Aktivasyonu kaldır** ile onayla. Müşteri bu hakkı başka bir cihazda kullanabilir.
+  </Step>
+</Steps>
+
+## Lisansı iptal et
+
+<Steps>
+  <Step title="İptali başlat">
+    Lisans detayında **Lisansı iptal et**'e tıkla. Ayrı bir onay sayfası açılır.
+  </Step>
+  <Step title="Onayla">
+    İptali onayla. Lisans **İptal edildi** durumuna geçer ve doğrulamada geçersiz sayılır.
+  </Step>
+</Steps>
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Lisanslar ne zaman otomatik iptal edilir?">
+    Sipariş iade edildiğinde ya da ters ibraz açıldığında lisans otomatik iptal edilir. İptal sebebi detayda görünür.
+  </Accordion>
+  <Accordion title="Aktivasyon sınırını nereden belirlerim?">
+    Ürün sayfasındaki **Aktivasyon sınırı** alanından. Boş bırakılırsa sınırsızdır.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Ürünler" href="/tr/guide/products/products" />
+  <Card title="Sipariş iadesi" href="/tr/guide/orders/refunds" />
+</CardGroup>

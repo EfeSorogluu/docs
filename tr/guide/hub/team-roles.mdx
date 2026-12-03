@@ -1,0 +1,85 @@
+---
+title: "Roller ve izinler"
+description: "Hazır rolleri düzenle, kendi ekip rollerini oluştur ve bir kişiye rolünün dışında izin ver ya da kaldır."
+---
+
+Ekip rolleri, ekip arkadaşlarının her mağazada neler yapabileceğini belirler. **Ekip › Roller** sayfasından yönetilir; üstteki **Mağaza** seçicisiyle hangi mağazanın rollerine baktığını seçersin. Rolleri ekibi yönetenler düzenler.
+
+## Hazır roller ve özel roller
+
+- **Hazır roller** her mağazada gelir (ör. yönetici, moderatör, destek). Adını ve izinlerini değiştirebilirsin; paket sınırına sayılmazlar.
+- **Özel roller** ekibine göre oluşturduğun rollerdir. Sayısı paketine bağlıdır; ücretsiz pakette kilitlidir.
+
+<Frame caption="Roller listesi, hazır roller ve iki özel rol; izin ve kişi sayıları.">
+  <img src="/images/guide/tr/hub-roles-01.webp" alt="Roller listesi, hazır roller ve iki özel rol; izin ve kişi sayıları." />
+</Frame>
+
+## Yeni rol oluştur
+
+<Steps>
+  <Step title="Yeni rol'e bas">
+    **Ekip › Roller** sayfasında **Yeni rol**'e bas.
+  </Step>
+  <Step title="Ad ve renk">
+    **Rol adı**nı (ör. "Etkinlik ekibi") yaz ve bir **Renk** seç.
+  </Step>
+  <Step title="İzinleri seç">
+    **İzinler** bölümünde alanları aç: **Mağaza ve ürünler**, **Oyuncular ve moderasyon**, **Destek**, **İçerik**, **Ayarlar**, **Ödemeler**. Bir alanın tamamını açabilir ya da **Ayrıntılar**'dan izinleri tek tek seçebilirsin.
+  </Step>
+  <Step title="Kaydet">
+    **Rolü oluştur**'a bas. Rolü üyelere [Ekip](/tr/guide/hub/team) sayfasında atarsın.
+  </Step>
+</Steps>
+
+<Frame caption="Rol düzenleyici, Destek alanı açık ve izinler seçili.">
+  <img src="/images/guide/tr/hub-roles-02.webp" alt="Rol düzenleyici, Destek alanı açık ve izinler seçili." />
+</Frame>
+
+## Rolü düzenle ya da sil
+
+Listede bir role basınca **Rolü düzenle** sayfası açılır. Değişiklikler bu mağazada bu rolü taşıyan herkese uygulanır. Hazır bir rolün adını değiştirdiysen **Varsayılan ada dön** ile eski adına dönebilirsin.
+
+Rolü silmek için sayfanın altındaki **Rolü sil**'e bas. Rolde kişi varsa (bekleyen davetler dahil) **Taşınacak rol**'ü seçersin; kişiler o role taşınır. Bu işlem geri alınamaz.
+
+## Kişiye özel yetkiler
+
+Business paketinde bir kişiye rolünün yanında ek izin verebilir ya da rolündeki bir izni kaldırabilirsin.
+
+<Steps>
+  <Step title="Üyeyi aç">
+    **Ekip › Üyeler**'de kişiyi aç ve **Mağaza bazında izinleri aç**'a bas.
+  </Step>
+  <Step title="İzinleri değiştir">
+    **Yetkiler** sayfasında her kutu kişinin etkin iznini gösterir. Rolden gelen bir izni kapatırsan bu kişiden kaldırılır (**Kaldırıldı**), rol dışı bir izni açarsan eklenir (**Eklendi**).
+  </Step>
+  <Step title="Kaydet">
+    **Yetkileri kaydet**'e bas. Değişiklik kişinin oturumunda hemen geçerli olur. Her şeyi geri almak için **Rolün varsayılanına dön**'ü kullan.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `hub-roles-03`: Kişiye özel **Yetkiler** sayfası; "Rolden", "Eklendi" ve "Kaldırıldı" etiketleri.
+</Note>
+{/* screenshot: hub-roles-03 */}
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Bir izni neden açamıyorum?">
+    Sende olmayan bir izni başkasına veremezsin. Bazı izinler yalnızca mağaza sahibinde olur. Kendi izinlerini ve mağaza sahibinin izinlerini de değiştiremezsin.
+  </Accordion>
+  <Accordion title="Ücretsiz pakette özel rol oluşturabilir miyim?">
+    Hayır. Hazır rolleri kullanmaya devam edebilirsin; kendi rollerin için paketini yükselt.
+  </Accordion>
+  <Accordion title="Oyuncu rütbeleri ile ekip rolleri aynı şey mi?">
+    Hayır. Ekip rolleri panel yetkileridir. Oyunculara verilen rütbeler (VIP, renk, LuckPerms) **Ayarlar › Oyuncu rütbeleri**'ndedir.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Ekip" href="/tr/guide/hub/team" />
+  <Card title="Oyuncu rütbeleri" href="/tr/guide/settings/player-ranks" />
+  <Card title="Deneme süresi ve paketler" href="/tr/guide/getting-started/trial" />
+</CardGroup>

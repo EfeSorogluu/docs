@@ -1,0 +1,82 @@
+---
+title: "Community goals"
+description: "Rally your players around a shared revenue goal, show progress in your store and run reward commands when it is reached."
+---
+
+In a community goal, every delivered order adds to the progress; when the goal is reached, reward commands run on your servers. In the panel, open **Marketing › Community Goals**.
+
+<Info>
+  You need the **Manage Website** or **Manage Products** permission in your team role. You can create up to 20 goals.
+</Info>
+
+## Create a goal
+
+<Steps>
+  <Step title="Open the form">
+    On the **Community goals** page, click **New goal**.
+  </Step>
+  <Step title="Define the goal">
+    In **Goal**, enter a **Title** (for example "Server upgrade"), a **Target** (in your store currency) and an optional **Description**. The title and description are shown in your store.
+  </Step>
+  <Step title="Pick the period">
+    In **Period**:
+    - **Monthly**: starts over on the 1st of every month (UTC); the reward can run once a month.
+    - **One-off**: counts orders between the start and end dates; the reward runs once. **Starts** and **Ends** can be left empty.
+  </Step>
+  <Step title="Write the reward commands">
+    In **Reward**, write one console command per line in **Reward commands** (up to 20). They run without a player, so placeholders such as `%player%` are not allowed. Example: `broadcast Community goal reached, thank you!`
+  </Step>
+  <Step title="Publish">
+    Leave **Active** on in **Visibility** and click **Create goal**. Active goals are shown in your theme's community goal section.
+  </Step>
+</Steps>
+
+<Frame caption="New community goal page with a monthly period and two reward commands.">
+  <img src="/images/guide/en/marketing-community-goals-new-01.webp" alt="New community goal page with a monthly period and two reward commands." />
+</Frame>
+
+## Follow progress and reward history
+
+The list shows each goal's progress (for example "1,250 / 2,000 (62%)"), its period and status (**In progress**, **Reached**, **Scheduled**, **Ended**, **Inactive**). Open a goal to see **Reward history**: every time the goal was reached and the result on each server: Sent, Offline, Failed or Skipped.
+
+Progress uses the net revenue of delivered orders: tax and refunds don't count, and test orders don't count.
+
+<Frame caption="Community goals list with the Storefront lists and privacy section below.">
+  <img src="/images/guide/en/marketing-community-goals-list-01.webp" alt="Community goals list with the Storefront lists and privacy section below." />
+</Frame>
+
+## Set storefront lists and privacy
+
+The **Storefront lists and privacy** section on the same page controls what your theme's "top donators" and "recent payments" sections can show.
+
+<Steps>
+  <Step title="Top donators">
+    Turn on **Top donators**, pick the **Period** (**This month (UTC)** or **All time**) and the **Number of buyers**. Turn on **Show amounts** to show what each buyer spent.
+  </Step>
+  <Step title="Recent payments">
+    Turn on **Recent payments** and pick the **Number of payments**. Turn on **Hide names** to show every payment anonymously.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+These lists only show the buyer's store username; never their email or billing name.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What if my server is offline when the reward runs?">
+    Commands run once on the console of every server that is online at that moment. Offline servers are shown as **Offline** in the reward history.
+  </Accordion>
+  <Accordion title="If I delete a goal, are the commands that already ran undone?">
+    No. The goal and its reward history are removed; commands that already ran are not undone.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Connect a server" href="/en/guide/game-servers/connect-server" />
+  <Card title="Theme editor" href="/en/guide/content/theme-editor" />
+</CardGroup>

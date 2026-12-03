@@ -1,0 +1,55 @@
+---
+title: "Tier groups"
+description: "Order your ranks so a buyer who owns a lower rank only pays the difference to upgrade."
+---
+
+Tier groups order ranks such as VIP, MVP and Legend from lowest to highest. A buyer who owns a lower tier only pays the difference when buying a higher one. Tier groups are on **Products › Tier Groups**. You need the manage products permission.
+
+## Create a tier group
+
+<Steps>
+  <Step title="Open the page">
+    Expand **Products** in the left menu and click **Tier Groups**.
+  </Step>
+  <Step title="Start a new group">
+    Click **New tier group**.
+  </Step>
+  <Step title="Name the group">
+    Type a **Name** (for example "Ranks"). Only you and your team see it.
+  </Step>
+  <Step title="Add the tiers">
+    Use **Add tier** to add products, starting with the lowest tier. You can add from 2 up to the allowed maximum. Reorder with the arrows. A product can be in only one group.
+  </Step>
+  <Step title="Choose the upgrade behaviour">
+    In **On upgrade**, turn on **Run removal commands** so that when a buyer upgrades, the old tier's removal commands run first on its servers (for example to remove the old rank). Pick a server and write the commands for each tier. The highest tier has no removal commands.
+  </Step>
+  <Step title="Save">
+    Click **Create group** (when editing, **Save changes**). Changes reach your store right away.
+  </Step>
+</Steps>
+
+<Frame caption="Tier group edit page with VIP, MVP, Legend order and removal commands on.">
+  <img src="/images/guide/en/products-tier-groups-01.webp" alt="Tier group edit page with VIP, MVP, Legend order and removal commands on." />
+</Frame>
+
+## How is the price worked out?
+
+The buyer only pays the difference. The discount takes into account the current price of the tier they own and its unused share. Buyers cannot move down to a lower tier.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What happens if I delete a group?">
+    The products stay on sale, but buyers pay the full price again when upgrading. This cannot be undone.
+  </Accordion>
+  <Accordion title="How do I see which group a product is in?">
+    The product page says which tier group the product is in and at which position; **Open group** takes you there.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Products" href="/en/guide/products/products" />
+  <Card title="Sales" href="/en/guide/marketing/sales" />
+</CardGroup>

@@ -1,0 +1,61 @@
+---
+title: "Player reports"
+description: "Review complaints players send about each other, then approve, reject or delete them."
+---
+
+When a player reports someone in your store, the report lands on this page. In the panel, open **Players › Player reports**.
+
+<Info>
+  You need the **Manage Reports** permission in your team role. If player reports aren't included in your plan, the page is read-only: you can see existing reports but can't decide on them.
+</Info>
+
+## Review reports
+
+<Steps>
+  <Step title="Open the list">
+    Each row on the **Reports** page shows the reporter, the reported user, the reason (Spam, Harassment, Inappropriate content, Fraud, Other), the status and the date.
+  </Step>
+  <Step title="Filter by status">
+    Pick **Waiting**, **Approved** or **Rejected** in the status filter. Start with **Waiting** to see new reports.
+  </Step>
+</Steps>
+
+<Frame caption="Reports list with the Waiting filter selected.">
+  <img src="/images/guide/en/players-reports-01.webp" alt="Reports list with the Waiting filter selected." />
+</Frame>
+
+## Decide
+
+<Steps>
+  <Step title="For one report">
+    Pick **Approve**, **Reject** or **Delete** in the row's **Actions** menu.
+  </Step>
+  <Step title="For several reports">
+    Tick the reports and click **Approve**, **Reject** or **Delete** in the selection bar at the bottom. Deleting asks for confirmation; deleted reports can't be restored.
+  </Step>
+</Steps>
+
+<Tip>
+  Approving a report doesn't punish the player automatically. If needed, ban the player from the [player page](/en/guide/players/players) or use your punishment app.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Where do players send reports from?">
+    Reports are sent by signed-in players. The starter theme has no ready-made report form; you can add one to your theme with the Crafter SDK's reports module ([SDK](/en/developers/sdk)). New reports land in this list. The **Report product** link on product pages is something else: those reports go to Crafter, not to this list.
+  </Accordion>
+  <Accordion title="What happens when the reporting account is deleted?">
+    The report stays; the deleted account is shown as "Deleted account".
+  </Accordion>
+  <Accordion title="Where did the old 'Warnings' page go?">
+    The warnings screen was removed. Old links open this page.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Players and customers" href="/en/guide/players/players" />
+  <Card title="Punishments" href="/en/guide/players/punishments" />
+</CardGroup>

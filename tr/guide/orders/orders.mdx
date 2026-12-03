@@ -1,0 +1,121 @@
+---
+title: "Siparişler"
+description: "Siparişleri bul, ödeme ve teslimat durumunu kontrol et, teslimatı yeniden dene ve ekibin için not ekle."
+---
+
+Mağazanda verilen tüm siparişler **Siparişler** sayfasındadır. Burada siparişleri arar, filtreler, teslimatı yeniden dener, CSV olarak dışa aktarır ve sipariş detayında satıcı notu eklersin. Görmek için ödemeleri yönetme izni gerekir.
+
+## Siparişi bul
+
+<Steps>
+  <Step title="Siparişler sayfasını aç">
+    Sol menüde **Siparişler**'e tıkla. Liste en yeniden eskiye sıralıdır.
+  </Step>
+  <Step title="Ara">
+    Arama kutusuna sipariş numarasını, oyuncu adını (dijital mağazada kullanıcı adını) ya da e-postayı yaz. E-posta tam ya da maskeli biçimde (ay***z@example.com) aranır; yalnızca bir kısmıyla eşleşmez.
+  </Step>
+  <Step title="Filtrele">
+    **Durum**, **Ödeme**, **Teslimat** ve **Tarih** filtrelerini kullan. **Ürüne göre filtrele** ile tek bir ürünün siparişlerini, **Kupon kodu (tam eşleşme)** ile bir kuponun kullanıldığı siparişleri bul. **Filtreleri temizle** hepsini sıfırlar.
+  </Step>
+  <Step title="Test siparişlerine geç">
+    Mağaza test modundayken verilen siparişler ayrı tutulur. **Sipariş modu** seçicisinden **Canlı siparişler** ya da **Test siparişleri**'ni seç. Test siparişlerinde gerçek ödeme alınmaz ve **Test** etiketi görünür.
+  </Step>
+</Steps>
+
+<Frame caption="Siparişler listesi, farklı durumlarda siparişler, filtre çubuğu görünür.">
+  <img src="/images/guide/tr/orders-list-01.webp" alt="Siparişler listesi, farklı durumlarda siparişler, filtre çubuğu görünür." />
+</Frame>
+
+### Sipariş durumları
+
+| Durum | Anlamı |
+|---|---|
+| Ödeme bekleniyor | Alıcı ödemeyi henüz tamamlamadı. |
+| İşleniyor | Ödeme alındı, teslimat sürüyor. |
+| Tamamlandı | Ödendi ve teslim edildi. |
+| İlgi gerekiyor | Teslimat başarısız ya da incelenmesi gerekiyor. |
+| Ödeme başarısız | Ödeme alınamadı. |
+| İptal edildi | Sipariş iptal edildi. |
+| İade edildi | Tutar alıcıya iade edildi. |
+
+## Sipariş detayını incele
+
+<Steps>
+  <Step title="Siparişi aç">
+    Listede bir satıra tıkla. Sipariş detayı kendi sayfasında açılır. Başlıkta sipariş numarası ve durum rozetleri, sağ üstte **İade başlat** düğmesi bulunur. En üstteki **Özet** bölümü **Sipariş numarası**, **Toplam** ve **Oluşturulma** tarihini gösterir. **Müşteri**, **Ödeme** ve **Satıcı notları** geniş ekranda sağdaki sütunda, dar ekranda ya da Cora açıkken sayfanın altında yer alır.
+  </Step>
+  <Step title="Ürünleri ve tutarları kontrol et">
+    **Ürünler** bölümü adetleri ve birim fiyatları gösterir. **Tutarlar** bölümünde ara toplam, kupon indirimi, vergi, müşterinin ödediği tutar ve **Ödemenizden düşülenler** (komisyon, işlem ücreti) ile **Size kalan** net tutar yer alır.
+  </Step>
+  <Step title="Müşteri ve ödeme bilgilerini gör">
+    **Müşteri** bölümünde oyuncu adı ve e-posta görünür; kişisel veriler maskelenir. **Ödeme** bölümünde ödeme yöntemi, durumu ve varsa iade ya da anlaşmazlık bilgisi yer alır.
+  </Step>
+  <Step title="Teslimatı takip et">
+    **Teslimat** bölümü hedef sunucuları ve **Komut geçmişi**'ni gösterir: her komutun durumu (Bekliyor, Sırada, Gönderildi, Onaylandı, Teslim edildi, Başarısız), deneme sayısı ve hata mesajı.
+  </Step>
+  <Step title="Geçmişi oku">
+    **Geçmiş** bölümü siparişte olan her şeyi en eskiden yeniye listeler: oluşturma, ödeme, komutlar, iade, anlaşmazlık ve notlar.
+  </Step>
+</Steps>
+
+<Frame caption="Sipariş detayı, tamamlanmış oyun içi teslimat, komut geçmişi ve satıcı notu görünür.">
+  <img src="/images/guide/tr/orders-detail-01.webp" alt="Sipariş detayı, tamamlanmış oyun içi teslimat, komut geçmişi ve satıcı notu görünür." />
+</Frame>
+
+## Teslimatı yeniden dene
+
+Bir komut sunucuya ulaşmadıysa (ör. sunucu kapalıydı) teslimatı yeniden deneyebilirsin.
+
+<Steps>
+  <Step title="Siparişi aç">
+    Teslimatı başarısız olan siparişi aç. Listede **İlgi gerekiyor** durumuyla filtreleyebilirsin.
+  </Step>
+  <Step title="Yeniden dene">
+    **Teslimatı yeniden dene**'ye tıkla. Sonuç ekranda görünür. Teslimat yine olmazsa sistem birkaç dakika içinde otomatik olarak tekrar dener.
+  </Step>
+</Steps>
+
+Birden fazla sipariş için listede satırları seç ve alttaki toplu işlem çubuğunda **Teslimatı yeniden dene**'ye tıkla. Yeniden denenemeyen siparişler atlanır ve sonuçta listelenir.
+
+Şu durumlarda yeniden deneme yapılamaz: teslimat yarıda kaldı ve inceleme gerekiyor (oyuncuya nelerin verildiğini sunucuda kontrol et), sipariş risk kontrolünde, iade edildi, ödenmedi, test siparişi ya da siparişte teslim edilecek komut yok.
+
+## Satıcı notu ekle
+
+<Steps>
+  <Step title="Not yaz">
+    Sipariş detayında **Satıcı notları** bölümüne notunu yaz.
+  </Step>
+  <Step title="Kaydet">
+    **Not ekle**'ye tıkla ya da Ctrl+Enter (⌘+Enter) tuşlarına bas. Notları yalnızca ekibin görür; müşteriye asla gösterilmez.
+  </Step>
+</Steps>
+
+## Siparişleri dışa aktar
+
+Listede siparişleri seç ve toplu işlem çubuğunda **CSV olarak dışa aktar**'a tıkla. CSV dışa aktarma paketine bağlıdır; paketinde yoksa yükseltme bağlantısı görünür.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Oyuncu ürünü almadığını söylüyor. Ne yapmalıyım?">
+    Siparişi aç ve **Teslimat › Komut geçmişi**'ne bak. Komut başarısızsa sunucunun bağlı olduğunu kontrol et ve **Teslimatı yeniden dene**'ye tıkla. Durum **İnceleme gerekiyor** ise önce oyunda nelerin verildiğini kontrol et.
+  </Accordion>
+  <Accordion title="Siparişi nasıl iade ederim?">
+    Sipariş detayında **İade başlat**'a tıkla. Ayrıntılar: [Sipariş iadesi](/tr/guide/orders/refunds).
+  </Accordion>
+  <Accordion title="Müşterinin e-postasını neden tam göremiyorum?">
+    Kişisel veriler panelde maskelenir. Siparişi bulmak için tam ya da maskeli e-postayla arama yapabilirsin.
+  </Accordion>
+  <Accordion title="Test siparişleri bakiyeme girer mi?">
+    Hayır. Test siparişleri gelire, ödemelere ve istatistiklere girmez; teslimatları simüle edilir.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Sipariş iadesi" href="/tr/guide/orders/refunds" />
+  <Card title="İade talepleri" href="/tr/guide/orders/disputes" />
+  <Card title="İşlemler" href="/tr/guide/orders/transactions" />
+  <Card title="Sunucu bağlama" href="/tr/guide/game-servers/connect-server" />
+</CardGroup>

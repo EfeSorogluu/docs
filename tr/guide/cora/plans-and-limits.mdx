@@ -1,0 +1,89 @@
+---
+title: "Cora paketleri ve sınırları"
+description: "Cora'nın Ücretsiz, Pro ve Business paketlerinde neler yapabildiğini ve aylık sınırları öğren."
+---
+
+Cora'nın yapabildikleri mağazanın paketine bağlıdır. Sınırlar **mağaza başına** ve **aylık** sayılır. Kalan mesaj hakkını Cora panelinin üstündeki **Aylık mesaj** sayacında görürsün.
+
+## Paketlere göre özellikler
+
+| | Ücretsiz | Pro | Business |
+|---|---|---|---|
+| Crafter dokümanlarından yanıtlar | Var | Var | Var |
+| Mağaza özeti, siparişler, ürünler, ödemeler ve son 30 günün satışları | Var | Var | Var |
+| Adım adım yardım; ürün, duyuru ve topluluk hedefi taslakları | Var | Var | Var |
+| Müşteriler, kuponlar, alıcı yasakları, sipariş geçmişi, daha uzun satış geçmişi | Yok | Var | Var |
+| Kupon ve kampanya taslakları, fiyat ve stok güncelleme, tema taslakları, mağaza bilgileri ve bakım modu | Yok | Var (ayda 20 mağaza düzenlemesi) | Var |
+| Temayı yayınlama, tema değiştirme, oy sağlayıcıları, Discord ile giriş, test modu | Yok | Yok | Var, aylık sınır olmadan |
+| İade başlatma ve teslimatı yeniden deneme | Yok | Yok | Var |
+
+## Varsayılan aylık sınırlar
+
+| Sınır | Ücretsiz | Pro | Business |
+|---|---|---|---|
+| Cora mesajı | 50 | 600 | 3.000 |
+| Dakikada mesaj (kullanıcı başına) | 6 | 6 | 10 |
+| Onaylanan işlem (taslak ya da değişiklik) | 10 | 300 | 2.000 |
+| Mağaza düzenlemesi (tema taslağı, mağaza bilgileri, bakım modu ve diğer mağaza ayarları) | Yok | 20 | Sınırsız |
+| Tek seferde toplu ürün taslağı | Yok | 25 | 100 |
+| Bağlı AI uygulaması (MCP) isteği | 1.000 | 20.000 | 100.000 |
+
+Bu değerler güncel paket kataloğundan gelir. Mağaza düzenlemeleri de işlem hakkından düşer; Pro'daki 20 düzenleme sınırı her takvim ayının başında (UTC) yenilenir. Mağazanın güncel sınırları paketine göre panelde gösterilir. Bunlara ek olarak aylık bir kullanım güvenlik sınırı vardır; buna ulaşılırsa sayaçta **Aylık kullanım sınırına ulaşıldı** yazar ve Cora o ay için durur.
+
+## Kalan hakkını gör
+
+<Steps>
+  <Step title="Cora'yı aç">
+    Mağaza panelinde **Cora** düğmesine bas ya da hesap merkezinde **Cora** sayfasını aç.
+  </Step>
+  <Step title="Sayacı oku">
+    Üstteki sayaç "Bu ay 600 mesajdan 412 kaldı" gibi kalan hakkı ve **yenilenir** tarihini gösterir. Hak azalınca **Azalıyor**, bitince **Sınıra ulaşıldı** yazar.
+  </Step>
+  <Step title="İşlem hakkını gör">
+    Bir taslak ya da değişiklik kartında kalan işlem hakkın "Bu ay 12 işlem hakkı kaldı" diye yazar. Pro'da bir mağaza düzenlemesi kartında bunun yerine **Bu ay 20 mağaza düzenleme hakkın kaldı** gibi kalan düzenleme hakkın görünür.
+  </Step>
+</Steps>
+
+<Frame caption="Cora paneli, aylık mesaj sayacı “Azalıyor” durumunda.">
+  <img src="/images/guide/tr/cora-plans-01.webp" alt="Cora paneli, aylık mesaj sayacı “Azalıyor” durumunda." />
+</Frame>
+
+## Paketini yükselt
+
+<Steps>
+  <Step title="Yükseltme düğmesine bas">
+    Paketinde olmayan bir özellik istediğinde Cora bir **Paketinde yok** ya da **Aylık sınıra ulaşıldı** kartı gösterir. Karttaki ya da panel üstündeki **Paketi yükselt**'e bas.
+  </Step>
+  <Step title="Paketi seç">
+    Açılan pencere seni **Paket ve faturalar** sayfasına götürür. Yeni paketi seç ve ödemeyi tamamla.
+  </Step>
+</Steps>
+
+Paketi yalnızca mağaza sahibi değiştirebilir. Ekip üyesiysen **Paketi yükseltmesini mağaza sahibinden iste.** yazısını görürsün.
+
+<Frame caption="Ücretsiz pakette bir kupon taslağı isteğine Cora'nın “Pro paketinde var” yükseltme kartı.">
+  <img src="/images/guide/tr/cora-plans-02.webp" alt="Ücretsiz pakette bir kupon taslağı isteğine Cora'nın “Pro paketinde var” yükseltme kartı." />
+</Frame>
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Sınırlar hesap başına mı, mağaza başına mı?">
+    Mesaj ve işlem sınırları mağaza başınadır. İki mağazan varsa her mağazanın kendi aylık hakkı olur.
+  </Accordion>
+  <Accordion title="Vazgeçtiğim ya da süresi dolan taslak işlem hakkımdan düşer mi?">
+    Hayır. İşlem hakkı yalnızca bir kartı **Onayla** ile uyguladığında düşer.
+  </Accordion>
+  <Accordion title="Business'ta önizleme ne demek?">
+    Paketinde olmayan bir değişikliği Cora yine hazırlayabilir, ama kartta **Business pakette: yalnızca önizleme** yazar ve onaylayamazsın.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Cora ile çalışmak" href="/tr/guide/cora/overview" />
+  <Card title="Cora ile taslak ve değişiklikler" href="/tr/guide/cora/actions" />
+  <Card title="Paket ve faturalar" href="/tr/guide/hub/billing-plan" />
+  <Card title="Deneme süresi ve paketler" href="/tr/guide/getting-started/trial" />
+</CardGroup>

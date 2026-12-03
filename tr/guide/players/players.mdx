@@ -1,0 +1,157 @@
+---
+title: "Oyuncular ve müşteriler"
+description: "Mağazanda hesap açan oyuncuları bul, hesaplarını düzenle, bakiye ve rütbe ver, yasakla ya da sil."
+---
+
+Mağazanda hesap açan herkes **Oyuncular** sayfasında listelenir. Yalnızca dijital ürün satan mağazalarda aynı sayfanın adı **Müşteriler**'dir; adımlar aynıdır. Panelde **Oyuncular** (ya da **Müşteriler**) menüsünü aç.
+
+<Info>
+  Bu sayfayı görmek için ekip rolünde **Kullanıcıları Yönet** izni gerekir. Destek rolü oyuncuları yalnızca görüntüleyebilir.
+</Info>
+
+## Bir oyuncuyu bul
+
+<Steps>
+  <Step title="Listeyi aç">
+    **Oyuncular** sayfasında her satırda kullanıcı adı, e-posta durumu, bakiye, rütbe ve kayıt tarihi görünür. Liste sayfalara bölünür; alttaki sayfa düğmeleriyle ilerle.
+  </Step>
+  <Step title="Ara ya da süz">
+    Arama kutusuna kullanıcı adı, e-posta ya da Minecraft adı yaz. Durum filtresinden **Yasaklı**'yı seçersen yalnızca yasaklı hesaplar kalır. Minecraft mağazalarında **Doğrulanmış Minecraft** filtresiyle hesabını doğrulamış oyuncuları görebilirsin.
+  </Step>
+  <Step title="Sırala">
+    Kullanıcı adı, bakiye ya da kayıt tarihi sütun başlığına basarak sıralamayı değiştir.
+  </Step>
+</Steps>
+
+<Frame caption="Oyuncular listesi, arama kutusu ve filtreler görünür.">
+  <img src="/images/guide/tr/players-list-01.webp" alt="Oyuncular listesi, arama kutusu ve filtreler görünür." />
+</Frame>
+
+<Frame caption="Dijital mağazada aynı sayfa, başlık ve menüde Müşteriler yazıyor.">
+  <img src="/images/guide/tr/players-list-02.webp" alt="Dijital mağazada aynı sayfa, başlık ve menüde Müşteriler yazıyor." />
+</Frame>
+
+## Oyuncuları CSV olarak indir
+
+<Steps>
+  <Step title="Satırları seç">
+    Listede indirmek istediğin oyuncuların kutucuklarını işaretle. Alt kısımda seçim çubuğu açılır.
+  </Step>
+  <Step title="İndir">
+    **CSV olarak indir**'e bas. Dosya tarayıcına iner. Paketinde dışa aktarma yoksa "CSV dışa aktarma paketinde yok" uyarısı görürsün.
+  </Step>
+</Steps>
+
+## Yeni oyuncu ekle
+
+<Steps>
+  <Step title="Formu aç">
+    Sağ üstteki **Oyuncu ekle** (dijital mağazada **Müşteri ekle**) düğmesine bas.
+  </Step>
+  <Step title="Hesap bilgilerini gir">
+    **Kullanıcı adı** ve **E-posta** alanlarını doldur. Ardından giriş yöntemini seç:
+    - **Davet e-postası gönder**: Oyuncuya kendi şifresini belirleyeceği bir bağlantı gider. Bağlantı tek kullanımlıktır ve 72 saat geçerlidir.
+    - **Şifreyi ben belirleyeyim**: Oyuncunun e-postasına erişimi yoksa kullan; şifreyi oyuncuyla güvenli bir yoldan paylaş.
+  </Step>
+  <Step title="Rütbe ve bakiye ver">
+    **Rütbe ve bakiye** bölümünde bir **Rütbe** seç. İstersen **Başlangıç bakiyesi** gir; boş bırakırsan 0 olur.
+  </Step>
+  <Step title="Kaydet">
+    **Oyuncuyu ekle**'ye bas. Oyuncu mağazana hemen giriş yapabilir.
+  </Step>
+</Steps>
+
+<Frame caption="Oyuncu ekle sayfası, davet e-postası seçeneği işaretli.">
+  <img src="/images/guide/tr/players-new-01.webp" alt="Oyuncu ekle sayfası, davet e-postası seçeneği işaretli." />
+</Frame>
+
+## Oyuncu sayfası
+
+Listede bir satıra basınca oyuncunun sayfası açılır. Üstte durum rozetleri (Yasaklı, Davet bekliyor, 2FA açık, E-posta doğrulanmadı) görünür. Sayfada şu bölümler vardır:
+
+- **Genel bakış**: bakiye, rütbe, kayıt tarihi ve kayıt yöntemi.
+- **Hesap**: e-posta ve yeni şifre. Kullanıcı adı teslimatlarda kullanıldığı için değiştirilemez. Şifreyi değiştirirsen oyuncuya bildirim gitmez.
+- **Bağlı hesaplar**: oyuncunun bağladığı Minecraft, Steam, Discord, Hytale gibi hesaplar. Bunları yalnızca oyuncu değiştirebilir.
+- **KVKK / veri talepleri**: oyuncu verilerini istediğinde yüklü uygulamaları bilgilendirirsin (aşağıda).
+
+<Frame caption="Oyuncu sayfası, Genel bakış ve Bağlı hesaplar bölümleri.">
+  <img src="/images/guide/tr/players-detail-01.webp" alt="Oyuncu sayfası, Genel bakış ve Bağlı hesaplar bölümleri." />
+</Frame>
+
+### Bakiye ekle
+
+<Steps>
+  <Step title="Bakiye sayfasını aç">
+    Oyuncu sayfasında **Bakiye ekle**'ye bas.
+  </Step>
+  <Step title="Tutarı gir">
+    **Eklenecek tutar** alanına mağaza para birimindeki tutarı yaz. Hediye ya da iade veriyorsan **Gelir olarak say**'ı kapat; böylece tutar raporlarda gelir olarak görünmez.
+  </Step>
+  <Step title="Kaydet">
+    **Bakiyeyi ekle**'ye bas.
+  </Step>
+</Steps>
+
+### Rütbeyi değiştir
+
+<Steps>
+  <Step title="Rütbe sayfasını aç">
+    Oyuncu sayfasında **Rütbeyi değiştir**'e bas.
+  </Step>
+  <Step title="Rütbe seç ve kaydet">
+    Listeden bir rütbe seç ve **Rütbeyi kaydet**'e bas. Rütbeleri [Ayarlar › Oyuncu rütbeleri](/tr/guide/settings/player-ranks) sayfasında yönetirsin.
+  </Step>
+</Steps>
+
+### Diğer işlemler
+
+Oyuncu sayfasındaki ya da listedeki satırın **Diğer** menüsünde şunlar vardır:
+
+| İşlem | Ne yapar |
+|---|---|
+| **E-postayı doğrula** | E-posta adresini, e-postadaki bağlantı olmadan doğrulanmış sayar. |
+| **2FA'yı kapat** | Oyuncu 2FA'yı yeniden kurana kadar yalnızca şifresiyle giriş yapar. |
+| **Yasakla** / **Yasağı kaldır** | Yasaklı oyuncu sen yasağı kaldırana kadar giriş ve alışveriş yapamaz. |
+| **Sil** | Hesap, bakiye ve sandık silinir. Siparişler kayıtlarda kalır. Geri alınamaz. |
+
+Davet bekleyen bir oyuncuda **Daveti yeniden gönder** de görünür; yeni davet gidince önceki bağlantılar çalışmaz.
+
+### Uygulamalara veri talebi gönder
+
+<Steps>
+  <Step title="Bölümü bul">
+    Oyuncu sayfasında **KVKK / veri talepleri** bölümüne in.
+  </Step>
+  <Step title="Talebi gönder">
+    **Uygulamalara veri talebi gönder**'e bas ve **Talebi gönder** ile onayla. Müşteri bilgilerine erişimi olan yüklü uygulamalar bilgilendirilir.
+  </Step>
+  <Step title="Durumu izle">
+    **Talep geçmişi** tablosunda her uygulama için durum görünür: Sırada, Gönderiliyor, İletildi, Başarısız ya da Adres yok.
+  </Step>
+</Steps>
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Oyuncunun kullanıcı adını değiştirebilir miyim?">
+    Hayır. Kullanıcı adı teslimat komutlarında kullanıldığı için panelden değiştirilemez.
+  </Accordion>
+  <Accordion title="Yasaklamak ile alıcı yasağı arasında ne fark var?">
+    **Yasakla** oyuncunun hesabını kapatır: giriş de yapamaz. [Alıcı yasakları](/tr/guide/players/buyer-bans) ise yalnızca satın almayı engeller ve e-posta, IP ya da oyun kimliğiyle de çalışır.
+  </Accordion>
+  <Accordion title="Eklediğim bakiye raporlarda gelir olarak görünür mü?">
+    **Gelir olarak say** açıksa görünür. Hediye ve iadelerde bu seçeneği kapat.
+  </Accordion>
+  <Accordion title="Neden menüde 'Oyuncular' yerine 'Müşteriler' yazıyor?">
+    Mağazan yalnızca dijital ürün satıyorsa panel oyun terimleri yerine "müşteri" der. Sayfa aynıdır.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Oyuncu sandığı" href="/tr/guide/players/chest" />
+  <Card title="Alıcı yasakları" href="/tr/guide/players/buyer-bans" />
+  <Card title="Oyuncu rütbeleri" href="/tr/guide/settings/player-ranks" />
+  <Card title="Siparişler" href="/tr/guide/orders/orders" />
+</CardGroup>

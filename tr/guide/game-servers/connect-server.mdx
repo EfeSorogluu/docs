@@ -1,0 +1,104 @@
+---
+title: "Oyun sunucunu bağla"
+description: "Oyun sunucunu CrafterConnect ile mağazana bağla, satın alımlar oyunda otomatik teslim edilsin."
+---
+
+Oyun içi ürün satıyorsan (rütbe, eşya, para) sunucunu mağazana bağlaman gerekir. Bağlantı CrafterConnect eklentisiyle kurulur: eklentiyi sunucuna kurar, panelin verdiği tek kullanımlık komutu çalıştırırsın. Sunucular panelde **Ayarlar › Sunucular** sayfasındadır. Bu sayfa yalnızca oyun sunucusu satan mağazalarda görünür.
+
+<Info>
+  Paketine göre bağlayabileceğin sunucu sayısı sınırlıdır. Sınıra ulaşırsan panel "Paketinizde en çok N bağlı sunucu olabilir" yazar.
+</Info>
+
+## Sunucu bağla
+
+<Steps>
+  <Step title="Sunucular sayfasını aç">
+    **Ayarlar › Sunucular**'ı aç ve **Sunucu bağla**'ya bas.
+  </Step>
+  <Step title="Oyununu seç (Adım 1/3)">
+    **Oyununu seç** adımında oyununu ve platformunu seç (ör. Minecraft · Paper). **Yakında** etiketli oyunlar henüz bağlanamaz, **Beta** etiketliler denemededir. Seçim yalnızca kurulum adımlarını gösterir; sunucunun oyununu eklenti bildirir.
+  </Step>
+  <Step title="Eklentiyi kur (Adım 2/3)">
+    **Eklentiyi kur** adımında **İndir** düğmesiyle eklentiyi indir ve ekrandaki adımları izle. Minecraft Paper için: `crafter-connect-spigot-<sürüm>.jar` (Paper/Spigot; proxy için `velocity` veya `bungee` jar'ı) dosyasını sunucunun `plugins/` klasörüne koy ve sunucuyu yeniden başlat.
+  </Step>
+  <Step title="Komutu çalıştır (Adım 3/3)">
+    **Oyunda bu komutu çalıştır** adımında panel bir kod üretir. **Komutu kopyala**'ya bas ve komutu sunucu konsolunda (ya da yetkili bir oyuncuyla) çalıştır. Minecraft'ta komut `/crafter connect K7QM-4XPD` biçimindedir. Kod 15 dakika geçerlidir ve bir kez kullanılır; **Kalan süre** sayacı ekranda görünür.
+  </Step>
+  <Step title="Bağlantıyı bekle">
+    Panel **Sunucunun bağlanması bekleniyor…** yazar ve kendiliğinden kontrol eder. Bağlanınca **Sunucu bağlandı** ekranında platform, eklenti sürümü ve çevrimiçi durumu görünür. **Ürün ekle** ile bu sunucuya teslim edilecek ilk ürününü oluşturabilirsin.
+  </Step>
+</Steps>
+
+<Frame caption="Sunucu bağla, Adım 1/3, oyun seçimi (Minecraft seçili, Yakında etiketli oyunlar).">
+  <img src="/images/guide/tr/game-connect-01.webp" alt="Sunucu bağla, Adım 1/3, oyun seçimi (Minecraft seçili, Yakında etiketli oyunlar)." />
+</Frame>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `game-connect-02`: Sunucu bağla, Adım 3/3, kopyalanabilir komut ve kalan süre sayacı.
+</Note>
+{/* screenshot: game-connect-02 */}
+
+<Note>
+  Ekran görüntüsü yer tutucusu `game-connect-03`: "Sunucu bağlandı" ekranı, platform ve sürüm bilgisi.
+</Note>
+{/* screenshot: game-connect-03 */}
+
+## Sunucuları yönet
+
+**Ayarlar › Sunucular** listesinde her sunucunun durumu (**Çevrimiçi**, **Çevrimdışı · son görülme**, **Bağlı değil**), ürün sayısı ve bekleyen komut sayısı görünür. Satırın **Sunucu işlemleri** menüsünde:
+
+- **Düzenle:** sunucunun adını, görselini ve vitrinde görünüp görünmeyeceğini değiştir.
+- **Yeniden bağla:** yeni bir kodla bağlan. Yeni kodla bağlanınca eski bağlantı geçersiz olur; oyun adımı atlanır.
+- **Ürünleri taşı:** bu sunucuya teslim edilen ürünleri başka bir sunucuya aktar.
+- **Sil:** sunucuyu kaldır.
+
+**Eklenti güncellemesi gerekli** uyarısı görürsen **Güncellemeyi indir** ile yeni sürümü kur.
+
+<Frame caption="Ayarlar › Sunucular listesi, bir çevrimiçi ve bir çevrimdışı sunucu, açık işlem menüsü.">
+  <img src="/images/guide/tr/game-connect-04.webp" alt="Ayarlar › Sunucular listesi, bir çevrimiçi ve bir çevrimdışı sunucu, açık işlem menüsü." />
+</Frame>
+
+## Ürünleri başka sunucuya taşı
+
+<Steps>
+  <Step title="Taşıma sayfasını aç">
+    Sunucunun menüsünden **Ürünleri taşı**'yı seç.
+  </Step>
+  <Step title="Hedefi ve ürünleri seç">
+    **Hedef sunucu**'yu seç, taşınacak ürünleri işaretle (ya da **Tümünü seç**). Bekleyen teslimatlar da gitsin istersen **Bekleyen teslimatları da taşı**'yı işaretle.
+  </Step>
+  <Step title="Taşı">
+    **Taşı**'ya bas. Hedef sunucu başka bir oyundaysa ürünler, komutlarını kontrol edip kaydedene kadar satıştan kalkar.
+  </Step>
+</Steps>
+
+## Sunucuyu sil
+
+Sunucuyu silmeden önce ürünlerini taşı. Silme sayfası bu sunucuya teslim edilen ürünleri ve bekleyen teslimatları gösterir. **Yine de sil** dersen bu ürünler satıştan kalkar ve bekleyen teslimatlar başarısız sayılıp incelemeye düşer. İşlem geri alınamaz.
+
+## Yalnızca vitrinde listele
+
+Oyun içi teslimat yapmadan, sadece sunucu bilgisini vitrinde göstermek istiyorsan **Yalnızca vitrinde listele** seçeneğini kullan. Sunucu adı, IP ve port girersin; bu sunucuya ürün teslim edilmez. Sayfanın **Sunucu Bilgileri Görüntüleme** bölümünden vitrindeki oyun sürümü ve türünü de ayarlayabilirsin.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Kodun süresi doldu.">
+    **Yeni kod üret**'e bas ve yeni komutu çalıştır.
+  </Accordion>
+  <Accordion title="Oyuncu çevrimdışıyken satın aldı, ürün ne zaman gelir?">
+    Eklenti komutu sıraya alır ve oyuncu sunucuya girdiğinde çalıştırır.
+  </Accordion>
+  <Accordion title="Eski bağlantı türü kaldırılıyor uyarısı görüyorum.">
+    Sunucun eski bir yöntemle (ör. RCON) bağlı. Teslimatın sürmesi için **Yeniden bağla** ile CrafterConnect'e geç.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Desteklenen oyunlar ve bağlayıcılar" href="/tr/guide/game-servers/connectors" />
+  <Card title="Ürünler" href="/tr/guide/products/products" />
+  <Card title="CrafterConnect (geliştirici)" href="/tr/developers/crafterconnect" />
+  <Card title="Minecraft kurulumu" href="/tr/game-servers/minecraft" />
+</CardGroup>

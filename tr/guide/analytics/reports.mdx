@@ -1,0 +1,65 @@
+---
+title: "Raporlar"
+description: "Seçtiğin dönemde mağazanın gelirini, ürünlerini, oyuncularını ve oynama süresini önceki dönemle karşılaştır."
+---
+
+**Raporlar** sayfası mağazanın tüm istatistiklerini tek sayfada toplar: genel bakış, gelir, ürünler, oyuncular ve oynama süresi. Panelde **Analiz › Raporlar** menüsündedir. Her bölüm yalnızca görme iznin varsa gösterilir; örneğin gelir bölümü için ödemeleri yönetme izni gerekir.
+
+## Raporları aç
+
+<Steps>
+  <Step title="Sayfayı aç">
+    Sol menüde **Analiz**'e tıkla. **Raporlar** açılır.
+  </Step>
+  <Step title="Dönemi seç">
+    Sağ üstteki tarih seçiciden bir dönem (bugün, 7 gün, 30 gün, 90 gün, bu ay) ya da özel bir aralık seç. Tüm bölümler bu döneme ve önceki döneme göre güncellenir.
+  </Step>
+  <Step title="Bölüme git">
+    Sayfayı aşağı kaydır ya da doğrudan bir bölüme bağlantı ver: `#overview`, `#revenue`, `#products`, `#players`, `#playtime`.
+  </Step>
+  <Step title="Yenile">
+    Verileri hemen tazelemek için **Raporları yenile**'ye tıkla.
+  </Step>
+</Steps>
+
+<Frame caption="Raporlar sayfası, son 30 gün, Genel bakış ve Gelir bölümleri dolu.">
+  <img src="/images/guide/tr/analytics-reports-01.webp" alt="Raporlar sayfası, son 30 gün, Genel bakış ve Gelir bölümleri dolu." />
+</Frame>
+
+## Bölümler
+
+| Bölüm | Ne gösterir? |
+|---|---|
+| **Genel bakış** | Dönemin temel rakamları ve önceki döneme göre değişim. |
+| **Gelir** | Brüt ve net gelir, tamamlanan ödemeler, ortalama sepet tutarı, ödeme başarı oranı, iade tutarı, ödeme yöntemleri ve saatlere göre işlemler. |
+| **Ürünler** | Ürün satışları ve harcamalar. |
+| **Oyuncular** | Yeni kayıtlar, bağlanan oyun hesapları, ödeme yapan oyuncular ve en çok harcayanlar. |
+| **Oynama süresi** | Toplam ve ortalama oynama süresi, aktif oyuncular ve eğilim. Yalnızca oyun sunucusu mağazalarında görünür. |
+
+Brüt gelir, başarılı satışlarda tahsil edilen toplamdır (KDV dahil). Net gelir; iadeler, ters ibrazlar ve kesintiler (KDV, platform komisyonu, işlem ücreti) düşüldükten sonra kalan tutardır. Bir rakamın nasıl hesaplandığını görmek için kart başlığının yanındaki bilgi düğmesinin üzerine gel ya da klavyeyle ona odaklan.
+
+<Frame caption="Ücretsiz pakette ayrıntılı rapor bölümlerinin kilit kartları.">
+  <img src="/images/guide/tr/analytics-reports-02.webp" alt="Ücretsiz pakette ayrıntılı rapor bölümlerinin kilit kartları." />
+</Frame>
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Bazı bölümlerde kilit görüyorum.">
+    Ayrıntılı raporlar paketine bağlıdır. Kilitli bölümde, o bölümü açan paket ve yükseltme bağlantısı gösterilir.
+  </Accordion>
+  <Accordion title="Eski istatistik sayfalarım nerede?">
+    Eski **İstatistikler** sayfaları (Genel Bakış, Gelir, Ürünler, Kullanıcılar, Oynama Süresi) artık Raporlar sayfasının bölümleri. Eski bağlantılar otomatik olarak ilgili bölüme yönlenir.
+  </Accordion>
+  <Accordion title="Test siparişleri raporlara girer mi?">
+    Hayır. Test modunda verilen siparişler istatistiklere girmez.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Ana sayfa" href="/tr/guide/home/overview" />
+  <Card title="Canlı görünüm" href="/tr/guide/home/live-view" />
+  <Card title="Etkinlik kaydı" href="/tr/guide/analytics/activity-log" />
+</CardGroup>

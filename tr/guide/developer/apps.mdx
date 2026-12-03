@@ -1,0 +1,78 @@
+---
+title: "Uygulama oluştur ve yayımla"
+description: "Geliştirici bölümünde herkese açık ya da özel uygulama oluştur, kimlik bilgilerini al ve sürüm yayımla."
+---
+
+Mağazalara bağlanan uygulamalarını hesap merkezinde **Geliştirici › Uygulamalar** sayfasından yönetirsin. Teknik ayrıntılar (manifest, OAuth, webhook'lar) [Uygulama geliştirme](/tr/developers/apps/overview) dokümanındadır; bu sayfa paneldeki adımları anlatır.
+
+## Uygulama türleri
+
+- **Herkese açık:** incelemeden sonra uygulama mağazasında listelenir ve tüm mağazalar kurabilir.
+- **Özel:** yalnızca seçtiğin mağazaya kurulur, inceleme gerekmez ve listelenmez. Özel uygulama için o mağazanın sahibi olmalısın.
+
+Hesap başına en çok 10 uygulama oluşturabilirsin.
+
+## Uygulama oluştur
+
+<Steps>
+  <Step title="Oluşturma sayfasını aç">
+    **Geliştirici › Uygulamalar**'da **Uygulama oluştur**'a bas. Mağaza panelinde **Ayarlar › Uygulamalar**'daki **Özel uygulama oluştur** da aynı sayfayı açar.
+  </Step>
+  <Step title="Bilgileri gir">
+    **Uygulama adı**, **Uygulama kimliği** (küçük harf, rakam, nokta ve tire; sonradan değiştirilemez), **Uygulama türü** ve özel uygulamada **Mağaza** alanlarını doldur. **Yönlendirme adresleri**ne en az bir adres gir; istersen **Uygulama adresi**, **Webhook adresi** ve **Panel sayfası adresi** ekle.
+  </Step>
+  <Step title="Kimlik bilgilerini kaydet">
+    Oluşturunca **Client ID** ve **Client secret** bir kez gösterilir. Güvenli bir yere kaydet ve **Kaydettim**'e bas.
+  </Step>
+</Steps>
+
+<Frame caption="Uygulama oluştur sayfası, tür seçimi ve adres alanları (örnek değerlerle).">
+  <img src="/images/guide/tr/developer-apps-01.webp" alt="Uygulama oluştur sayfası, tür seçimi ve adres alanları (örnek değerlerle)." />
+</Frame>
+
+## Kimlik bilgilerini yenile
+
+Uygulamanın sayfasında **Kimlik bilgileri** bölümünde **Yenile**'ye bas. Client secret yenilenince eskisi hemen geçersiz olur; webhook secret yenilenince eskisi 24 saat daha geçerlidir.
+
+## Sürüm yayımla
+
+<Steps>
+  <Step title="Yeni sürüm oluştur">
+    Uygulamanın **Sürümler** bölümünde **Yeni sürüm**'e bas. Her sürüm manifest, **Mağaza sayfası**, **Ekran görüntüleri** ve fiyatı taşır.
+  </Step>
+  <Step title="Otomatik kontrolleri gözden geçir">
+    **Otomatik kontroller** hataları ve uyarıları listeler. Hata varsa sürüm gönderilemez; uyarılar göndermeyi engellemez.
+  </Step>
+  <Step title="Gönder">
+    Herkese açık uygulamada **İncelemeye gönder**'e bas; Crafter inceleme ekibinin yanıtını inceleme yazışmasında görürsün. Özel uygulamada **Yayınla**'ya bas; sürüm hemen yayına girer.
+  </Step>
+</Steps>
+
+<Note>
+  Ekran görüntüsü yer tutucusu `developer-apps-02`: Uygulama sürüm sayfası, otomatik kontroller ve "İncelemeye gönder" düğmesi.
+</Note>
+{/* screenshot: developer-apps-02 */}
+
+## Webhook gönderimlerini izle
+
+Uygulamanın **Webhook gönderimleri** bölümü webhook adresine gönderilen son olayları, durumlarını (**İletildi**, **Başarısız**), deneme sayısını ve son HTTP durumunu gösterir.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Yeni sürüm yeni izin istiyor, ne olur?">
+    Uygulamayı kurmuş mağazaların yeni izinleri yeniden onaylaması gerekir. Otomatik kontroller bunu uyarı olarak gösterir.
+  </Accordion>
+  <Accordion title="Ücretli uygulama nasıl satarım?">
+    Fiyatı sürümde belirlersin. Ayrıntılar: [Ücretli uygulamalar](/tr/developers/apps/paid-apps).
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Uygulama geliştirme" href="/tr/developers/apps/overview" />
+  <Card title="Uygulama yayımlama kuralları" href="/tr/developers/apps/publishing" />
+  <Card title="Uygulama ve tema pazarı" href="/tr/guide/marketplace/overview" />
+  <Card title="Kazançlar ve rozetler" href="/tr/guide/developer/earnings" />
+</CardGroup>

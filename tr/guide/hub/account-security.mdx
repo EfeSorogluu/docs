@@ -1,0 +1,113 @@
+---
+title: "Hesap güvenliği"
+description: "Şifreni değiştir, iki adımlı doğrulamayı aç, geçiş anahtarı ekle, kurtarma kodlarını sakla ve açık oturumlarını yönet."
+---
+
+**Hesap › Güvenlik** sayfasında şifreni ve girişte istenen ek doğrulamayı yönetirsin. Hesabını korumak için en az bir iki adımlı doğrulama yöntemi ya da bir geçiş anahtarı kullanmanı öneririz.
+
+<Frame caption="Hesap › Güvenlik sayfası; şifre, iki adımlı doğrulama, geçiş anahtarları ve oturumlar bölümleri.">
+  <img src="/images/guide/tr/hub-security-01.webp" alt="Hesap › Güvenlik sayfası; şifre, iki adımlı doğrulama, geçiş anahtarları ve oturumlar bölümleri." />
+</Frame>
+
+## Şifreni değiştir
+
+<Steps>
+  <Step title="Şifre bölümü">
+    **Şifre** bölümünde **Mevcut şifre**, **Yeni şifre** ve **Yeni şifre (tekrar)** alanlarını doldur. Başka bir yerde kullanmadığın, en az 8 karakterli bir şifre seç.
+  </Step>
+  <Step title="Kaydet">
+    **Şifreyi güncelle**'ye bas. Diğer cihazlardaki oturumların kapatılır.
+  </Step>
+</Steps>
+
+## Authenticator uygulamasını aç
+
+<Steps>
+  <Step title="Kur'a bas">
+    **İki adımlı doğrulama** bölümünde **Authenticator uygulaması** satırındaki **Kur**'a bas.
+  </Step>
+  <Step title="QR kodu tara">
+    Google Authenticator, 1Password gibi bir uygulamayla QR kodu tara. Taratamıyorsan gösterilen anahtarı elle gir.
+  </Step>
+  <Step title="Kodu doğrula">
+    Uygulamanın gösterdiği 6 haneli kodu yaz ve **Doğrula ve aç**'a bas.
+  </Step>
+  <Step title="Kurtarma kodlarını sakla">
+    **Kurtarma kodlarını sakla** ekranında kodları **Kopyala** ya da **İndir (.txt)** ile kaydet ve **Kaydettim**'e bas. Bu kodlar bir daha gösterilmez.
+  </Step>
+</Steps>
+
+<Frame caption="Authenticator kurulumu; QR kodu ve 6 haneli kod alanı (QR kodu bulanıklaştır).">
+  <img src="/images/guide/tr/hub-security-02.webp" alt="Authenticator kurulumu; QR kodu ve 6 haneli kod alanı (QR kodu bulanıklaştır)." />
+</Frame>
+
+## E-posta ile kodu aç
+
+**E-posta ile kod** satırındaki **Aç**'a bas, **Kod gönder** ile e-postana onay kodu iste, kodu gir ve **Doğrula ve aç**'a bas. Bu yöntem için e-posta adresinin doğrulanmış olması gerekir.
+
+İki yöntem de açıksa **Birincil yöntem** girişte önce hangisinin isteneceğini belirler.
+
+## Kurtarma kodlarını yenile
+
+**Kurtarma kodları** satırında kaç kodun kaldığı yazar. **Yeni kodlar üret**'e bas, şifreni gir (sosyal girişle açılan hesapta boş bırak) ve **Kodları üret**'e bas. Eski kodların hepsi geçersiz olur.
+
+## Geçiş anahtarı ekle
+
+<Steps>
+  <Step title="Geçiş anahtarı ekle'ye bas">
+    **Geçiş anahtarları** bölümünde **Geçiş anahtarı ekle**'ye bas.
+  </Step>
+  <Step title="Ad ver">
+    İstersen **Ad (isteğe bağlı)** alanına "İş bilgisayarı" gibi bir ad yaz ve **Devam et**'e bas.
+  </Step>
+  <Step title="Cihazında onayla">
+    Tarayıcının istediği parmak izi, yüz, ekran kilidi ya da güvenlik anahtarı onayını ver. Geçiş anahtarı listeye eklenir.
+  </Step>
+</Steps>
+
+Listede her geçiş anahtarının eklenme ve son kullanım tarihi yazar. **Yeniden adlandır** ya da **Kaldır** ile yönetirsin. Geçiş anahtarıyla giriş iki adımlı doğrulamanın yerine geçer.
+
+<Frame caption="Geçiş anahtarları listesi, iki geçiş anahtarı ve Geçiş anahtarı ekle düğmesi.">
+  <img src="/images/guide/tr/hub-security-03.webp" alt="Geçiş anahtarları listesi, iki geçiş anahtarı ve Geçiş anahtarı ekle düğmesi." />
+</Frame>
+
+## Oturumlarını yönet
+
+<Steps>
+  <Step title="Oturumlar'ı aç">
+    **Hesap › Oturumlar**'a ya da Güvenlik sayfasındaki **Oturumları yönet**'e bas.
+  </Step>
+  <Step title="Cihazları incele">
+    **Cihazlar** listesinde hesabına giriş yapılmış tarayıcı ve uygulamaları, **Crafter CLI** bölümünde `crafter login` ile açılmış komut satırı oturumlarını görürsün. **Bu cihaz** etiketi şu an kullandığın oturumdur.
+  </Step>
+  <Step title="Tanımadığın oturumu kapat">
+    Satırdaki **Oturumu kapat**'a bas ya da **Diğer oturumları kapat** ile bu cihaz dışındaki bütün oturumları kapat. Tanımadığın bir oturum gördüysen şifreni de değiştir.
+  </Step>
+</Steps>
+
+Konum IP adresinden tahmin edilir ve yaklaşıktır. Geliştirici (CI) token'ları bu listede değildir; onları [Geliştirici › Token'lar](/tr/guide/developer/tokens) sayfasından yönetirsin.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Bir yöntemi kapatmak istiyorum.">
+    Yöntemin satırındaki **Kapat**'a bas ve şifrenle onayla. Kapattığın son yöntemse iki adımlı doğrulama tamamen kapanır.
+  </Accordion>
+  <Accordion title="'İki adımlı doğrulamayla yeniden giriş yapman gerekiyor' uyarısı alıyorum.">
+    Bazı güvenlik işlemleri yakın zamanda iki adımlı doğrulamayla giriş yapmış olmanı ister. Çıkış yapıp yeniden gir ve işlemi tekrarla.
+  </Accordion>
+  <Accordion title="Geçiş anahtarım 'Devre dışı' görünüyor.">
+    Geçiş anahtarı kopyalanmış olabileceği için güvenliğin için kapatıldı. Kaldırıp yeni bir tane ekle.
+  </Accordion>
+  <Accordion title="Kaç geçiş anahtarı ekleyebilirim?">
+    Sınıra ulaştığında ekranda en fazla kaç tane ekleyebileceğin yazar; yenisini eklemek için birini kaldır.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Kayıt ve giriş" href="/tr/guide/getting-started/sign-up" />
+  <Card title="Bildirimler ve bağlı hesaplar" href="/tr/guide/hub/account-notifications" />
+  <Card title="Geliştirici token'ları" href="/tr/guide/developer/tokens" />
+</CardGroup>

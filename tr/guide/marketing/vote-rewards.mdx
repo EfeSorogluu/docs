@@ -1,0 +1,57 @@
+---
+title: "Oy ödülleri"
+description: "Sunucu listelerinde oy veren oyuncuları ödüllendirmek için oy sağlayıcısını bağla."
+---
+
+Oy ödülleriyle sunucu listelerinde sunucuna oy veren oyuncuları ödüllendirirsin. Bunun için oy sağlayıcısının API anahtarını panele eklersin. Panelde **Pazarlama › Oy ödülleri** menüsünü aç.
+
+<Info>
+  Oy ödülleri yalnızca oy sistemini destekleyen bir oyun sunucusu satan mağazalarda görünür. Sayfayı görmek için **Genel Ayarları Yönet** ya da **Oylama Sağlayıcılarını Yönet** izni gerekir.
+</Info>
+
+## Sağlayıcı ekle
+
+<Steps>
+  <Step title="Formu aç">
+    **Oy ödülleri** sayfasında **Sağlayıcı ekle**'ye bas.
+  </Step>
+  <Step title="Sağlayıcıyı seç">
+    **Sağlayıcı Türü** listesinden sunucunun listelendiği siteyi seç (ör. ServersMC).
+  </Step>
+  <Step title="Anahtarı gir">
+    Sağlayıcının panelinden aldığın API anahtarını **Gizli Anahtar (Secret Key)** alanına yapıştır.
+  </Step>
+  <Step title="Etkinleştir ve kaydet">
+    **Aktif**'i açık bırak ve **Oluştur**'a bas.
+  </Step>
+</Steps>
+
+<Frame caption="Oy sağlayıcısı ekle sayfası, ServersMC seçili.">
+  <img src="/images/guide/tr/marketing-vote-rewards-new-01.webp" alt="Oy sağlayıcısı ekle sayfası, ServersMC seçili." />
+</Frame>
+
+## Sağlayıcıları yönet
+
+Listede sağlayıcı ve durum görünür. Bir sağlayıcıyı geçici olarak kapatmak için durum anahtarını kullan. Silmek için kutucuğunu işaretle ve **Sağlayıcıyı sil**'e bas; bu sağlayıcıdan gelen oylar artık ödüllendirilmez.
+
+<Frame caption="Oy ödülleri listesi, bir sağlayıcı aktif.">
+  <img src="/images/guide/tr/marketing-vote-rewards-list-01.webp" alt="Oy ödülleri listesi, bir sağlayıcı aktif." />
+</Frame>
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Oy veren oyuncu ne kazanır?">
+    Crafter oyu sağlayıcıya iletir, bir sonraki oy zamanını oyuncuya gösterir ve oyu **Etkinlik kaydı**'na yazar. Panelde ödül miktarı ya da komut alanı yoktur: oyundaki ödülü sunucu listesinin kendi ayarları ya da sunucundaki oy eklentisi verir, ödülleri orada ayarlarsın.
+  </Accordion>
+  <Accordion title="Eski 'Ayarlar › Oy Sistemi' sayfası nereye gitti?">
+    Sağlayıcılar bu sayfaya taşındı. Eski bağlantılar buraya açılır.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Ürünler" href="/tr/guide/products/products" />
+  <Card title="Sunucu bağlama" href="/tr/guide/game-servers/connect-server" />
+</CardGroup>

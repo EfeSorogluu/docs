@@ -1,0 +1,126 @@
+---
+title: "Payments"
+description: "Start accepting payments with CrafterPayments, use test mode, and set top-up limits and customer currencies."
+---
+
+Sales in your store are collected with **CrafterPayments**. In **Settings › Payments** you see whether you can take payments, turn test mode on and off, and set top-up limits and the currencies customers pay in. You need the **Manage General Settings** or **Manage Payments** permission.
+
+## Start accepting payments with CrafterPayments
+
+<Steps>
+  <Step title="Open Payments">
+    Go to **Settings › Payments**. Under **Accepting payments**, the CrafterPayments card shows its status (**Active** or **Inactive**) and a short summary: after the transaction fee, a commission based on your plan applies, and your earnings are sent to your bank account every Wednesday.
+  </Step>
+  <Step title="Start your application">
+    If you haven't applied yet, click **Get started** on the card. The **Finance** area opens, where you complete identity verification, seller details, bank account and tax form. Details: [Payout setup](/en/guide/finance/payout-setup).
+  </Step>
+  <Step title="Follow your balance">
+    Once you're set up, the card shows **Ready to pay out** and **Pending Valor**. **Manage** takes you to **Finance › Balance and payouts**.
+  </Step>
+</Steps>
+
+<Frame caption="Payments page with the CrafterPayments card active and balance amounts visible.">
+  <img src="/images/guide/en/settings-payments-01.webp" alt="Payments page with the CrafterPayments card active and balance amounts visible." />
+</Frame>
+
+<Frame caption="New store with the CrafterPayments card inactive and the Get started button.">
+  <img src="/images/guide/en/settings-payments-02.webp" alt="New store with the CrafterPayments card inactive and the Get started button." />
+</Frame>
+
+## Try it in test mode
+
+Test mode lets you try checkout, delivery and apps end to end without real money.
+
+<Steps>
+  <Step title="Turn on test mode">
+    Turn on the switch in **Test mode** and click **Turn on test mode** in the **Turn on test mode?** dialog. Until you turn it off, your store takes no real payments and customers see a test mode banner on the storefront.
+  </Step>
+  <Step title="Place a test order">
+    Buy a product on your storefront and pay with card `4242 4242 4242 4242`, any future expiry date and any CVC. No card is charged.
+  </Step>
+  <Step title="Check the result">
+    Test orders are delivered: in-game commands, roles, licenses, webhooks and apps run and are marked as test. The section shows how many test orders you have placed.
+  </Step>
+  <Step title="Turn off test mode">
+    When you're done, turn the switch off. You see **Test mode is off. Your store takes real payments again.**
+  </Step>
+</Steps>
+
+<Frame caption="Test mode section turned on, with the test card note and the test order count.">
+  <img src="/images/guide/en/settings-payments-03.webp" alt="Test mode section turned on, with the test card note and the test order count." />
+</Frame>
+
+<Info>
+  Test orders are never counted in revenue, statistics, commission, invoices or payouts. Balance top-ups and gift card purchases are not available in test mode. Existing orders, balances and subscriptions don't change.
+</Info>
+
+## Set top-up limits
+
+**Payment settings** decides how players top up their balance with CrafterPayments in your store.
+
+<Steps>
+  <Step title="Turn CrafterPayments on or off">
+    While **CrafterPayments on** is off, players can't pay with CrafterPayments in your store.
+  </Step>
+  <Step title="Enter the limits">
+    Enter the **Minimum top-up** and **Maximum top-up** amounts. Every card payment is at least the equivalent of 1 USD.
+  </Step>
+  <Step title="Credit multiplier">
+    **Credit multiplier** sets how much balance a payment turns into. An example is shown under the field (for example 100 paid = 120 balance).
+  </Step>
+  <Step title="Save">
+    Click **Save settings**.
+  </Step>
+</Steps>
+
+## Choose customer currencies
+
+Customers can see prices and pay in their own currency. Your store currency doesn't change: prices, player balances and payouts stay in your store currency.
+
+<Steps>
+  <Step title="Pick a mode">
+    In **Customer currencies**, set **Currency customers pay in** to one of:
+    - **Automatic (worldwide):** all supported currencies are on; the currency follows the customer's country and they can change it.
+    - **Currencies I choose:** only the currencies you pick, plus your store currency.
+    - **Off:** everyone sees and pays in your store currency.
+  </Step>
+  <Step title="Pick currencies">
+    If you chose **Currencies I choose**, add at least one under **Currencies**.
+  </Step>
+  <Step title="Exchange rate markup">
+    Optionally enter an **Exchange rate markup**. It is added on top of the daily rate; leave 0 to charge the daily rate.
+  </Step>
+  <Step title="Save">
+    Save your changes.
+  </Step>
+</Steps>
+
+<Frame caption="Customer currencies with “Currencies I choose” selected and EUR and USD added.">
+  <img src="/images/guide/en/settings-payments-04.webp" alt="Customer currencies with “Currencies I choose” selected and EUR and USD added." />
+</Frame>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="How much do I pay?">
+    A transaction fee is taken from each payment, then a commission based on your plan. Current rates: [Fees and commission](/en/crafterpayments/fees).
+  </Accordion>
+  <Accordion title="When does my money reach my bank account?">
+    The amount that has cleared is sent to your bank account every Wednesday. See [Weekly payouts](/en/crafterpayments/payouts) and [Balance and payouts](/en/guide/finance/balance-payouts).
+  </Accordion>
+  <Accordion title="Can I add another payment provider?">
+    No. Crafter stores take payments only with CrafterPayments.
+  </Accordion>
+  <Accordion title="Who can turn test mode on?">
+    The store owner, or an admin with payment and store settings permissions.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="What is CrafterPayments?" href="/en/crafterpayments/overview" />
+  <Card title="Payout setup" href="/en/guide/finance/payout-setup" />
+  <Card title="Multiple currencies" href="/en/crafterpayments/multi-currency" />
+  <Card title="Checkout" href="/en/guide/settings/checkout" />
+</CardGroup>

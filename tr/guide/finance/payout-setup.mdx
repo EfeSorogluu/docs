@@ -1,0 +1,70 @@
+---
+title: "Ödeme kurulumu"
+description: "Kimliğini doğrula, satıcı bilgilerini tamamla, banka hesabını ekle ve vergi formunu imzala."
+---
+
+Satışlarının karşılığını alabilmek için ödeme başvurunu tamamlaman gerekir. Başvuru **Finans › Ödeme kurulumu** sayfasındadır ve dört adımdan oluşur. Her bilgi bir kez sorulur; kimliğinden alınan bilgiler yeniden istenmez. Ödeme ya da ayar yönetimi izni gerekir.
+
+## Başvurunu tamamla
+
+<Steps>
+  <Step title="Sayfayı aç">
+    Sol menüde **Finans**'ı genişlet ve **Ödeme kurulumu**'na tıkla. **Durum özeti** nelerin tamam, nelerin eksik olduğunu gösterir.
+  </Step>
+  <Step title="Kimlik doğrulama">
+    Kimlik belgen (pasaport, kimlik kartı ya da ehliyet) ve kısa bir özçekimle kimliğini doğrula. Yaklaşık 3 dakika sürer. Doğrulama, güvenilir doğrulama ortağımızın güvenli sayfasında yapılır; Crafter belge görüntülerini saklamaz. Bilgisayardaysan doğrulamayı telefonundan da tamamlayabilirsin; bitince panele geri dönersin.
+  </Step>
+  <Step title="Satıcı bilgileri">
+    Kimliğinden gelmeyen bilgileri tamamla: satıcı türü (birey ya da şirket) ve gerekiyorsa şirket, vergi ve adres bilgileri.
+  </Step>
+  <Step title="Banka hesabı">
+    Kazancının gönderileceği, kendi adına kayıtlı banka hesabını ekle.
+  </Step>
+  <Step title="Vergi formu">
+    Crafter ABD'de kurulu bir şirket olduğu için ABD vergi formu (W-9 ya da W-8) ister. Birkaç soruyu yanıtla; doğru form belirlenir ve panelde imzalarsın.
+  </Step>
+</Steps>
+
+<Frame caption="Ödeme başvurusu, Durum özeti; kimlik tamam, banka hesabı eksik.">
+  <img src="/images/guide/tr/finance-payout-setup-01.webp" alt="Ödeme başvurusu, Durum özeti; kimlik tamam, banka hesabı eksik." />
+</Frame>
+
+Tüm adımlar tamamlandığında özet **Ödeme almaya hazırsınız** gösterir ve kazancın her çarşamba otomatik gönderilir.
+
+<Frame caption="Kimlik doğrulama adımı; istenen belgeler ve gizlilik notu.">
+  <img src="/images/guide/tr/finance-payout-setup-02.webp" alt="Kimlik doğrulama adımı; istenen belgeler ve gizlilik notu." />
+</Frame>
+
+## Doğrulama tamamlanmazsa
+
+Ekranda nedeni ve ne yapman gerektiği yazar. En sık nedenler:
+
+- **Belgenin süresi dolmuş** ya da **belge okunamadı**: geçerli bir belgeyle, iyi ışıkta ve yansıma olmadan yeniden çek.
+- **Özçekim doğrulanamadı**: yüzün net görünecek şekilde, gözlük ya da şapka olmadan yeniden dene.
+- **Ad eşleşmedi**: belgedeki ad başvurudaki adla aynı olmalı.
+- **Yaş şartı**: ödeme almak için 18 yaşını doldurmuş olmalısın.
+- **Deneme hakkın doldu**: 24 saat içindeki deneme hakkın bittiyse ekranda yazan zamandan sonra tekrar dene.
+
+Doğrulaman incelemeye düşerse bu genellikle 1-2 iş günü sürer; sonuç e-postayla bildirilir.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Başvuruyu tamamlamadan satış yapabilir miyim?">
+    Evet, satışların bakiyende birikir. Ödemeler başvuru tamamlanınca başlar.
+  </Accordion>
+  <Accordion title="Hangi vergi formunu doldurmalıyım?">
+    Panel yanıtlarına göre doğru formu seçer: ABD kişisiysen W-9, ABD dışındaki bireysen W-8BEN, ABD dışındaki şirketsen W-8BEN-E.
+  </Accordion>
+  <Accordion title="Banka hesabımı değiştirebilir miyim?">
+    Evet, **Banka hesabı** adımından. Yeni hesap da kendi adına kayıtlı olmalı.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="CrafterPayments başvurusu" href="/tr/crafterpayments/onboarding" />
+  <Card title="Bakiye ve ödemeler" href="/tr/guide/finance/balance-payouts" />
+  <Card title="Ödeme ayarları" href="/tr/guide/settings/payments" />
+</CardGroup>

@@ -1,0 +1,83 @@
+---
+title: "Mağaza webhook'ları"
+description: "Sipariş, teslimat ve abonelik olaylarını imzalı isteklerle kendi sistemine gönder."
+---
+
+**Ayarlar › Mağaza webhook'ları** sayfasında seçtiğin olaylar olduğunda kendi sistemine imzalı bir POST isteği gönderen uç noktaları yönetirsin. Bu sayfa için **Webhookları Yönet** iznin olmalı.
+
+Sipariş olayları (`order.*`) **Pro** ve üstü paketlerdedir. Webhook ile teslimat (`delivery.requested`) her pakette açıktır.
+
+## Uç noktası ekle
+
+<Steps>
+  <Step title="Sayfayı aç">
+    **Ayarlar › Mağaza webhook'ları**'na git ve **Uç noktalar** bölümünde **Ekle**'ye bas.
+  </Step>
+  <Step title="Adresi yaz">
+    **Adres (URL)** alanına sisteminin `https` adresini yaz. İstersen **Açıklama (isteğe bağlı)** ekle (ör. "Sipariş sistemi").
+  </Step>
+  <Step title="Olayları seç">
+    **Olaylar** listesinden en az bir olay seç: sipariş ödendi, sipariş iade edildi, teslimat istendi, abonelik oluşturuldu, yenilendi, sona erdi ya da ödemesi gecikti. Paketinde olmayan olaylar kilitli görünür.
+  </Step>
+  <Step title="Aktif bırak ve ekle">
+    **Aktif** anahtarı açık kalsın ve **Ekle**'ye bas.
+  </Step>
+  <Step title="Gizli anahtarı kaydet">
+    **Gizli anahtar** penceresi açılır. Anahtarı **Kopyala** ile al, güvenli bir yere kaydet, **Anahtarı güvenli bir yere kaydettim.** kutusunu işaretle ve **Kaydettim**'e bas. Bu anahtar bir daha gösterilmez.
+  </Step>
+</Steps>
+
+<Frame caption="Uç noktası ekleme formu, adres ve olaylar seçili.">
+  <img src="/images/guide/tr/settings-webhooks-01.webp" alt="Uç noktası ekleme formu, adres ve olaylar seçili." />
+</Frame>
+
+## Gönderimleri izle ve test et
+
+<Steps>
+  <Step title="Uç noktasını aç">
+    Listede bir uç noktasına tıkla. **Durum**, **Olaylar** ve **Gönderim geçmişi** görünür.
+  </Step>
+  <Step title="Test gönder">
+    **Test gönder** ile örnek bir istek gönder. Sonuç (ör. **Test teslim edildi (HTTP 200).**) ekranda gösterilir; geçmişte **Test** rozetiyle listelenir.
+  </Step>
+  <Step title="Başarısız gönderimi yeniden gönder">
+    **Gönderim geçmişi** tablosunda başarısız bir satırda **Tekrar gönder**'e bas.
+  </Step>
+</Steps>
+
+<Frame caption="Uç noktası detayı, gönderim geçmişi tablosu, teslim edildi ve başarısız satırlar.">
+  <img src="/images/guide/tr/settings-webhooks-02.webp" alt="Uç noktası detayı, gönderim geçmişi tablosu, teslim edildi ve başarısız satırlar." />
+</Frame>
+
+Başarısız gönderim en çok 6 kez denenir (hemen, +1 dk, +5 dk, +30 dk, +2 sa, +6 sa). Her deneme 10 saniyede zaman aşımına uğrar; 2xx yanıt teslim sayılır.
+
+## Anahtarı yenile ya da uç noktasını sil
+
+- **Secret'ı yenile:** eski anahtar hemen geçersiz olur; yeni anahtar yalnızca bir kez gösterilir.
+- **Sil:** bekleyen denemeler durur, gönderim geçmişi kalır.
+
+## İmzayı doğrula
+
+Her istek `X-Crafter-Signature` başlığıyla imzalanır. İmzası tutmayan isteği reddet. Kod örnekleri ve imza biçimi: [Mağaza webhook imzası](/tr/integrations/store-webhooks-signature).
+
+Eski biçimde (`sha256=`) gönderim alan bir uç noktan varsa satırında **Eski biçim** uyarısı görürsün. **Şimdi yeni biçime geç** ile geçiş yapabilirsin; gizli anahtar yenilenir.
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Kaç uç noktası ekleyebilirim?">
+    Sınır listede yazar (ör. "2 / 5 uç noktası kullanılıyor"). Sınıra ulaştıysan yenisi için birini sil.
+  </Accordion>
+  <Accordion title="Webhook ile teslimat nedir?">
+    Ürünün teslimatını kendi sisteminin yapmasıdır. Ürün satıldığında `delivery.requested` olayı gönderilir. Teslimat yöntemini ürün sayfasında seçersin. Bkz. [Ürünler](/tr/guide/products/products).
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Mağaza webhook imzası" href="/tr/integrations/store-webhooks-signature" />
+  <Card title="Headless ve API" href="/tr/guide/settings/headless" />
+  <Card title="Abonelikler" href="/tr/guide/orders/subscriptions" />
+  <Card title="Uygulama webhook'ları" href="/tr/developers/apps/webhooks" />
+</CardGroup>

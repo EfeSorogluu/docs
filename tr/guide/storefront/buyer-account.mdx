@@ -1,0 +1,65 @@
+---
+title: "Oyuncu ve müşteri hesabı"
+description: "Oyuncularının ve müşterilerinin vitrinde gördüğü hesap sayfalarını tanı: giriş ve kayıt, profil, siparişler, abonelikler, sandık, lisanslar ve kişisel veriler."
+---
+
+Oyuncuların ve müşterilerin mağazanda bir hesap açar, satın aldıklarını hesaplarından takip eder. Bu sayfalar temadan bağımsız olarak her mağazada vardır; görünümleri temana uyar. Bu sayfa, destek taleplerine cevap verirken ya da ayarları seçerken alıcının ne gördüğünü bilmen için hazırlandı.
+
+<Frame caption="Vitrinde giriş ve kayıt sayfası (/auth), masaüstü.">
+  <img src="/images/guide/tr/storefront-buyer-account-01.webp" alt="Vitrinde giriş ve kayıt sayfası (/auth), masaüstü." />
+</Frame>
+
+## Giriş ve kayıt
+
+Alıcılar `/auth` adresinden giriş yapar ya da kayıt olur. Hangi giriş yöntemlerinin (ör. e-posta ve şifre, Discord, Steam) açık olacağını ve kayıt kurallarını **Ayarlar › Oyuncu girişi** (dijital mağazada **Müşteri girişi**) sayfasında seçersin; seçenekler mağazanın oyununa göre listelenir. Şifresini unutan alıcı giriş sayfasındaki bağlantıyla şifresini sıfırlar.
+
+Ayrıntılar: [Oyuncu girişi](/tr/guide/settings/player-sign-in).
+
+## Hesap sayfaları
+
+| Adres | Alıcının gördüğü |
+|---|---|
+| `/profile` | **Hesabım**: üyelik tarihi, **Bakiye** ve **Bakiye yükle**, **Profil duvarı**, **Siparişler** bağlantısı, **Verilerini indir** ve **Topluluk gizliliği**. Game Server Starter'da oyuncu buradan Minecraft hesabını (Microsoft) bağlar ya da bağlantıyı kaldırır. |
+| `/profile/settings` | Bağlı hesaplar sayfası; giriş yapılmamışsa giriş sayfasına yönlendirir. Discord'daki `/hesap-bagla` bağlantısı buraya açılır. Başlangıç temalarında **Hesabım** ile aynı içeriği gösterir. |
+| `/account/orders` | **Siparişler**: kendi siparişlerinin listesi ve her siparişin ayrıntısı, makbuz ve fatura |
+| `/account/subscriptions` | Abonelikler: yinelenen ürün abonelikleri; alıcı aboneliğini iptal eder, devam ettirir ya da kartını günceller. Yalnızca paketin yinelenen ürünleri içeriyorsa görünür. |
+| `/chest` | Sandık: satın alıp henüz oyunda teslim almadığı ürünler (Game Server Starter) |
+| `/licenses` | Lisanslar: anahtar, durum, etkinleştirmeler, bitiş tarihi ve indirmeler (Digital Products Starter) |
+| `/profile/data-export` | **Verilerini indir**: kişisel verilerinin bir kopyası |
+| `/profile/community` | **Topluluk gizliliği**: topluluk hedeflerinde ve listelerde nasıl görüneceği |
+
+Giriş yapmamış bir alıcı bu sayfalardan birini açarsa önce giriş sayfasına yönlendirilir.
+
+<Note>
+  Ekran görüntüsü yer tutucusu `storefront-buyer-account-02`: Vitrinde Siparişler sayfası (`/account/orders`), demo alıcı hesabıyla iki sipariş.
+</Note>
+{/* screenshot: storefront-buyer-account-02 */}
+
+## Satın alma ve sipariş desteği
+
+- Alıcı ürünü sepete ekler ve ödeme sayfasında ödemeyi tamamlar. Ödeme sayfasının görünümünü **Ayarlar › Ödeme sayfası**'ndan ayarlarsın. Ayrıntılar: [Ödeme sayfası](/tr/guide/settings/checkout).
+- CrafterPayments ile ödenen siparişlerde alıcıya bir makbuz e-postası gider. Alıcı geçmiş satın alımlarını ödeme e-postasıyla CrafterPayments'ın satın alımlar sayfasından da görebilir.
+- Siparişiyle ilgili sorunu olan alıcı, sipariş numarası ve e-postasıyla Crafter'ın **Sipariş Desteği ve İade Talebi** sayfasından talep açabilir. Talebe önce sen cevap verirsin; çözülmezse son kararı Crafter verir. Ayrıntılar: [Vitrindeki destek sayfaları](/tr/guide/storefront/support-pages).
+
+## Sık sorulan sorular
+
+<AccordionGroup>
+  <Accordion title="Alıcı satın aldığı ürünü oyunda alamadı.">
+    Panelde **Siparişler**'de siparişi aç ve teslimat durumuna bak. Oyun sunucusu mağazalarında ürün, alıcının sandığında bekliyor olabilir; alıcı oyuna girince teslim edilir. Ayrıntılar: [Siparişler](/tr/guide/orders/orders).
+  </Accordion>
+  <Accordion title="Alıcı hesabını nasıl siler ya da verilerini nasıl alır?">
+    Alıcı **Hesabım**'daki **Verilerini indir** bağlantısıyla (`/profile/data-export`) verilerinin bir kopyasını alır. Vitrinde kendi hesabını silme düğmesi yoktur; alıcı sana destek talebi açar. Sen panelde **Oyuncular**'da (dijital mağazada **Müşteriler**) alıcıyı açıp **Sil**'e basarsın: hesap, bakiye ve sandık silinir, siparişler kayıtlarda kalır. Bu işlem geri alınamaz.
+  </Accordion>
+  <Accordion title="Bir alıcının hesabını panelde nerede görürüm?">
+    **Oyuncular** (dijital mağazada **Müşteriler**) sayfasında. Ayrıntılar: [Oyuncular](/tr/guide/players/players).
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Oyuncu girişi" href="/tr/guide/settings/player-sign-in" />
+  <Card title="Vitrindeki destek sayfaları" href="/tr/guide/storefront/support-pages" />
+  <Card title="Siparişler" href="/tr/guide/orders/orders" />
+  <Card title="Oyuncular" href="/tr/guide/players/players" />
+</CardGroup>

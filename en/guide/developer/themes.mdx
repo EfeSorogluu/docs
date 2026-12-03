@@ -1,0 +1,76 @@
+---
+title: "Create and publish a theme"
+description: "Create a theme in the Developer section, upload its files, submit a version for review and set its price."
+---
+
+You manage the themes you sell or share for free on the marketplace under **Developer › My themes** in the account hub. For theme structure and CLI commands, see the [theme development](/en/developers/themes/structure) docs.
+
+## Create a theme
+
+<Steps>
+  <Step title="New theme">
+    Under **Developer › My themes**, select **New theme**.
+  </Step>
+  <Step title="Enter the details">
+    Fill in **Theme name**, **Category** and **Description**. The description can use headings, paragraphs, lists and links. Enter the **Turkey price (TRY)** and **International price (USD)**; for a free theme, enter 0 for both. Optionally add **Advanced: EUR and GBP prices** and a **Discount**.
+  </Step>
+  <Step title="Create">
+    Select **Create**. The theme is created as a **Draft**; it goes live on the marketplace once a version passes review.
+  </Step>
+</Steps>
+
+<Frame caption="My themes list with the counters (Total, Published, In review, Draft).">
+  <img src="/images/guide/en/developer-themes-01.webp" alt="My themes list with the counters (Total, Published, In review, Draft)." />
+</Frame>
+
+## Upload files
+
+You have two options:
+
+- **In the panel:** on the theme's **Files** tab, use **Choose and upload ZIP**. A ZIP replaces the whole working copy: files not in the ZIP are deleted. Up to 50 MB, 10 MB per file.
+- **With the CLI:** push the files with the `crafter` CLI. See [Crafter CLI](/en/developers/themes/cli).
+
+After an upload, compatibility checks show problems (for example a secret key in the theme or a script loaded from a source that isn't allowed).
+
+## Submit a version for review
+
+<Steps>
+  <Step title="Publish a version">
+    On the theme's **Versions** tab, select **Publish a version**, write release notes and submit.
+  </Step>
+  <Step title="Follow the review">
+    The version is **In review**. The Crafter review team replies on the version's page. If it is **Changes requested**, fix it and submit a new version; if **Rejected**, read the reason.
+  </Step>
+  <Step title="Published">
+    An approved version is **Published** and the theme gets the **On marketplace** label.
+  </Step>
+</Steps>
+
+<Note>
+  Screenshot placeholder `developer-themes-02`: Theme detail, Versions tab with one version in review and one published.
+</Note>
+{/* screenshot: developer-themes-02 */}
+
+## Delete or unlist a theme
+
+Use the theme's **Delete and unlist** section. A theme with sales or a published version can't be deleted; it can only be unlisted.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Which price does a buyer see?">
+    Buyers in Turkey see the TRY price; buyers elsewhere see the USD price in their own currency. At payment, the country is set by the card and billing country.
+  </Accordion>
+  <Accordion title="I want to try my theme on my own store.">
+    Create a development theme on your store with the CLI and preview it. See [Crafter CLI](/en/developers/themes/cli).
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Theme publishing rules" href="/en/developers/themes/publishing" />
+  <Card title="Theme Check" href="/en/developers/themes/theme-check" />
+  <Card title="Theme marketplace" href="/en/guide/marketplace/themes" />
+  <Card title="Earnings and badges" href="/en/guide/developer/earnings" />
+</CardGroup>

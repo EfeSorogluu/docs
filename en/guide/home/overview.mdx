@@ -1,0 +1,72 @@
+---
+title: "Home"
+description: "See how your store is doing in the period you pick, what needs your attention and your top products, on one screen."
+---
+
+Home is the first screen you see when you open a store. It is the **Home** item in the panel menu. It shows your revenue, orders that need attention, tickets awaiting a reply and your next payout at a glance. You need one of the website, payments or settings management permissions; each card only shows data your role may see.
+
+## Pick a period
+
+<Steps>
+  <Step title="Open Home">
+    Click **Home** in the left menu. It is also the first screen when you pick a store.
+  </Step>
+  <Step title="Change the period">
+    Use the date picker at the top right to pick a preset (today, 7 days, 30 days, 90 days, this month) or set a custom range. The default is the last 30 days.
+  </Step>
+  <Step title="Read the cards">
+    The cards at the top follow the period you picked:
+    - **Revenue**: revenue in the period and the change from the previous period. Click it to open the revenue section of **Analytics › Reports**.
+    - **Orders needing attention**: orders awaiting delivery and failed orders. Click it to open the order list with this filter.
+    - **Tickets awaiting reply**: open support tickets and when the oldest one was opened.
+    - **Next payout**: the estimated amount of your next weekly payout. Click it to open **Finance**.
+  </Step>
+</Steps>
+
+<Frame caption="Home, last 30 days, cards, To do and Top products filled.">
+  <img src="/images/guide/en/home-overview-01.webp" alt="Home, last 30 days, cards, To do and Top products filled." />
+</Frame>
+
+The period is kept in the address bar (for example `?period=7d`), so you can bookmark the page or share it with a teammate.
+
+## Clear your to-do list
+
+The **To do** card lists the things that need you. Each row opens the right page:
+
+- **Server is not connected**: deliveries to it wait until it connects. Opens **Settings › Servers**.
+- **Reply to refund requests**: reply before your first response time runs out. Opens **Orders › Refund Requests**.
+- **Subscription renewals failed**: the buyer needs to update their payment method. Opens **Orders › Subscriptions** filtered to past-due subscriptions.
+- **Sale ending**: a sale that is about to end. Edit the sale to extend it.
+
+When nothing is waiting, the card says **Nothing to do**.
+
+<Frame caption="To do card with a disconnected server and a refund request awaiting reply.">
+  <img src="/images/guide/en/home-overview-02.webp" alt="To do card with a disconnected server and a refund request awaiting reply." />
+</Frame>
+
+## Check your top products
+
+The **Top products** card shows the best-selling products of the period with the number of sales and their share of the total. **All** opens the products section of **Analytics › Reports**. The **Add product** button at the top right takes you straight to the new product page.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why can't I see some cards?">
+    Cards follow your role's permissions. For example, revenue and next payout need the payments permission. Ask the store owner to add the permission to your role.
+  </Accordion>
+  <Accordion title="Do test mode orders count on Home?">
+    No. Test orders never count toward revenue, statistics or payouts.
+  </Accordion>
+  <Accordion title="How often do the figures update?">
+    Every time you open the page. For visitors and carts right now, use **Live view**.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Live view" href="/en/guide/home/live-view" />
+  <Card title="Orders" href="/en/guide/orders/orders" />
+  <Card title="Reports" href="/en/guide/analytics/reports" />
+  <Card title="Balance and payouts" href="/en/guide/finance/balance-payouts" />
+</CardGroup>
