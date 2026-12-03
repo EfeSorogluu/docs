@@ -210,6 +210,8 @@
                 "pages": [
                   "tr/guide/game-servers/connect-server",
                   "tr/guide/game-servers/connectors",
+                  "tr/guide/game-servers/mta-sa",
+                  "tr/guide/game-servers/sa-mp",
                   "tr/game-servers/minecraft"
                 ]
               },
@@ -524,6 +526,8 @@
                 "pages": [
                   "en/guide/game-servers/connect-server",
                   "en/guide/game-servers/connectors",
+                  "en/guide/game-servers/mta-sa",
+                  "en/guide/game-servers/sa-mp",
                   "en/game-servers/minecraft"
                 ]
               },
@@ -860,7 +864,7 @@
     },
     {
       "source": "/tr/game-servers/mta-sa",
-      "destination": "/tr/guide/game-servers/connectors"
+      "destination": "/tr/guide/game-servers/mta-sa"
     },
     {
       "source": "/tr/game-servers/rust",
@@ -868,7 +872,7 @@
     },
     {
       "source": "/tr/game-servers/sa-mp",
-      "destination": "/tr/guide/game-servers/connectors"
+      "destination": "/tr/guide/game-servers/sa-mp"
     },
     {
       "source": "/tr/game-servers/the-forest",
@@ -1100,7 +1104,7 @@
     },
     {
       "source": "/en/game-servers/mta-sa",
-      "destination": "/en/guide/game-servers/connectors"
+      "destination": "/en/guide/game-servers/mta-sa"
     },
     {
       "source": "/en/game-servers/rust",
@@ -1108,7 +1112,7 @@
     },
     {
       "source": "/en/game-servers/sa-mp",
-      "destination": "/en/guide/game-servers/connectors"
+      "destination": "/en/guide/game-servers/sa-mp"
     },
     {
       "source": "/en/game-servers/the-forest",

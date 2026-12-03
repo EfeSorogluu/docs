@@ -1,0 +1,85 @@
+---
+title: "SA-MP / open.mp connector"
+description: "Install the Crafter filterscript on a SA-MP or open.mp server, link it to your store and run purchase commands."
+---
+
+The Crafter filterscript delivers store purchases to a SA-MP 0.3.7 or open.mp server. It is a Pawn filterscript that talks to Crafter through the **pawn-requests** plugin.
+
+<Note>
+SA-MP / open.mp is opt-in. Until Crafter turns it on for your account the panel shows it as **Coming soon** and a server can't be linked.
+</Note>
+
+## Requirements
+
+- SA-MP 0.3.7 or open.mp (any current release).
+- The [pawn-requests](https://github.com/Southclaws/pawn-requests) plugin (`requests.so` on Linux, `requests.dll` on Windows).
+- Outbound HTTPS (443) from the server to the Crafter API. The filterscript uses HTTP polling.
+
+## Install
+
+<Steps>
+  <Step title="Add the plugin">
+    Put the pawn-requests plugin in `plugins/`. On SA-MP add `requests` to the `plugins` line of `server.cfg`. On open.mp add `"requests"` to `pawn.legacy_plugins` in `config.json`.
+  </Step>
+  <Step title="Add the filterscript">
+    Copy `crafter_connector.amx` to `filterscripts/` and the `scriptfiles/crafter/` folder to `scriptfiles/`. Add `crafter_connector` to the `filterscripts` line of `server.cfg`, or to `pawn.side_scripts` (`"filterscripts/crafter_connector"`) in the open.mp `config.json`. Restart the server.
+  </Step>
+  <Step title="Connect">
+    In the panel open **Settings › Servers › Connect a server**, choose SA-MP / open.mp and copy the code. In the **server console** or over RCON run:
+
+    ```
+    crafter_connect <CODE>
+    ```
+
+    You see `Linked to store "<store name>"`. The token is saved in `scriptfiles/crafter/state.json`. Never share that file.
+  </Step>
+</Steps>
+
+`crafter_status` shows the connection and `crafter_reload` re-reads `scriptfiles/crafter/config.json`.
+
+## Commands in your products
+
+A product command is one line. Variables: `{player_id}` (store username), `{username}` (in-game name if online, otherwise the store username) and `{player_name}` (in-game name; the command waits until the player is online). Player names in SA-MP have no spaces, so no quotes are needed.
+
+Built-in commands: `givemoney <player> <amount>`, `takemoney <player> <amount>`, `giveweapon <player> <id> [ammo]`, `givevehicle <player> <model>`, `sethealth <player> <0-100>`, `setarmour <player> <0-100>`, `setskin <player> <id>`, `say <text>`, `msg <player> <text>`.
+
+Any other line runs as a server (RCON) command, for example `kick {player_name}`. `rcon_password`, `password` and `exit` are blocked.
+
+To plug in your gamemode, add this callback and mark the command as handled:
+
+```pawn
+forward OnCrafterCommand(playerid, const command[], const args[], const line[], const extra[]);
+public OnCrafterCommand(playerid, const command[], const args[], const line[], const extra[])
+{
+    if (!strcmp(command, "givevehicle", true))
+    {
+        // your garage code here
+        SetSVarInt("CrafterHandled", 1);
+        return 1;
+    }
+    return 0;
+}
+```
+
+If a command fails the order goes to **needs review**.
+
+## Settings (`scriptfiles/crafter/config.json`)
+
+| Key | Default | Meaning |
+|---|---|---|
+| `apiUrl` | `https://api.crafter.net.tr` | Crafter API address |
+| `pollIntervalSeconds` | `10` | Seconds between polls (minimum 5) |
+| `onlineOnly` | `true` | Deliver only to players who are on the server |
+| `commandDelayMs` | `250` | Pause between commands |
+| `debug` | `false` | Verbose logs |
+
+<Warning>
+A player name is not verified. Another player could join under a buyer's name unless your server has a login system that protects names.
+</Warning>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Supported games and connectors" href="/en/guide/game-servers/connectors" />
+  <Card title="MTA:SA connector" href="/en/guide/game-servers/mta-sa" />
+</CardGroup>
