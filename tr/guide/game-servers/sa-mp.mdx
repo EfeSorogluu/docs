@@ -1,0 +1,85 @@
+---
+title: "SA-MP / open.mp bağlayıcısı"
+description: "Crafter filterscript'ini SA-MP veya open.mp sunucuna kur, mağazana bağla ve satın alma komutlarını çalıştır."
+---
+
+Crafter filterscript'i, mağaza satın alımlarını SA-MP 0.3.7 veya open.mp sunucusuna teslim eder. Crafter ile **pawn-requests** eklentisi üzerinden konuşan bir Pawn filterscript'idir.
+
+<Note>
+SA-MP / open.mp isteğe bağlı açılır. Crafter hesabın için açana kadar panel onu **Yakında** olarak gösterir ve sunucu bağlanamaz.
+</Note>
+
+## Gereksinimler
+
+- SA-MP 0.3.7 veya open.mp (güncel herhangi bir sürüm).
+- [pawn-requests](https://github.com/Southclaws/pawn-requests) eklentisi (Linux'ta `requests.so`, Windows'ta `requests.dll`).
+- Sunucudan Crafter API'ye giden HTTPS (443) erişimi. Filterscript HTTP sorgulaması kullanır.
+
+## Kurulum
+
+<Steps>
+  <Step title="Eklentiyi ekle">
+    pawn-requests eklentisini `plugins/` klasörüne koy. SA-MP'de `server.cfg` içindeki `plugins` satırına `requests` ekle. open.mp'de `config.json` içindeki `pawn.legacy_plugins` listesine `"requests"` ekle.
+  </Step>
+  <Step title="Filterscript'i ekle">
+    `crafter_connector.amx` dosyasını `filterscripts/` içine, `scriptfiles/crafter/` klasörünü `scriptfiles/` içine kopyala. `server.cfg` içindeki `filterscripts` satırına `crafter_connector` ekle; open.mp `config.json` içinde `pawn.side_scripts` listesine `"filterscripts/crafter_connector"` ekle. Sunucuyu yeniden başlat.
+  </Step>
+  <Step title="Bağlan">
+    Panelde **Ayarlar › Sunucular › Sunucu bağla** yolundan SA-MP / open.mp'yi seç ve kodu kopyala. **Sunucu konsolunda** ya da RCON ile şunu çalıştır:
+
+    ```
+    crafter_connect <KOD>
+    ```
+
+    `Linked to store "<mağaza adı>"` satırını görürsün. Token `scriptfiles/crafter/state.json` dosyasına kaydedilir. O dosyayı kimseyle paylaşma.
+  </Step>
+</Steps>
+
+`crafter_status` bağlantıyı gösterir, `crafter_reload` `scriptfiles/crafter/config.json` dosyasını yeniden okur.
+
+## Ürünlerindeki komutlar
+
+Ürün komutu tek bir satırdır. Değişkenler: `{player_id}` (mağaza kullanıcı adı), `{username}` (çevrimiçiyse oyun içi ad, değilse mağaza kullanıcı adı) ve `{player_name}` (oyun içi ad; komut oyuncu çevrimiçi olana kadar bekler). SA-MP oyuncu adlarında boşluk olmadığı için tırnak gerekmez.
+
+Hazır komutlar: `givemoney <oyuncu> <miktar>`, `takemoney <oyuncu> <miktar>`, `giveweapon <oyuncu> <id> [mermi]`, `givevehicle <oyuncu> <model>`, `sethealth <oyuncu> <0-100>`, `setarmour <oyuncu> <0-100>`, `setskin <oyuncu> <id>`, `say <metin>`, `msg <oyuncu> <metin>`.
+
+Diğer her satır sunucu (RCON) komutu olarak çalışır, örneğin `kick {player_name}`. `rcon_password`, `password` ve `exit` engellidir.
+
+Oyun modunu bağlamak için şu callback'i ekle ve komutu işlenmiş olarak işaretle:
+
+```pawn
+forward OnCrafterCommand(playerid, const command[], const args[], const line[], const extra[]);
+public OnCrafterCommand(playerid, const command[], const args[], const line[], const extra[])
+{
+    if (!strcmp(command, "givevehicle", true))
+    {
+        // garaj kodun burada
+        SetSVarInt("CrafterHandled", 1);
+        return 1;
+    }
+    return 0;
+}
+```
+
+Bir komut başarısız olursa sipariş **inceleme gerekiyor** durumuna geçer.
+
+## Ayarlar (`scriptfiles/crafter/config.json`)
+
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `apiUrl` | `https://api.crafter.net.tr` | Crafter API adresi |
+| `pollIntervalSeconds` | `10` | Sorgular arası saniye (en az 5) |
+| `onlineOnly` | `true` | Yalnızca sunucuda olan oyunculara teslim et |
+| `commandDelayMs` | `250` | Komutlar arası bekleme |
+| `debug` | `false` | Ayrıntılı günlük |
+
+<Warning>
+Oyuncu adı doğrulanmaz. Sunucunda adları koruyan bir giriş sistemi yoksa başka bir oyuncu alıcının adıyla girebilir.
+</Warning>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Desteklenen oyunlar ve bağlayıcılar" href="/tr/guide/game-servers/connectors" />
+  <Card title="MTA:SA bağlayıcısı" href="/tr/guide/game-servers/mta-sa" />
+</CardGroup>
