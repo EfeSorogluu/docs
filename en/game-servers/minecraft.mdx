@@ -1,114 +1,99 @@
 ---
 title: "Minecraft"
-description: "Step-by-step guide to connecting your Minecraft server with Crafter and automating in-game store delivery."
+description: "Install the CrafterConnect plugin on your Minecraft server, link it with a connection code and run delivery commands."
 ---
 
-Crafter supports multiple high-performance protocols to facilitate command dispatching and real-time player data synchronization between your website and Minecraft servers.
+CrafterConnect is Crafter's official Minecraft plugin. It delivers purchases to your server, confirms them and runs the in-game store and chest menus. It works with Paper and Spigot (Purpur too), and with Velocity and BungeeCord/Waterfall proxies. Java and Bedrock (Geyser) players are supported.
 
-<Tabs>
-  <Tab title="CrafterConnect (Recommended)">
-    <Note>
-      With **CrafterConnect 2.0**, setup uses a connection code (`/crafter connect`); no manual configuration is needed. Details: [CrafterConnect plugin](/en/developers/crafterconnect). The steps below are for plugin versions older than 2.0.
-    </Note>
+Setup uses a **connection code**: you don't copy a website ID, secret key or server ID by hand. Details of the plugin, security and the command queue: [CrafterConnect plugin](/en/developers/crafterconnect).
 
-    <Tip>
-      **Most Stable & Secure Option:** Purpose-built for Spigot, Paper, Purpur, and Velocity proxies. Delivers zero-latency execution and secure WebSocket synchronization without opening external firewall ports.
-    </Tip>
+## Requirements
 
-    <Steps>
-      <Step title="Download the Plugin">
-        Download the latest `crafter-connect-spigot-<version>.jar` (Paper/Spigot; use the `velocity` or `bungee` jar on a proxy) from [GitHub Releases](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/latest) and place it into your server's `plugins/` directory.
-      </Step>
-      <Step title="Obtain Website & Server ID">
-        1. Navigate to [Dashboard \> Servers](https://app.crafter.net.tr/en/dashboard/settings/servers).
-        2. Create a new server or click **Edit** on an existing server.
-        3. Copy the **Website ID** and **Server ID** values.
+- Paper or Spigot, or a Velocity or BungeeCord/Waterfall proxy. Plugin version **2.0.0 or newer**.
+- Outbound HTTPS and WebSocket (443) from the server to the Crafter API. No external firewall ports need to be opened.
+- Console access.
 
-        <Frame caption="Copy Website ID and Server ID from Server Settings">
-          ![Server Settings Overview](/images/görsel_2026-08-19_224904288.png "Server Settings Overview")
-        </Frame>
+## Install
 
-        <Note>
-          When registering a new server, the `Server ID` is generated immediately after saving.
-        </Note>
-      </Step>
-      <Step title="Generate Plugin Secret Key">
-        1. Open the [Dashboard \> Security](https://app.crafter.net.tr/en/dashboard/settings/security) tab.
-        2. Toggle on **Enable Plugin Synchronization** and save settings.
-        3. Copy your unique `Plugin Secret Key`.
+<Steps>
+  <Step title="Download the plugin">
+    Download the latest `crafter-connect-spigot-<version>.jar` (Paper/Spigot; use the `velocity` or `bungee` jar on a proxy) from [GitHub Releases](https://github.com/Crafter-CMS/CrafterConnect/releases/latest) or with the **Download** button in the panel. Put it in the server's `plugins/` folder (on a proxy, the proxy's `plugins/` folder) and restart.
+  </Step>
+  <Step title="Get a connection code">
+    In the panel open **Settings › Servers › Connect a server**, choose **Minecraft** and your platform (for example Paper). The panel creates a code, valid for 15 minutes and for one use.
+  </Step>
+  <Step title="Run the command">
+    In the server (or proxy) console run the command the panel shows:
 
-        <Frame caption="Enable plugin sync and copy the Secret Key from Security Settings">
-          ![Plugin Security Settings](/images/görsel_2026-08-19_224954528.png "Plugin Security Settings")
-        </Frame>
-      </Step>
-      <Step title="Configure config.yml">
-        Start your server once to generate `plugins/CrafterConnect/config.yml`, open it, and paste your values:
+    ```text
+    /crafter connect <CODE>
+    ```
 
-        ```yaml config.yml
-        # CrafterConnect Configuration File
-        
-        # API Settings
-        api-url: "api.crafter.net.tr"
-        website-id: "ENTER_WEBSITE_ID_HERE"
-        plugin-secret: "ENTER_PLUGIN_SECRET_HERE"
-        
-        # Server ID (Must match the server ID in your dashboard)
-        server-id: "ENTER_SERVER_ID_HERE"
-        
-        # Language (en, tr)
-        language: "en"
-        
-        # Advanced Settings
-        reconnect-delay-seconds: 5
-        ping-interval-seconds: 30
-        debug-mode: false
-        use-ssl: true
-        ```
+    You see that the server is linked to your store. The panel shows **Server connected** with the plugin version.
+  </Step>
+  <Step title="Add a product">
+    Select **Add product** and set the delivery commands (see below).
+  </Step>
+</Steps>
 
-        Restart your server. You will see a successful connection message in your server console.
-      </Step>
-    </Steps>
-  </Tab>
-  <Tab title="RCON">
-    Execute console commands using Minecraft's native Remote Console protocol without external plugins.
+On a proxy, install the plugin on the proxy and run the command in the proxy console. The `crafter status` command shows the connection.
 
-    <Steps>
-      <Step title="Configure server.properties">
-        Enable RCON parameters in your server's root `server.properties` file:
+## Commands in your products
 
-        ```properties server.properties
-        enable-rcon=true
-        rcon.port=25575
-        rcon.password=YourStrongPassword123!
-        ```
-      </Step>
-      <Step title="Add Server in Crafter Dashboard">
-        Navigate to [Dashboard \> Servers](https://app.crafter.net.tr/en/dashboard/settings/servers), set protocol to **RCON**, and fill in the connection credentials:
+Delivery commands run in the server console. You can use these placeholders:
 
-        - **IP Address:** Server public IP
-        - **Port:** `rcon.port` (Default: `25575`)
-        - **Password:** Configured `rcon.password`
+| Placeholder | Value |
+|---|---|
+| `%username%` | The player's username |
+| `%mc_uuid%` | The Minecraft UUID verified through Microsoft |
+| `%xuid%` | The Xbox id of a Bedrock player |
 
-        <Frame caption="RCON Connection Setup Interface">
-          ![RCON Configuration](/images/görsel_2026-08-19_225119308.png "RCON Configuration")
-        </Frame>
-      </Step>
-    </Steps>
-  </Tab>
-  <Tab title="WebSender">
-    Integrate via the legacy WebSender plugin.
+Examples:
 
-    <Steps>
-      <Step title="Obtain WebSender Credentials">
-        Note down the port and password specified in your server's `plugins/WebSender/config.yml`.
-      </Step>
-      <Step title="Register in Dashboard">
-        Set protocol to **Websender** and enter IP, Port, and Password.
+```text
+lp user %username% parent add vip
+give %username% diamond 16
+eco give %username% 5000
+```
 
-        <Frame caption="WebSender Connection Interface">
-          ![WebSender Configuration](/images/görsel_2026-08-19_225159242.png "WebSender Configuration")
-        </Frame>
-      </Step>
-    </Steps>
-  </Tab>
-</Tabs>
+If the player is offline when they buy, the plugin queues the command and runs it when they join. Players can open the in-game store with `/crafter magaza` and the chest with `/crafter sandik`.
+
+## Store rules for Minecraft
+
+Capes and Minecoins can't be sold. Products with random rewards (crates, loot boxes) can't be sold with CrafterPayments. See [Supported games and connectors](/en/guide/game-servers/connectors#store-rules-per-game).
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The code is invalid or expired">
+    A code is valid for 15 minutes and works once. In the panel select **Generate a new code**.
+  </Accordion>
+  <Accordion title="The server stays Not connected">
+    Check that the plugin version is 2.0.0 or newer and that the server can reach the Crafter API on port 443. Run `crafter status` in the console.
+  </Accordion>
+  <Accordion title="A purchase didn't arrive">
+    Check the order in the panel. **Needs review** means the command failed or an allowed-prefix rule rejected it. If the player is offline, the command waits until they join.
+  </Accordion>
+  <Accordion title="I have a cracked server">
+    You must run CrafterConnect together with a login plugin (AuthMe or LimboAuth). Otherwise a player could join with another player's name and take their purchase. See [CrafterConnect plugin](/en/developers/crafterconnect).
+  </Accordion>
+</AccordionGroup>
+
+## Older connections
+
+<AccordionGroup>
+  <Accordion title="Plugin older than 2.0 (config.yml)">
+    Plugins older than 2.0 are set up with a `website-id`, `plugin-secret` and `server-id` in `plugins/CrafterConnect/config.yml`. Old connections keep working, but update the plugin to 2.0 and use **Reconnect** on the server in **Settings › Servers**: the server's id and products stay the same.
+  </Accordion>
+  <Accordion title="RCON and WebSender">
+    RCON and WebSender connections are being removed. A server that still uses one shows a warning in the panel. Update to CrafterConnect 2.0 and select **Reconnect** to keep deliveries working.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Supported games and connectors" href="/en/guide/game-servers/connectors" />
+  <Card title="Connect your game server" href="/en/guide/game-servers/connect-server" />
+  <Card title="CrafterConnect (developers)" href="/en/developers/crafterconnect" />
+</CardGroup>

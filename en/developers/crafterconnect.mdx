@@ -11,12 +11,21 @@ CrafterConnect is the official plugin that connects your game server to your Cra
 
 ## Supported platforms
 
-| Game | Platform | Status |
-|---|---|---|
-| Minecraft | Paper / Spigot, Spigot, Velocity, BungeeCord / Waterfall | Available |
-| Rust, CS2, Garry's Mod, Unturned, ARK, Sons of the Forest, FiveM, MTA:SA, Hytale and others | — | Coming soon |
+| Game | Platform | Status | Setup |
+|---|---|---|---|
+| Minecraft | Paper / Spigot, Spigot, Velocity, BungeeCord / Waterfall | Available | [Minecraft](/en/game-servers/minecraft) |
+| Rust | Oxide / uMod, Carbon | Available | [Rust](/en/guide/game-servers/rust) |
+| Counter-Strike 2 | CounterStrikeSharp | Available | [CS2](/en/guide/game-servers/cs2) |
+| Unturned | OpenMod, RocketMod (through the OpenMod bridge) | Available | [Unturned](/en/guide/game-servers/unturned) |
+| Garry's Mod | GLua addon | Available | [Garry's Mod](/en/guide/game-servers/gmod) |
+| Hytale | Hytale plugin | Available | [Hytale](/en/guide/game-servers/hytale) |
+| MTA:SA | MTA:SA resource | Available | [MTA:SA](/en/guide/game-servers/mta-sa) |
+| SA-MP / open.mp | open.mp component, SA-MP plugin | Available | [SA-MP / open.mp](/en/guide/game-servers/sa-mp) |
+| FiveM / RedM, ARK, The Forest, DayZ, Valheim, Empyrion | — | Coming soon | |
 
-The plugin must be at least version **2.0.0**. Get it from [GitHub Releases](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/latest) or the **Download** button in the dashboard.
+The Minecraft plugin must be at least version **2.0.0**; the other connectors start at 1.0.0. Game connectors speak WebSocket protocol 3 and fall back to HTTP by themselves.
+
+Get the Minecraft plugin from [GitHub Releases](https://github.com/Crafter-CMS/CrafterConnect/releases/latest) or the **Download** button in the dashboard.
 
 ## Setup
 
@@ -25,7 +34,7 @@ The plugin must be at least version **2.0.0**. Get it from [GitHub Releases](htt
     On [Dashboard → Settings → Servers](https://app.crafter.net.tr/en/dashboard/settings/servers), click **Connect a server** and pick your game. This choice only shows the setup steps; the connecting plugin reports the server's game.
   </Step>
   <Step title="Install the plugin">
-    **Paper / Spigot:** put `crafter-connect-spigot-<version>.jar` in the server's `plugins/` folder and restart the server.
+    Other games: follow the setup page of your game in the table above. **Minecraft, Paper / Spigot:** put `crafter-connect-spigot-<version>.jar` in the server's `plugins/` folder and restart the server.
 
     **Velocity:** put `crafter-connect-velocity-<version>.jar` in the Velocity proxy's `plugins/` folder and restart the proxy.
 

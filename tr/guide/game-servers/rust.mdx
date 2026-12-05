@@ -1,0 +1,109 @@
+---
+title: "Rust bağlayıcısı"
+description: "Crafter eklentisini Rust sunucusuna (uMod/Oxide ya da Carbon) kur, mağazana bağla ve satın alma komutlarını çalıştır."
+---
+
+Crafter bağlayıcısı, mağaza satın alımlarını Rust sunucusuna teslim eder. Sunucu başlarken Oxide ya da Carbon'un derlediği tek bir eklenti dosyasıdır: `CrafterConnector.cs`. Oyuncuların bir şey indirmesi gerekmez.
+
+## Gereksinimler
+
+- [uMod / Oxide](https://umod.org/games/rust) ya da [Carbon](https://carbonmod.gg/) kurulu bir Rust dedicated server.
+- Sunucudan Crafter API'ye giden HTTPS ve WebSocket (`wss`, 443) erişimi. WebSocket engelliyse bağlayıcı kendiliğinden HTTP'ye geçer.
+- Sunucu konsoluna ya da RCON'a erişim.
+- Alıcılar vitrinde Steam ile giriş yapar (ya da Steam'i mağaza hesabına bağlar). Crafter doğrulanmış SteamID64'ü sunucuya gönderir.
+
+## Kurulum
+
+<Steps>
+  <Step title="Bağlayıcıyı indir">
+    Panelde **Ayarlar › Sunucular › Sunucu bağla** yolunu aç, **Rust**'ı seç ve **İndir** düğmesini kullan. `CrafterConnector.cs` dosyasını (Oxide'da ayrıca `Oxide.Ext.CrafterConnect.dll`) al.
+  </Step>
+  <Step title="Eklentiyi kopyala">
+    `CrafterConnector.cs` dosyasını `oxide/plugins/` klasörüne koy (Carbon: `carbon/plugins/`). Kendiliğinden yüklenir ve ayar dosyasını `oxide/config/CrafterConnector.json` olarak oluşturur (Carbon: `carbon/configs/`).
+  </Step>
+  <Step title="Bağlan">
+    Aynı pencerede kodu kopyala. **Sunucu konsolunda** (ya da RCON'da) şunu çalıştır:
+
+    ```
+    crafter.connect <KOD>
+    ```
+
+    Konsolda `[Crafter] Linked to store "<mağaza adı>"` satırı görünür. Token ayar dosyasına kaydedilir. O dosyayı kimseyle paylaşma.
+
+    <Note>
+    Panelin kopyala düğmesi komutu `/crafter connect <KOD>` olarak gösterebilir. Rust'ta konsol komutu `crafter.connect <KOD>` şeklindedir.
+    </Note>
+  </Step>
+  <Step title="Kontrol et">
+    `crafter.status` çalıştır. Sunucunun bağlı olup olmadığını ve hangi aktarımı kullandığını gösterir. Sunucu panelde yaklaşık 30 saniye içinde **Çevrimiçi** görünür.
+  </Step>
+</Steps>
+
+### WebSocket uzantısı (Oxide, önerilir)
+
+Oxide eklentileri ağ sınıfları olmayan bir sandbox'ta derler; bu yüzden Oxide'da WebSocket küçük bir uzantıdan gelir.
+
+1. `Oxide.Ext.CrafterConnect.dll` dosyasını `RustDedicated_Data/Managed/` klasörüne kopyala (`Oxide.Core.dll`'nin yanına).
+2. Sunucuyu yeniden başlat. Uzantılar `oxide.reload` ile değil, sunucu açılırken yüklenir. Konsolda `Loaded extension CrafterConnect` görünür.
+3. `crafter.status` artık `transport: websocket` gösterir.
+
+Uzantı isteğe bağlıdır. Olmadan teslimatlar HTTP long-poll ile gelir, genelde yaklaşık bir saniye içinde. **Carbon**'da uzantıya gerek yoktur.
+
+## Ürünlerindeki komutlar
+
+Ürün komutu, sunucu konsolunda çalışan tek bir satırdır. Bağlayıcı şu değişkenleri doldurur:
+
+| Değişken | Değer |
+|---|---|
+| `{steamid64}` / `{player_id}` | Alıcının SteamID64'ü |
+| `{player_name}` | Oyun içi ad; komut oyuncu çevrimiçi olana kadar bekler |
+| `{username}` | Oyuncu çevrimiçiyse oyun içi ad, değilse kimlik |
+
+Mağaza yer tutucuları `%steam_id%` ve `%username%` de çalışır. Örnekler:
+
+- `oxide.usergroup add {steamid64} vip`
+- `inventory.giveto {steamid64} rifle.ak 1`
+
+Bağlayıcının doldurduğu bir değer tırnak, noktalı virgül, ters eğik çizgi ya da satır sonu içeremez; böylece bir oyuncu adı komut ekleyemez. Her komut bir kez çalışır: çalışan kimlikler `oxide/data/CrafterConnector/executed.json` dosyasında tutulur, yeniden teslim edilen komut ikinci kez çalışmaz.
+
+## Ayarlar
+
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `apiUrl` | `https://api.crafter.net.tr` | Crafter API adresi |
+| `transport` | `auto` | `auto`: WebSocket, HTTP yedekli; `http`: yalnızca HTTP |
+| `onlineOnly` | `true` | Yalnızca sunucudaki oyunculara teslim et |
+| `commandDelayMs` | `250` | Komutlar arası bekleme |
+| `pollIntervalSeconds` | `10` | HTTP modu: başarısız ya da meşgul turdan sonra bekleme (en az 5) |
+| `allowConsole` | `false` | Panelin bu sunucuda konsol komutu çalıştırmasına izin ver |
+| `debug` | `false` | Ayrıntılı log |
+
+Ayar dosyasını düzenledikten sonra `oxide.reload CrafterConnector` çalıştır.
+
+## Rust için mağaza kuralları
+
+Rust eşyaları ve rütbeleri satılabilir, ancak Facepunch DLC eşyaları satılamaz. Rastgele ödüllü ürünler (sandık, loot box) CrafterPayments ile satılamaz. Bkz. [Desteklenen oyunlar ve bağlayıcılar](/tr/guide/game-servers/connectors#oyun-başına-mağaza-kuralları).
+
+## Sorun giderme
+
+<AccordionGroup>
+  <Accordion title="Sunucu Bağlı değil kalıyor">
+    `crafter.status` çıktısında bağlı yazdığını kontrol et. Değilse kodun süresi dolmuştur (15 dakika, tek kullanım): yeni kod oluştur ve `crafter.connect` komutunu tekrar çalıştır. Sunucunun 443 portundan Crafter API'ye ulaşabildiğini kontrol et.
+  </Accordion>
+  <Accordion title="Durum websocket yerine http long-poll yazıyor">
+    Oxide'da uzantı yüklü değil. `Oxide.Ext.CrafterConnect.dll` dosyasını kur ve sunucuyu yeniden başlat. Teslimat yine de HTTP ile çalışır.
+  </Accordion>
+  <Accordion title="Bir satın alma ulaşmadı">
+    Varsayılan olarak komutlar oyuncu sunucudayken çalışır; oyuncu çevrimdışıysa komut bekler. Siparişi panelde kontrol et: **İncelemeye düşer** komutun başarısız olduğunu gösterir, nedeni konsolda `[Crafter]` ardından görürsün. Alıcının Steam ile giriş yaptığını da kontrol et; SteamID64 yoksa ödeme adımı ondan Steam'i bağlamasını ister.
+  </Accordion>
+  <Accordion title="Token iptal edildi">
+    Konsolda `The server token was revoked` görünür. Sunucu silinmiş ya da başka yerde yeniden bağlanmış. Yeni kodla `crafter.connect` çalıştır.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Desteklenen oyunlar ve bağlayıcılar" href="/tr/guide/game-servers/connectors" />
+  <Card title="Oyun sunucunu bağla" href="/tr/guide/game-servers/connect-server" />
+</CardGroup>

@@ -1,0 +1,144 @@
+---
+title: "MCP: Crafter in your AI assistant"
+description: "Connect Claude, Cursor or VS Code to your Crafter store or to the Crafter developer docs with the MCP servers: setup, tools, scopes, plan limits and how to disconnect."
+---
+
+Crafter has two MCP servers. MCP (Model Context Protocol) lets an AI assistant work with Crafter through a fixed list of tools.
+
+| Server | URL | Sign-in | What it is for |
+|---|---|---|---|
+| **Crafter** (store) | `https://mcp.crafter.net.tr/mcp` | Yes, with your Crafter account (OAuth 2.1) | Look at your own store: orders, deliveries, products, sales. Prepare drafts. |
+| **Crafter Docs** | `https://mcp.crafter.net.tr/mcp/docs` | No | Search and read the developer docs, get the theme schema, validate theme snippets. Read-only, 60 requests per minute per IP address. |
+
+<Note>
+A third server for developers (`/mcp/dev`) is being built and isn't available yet.
+</Note>
+
+## Set up
+
+<Tabs>
+  <Tab title="Claude (web, desktop, mobile)">
+    1. Open **Settings → Connectors**.
+    2. Choose **Add custom connector**.
+    3. Paste `https://mcp.crafter.net.tr/mcp` (store) or `https://mcp.crafter.net.tr/mcp/docs` (docs) and save.
+    4. For the store server, sign in with your Crafter account, choose the store and approve the scopes.
+  </Tab>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --transport http crafter https://mcp.crafter.net.tr/mcp
+    claude mcp add --transport http crafter-docs https://mcp.crafter.net.tr/mcp/docs
+    ```
+
+    Then run `/mcp` in Claude Code and authenticate the `crafter` server in the browser. The docs server needs no sign-in.
+  </Tab>
+  <Tab title="Cursor">
+    Add this to `.cursor/mcp.json` (or your global `mcp.json`):
+
+    ```json
+    {
+      "mcpServers": {
+        "crafter": { "type": "http", "url": "https://mcp.crafter.net.tr/mcp" },
+        "crafter-docs": { "type": "http", "url": "https://mcp.crafter.net.tr/mcp/docs" }
+      }
+    }
+    ```
+
+    When Cursor asks, sign in to the store server in the browser.
+  </Tab>
+  <Tab title="VS Code">
+    Add this to `.vscode/mcp.json`:
+
+    ```json
+    {
+      "servers": {
+        "crafter": { "type": "http", "url": "https://mcp.crafter.net.tr/mcp" },
+        "crafter-docs": { "type": "http", "url": "https://mcp.crafter.net.tr/mcp/docs" }
+      }
+    }
+    ```
+
+    Start the server from the editor and sign in when asked.
+  </Tab>
+</Tabs>
+
+## Sign in and access
+
+The store server uses OAuth 2.1 with PKCE. You sign in with your Crafter account, **choose the store** and **choose the scopes** on the consent screen. Access is limited three ways at the same time: your panel permissions, your plan, and the scopes you granted. Refresh tokens rotate on every use.
+
+The assistant receives store data as untrusted data, so text inside a product name or an order note is never treated as an instruction. The server stores no conversation content. It logs only the tool name, the outcome and the duration, never the inputs.
+
+The store server can't issue refunds, move money, change payouts, delete anything or run server commands.
+
+## Scopes
+
+| Scope | Gives access to | Default |
+|---|---|---|
+| `read_store` | Store summary | Yes |
+| `read_products` | Products and categories | Yes |
+| `read_orders` | Orders | Yes |
+| `read_deliveries` | Delivery status | Yes |
+| `read_coupons` | Coupons | Yes |
+| `read_customers:limited` | A customer, with personal data masked | No |
+| `write_products` | Hidden product drafts | No |
+| `write_coupons` | Inactive coupon drafts | No |
+
+## Store server tools
+
+| Tool | What it does | Plan |
+|---|---|---|
+| `search_docs` | Searches the Crafter help docs | All |
+| `get_store_summary` | Plan, catalog size and recent activity | All |
+| `list_orders`, `get_order` | Lists orders by status or customer, opens one order | All (Free: first page of 10) |
+| `get_delivery_status` | Whether in-game or digital deliveries went through | All |
+| `list_products`, `get_product` | Browses products and opens one | All (Free: first page of 10) |
+| `get_sales_stats` | Sales statistics for a period | All (Free: up to 30 days, others up to 90) |
+| `get_customer` | One customer, personal data masked | Pro, Business |
+| `create_product_draft` | Creates a **hidden** product | Pro, Business |
+| `create_coupon_draft` | Creates an **inactive** coupon | Pro, Business |
+
+Drafts never go live by themselves. You review and publish them in the panel.
+
+Example prompts:
+
+- "Give me a summary of my Crafter store and how sales went in the last 30 days."
+- "Which paid orders are still waiting for delivery or need review?"
+- "Create a draft coupon WINTER15 for 15% off with a minimum cart of 10, limited to 100 uses."
+
+## Docs server tools
+
+| Tool | What it does |
+|---|---|
+| `search_docs` | Keyword search over the developer docs (theme v2 and Liquid, headless SDK, apps, OAuth, webhooks) |
+| `get_doc` | Reads one document or one section |
+| `get_theme_schema` | Theme v2 structure, setting types, section and block schema, limits, Liquid objects and marketplace rules |
+| `validate_theme_snippet` | Runs the theme CLI and marketplace review checks on a Liquid file, JS asset or JSON schema. Nothing you send is stored. |
+
+The docs server has no access to any store data.
+
+## Plan limits
+
+Limits count per store and follow your plan.
+
+| | Free | Pro | Business |
+|---|---|---|---|
+| Requests per minute (per sign-in grant) | 20 | 60 | 120 |
+| Tool calls per month | See your panel | 20,000 | 100,000 |
+| Draft tools and customer lookup | No | Yes | Yes |
+| Items per bulk draft | None | 25 | 100 |
+
+Listing tools and starting a session don't count toward the monthly total. Drafts also count toward your monthly AI action limit. See [Cora plans and limits](/en/guide/cora/plans-and-limits).
+
+## Disconnect
+
+- **In the panel:** open **Apps** and remove the connection (uninstall it). Access stops right away.
+- **In your assistant:** remove the connector in Claude's **Settings → Connectors**, or remove the server from your editor's MCP settings.
+
+Removing the connector in the assistant only removes it there; revoke it in the panel to be sure the access token no longer works.
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Cora" href="/en/guide/cora/overview" />
+  <Card title="Installed apps" href="/en/guide/apps/installed" />
+  <Card title="Developers" href="/en/developers/index" />
+</CardGroup>

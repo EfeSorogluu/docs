@@ -131,11 +131,35 @@ The main objects available in every template, section and snippet:
 | `cart` | Cart: `cart.items`, `cart.item_count`, `cart.total_price`, `cart.coupon`, `cart.currency` |
 | `catalog` | The store's product, category, server, page and post lists (loaded when read) |
 | `search` | On the search page: `search.terms`, `search.performed`, `search.results_count`, `search.products`, `search.posts` |
-| `stats` | Public statistics, e.g. `stats.totalMembers`, `stats.serverCount` |
+| `stats` | Public statistics, e.g. `stats.totalMembers`, `stats.serverCount`. The same numbers are available without sign-in from the public stats API below. |
 
 Page-specific data (`product` on the product page, the category and its products on the category page, the post on a post page) arrives in the matching template. For section-specific variables (`section`, `block`), see [Sections and blocks](/en/developers/themes/sections).
 
 Snippets called with `{% render 'snippet' %}` see the page's root variables (`settings`, `website`, `customer` …) directly.
+
+## Public stats API
+
+Storefront statistics are also served without sign-in, so you can show them on a landing page or in an app:
+
+```text
+GET https://api.crafter.net.tr/website/v2/<websiteId>/statistics/public
+```
+
+```json
+{
+  "onlinePlayers": 42,
+  "onlineServers": 2,
+  "totalSales": 1280,
+  "totalSalesAmount": null,
+  "totalMembers": 5400,
+  "forum": { "topics": 120, "posts": 860, "members": 210 },
+  "updatedAt": "2026-11-24T10:00:00.000Z"
+}
+```
+
+- It needs no key or token and contains no personal data. Only counts are returned.
+- The answer is cached for 60 seconds per store; at most 60 requests per minute per IP address.
+- `onlinePlayers` comes from the connected servers' heartbeats and is `null` if no server reports a count. `totalSales` and `totalSalesAmount` are `null` unless the store turned on **Public statistics** in [Branding](/en/guide/settings/branding).
 
 ## Live server status
 

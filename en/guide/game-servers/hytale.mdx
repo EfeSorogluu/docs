@@ -1,0 +1,115 @@
+---
+title: "Hytale connector"
+description: "Install the Crafter plugin on a Hytale server, link it to your store, let players link their accounts and run purchase commands."
+---
+
+The Crafter connector delivers store purchases to a Hytale server as a server plugin. Players don't download anything.
+
+## Requirements
+
+- A Hytale dedicated server **0.7.7 or newer** with Java 25.
+- Outbound HTTPS and WebSocket (`wss`, same host) to the Crafter API. If WebSocket is blocked, the connector switches to HTTP by itself.
+- Server console access.
+
+## Install
+
+<Steps>
+  <Step title="Download the plugin">
+    In the panel open **Settings › Servers › Connect a server**, choose **Hytale** and use the **Download** button to get `CrafterConnector-Hytale-<version>.jar`.
+  </Step>
+  <Step title="Copy it to mods">
+    Put the jar in the server's `mods/` folder and start (or restart) the server. The console shows `[Crafter] Connector <version>, data folder <path>` and `Not linked yet`. The data folder holds `config.json` and `state.json`.
+  </Step>
+  <Step title="Connect">
+    In the dialog copy the code. In the **server console** (not in game) run:
+
+    ```
+    crafter connect <CODE>
+    ```
+
+    The console shows `[Crafter] Linked to store "<store name>"`. The token is saved in `state.json`. Never share that file.
+  </Step>
+  <Step title="Check">
+    Run `crafter status`. It shows whether the server is linked and delivering, and the transport (`websocket` or `http`).
+  </Step>
+</Steps>
+
+## Commands
+
+`connect`, `status` and `reload` only work from the server console. `link` is for players.
+
+| Command | Who | What it does |
+|---|---|---|
+| `crafter connect <CODE>` | Console | Links the server to your store; a new code relinks and the old token stops working |
+| `crafter status` | Console | Version, link state, transport, API address |
+| `crafter reload` | Console | Re-reads `config.json` and restarts delivery |
+| `/crafter link` | Player | Shows a 6-character code (valid 10 minutes, shown only to that player) to enter on your store website while signed in |
+| `/crafter link <CODE>` | Player | Claims a code the store website showed |
+
+## Linking player accounts
+
+A buyer who links their Hytale account (with `/crafter link`, a code on the website, or "Sign in with Hytale") is matched by their profile UUID, so another player with the same name can't receive their purchase. A buyer who hasn't linked is matched by their store username, which isn't verified. Ask your players to link before they buy.
+
+## Commands in your products
+
+A product command is one line that runs on the server console, exactly as an admin would type it (a leading `/` is allowed). Variables:
+
+| Variable | Value |
+|---|---|
+| `{player_id}` | The profile UUID for linked buyers, the store username otherwise |
+| `{player_uuid}` | The Hytale profile UUID; for unlinked buyers the command waits until the player is online |
+| `{player_name}` | The in-game name; the command waits until the player is online |
+| `{username}` | The in-game name if the player is online, otherwise the store name |
+
+`{steamid64}` and `{userid}` don't exist on Hytale. The store placeholder `%username%` also works. Examples (use the commands your server and plugins provide):
+
+- `give {player_id} Weapon_Sword_Iron`
+- `perm group add {player_id} vip`
+- `say Thanks for supporting the server, {player_name}!`
+
+A command that runs but prints a usage error can't be told apart from success, so it counts as delivered. Test every new product on the console first.
+
+## Settings (`config.json`)
+
+| Key | Default | Meaning |
+|---|---|---|
+| `apiUrl` | `https://api.crafter.net.tr` | Crafter API address |
+| `onlineOnly` | `true` | Deliver only to players who are on the server |
+| `commandDelayMs` | `250` | Pause between commands |
+| `pollIntervalSeconds` | `10` | HTTP mode: pause after an empty poll (minimum 5) |
+| `debug` | `false` | Verbose logs |
+
+Edit the file, then run `crafter reload`.
+
+## Store rules for Hytale
+
+- Random rewards (crates, loot boxes) can't be sold, whatever the age rating.
+- Don't use official Hytale or Hypixel branding.
+- Your store needs an **age rating**, and the storefront shows your refund terms before checkout.
+- You, the server operator, are the merchant of record (Hytale EULA 7.7).
+
+See [Supported games and connectors](/en/guide/game-servers/connectors#store-rules-per-game).
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Run this command on the server console">
+    `connect`, `status` and `reload` don't work from in game. Run them in the server console.
+  </Accordion>
+  <Accordion title="The code is invalid or expired">
+    A code is valid for 15 minutes and works once. Create a new code in the panel.
+  </Accordion>
+  <Accordion title="The player doesn't get the item">
+    Check that the player is online (commands wait for the player) and, for a linked buyer, that the account in the order matches. Check the order in the panel: **needs review** means the command failed and the console shows the reason after `[Crafter]`.
+  </Accordion>
+  <Accordion title="The token was revoked">
+    The server was deleted or reconnected somewhere else. Run `crafter connect` with a new code.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Supported games and connectors" href="/en/guide/game-servers/connectors" />
+  <Card title="Connect your game server" href="/en/guide/game-servers/connect-server" />
+</CardGroup>

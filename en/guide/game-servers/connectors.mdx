@@ -7,18 +7,24 @@ Crafter delivers purchases to your game server through a connector (plugin). You
 
 ## Games
 
-| Game | Status | Server software | Install folder | Connect command (console) |
-|---|---|---|---|---|
-| Minecraft | Available (plugin 2.1.0) | Paper, Spigot; Velocity, BungeeCord/Waterfall proxy | `plugins/` | `/crafter connect <CODE>` |
-| Rust | Coming soon | uMod/Oxide or Carbon | `oxide/plugins/` or `carbon/plugins/` | `crafter.connect <CODE>` |
-| Counter-Strike 2 | Coming soon | Metamod:Source + CounterStrikeSharp | `game/csgo/addons/counterstrikesharp/plugins/CrafterConnector/` | `css_crafter_connect <CODE>` |
-| Unturned | Coming soon | OpenMod 3.x | `OpenMod/plugins/` | `crafter connect <CODE>` |
-| Garry's Mod | Coming soon | Dedicated server (the GWSockets module is recommended for WebSocket) | `garrysmod/addons/` | `crafter_connect <CODE>` |
-| MTA:SA | Coming soon (opt-in) | MTA:SA server 1.6.0+ | `mods/deathmatch/resources/` | `crafter_connect <CODE>` |
-| SA-MP / open.mp | Coming soon (opt-in) | SA-MP 0.3.7 or open.mp + the pawn-requests plugin | `filterscripts/`, `scriptfiles/crafter/` | `crafter_connect <CODE>` |
-| Hytale | Beta | Hytale dedicated server 0.7.7+ (Java 25) | `mods/` | `crafter connect <CODE>` |
+Eight games are available. Each has its own setup page.
 
-The Rust, CS2, Unturned and Garry's Mod connectors (1.1.0) are in final testing; until they open, the panel shows them as **Coming soon** and new servers can't connect. Hytale is open as **Beta**: delivery works, but the game and the connector may still change. The MTA:SA and SA-MP / open.mp connectors are ready ([MTA:SA](/en/guide/game-servers/mta-sa), [SA-MP / open.mp](/en/guide/game-servers/sa-mp)) but are turned on per account; until then they show as **Coming soon**. ARK, The Forest, DayZ, Valheim, Empyrion, FiveM and Roblox are planned.
+| Game | Server software | Install folder | Connect command (server console) |
+|---|---|---|---|
+| [Minecraft](/en/game-servers/minecraft) | Paper, Spigot; Velocity, BungeeCord/Waterfall proxy | `plugins/` | `/crafter connect <CODE>` |
+| [Rust](/en/guide/game-servers/rust) | uMod/Oxide or Carbon | `oxide/plugins/` or `carbon/plugins/` | `crafter.connect <CODE>` |
+| [Counter-Strike 2](/en/guide/game-servers/cs2) | Metamod:Source + CounterStrikeSharp | `game/csgo/addons/counterstrikesharp/plugins/CrafterConnector/` | `css_crafter_connect <CODE>` |
+| [Unturned](/en/guide/game-servers/unturned) | OpenMod 3.x | `OpenMod/plugins/` | `crafter connect <CODE>` |
+| [Garry's Mod](/en/guide/game-servers/gmod) | Dedicated server (the GWSockets module is recommended for WebSocket) | `garrysmod/addons/` | `crafter_connect <CODE>` |
+| [Hytale](/en/guide/game-servers/hytale) | Hytale dedicated server 0.7.7+ (Java 25) | `mods/` | `crafter connect <CODE>` |
+| [MTA:SA](/en/guide/game-servers/mta-sa) | MTA:SA server 1.6.0+ | `mods/deathmatch/resources/` | `crafter_connect <CODE>` |
+| [SA-MP / open.mp](/en/guide/game-servers/sa-mp) | SA-MP 0.3.7 or open.mp + the pawn-requests plugin | `filterscripts/`, `scriptfiles/crafter/` | `crafter_connect <CODE>` |
+
+<Note>
+The panel's copy button can show `/crafter connect <CODE>`. For Rust, CS2, Unturned and Hytale, run the console form from the table on the server console.
+</Note>
+
+**Coming soon:** FiveM and RedM, ARK (Survival Evolved and Ascended), The Forest, DayZ, Valheim and Empyrion are planned. The panel lists them as **Coming soon**: you can't connect a server yet. Roblox is also planned. Need another game? [Ask on Discord](https://discord.crafter.net.tr).
 
 <Frame caption="Connect a server, the game list with available and “Coming soon” games.">
   <img src="/images/guide/en/game-connectors-01.webp" alt="Connect a server, the game list with available and “Coming soon” games." />
@@ -48,12 +54,28 @@ The Rust, CS2, Unturned and Garry's Mod connectors (1.1.0) are in final testing;
     RocketMod isn't supported directly; run RocketMod plugins through the OpenMod bridge.
   </Accordion>
   <Accordion title="Hytale">
-    `connect`, `status` and `reload` only work from the console. Players can link their accounts with `/crafter link`.
+    `connect`, `status` and `reload` only work from the console. Players can link their accounts with `/crafter link`. Details: [Hytale](/en/guide/game-servers/hytale).
   </Accordion>
   <Accordion title="Garry's Mod">
-    Install the addon as `garrysmod/addons/crafter_connector/`. To connect, run `crafter_connect <CODE>` (or `crafter_link <CODE>`) in the console; use `crafter_status` for the status and `crafter_reload` to reload. Without the GWSockets module, the connector uses HTTP. Players sign in with Steam or link Steam on your storefront; `!crafter link` in game reminds them. In commands you can use `{steamid64}`, `{steamid}` for the legacy SteamID (`STEAM_0:Y:Z`, works with ULX) and `{userid}`.
+    Install the addon as `garrysmod/addons/crafter_connector/`. To connect, run `crafter_connect <CODE>` (or `crafter_link <CODE>`) in the console; use `crafter_status` for the status and `crafter_reload` to reload. Without the GWSockets module, the connector uses HTTP. Players sign in with Steam or link Steam on your storefront; `!crafter link` in game reminds them. In commands you can use `{steamid64}`, `{steamid}` for the legacy SteamID (`STEAM_0:Y:Z`, works with ULX) and `{userid}`. Details: [Garry's Mod](/en/guide/game-servers/gmod).
   </Accordion>
 </AccordionGroup>
+
+## Store rules per game
+
+Crafter checks products when you save them, and each game's publisher has its own rules.
+
+| Game | Rules |
+|---|---|
+| All games | No random-reward products (crates, loot boxes, wheels), gambling, cash-out, real-money trading, NFTs or crypto. You confirm you own or may sell what a product gives, once per product. Your storefront footer says you are not affiliated with or endorsed by the publisher. |
+| Minecraft | No capes or Minecoins. |
+| Rust | No Facepunch DLC items. |
+| Unturned | No Gold Upgrade or Steam Market items. If a product affects gameplay, set your server's monetisation to **Monetized**. |
+| Garry's Mod | No Facepunch DLC or items (including Steam Marketplace items and keys), no "official" branding. Ranks, perks, cosmetics and server currency are fine. |
+| Counter-Strike 2 | Only ranks, VIP, slots, tags and perks. No skins, knives, gloves, agents, stickers, weapon paints, inventory items, cases or keys, and no fake ranks or medals. |
+| Hytale | No official Hytale or Hypixel branding. The store needs an age rating and shows refund terms before checkout. You are the merchant of record. |
+
+Products you already have aren't blocked; they're checked the next time you edit them.
 
 ## Related pages
 

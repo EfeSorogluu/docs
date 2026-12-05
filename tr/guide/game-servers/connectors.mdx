@@ -7,18 +7,24 @@ Crafter, satın alımları oyun sunucusuna bir bağlayıcı (eklenti) ile teslim
 
 ## Oyunlar
 
-| Oyun | Durum | Sunucu yazılımı | Kurulum yeri | Bağlantı komutu (konsol) |
-|---|---|---|---|---|
-| Minecraft | Kullanılabilir (eklenti 2.1.0) | Paper, Spigot; Velocity, BungeeCord/Waterfall proxy | `plugins/` | `/crafter connect <KOD>` |
-| Rust | Yakında | uMod/Oxide ya da Carbon | `oxide/plugins/` ya da `carbon/plugins/` | `crafter.connect <KOD>` |
-| Counter-Strike 2 | Yakında | Metamod:Source + CounterStrikeSharp | `game/csgo/addons/counterstrikesharp/plugins/CrafterConnector/` | `css_crafter_connect <KOD>` |
-| Unturned | Yakında | OpenMod 3.x | `OpenMod/plugins/` | `crafter connect <KOD>` |
-| Garry's Mod | Yakında | Dedicated server (WebSocket için GWSockets modülü önerilir) | `garrysmod/addons/` | `crafter_connect <KOD>` |
-| MTA:SA | Yakında (isteğe bağlı) | MTA:SA sunucusu 1.6.0+ | `mods/deathmatch/resources/` | `crafter_connect <KOD>` |
-| SA-MP / open.mp | Yakında (isteğe bağlı) | SA-MP 0.3.7 veya open.mp + pawn-requests eklentisi | `filterscripts/`, `scriptfiles/crafter/` | `crafter_connect <KOD>` |
-| Hytale | Beta | Hytale dedicated server 0.7.7+ (Java 25) | `mods/` | `crafter connect <KOD>` |
+Sekiz oyun kullanılabilir. Her birinin kendi kurulum sayfası var.
 
-Rust, CS2, Unturned ve Garry's Mod bağlayıcıları (1.1.0) son testlerden geçiyor; açılana kadar panelde **Yakında** etiketiyle görünür ve yeni sunucu bağlanamaz. Hytale **Beta** etiketiyle açıktır: teslimat çalışır, ancak oyun ve bağlayıcı hâlâ değişebilir. MTA:SA ve SA-MP / open.mp bağlayıcıları hazır ([MTA:SA](/tr/guide/game-servers/mta-sa), [SA-MP / open.mp](/tr/guide/game-servers/sa-mp)); ancak hesap bazında açılır, o zamana kadar **Yakında** görünür. ARK, The Forest, DayZ, Valheim, Empyrion, FiveM ve Roblox planlanan oyunlardır.
+| Oyun | Sunucu yazılımı | Kurulum yeri | Bağlantı komutu (sunucu konsolu) |
+|---|---|---|---|
+| [Minecraft](/tr/game-servers/minecraft) | Paper, Spigot; Velocity, BungeeCord/Waterfall proxy | `plugins/` | `/crafter connect <KOD>` |
+| [Rust](/tr/guide/game-servers/rust) | uMod/Oxide ya da Carbon | `oxide/plugins/` ya da `carbon/plugins/` | `crafter.connect <KOD>` |
+| [Counter-Strike 2](/tr/guide/game-servers/cs2) | Metamod:Source + CounterStrikeSharp | `game/csgo/addons/counterstrikesharp/plugins/CrafterConnector/` | `css_crafter_connect <KOD>` |
+| [Unturned](/tr/guide/game-servers/unturned) | OpenMod 3.x | `OpenMod/plugins/` | `crafter connect <KOD>` |
+| [Garry's Mod](/tr/guide/game-servers/gmod) | Dedicated server (WebSocket için GWSockets modülü önerilir) | `garrysmod/addons/` | `crafter_connect <KOD>` |
+| [Hytale](/tr/guide/game-servers/hytale) | Hytale dedicated server 0.7.7+ (Java 25) | `mods/` | `crafter connect <KOD>` |
+| [MTA:SA](/tr/guide/game-servers/mta-sa) | MTA:SA sunucusu 1.6.0+ | `mods/deathmatch/resources/` | `crafter_connect <KOD>` |
+| [SA-MP / open.mp](/tr/guide/game-servers/sa-mp) | SA-MP 0.3.7 veya open.mp + pawn-requests eklentisi | `filterscripts/`, `scriptfiles/crafter/` | `crafter_connect <KOD>` |
+
+<Note>
+Panelin kopyala düğmesi `/crafter connect <KOD>` gösterebilir. Rust, CS2, Unturned ve Hytale için tablodaki konsol biçimini sunucu konsolunda çalıştır.
+</Note>
+
+**Yakında:** FiveM ve RedM, ARK (Survival Evolved ve Ascended), The Forest, DayZ, Valheim ve Empyrion planlanıyor. Panel bunları **Yakında** olarak listeler: henüz sunucu bağlayamazsın. Roblox da planlananlar arasında. Başka bir oyun mu lazım? [Discord'da iste](https://discord.crafter.net.tr).
 
 <Frame caption="Sunucu bağla, oyun seçim listesi; mevcut ve “Yakında” oyunlar.">
   <img src="/images/guide/tr/game-connectors-01.webp" alt="Sunucu bağla, oyun seçim listesi; mevcut ve “Yakında” oyunlar." />
@@ -48,12 +54,28 @@ Rust, CS2, Unturned ve Garry's Mod bağlayıcıları (1.1.0) son testlerden geç
     RocketMod doğrudan desteklenmez; RocketMod eklentilerini OpenMod köprüsüyle çalıştır.
   </Accordion>
   <Accordion title="Hytale">
-    `connect`, `status` ve `reload` yalnızca konsoldan çalışır. Oyuncular hesaplarını `/crafter link` ile bağlayabilir.
+    `connect`, `status` ve `reload` yalnızca konsoldan çalışır. Oyuncular hesaplarını `/crafter link` ile bağlayabilir. Ayrıntı: [Hytale](/tr/guide/game-servers/hytale).
   </Accordion>
   <Accordion title="Garry's Mod">
-    Eklentiyi `garrysmod/addons/crafter_connector/` olarak kur. Bağlantı için konsolda `crafter_connect <KOD>` (ya da `crafter_link <KOD>`) çalıştır; durum için `crafter_status`, yeniden yükleme için `crafter_reload`. GWSockets modülü yoksa bağlayıcı HTTP ile çalışır. Oyuncular Steam ile giriş yapar ya da vitrinde Steam hesabını bağlar; oyunda `!crafter link` bunu hatırlatır. Komutlarda `{steamid64}`, eski biçimli SteamID için `{steamid}` (`STEAM_0:Y:Z`, ULX ile uyumlu) ve `{userid}` kullanabilirsin.
+    Eklentiyi `garrysmod/addons/crafter_connector/` olarak kur. Bağlantı için konsolda `crafter_connect <KOD>` (ya da `crafter_link <KOD>`) çalıştır; durum için `crafter_status`, yeniden yükleme için `crafter_reload`. GWSockets modülü yoksa bağlayıcı HTTP ile çalışır. Oyuncular Steam ile giriş yapar ya da vitrinde Steam hesabını bağlar; oyunda `!crafter link` bunu hatırlatır. Komutlarda `{steamid64}`, eski biçimli SteamID için `{steamid}` (`STEAM_0:Y:Z`, ULX ile uyumlu) ve `{userid}` kullanabilirsin. Ayrıntı: [Garry's Mod](/tr/guide/game-servers/gmod).
   </Accordion>
 </AccordionGroup>
+
+## Oyun başına mağaza kuralları
+
+Crafter ürünleri kaydettiğinde kontrol eder; her oyunun yayıncısının kendi kuralları var.
+
+| Oyun | Kurallar |
+|---|---|
+| Tüm oyunlar | Rastgele ödüllü ürün (sandık, loot box, çark), kumar, nakde çevirme, gerçek para ticareti, NFT ve kripto yok. Bir ürünün verdiği şeye sahip olduğunu ya da satmaya yetkili olduğunu ürün başına bir kez onaylarsın. Vitrin alt bilgisi, yayıncıyla bağlantılı olmadığını ve onun onayını taşımadığını belirtir. |
+| Minecraft | Pelerin ve Minecoin yok. |
+| Rust | Facepunch DLC eşyaları yok. |
+| Unturned | Gold Upgrade ve Steam Market eşyaları yok. Bir ürün oynanışı etkiliyorsa sunucunun gelir elde etme ayarını **Monetized** yap. |
+| Garry's Mod | Facepunch DLC ya da eşyaları (Steam Marketplace eşyaları ve anahtarlar dahil) ve "resmî" marka kullanımı yok. Rütbe, ayrıcalık, kozmetik ve sunucu parası serbest. |
+| Counter-Strike 2 | Yalnızca rütbe, VIP, slot, etiket ve ayrıcalık. Skin, bıçak, eldiven, ajan, çıkartma, silah boyası, envanter eşyası, kasa ya da anahtar yok; sahte rütbe ve madalya da yok. |
+| Hytale | Resmî Hytale ya da Hypixel markası yok. Mağazanın yaş derecesi olmalı ve ödemeden önce iade koşulları gösterilir. Satıcı (merchant of record) sensin. |
+
+Mevcut ürünlerin engellenmez; bir sonraki düzenlemede kontrol edilir.
 
 ## İlgili sayfalar
 

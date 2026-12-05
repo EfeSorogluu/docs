@@ -1,119 +1,99 @@
 ---
 title: "Minecraft"
-description: "Bu rehber, Minecraft sunucunuz ile Crafter entegrasyonunuzu ve otomatik mağaza teslimatlarınızı gerçekleştirmeniz için gerekli adımları detaylıca açıklar"
+description: "CrafterConnect eklentisini Minecraft sunucuna kur, bağlantı koduyla bağla ve teslimat komutlarını çalıştır."
 ---
 
-Crafter, sunucunuz ile web siteniz arasındaki komut iletimi ve veri senkronizasyonunu sağlamak için birden fazla bağlantı protokolünü destekler.
+CrafterConnect, Crafter'ın resmî Minecraft eklentisidir. Satın alımları sunucuna teslim eder, onaylar ve oyun içi mağaza ile sandık menülerini çalıştırır. Paper ve Spigot (Purpur dahil) ile Velocity ve BungeeCord/Waterfall proxy'lerinde çalışır. Java ve Bedrock (Geyser) oyuncuları desteklenir.
 
-<Tabs>
-  <Tab title="CrafterConnect (Önerilen)">
-    <Note>
-      **CrafterConnect 2.0** ile kurulum bağlantı koduyla (`/crafter connect`) yapılır; elle yapılandırma gerekmez. Ayrıntılar: [CrafterConnect eklentisi](/tr/developers/crafterconnect). Aşağıdaki adımlar 2.0'dan eski eklenti sürümleri içindir.
-    </Note>
+Kurulum bir **bağlantı koduyla** yapılır: website ID, gizli anahtar ya da server ID'yi elle kopyalamazsın. Eklenti, güvenlik ve komut kuyruğu ayrıntıları: [CrafterConnect eklentisi](/tr/developers/crafterconnect).
 
-    <Tip>
-      **En Kararlı ve Güvenli Seçenek:** Velocity ve Spigot/Paper tabanlı sunucular için özel olarak geliştirilmiş resmi `CrafterConnect` eklentisi, gecikmesiz senkronizasyon ve gelişmiş güvenlik sağlar.
-    </Tip>
+## Gereksinimler
 
-    <Steps>
-      <Step title="Eklentiyi İndirin">
-        [GitHub Releases](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/latest) sayfası üzerinden güncel `crafter-connect-spigot-<sürüm>.jar` (Paper/Spigot; proxy için `velocity` veya `bungee` jar'ı) dosyasını indirin ve sunucunuzun `plugins/` dizinine yerleştirin.
-      </Step>
-      <Step title="Website ve Server ID Bilgilerini Alın">
-        1. [Dashboard \> Sunucular](https://app.crafter.net.tr/tr/dashboard/settings/servers) sayfasına gidin.
-        2. Yeni bir sunucu oluşturun ya da mevcut sunucunuzun **Düzenle** butonuna tıklayın.
-        3. Açılan sayfada yer alan **Website ID** ve **Server ID** değerlerini kopyalayın.
+- Paper ya da Spigot, ya da Velocity veya BungeeCord/Waterfall proxy. Eklenti sürümü **2.0.0 veya daha yeni**.
+- Sunucudan Crafter API'ye giden HTTPS ve WebSocket (443) erişimi. Dışarıdan güvenlik duvarı portu açmak gerekmez.
+- Konsol erişimi.
 
-        <Frame caption="Sunucu ayarları ekranından Website ID ve Server ID değerlerini kopyalayın">
-          ![Görsel 2026 08 19 224904288](/images/görsel_2026-08-19_224904288.png "Görsel 2026 08 19 224904288")
-        </Frame>
+## Kurulum
 
-        <Note>
-          Yeni sunucu eklerken `Server ID` hemen görünmez; sunucuyu kaydedip tekrar düzenleme ekranına girdiğinizde ID oluşmuş olacaktır.
-        </Note>
-      </Step>
-      <Step title="Plugin Secret Key Oluşturun">
-        1. [Dashboard \> Güvenlik](https://app.crafter.net.tr/tr/dashboard/settings/security) sekmesine geçin.
-        2. **Eklenti Senkronizasyonunu Etkinleştir** seçeneğini aktif edip ayarları kaydedin.
-        3. Oluşan `Plugin Secret Key` anahtarını kopyalayın.
+<Steps>
+  <Step title="Eklentiyi indir">
+    Güncel `crafter-connect-spigot-<sürüm>.jar` dosyasını (Paper/Spigot; proxy'de `velocity` ya da `bungee` jar'ı) [GitHub Releases](https://github.com/Crafter-CMS/CrafterConnect/releases/latest) sayfasından ya da paneldeki **İndir** düğmesiyle indir. Sunucunun `plugins/` klasörüne koy (proxy'de proxy'nin `plugins/` klasörüne) ve yeniden başlat.
+  </Step>
+  <Step title="Bağlantı kodu al">
+    Panelde **Ayarlar › Sunucular › Sunucu bağla** yolunu aç, **Minecraft**'ı ve platformunu seç (ör. Paper). Panel 15 dakika geçerli, tek kullanımlık bir kod üretir.
+  </Step>
+  <Step title="Komutu çalıştır">
+    Sunucu (ya da proxy) konsolunda panelin gösterdiği komutu çalıştır:
 
-        <Frame caption="Güvenlik sayfasından eklenti senkronizasyonunu aktif edin ve Secret Key'i alın">
-          ![Görsel 2026 08 19 224954528](/images/görsel_2026-08-19_224954528.png "Görsel 2026 08 19 224954528")
-        </Frame>
-      </Step>
-      <Step title="config.yml Dosyasını Yapılandırın">
-        Sunucunuzu bir kez başlatıp kapattıktan sonra oluşan `plugins/CrafterConnect/config.yml` dosyasını açarak değerleri yapıştırın:
+    ```text
+    /crafter connect <KOD>
+    ```
 
-        ```yaml config.yml
-        # CrafterConnect Yapılandırma Dosyası
-        
-        # API Ayarları
-        # Website ID ve Secret'ı crafter.net.tr dashboard'undan alabilirsiniz.
-        api-url: "api.crafter.net.tr"
-        website-id: "BURAYA_WEBSITE_ID_GIRIN"
-        plugin-secret: "BURAYA_PLUGIN_SECRET_GIRIN"
-        
-        # Sunucu ID'si (Bu sunucunun dashboard'daki ID'si ile aynı olmalıdır)
-        server-id: "BURAYA_SERVER_ID_GIRIN"
-        
-        # Dil Ayarı (tr, en gibi lang/ klasöründeki dosya ismi)
-        language: "tr"
-        
-        # Gelişmiş Ayarlar
-        reconnect-delay-seconds: 5
-        ping-interval-seconds: 30
-        debug-mode: false
-        use-ssl: true
-        ```
+    Sunucunun mağazana bağlandığını görürsün. Panel eklenti sürümüyle birlikte **Sunucu bağlandı** gösterir.
+  </Step>
+  <Step title="Ürün ekle">
+    **Ürün ekle**'ye bas ve teslimat komutlarını ayarla (aşağıya bak).
+  </Step>
+</Steps>
 
-        Sunucunuzu yeniden başlattığınızda ve sunucular bölümünde test komutunu gönderince başarı durumuyla ilgili mesaj konsola iletilecektir. 
-      </Step>
-    </Steps>
-  </Tab>
-  <Tab title="RCON">
-    Sunucunuzda harici bir eklenti çalıştırmadan, doğrudan Minecraft'ın yerel uzak yönetim protokolü üzerinden komut göndermek isterseniz RCON yöntemini kullanabilirsiniz.
+Proxy'de eklentiyi proxy'ye kur ve komutu proxy konsolunda çalıştır. `crafter status` komutu bağlantıyı gösterir.
 
-    <Steps>
-      <Step title="server.properties Ayarlarını Düzenleyin">
-        Minecraft sunucu kök dizinindeki `server.properties` dosyasında şu parametreleri aktif edin:
+## Ürünlerindeki komutlar
 
-        ```properties server.properties
-        enable-rcon=true
-        rcon.port=25575
-        rcon.password=GucluBirSifre123!
-        ```
-      </Step>
-      <Step title="Sunucuyu Crafter Paneline Ekleyin">
-        [Dashboard \> Sunucular](https://app.crafter.net.tr/tr/dashboard/settings/servers) sayfasına gidin, protokol türünü **RCON** olarak seçin ve bilgileri girin:
+Teslimat komutları sunucu konsolunda çalışır. Şu yer tutucuları kullanabilirsin:
 
-        - **IP Adresi:** Sunucunuzun dışa açık IP adresi
-        - **Port:** `server.properties` dosyasındaki `rcon.port` değeri (Varsayılan: `25575`)
-        - **Şifre:** Belirlediğiniz `rcon.password` şifresi
+| Yer tutucu | Değer |
+|---|---|
+| `%username%` | Oyuncunun kullanıcı adı |
+| `%mc_uuid%` | Microsoft ile doğrulanmış Minecraft UUID'si |
+| `%xuid%` | Bedrock oyuncusunun Xbox kimliği |
 
-        <Frame caption="RCON bağlantı protokolü yapılandırma ekranı">
-          ![Görsel 2026 08 19 225119308](/images/görsel_2026-08-19_225119308.png "Görsel 2026 08 19 225119308")
-        </Frame>
-      </Step>
-    </Steps>
-  </Tab>
-  <Tab title="Websender">
-    Mevcut altyapınızda Websender eklentisini kullanmaya devam etmek istiyorsanız bu seçeneği tercih edebilirsiniz.
+Örnekler:
 
-    <Steps>
-      <Step title="Websender Bilgilerini Hazırlayın">
-        Sunucunuzdaki Websender eklentisinin yapılandırma dosyasında (`config.yml`) yer alan port ve şifre bilgilerini not edin.
-      </Step>
-      <Step title="Crafter Paneline Tanımlayın">
-        [Dashboard \> Sunucular](https://app.crafter.net.tr/tr/dashboard/settings/servers) sayfasına gidin, protokol türünü **Websender** olarak seçin:
+```text
+lp user %username% parent add vip
+give %username% diamond 16
+eco give %username% 5000
+```
 
-        - **IP Adresi:** Sunucunuzun IP adresi
-        - **Port:** Websender portu
-        - **Şifre:** Websender yapılandırma şifresi
+Oyuncu satın alırken çevrimdışıysa eklenti komutu sıraya alır ve oyuncu girince çalıştırır. Oyuncular oyun içi mağazayı `/crafter magaza` ile, sandığı `/crafter sandik` ile açabilir.
 
-        <Frame caption="Websend bağlantı protokolü yapılandırma ekranı">
-          ![Görsel 2026 08 19 225159242](/images/görsel_2026-08-19_225159242.png "Görsel 2026 08 19 225159242")
-        </Frame>
-      </Step>
-    </Steps>
-  </Tab>
-</Tabs>
+## Minecraft için mağaza kuralları
+
+Pelerin ve Minecoin satılamaz. Rastgele ödüllü ürünler (sandık, loot box) CrafterPayments ile satılamaz. Bkz. [Desteklenen oyunlar ve bağlayıcılar](/tr/guide/game-servers/connectors#oyun-başına-mağaza-kuralları).
+
+## Sorun giderme
+
+<AccordionGroup>
+  <Accordion title="Kod geçersiz ya da süresi dolmuş">
+    Kod 15 dakika geçerlidir ve bir kez kullanılır. Panelde **Yeni kod üret**'e bas.
+  </Accordion>
+  <Accordion title="Sunucu Bağlı değil kalıyor">
+    Eklenti sürümünün 2.0.0 veya daha yeni olduğunu ve sunucunun 443 portundan Crafter API'ye ulaşabildiğini kontrol et. Konsolda `crafter status` çalıştır.
+  </Accordion>
+  <Accordion title="Bir satın alma ulaşmadı">
+    Siparişi panelde kontrol et. **İncelemeye düşer** komutun başarısız olduğunu ya da izinli önek kuralına takıldığını gösterir. Oyuncu çevrimdışıysa komut, oyuncu girene kadar bekler.
+  </Accordion>
+  <Accordion title="Crack sunucum var">
+    CrafterConnect'i mutlaka bir giriş eklentisiyle (AuthMe ya da LimboAuth) birlikte çalıştırmalısın. Aksi halde bir oyuncu başkasının adıyla girip onun satın aldığını alabilir. Bkz. [CrafterConnect eklentisi](/tr/developers/crafterconnect).
+  </Accordion>
+</AccordionGroup>
+
+## Eski bağlantılar
+
+<AccordionGroup>
+  <Accordion title="2.0'dan eski eklenti (config.yml)">
+    2.0'dan eski eklentiler `plugins/CrafterConnect/config.yml` içindeki `website-id`, `plugin-secret` ve `server-id` ile kurulur. Eski bağlantılar çalışmaya devam eder; ancak eklentiyi 2.0'a güncelle ve **Ayarlar › Sunucular**'da sunucuda **Yeniden bağla**'yı kullan: sunucunun kimliği ve ürünleri aynı kalır.
+  </Accordion>
+  <Accordion title="RCON ve WebSender">
+    RCON ve WebSender bağlantıları kaldırılıyor. Hâlâ bunlardan birini kullanan sunucu için panel uyarı gösterir. CrafterConnect 2.0'a geç ve teslimatın sürmesi için **Yeniden bağla**'yı seç.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Desteklenen oyunlar ve bağlayıcılar" href="/tr/guide/game-servers/connectors" />
+  <Card title="Oyun sunucunu bağla" href="/tr/guide/game-servers/connect-server" />
+  <Card title="CrafterConnect (geliştirici)" href="/tr/developers/crafterconnect" />
+</CardGroup>

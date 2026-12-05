@@ -212,6 +212,11 @@
                   "tr/guide/game-servers/connectors",
                   "tr/guide/game-servers/mta-sa",
                   "tr/guide/game-servers/sa-mp",
+                  "tr/guide/game-servers/rust",
+                  "tr/guide/game-servers/cs2",
+                  "tr/guide/game-servers/unturned",
+                  "tr/guide/game-servers/gmod",
+                  "tr/guide/game-servers/hytale",
                   "tr/game-servers/minecraft"
                 ]
               },
@@ -320,7 +325,8 @@
                 "group": "SDK ve entegrasyonlar",
                 "pages": [
                   "tr/developers/sdk",
-                  "tr/developers/crafterconnect"
+                  "tr/developers/crafterconnect",
+                  "tr/developers/mcp"
                 ]
               }
             ]
@@ -528,6 +534,11 @@
                   "en/guide/game-servers/connectors",
                   "en/guide/game-servers/mta-sa",
                   "en/guide/game-servers/sa-mp",
+                  "en/guide/game-servers/rust",
+                  "en/guide/game-servers/cs2",
+                  "en/guide/game-servers/unturned",
+                  "en/guide/game-servers/gmod",
+                  "en/guide/game-servers/hytale",
                   "en/game-servers/minecraft"
                 ]
               },
@@ -636,7 +647,8 @@
                 "group": "SDK and integrations",
                 "pages": [
                   "en/developers/sdk",
-                  "en/developers/crafterconnect"
+                  "en/developers/crafterconnect",
+                  "en/developers/mcp"
                 ]
               }
             ]

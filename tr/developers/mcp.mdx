@@ -1,0 +1,144 @@
+---
+title: "MCP: Crafter yapay zeka asistanında"
+description: "Claude, Cursor veya VS Code'u MCP sunucularıyla Crafter mağazana ya da geliştirici dokümanlarına bağla: kurulum, araçlar, kapsamlar, plan limitleri ve bağlantıyı kesme."
+---
+
+Crafter'ın iki MCP sunucusu var. MCP (Model Context Protocol), bir yapay zeka asistanının Crafter ile sabit bir araç listesi üzerinden çalışmasını sağlar.
+
+| Sunucu | URL | Giriş | Ne için |
+|---|---|---|---|
+| **Crafter** (mağaza) | `https://mcp.crafter.net.tr/mcp` | Evet, Crafter hesabınla (OAuth 2.1) | Kendi mağazana bak: siparişler, teslimatlar, ürünler, satışlar. Taslak hazırla. |
+| **Crafter Docs** | `https://mcp.crafter.net.tr/mcp/docs` | Hayır | Geliştirici dokümanlarında ara ve oku, tema şemasını al, tema parçalarını doğrula. Salt okunur, IP başına dakikada 60 istek. |
+
+<Note>
+Geliştiriciler için üçüncü bir sunucu (`/mcp/dev`) hazırlanıyor, henüz kullanıma açık değil.
+</Note>
+
+## Kurulum
+
+<Tabs>
+  <Tab title="Claude (web, masaüstü, mobil)">
+    1. **Settings → Connectors** bölümünü aç.
+    2. **Add custom connector** seçeneğini seç.
+    3. `https://mcp.crafter.net.tr/mcp` (mağaza) ya da `https://mcp.crafter.net.tr/mcp/docs` (doküman) adresini yapıştırıp kaydet.
+    4. Mağaza sunucusunda Crafter hesabınla giriş yap, mağazayı seç ve kapsamları onayla.
+  </Tab>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --transport http crafter https://mcp.crafter.net.tr/mcp
+    claude mcp add --transport http crafter-docs https://mcp.crafter.net.tr/mcp/docs
+    ```
+
+    Sonra Claude Code'da `/mcp` çalıştır ve `crafter` sunucusunun girişini tarayıcıda yap. Doküman sunucusu giriş istemez.
+  </Tab>
+  <Tab title="Cursor">
+    Bunu `.cursor/mcp.json` dosyasına (ya da genel `mcp.json` dosyasına) ekle:
+
+    ```json
+    {
+      "mcpServers": {
+        "crafter": { "type": "http", "url": "https://mcp.crafter.net.tr/mcp" },
+        "crafter-docs": { "type": "http", "url": "https://mcp.crafter.net.tr/mcp/docs" }
+      }
+    }
+    ```
+
+    Cursor sorduğunda mağaza sunucusuna tarayıcıda giriş yap.
+  </Tab>
+  <Tab title="VS Code">
+    Bunu `.vscode/mcp.json` dosyasına ekle:
+
+    ```json
+    {
+      "servers": {
+        "crafter": { "type": "http", "url": "https://mcp.crafter.net.tr/mcp" },
+        "crafter-docs": { "type": "http", "url": "https://mcp.crafter.net.tr/mcp/docs" }
+      }
+    }
+    ```
+
+    Sunucuyu editörden başlat ve istendiğinde giriş yap.
+  </Tab>
+</Tabs>
+
+## Giriş ve erişim
+
+Mağaza sunucusu PKCE'li OAuth 2.1 kullanır. Onay ekranında Crafter hesabınla giriş yapar, **mağazayı** ve **kapsamları** seçersin. Erişim aynı anda üç şeyle sınırlanır: panel yetkilerin, planın ve verdiğin kapsamlar. Yenileme token'ları her kullanımda döner.
+
+Asistan mağaza verisini güvenilmeyen veri olarak alır; ürün adı ya da sipariş notu içindeki metin hiçbir zaman talimat sayılmaz. Sunucu konuşma içeriğini saklamaz. Yalnızca araç adını, sonucu ve süreyi kaydeder; girdileri kaydetmez.
+
+Mağaza sunucusu iade yapamaz, para taşıyamaz, ödeme hesabını değiştiremez, bir şey silemez ve sunucu komutu çalıştıramaz.
+
+## Kapsamlar
+
+| Kapsam | Neye erişim verir | Varsayılan |
+|---|---|---|
+| `read_store` | Mağaza özeti | Evet |
+| `read_products` | Ürünler ve kategoriler | Evet |
+| `read_orders` | Siparişler | Evet |
+| `read_deliveries` | Teslimat durumu | Evet |
+| `read_coupons` | Kuponlar | Evet |
+| `read_customers:limited` | Kişisel verisi maskelenmiş müşteri | Hayır |
+| `write_products` | Gizli ürün taslakları | Hayır |
+| `write_coupons` | Pasif kupon taslakları | Hayır |
+
+## Mağaza sunucusu araçları
+
+| Araç | Ne yapar | Plan |
+|---|---|---|
+| `search_docs` | Crafter yardım dokümanlarında arar | Tümü |
+| `get_store_summary` | Plan, katalog boyutu ve son hareketler | Tümü |
+| `list_orders`, `get_order` | Siparişleri duruma ya da müşteriye göre listeler, bir siparişi açar | Tümü (Free: ilk sayfa, 10 kayıt) |
+| `get_delivery_status` | Oyun içi ya da dijital teslimatın tamamlanıp tamamlanmadığı | Tümü |
+| `list_products`, `get_product` | Ürünlere göz atar, bir ürünü açar | Tümü (Free: ilk sayfa, 10 kayıt) |
+| `get_sales_stats` | Bir dönemin satış istatistikleri | Tümü (Free: 30 güne kadar, diğerleri 90 güne kadar) |
+| `get_customer` | Kişisel verisi maskelenmiş tek müşteri | Pro, Business |
+| `create_product_draft` | **Gizli** ürün oluşturur | Pro, Business |
+| `create_coupon_draft` | **Pasif** kupon oluşturur | Pro, Business |
+
+Taslaklar kendiliğinden yayına girmez. Onları panelde inceleyip yayınlarsın.
+
+Örnek istekler:
+
+- "Crafter mağazamın özetini ve son 30 günün satışlarını ver."
+- "Hangi ödenmiş siparişler hâlâ teslimat bekliyor ya da incelemede?"
+- "%15 indirimli, en az 10 sepet tutarlı, 100 kullanımla sınırlı WINTER15 adlı bir taslak kupon oluştur."
+
+## Doküman sunucusu araçları
+
+| Araç | Ne yapar |
+|---|---|
+| `search_docs` | Geliştirici dokümanlarında anahtar kelime araması (tema v2 ve Liquid, headless SDK, uygulamalar, OAuth, webhook'lar) |
+| `get_doc` | Bir dokümanı ya da bir bölümünü okur |
+| `get_theme_schema` | Tema v2 yapısı, ayar türleri, bölüm ve blok şeması, limitler, Liquid nesneleri ve marketplace kuralları |
+| `validate_theme_snippet` | Bir Liquid dosyasında, JS varlığında ya da JSON şemasında tema CLI'ın ve marketplace incelemesinin kontrollerini çalıştırır. Gönderdiğin hiçbir şey saklanmaz. |
+
+Doküman sunucusunun hiçbir mağaza verisine erişimi yoktur.
+
+## Plan limitleri
+
+Limitler mağaza başına sayılır ve planına göre değişir.
+
+| | Free | Pro | Business |
+|---|---|---|---|
+| Dakikadaki istek (giriş izni başına) | 20 | 60 | 120 |
+| Aylık araç çağrısı | Panelinde gör | 20.000 | 100.000 |
+| Taslak araçları ve müşteri sorgusu | Hayır | Evet | Evet |
+| Toplu taslakta kayıt sayısı | Yok | 25 | 100 |
+
+Araç listesini almak ve oturum başlatmak aylık toplama sayılmaz. Taslaklar aylık yapay zeka eylem limitine de sayılır. Bkz. [Cora planları ve limitleri](/tr/guide/cora/plans-and-limits).
+
+## Bağlantıyı kes
+
+- **Panelde:** **Uygulamalar** bölümünü aç ve bağlantıyı kaldır. Erişim hemen durur.
+- **Asistanında:** Claude'da **Settings → Connectors** bölümünden bağlayıcıyı kaldır ya da sunucuyu editörünün MCP ayarlarından sil.
+
+Asistanda kaldırmak bağlantıyı yalnızca orada kaldırır; erişim token'ının artık çalışmadığından emin olmak için panelden de iptal et.
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Cora" href="/tr/guide/cora/overview" />
+  <Card title="Kurulu uygulamalar" href="/tr/guide/apps/installed" />
+  <Card title="Geliştiriciler" href="/tr/developers/index" />
+</CardGroup>

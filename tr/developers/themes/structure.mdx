@@ -131,11 +131,35 @@ Bütün şablon, bölüm ve snippet'lerde kullanılabilen başlıca nesneler:
 | `cart` | Sepet: `cart.items`, `cart.item_count`, `cart.total_price`, `cart.coupon`, `cart.currency` |
 | `catalog` | Mağazanın ürün, kategori, sunucu, sayfa ve yazı listeleri (okunduğunda yüklenir) |
 | `search` | Arama sayfasında `search.terms`, `search.performed`, `search.results_count`, `search.products`, `search.posts` |
-| `stats` | Herkese açık istatistikler; ör. `stats.totalMembers`, `stats.serverCount` |
+| `stats` | Herkese açık istatistikler; ör. `stats.totalMembers`, `stats.serverCount`. Aynı sayılara giriş yapmadan aşağıdaki herkese açık istatistik API'siyle de ulaşılır. |
 
 Sayfaya özel veriler (ürün sayfasında `product`, kategori sayfasında kategori ve ürünleri, yazı sayfasında yazı) ilgili şablonda gelir. Bölümlere özel değişkenler (`section`, `block`) için [Bölümler ve bloklar](/tr/developers/themes/sections) sayfasına bakın.
 
 `{% render 'snippet' %}` ile çağrılan snippet'ler sayfanın kök değişkenlerini (`settings`, `website`, `customer` …) doğrudan görür.
+
+## Herkese açık istatistik API'si
+
+Vitrin istatistikleri giriş yapmadan da sunulur; bir açılış sayfasında ya da uygulamada gösterebilirsin:
+
+```text
+GET https://api.crafter.net.tr/website/v2/<websiteId>/statistics/public
+```
+
+```json
+{
+  "onlinePlayers": 42,
+  "onlineServers": 2,
+  "totalSales": 1280,
+  "totalSalesAmount": null,
+  "totalMembers": 5400,
+  "forum": { "topics": 120, "posts": 860, "members": 210 },
+  "updatedAt": "2026-11-24T10:00:00.000Z"
+}
+```
+
+- Anahtar ya da token gerekmez ve kişisel veri içermez. Yalnızca sayılar döner.
+- Yanıt mağaza başına 60 saniye önbelleğe alınır; IP başına dakikada en çok 60 istek.
+- `onlinePlayers` bağlı sunucuların heartbeat'lerinden gelir; hiçbir sunucu sayı bildirmiyorsa `null` olur. Mağaza [Marka](/tr/guide/settings/branding) ayarlarında **Herkese açık istatistikler**'i açmadıysa `totalSales` ve `totalSalesAmount` `null` döner.
 
 ## Canlı sunucu durumu
 

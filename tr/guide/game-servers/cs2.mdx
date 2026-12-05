@@ -1,0 +1,96 @@
+---
+title: "Counter-Strike 2 bağlayıcısı"
+description: "Crafter eklentisini CS2 sunucusuna (CounterStrikeSharp) kur, mağazana bağla ve satın alma komutlarını çalıştır."
+---
+
+Crafter bağlayıcısı, mağaza satın alımlarını Counter-Strike 2 sunucusuna CounterStrikeSharp eklentisi olarak teslim eder. Oyuncuların bir şey indirmesi gerekmez.
+
+<Warning>
+Valve'in kuralları yalnızca rütbe, VIP, ayrılmış slot, etiket ve eşya olmayan diğer ayrıcalıkların satışına izin verir. Skin, bıçak, eldiven, ajan, çıkartma, silah boyası, envanter eşyası, kasa ya da anahtar asla satma.
+</Warning>
+
+## Gereksinimler
+
+- [Metamod:Source](https://www.sourcemm.net/) ve [CounterStrikeSharp](https://docs.cssharp.dev/) kurulu bir CS2 dedicated server.
+- Crafter API'ye giden HTTPS ve WebSocket (`wss`, 443) erişimi. WebSocket yoksa bağlayıcı HTTP kullanır.
+- Sunucu konsoluna erişim.
+- Alıcılar vitrinde Steam ile giriş yapar. Crafter doğrulanmış SteamID64'ü sunucuya gönderir.
+
+## Kurulum
+
+<Steps>
+  <Step title="Bağlayıcıyı indir">
+    Panelde **Ayarlar › Sunucular › Sunucu bağla** yolunu aç, **Counter-Strike 2**'yi seç ve **İndir** düğmesiyle `CrafterConnector.dll` dosyasını al.
+  </Step>
+  <Step title="Eklentiyi kopyala">
+    Dosyayı `game/csgo/addons/counterstrikesharp/plugins/CrafterConnector/` klasörüne koy ve sunucuyu bir kez başlat. Ayar dosyası `game/csgo/addons/counterstrikesharp/configs/plugins/CrafterConnector/CrafterConnector.json` yolunda oluşur.
+  </Step>
+  <Step title="Bağlan">
+    Pencerede kodu kopyala. **Sunucu konsolunda** (oyunda değil) şunu çalıştır:
+
+    ```
+    css_crafter_connect <KOD>
+    ```
+
+    Token `plugins/CrafterConnector/data/state.json` dosyasına kaydedilir. O dosyayı kimseyle paylaşma.
+
+    <Note>
+    Panelin kopyala düğmesi `/crafter connect <KOD>` gösterebilir. CS2'de konsol komutu `css_crafter_connect <KOD>` şeklindedir.
+    </Note>
+  </Step>
+  <Step title="Kontrol et">
+    `css_crafter_status` çalıştır. Sunucunun bağlı olup olmadığını ve kullanılan aktarımı gösterir.
+  </Step>
+</Steps>
+
+<Info>
+Boş bir CS2 sunucusu uyku moduna geçer ve komutlar biri girene kadar bekler. Oyuncu gerektirmeyen komutlar için `sv_hibernate_when_empty 0` ayarla.
+</Info>
+
+## Ürünlerindeki komutlar
+
+Ürün komutu, sunucu konsolunda çalışan tek bir satırdır. Değişkenler:
+
+| Değişken | Değer |
+|---|---|
+| `{steamid64}` / `{player_id}` | Alıcının SteamID64'ü |
+| `{player_name}` | Oyun içi ad; komut oyuncu çevrimiçi olana kadar bekler |
+| `{username}` | Oyuncu çevrimiçiyse oyun içi ad, değilse kimlik |
+| `{userid}` | Oyuncunun slotu (`#userid` hedefleri için) |
+
+Mağaza yer tutucuları `%steam_id%` ve `%username%` de çalışır. Örnek: `css_addvip {steamid64} 30` (VIP eklentinin sunduğu komut). CS2'de her ürünün bir **türü** olmalıdır (rütbe, VIP, slot, etiket ya da ayrıcalık).
+
+## Ayarlar
+
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `apiUrl` | `https://api.crafter.net.tr` | Crafter API adresi |
+| `transport` | `auto` | `auto`: WebSocket, HTTP yedekli; `http`: yalnızca HTTP |
+| `onlineOnly` | `true` | Yalnızca sunucudaki oyunculara teslim et |
+| `commandDelayMs` | `250` | Komutlar arası bekleme |
+| `pollIntervalSeconds` | `10` | HTTP modu: başarısız ya da meşgul turdan sonra bekleme (en az 5) |
+| `debug` | `false` | Ayrıntılı log |
+
+## Sorun giderme
+
+<AccordionGroup>
+  <Accordion title="css_crafter_connect kodun geçersiz ya da süresi dolmuş olduğunu söylüyor">
+    Kod 15 dakika geçerlidir ve bir kez kullanılır. Panelde yeni kod oluştur. Komutu oyun sohbetinde değil, sunucu konsolunda çalıştır.
+  </Accordion>
+  <Accordion title="Boş sunucuda satın almalar bekliyor">
+    Sunucu uyku modunda. `sv_hibernate_when_empty 0` ayarla ya da bir oyuncunun girmesini bekle.
+  </Accordion>
+  <Accordion title="Ürün kaydedilemiyor">
+    CS2 ürünleri rütbe, VIP, slot, etiket ya da ayrıcalık olmalıdır. Eşya, skin, kasa ve anahtar reddedilir.
+  </Accordion>
+  <Accordion title="Bir satın alma ulaşmadı">
+    Siparişi panelde kontrol et. **İncelemeye düşer** komutun başarısız olduğunu gösterir; nedeni konsolda `[Crafter]` ardından görürsün. Alıcının Steam ile giriş yaptığını kontrol et.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Desteklenen oyunlar ve bağlayıcılar" href="/tr/guide/game-servers/connectors" />
+  <Card title="Oyun sunucunu bağla" href="/tr/guide/game-servers/connect-server" />
+</CardGroup>
