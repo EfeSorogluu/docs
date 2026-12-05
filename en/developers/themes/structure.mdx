@@ -131,11 +131,78 @@ The main objects available in every template, section and snippet:
 | `cart` | Cart: `cart.items`, `cart.item_count`, `cart.total_price`, `cart.coupon`, `cart.currency` |
 | `catalog` | The store's product, category, server, page and post lists (loaded when read) |
 | `search` | On the search page: `search.terms`, `search.performed`, `search.results_count`, `search.products`, `search.posts` |
-| `stats` | Public statistics, e.g. `stats.totalMembers`, `stats.serverCount` |
+| `stats` | Public statistics, e.g. `stats.totalMembers`, `stats.serverCount`. The same numbers are available without sign-in from the public stats API below. |
 
 Page-specific data (`product` on the product page, the category and its products on the category page, the post on a post page) arrives in the matching template. For section-specific variables (`section`, `block`), see [Sections and blocks](/en/developers/themes/sections).
 
 Snippets called with `{% render 'snippet' %}` see the page's root variables (`settings`, `website`, `customer` …) directly.
+
+## Public stats API
+
+Storefront statistics are also served without sign-in, so you can show them on a landing page or in an app:
+
+```text
+GET https://api.crafter.net.tr/website/v2/<websiteId>/statistics/public
+```
+
+```json
+{
+  "onlinePlayers": 42,
+  "onlineServers": 2,
+  "totalSales": 1280,
+  "totalSalesAmount": null,
+  "totalMembers": 5400,
+  "forum": { "topics": 120, "posts": 860, "members": 210 },
+  "updatedAt": "2026-11-24T10:00:00.000Z"
+}
+```
+
+- It needs no key or token and contains no personal data. Only counts are returned.
+- The answer is cached for 60 seconds per store; at most 60 requests per minute per IP address.
+- `onlinePlayers` comes from the connected servers' heartbeats and is `null` if no server reports a count. `totalSales` and `totalSalesAmount` are `null` unless the store turned on **Public statistics** in [Branding](/en/guide/settings/branding).
+
+## Live server status
+
+Every server in `catalog.servers` carries its live status. Crafter fetches it on its own backend (the CrafterConnect plugin heartbeat first, then a query of the game server, then the last known value) and caches it for 45 seconds, so the visitor's browser never contacts a game server or a third party.
+
+| Field | Content |
+|---|---|
+| `server.show_status` | `true` when the store owner shows the status publicly (Settings, Servers). `false`: the fields below are empty |
+| `server.status` | `online`, `offline`, `stale` (no answer, last known values shown) or `unknown` (not checked yet) |
+| `server.players`, `server.max_players` | Players online and the maximum; `nil` when the game cannot report it. Check for `nil`, a real `0` is a valid value |
+| `server.map`, `server.version`, `server.motd`, `server.ping` | Map, version, message of the day and round trip in ms; `nil` when the game does not report it |
+| `server.join_url` | One-click join link (`steam://connect/...`, `fivem://connect/cfx.re/join/...`, `mtasa://...`, `samp://...`, a Roblox game page); `nil` for games without one (Minecraft, Hytale) |
+| `server.copy_text` | What a copy-address button copies, e.g. `play.example.com:27015` |
+| `server.live` | The same data as one object (`status`, `online`, `players`, `max_players`, `name`, `motd`, `map`, `version`, `ping`, `join_url`, `copy_text`, `updated_at`) |
+
+```liquid
+{% for server in catalog.servers %}
+  {% if server.show_status and server.status == 'online' %}
+    {{ server.name }}: {{ server.players }}{% if server.max_players != nil %} / {{ server.max_players }}{% endif %}
+    {% if server.join_url %}<a href="{{ server.join_url }}">Join</a>{% endif %}
+  {% endif %}
+{% endfor %}
+```
+
+Older Liquid themes read the same data from the raw server record as `server.live` (camelCase: `maxPlayers`, `joinUrl`, `copyText`).
+
+The game starter has a ready-made `server-status` section you can add anywhere: one server, servers picked with blocks, or all servers; card, list or compact banner layout; players, maximum, map and version rows; join and copy buttons; an accent from the design tokens; and loading, offline and last-known states. `assets/server-status.js` refreshes the numbers every 30 seconds from `/api/storefront/v1/config/servers/status` on the store's own domain. The server list cards show the status too.
+
+Headless stores read `GET /v1/catalog/servers` (publishable key, see the OpenAPI document).
+
+### What each game reports
+
+| Game | Query | Join link | Status fields |
+|---|---|---|---|
+| Minecraft | MC-API.tr, then Server List Ping | none (copy IP) | players, maximum, MOTD, version, ping |
+| FiveM / RedM | server `/dynamic.json` and `/info.json`, or the Cfx.re API for a join code | `fivem://connect/cfx.re/join/<code>` or `fivem://connect/<ip:port>` | players, maximum, name, map, version |
+| CS2, Garry's Mod, Rust, ARK, DayZ, Unturned, Valheim, Empyrion, Sons of the Forest | Steam A2S_INFO (UDP query port) | `steam://connect/<ip>:<port>` | players, maximum, name, map, version, ping |
+| MTA:SA | ASE query (game port + 123) | `mtasa://<ip>:<port>` | players, maximum, name, map, version |
+| SA-MP / open.mp | SA-MP UDP query | `samp://<ip>:<port>` | players, maximum, name, ping |
+| Roblox | public games API (place id) | `https://www.roblox.com/games/<placeId>` | players, maximum, name |
+| Hytale | CrafterConnect plugin only | none (copy IP) | players, maximum, version |
+
+A server with the CrafterConnect plugin connected reports its own player count and version; the query fills what the plugin does not send. Only the address the store owner entered is ever contacted; private and internal addresses are refused.
 
 ## Filters and tags
 

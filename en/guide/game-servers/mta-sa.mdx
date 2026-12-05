@@ -1,0 +1,95 @@
+---
+title: "MTA:SA connector"
+description: "Install the Crafter resource on a Multi Theft Auto: San Andreas server, link it to your store and run purchase commands."
+---
+
+The Crafter resource delivers store purchases to an MTA:SA server. It is a server-side Lua resource: players don't download anything.
+
+## Requirements
+
+- MTA:SA server **1.6.0 or newer**.
+- Outbound HTTPS (443) from the server to the Crafter API. MTA:SA scripts have no WebSocket, so the resource uses HTTP; deliveries still arrive within a second or two.
+- Access to `mods/deathmatch/acl.xml` and the server console.
+
+## Install
+
+<Steps>
+  <Step title="Copy the resource">
+    Unzip `crafter-connector-mtasa-<version>.zip` into `mods/deathmatch/resources/` so you have `resources/crafter_connector/meta.xml`.
+  </Step>
+  <Step title="Give it the ACL rights">
+    Paste the contents of `acl-example.xml` (in the resource folder) into `mods/deathmatch/acl.xml`, inside `<acl>`, then run `aclreload` in the console.
+
+    | Right | Needed for |
+    |---|---|
+    | `function.fetchRemote` | Required: every call to Crafter. |
+    | `function.executeCommandHandler` | Commands that run another resource's command handler. |
+  </Step>
+  <Step title="Start the resource">
+    In the console run `refresh`, then `start crafter_connector`. To start it with the server add `<resource src="crafter_connector" startup="1" protected="0" />` to `mtaserver.conf`.
+  </Step>
+  <Step title="Connect">
+    In the panel open **Settings › Servers › Connect a server**, choose MTA:SA and copy the code. In the **server console** run:
+
+    ```
+    crafter_connect <CODE>
+    ```
+
+    You see `Linked to store "<store name>"`. The token is saved in `resources/crafter_connector/data/state.json`. Never share that file.
+  </Step>
+</Steps>
+
+`crafter_status` shows the connection, `crafter_reload` re-reads `data/config.json`. Players can't use these commands unless their ACL group has `command.crafter_connect`.
+
+## Commands in your products
+
+A product command is one line, written like a console line. Use `"double quotes"` around values that may contain spaces and always quote the variables.
+
+| Variable | Value |
+|---|---|
+| `{player_id}` | The buyer's store username |
+| `{username}` | The in-game name if the player is online, otherwise the store username |
+| `{player_name}` | The in-game name; the command waits until the player is online |
+
+Built-in commands:
+
+| Command | What it does |
+|---|---|
+| `givemoney "<player>" <amount>`, `takemoney "<player>" <amount>` | Adds or removes money (1 to 100,000,000) |
+| `giveweapon "<player>" <id or name> [ammo]` | Gives a weapon (default 100 ammo) |
+| `givevehicle "<player>" <model id or name>` | Creates the vehicle next to the player |
+| `sethealth`, `setarmor`, `setskin` | Health and armor 0-100, skin id |
+| `say <text>`, `msg "<player>" <text>` | Chat message to everyone or to one player |
+
+Examples: `givemoney "{player_name}" 5000`, `giveweapon "{player_name}" ak-47 300`, `say "Thanks {player_name}!"`.
+
+To plug in your own gamemode (bank, garage, VIP system) you have three options:
+
+- **Hook**: handle the `onCrafterCommand` event (`command, player, args, line`) in your resource and call `cancelEvent()` when you handled it.
+- **Export**: list `"resource.function"` in `allowedExports` in `data/config.json` and use `callexport <resource> <function> [args]` in the product.
+- **Command handler**: any other first word runs that resource command as the buyer (the buyer must be online).
+
+If a command fails (unknown command, player not found, bad arguments) the order goes to **needs review** and the console logs only the reason.
+
+## Settings (`data/config.json`)
+
+| Key | Default | Meaning |
+|---|---|---|
+| `apiUrl` | `https://api.crafter.net.tr` | Crafter API address |
+| `onlineOnly` | `true` | Deliver only to players who are on the server |
+| `identity` | `name` | `name`: the store username must equal the player name; `account`: it must equal the MTA:SA account name (the player must be logged in) |
+| `allowedExports` | `[]` | Exports a product may call |
+| `pollWaitSeconds` | `25` | How long a poll waits; `0` polls every `pollIntervalSeconds` |
+| `commandDelayMs` | `250` | Pause between commands |
+| `language` | `en` | Language of console replies (`en` or `tr`) |
+
+<Warning>
+A player name is not verified. On a server without a login system, another player could join under a buyer's name. Use `identity: account` with a login system for valuable items.
+</Warning>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Supported games and connectors" href="/en/guide/game-servers/connectors" />
+  <Card title="SA-MP / open.mp connector" href="/en/guide/game-servers/sa-mp" />
+</CardGroup>

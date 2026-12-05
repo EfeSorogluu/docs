@@ -1,0 +1,115 @@
+---
+title: "Hytale bağlayıcısı"
+description: "Crafter eklentisini Hytale sunucusuna kur, mağazana bağla, oyuncuların hesaplarını bağlamasını sağla ve satın alma komutlarını çalıştır."
+---
+
+Crafter bağlayıcısı, mağaza satın alımlarını Hytale sunucusuna sunucu eklentisi olarak teslim eder. Oyuncuların bir şey indirmesi gerekmez.
+
+## Gereksinimler
+
+- **0.7.7 ya da daha yeni** bir Hytale dedicated server ve Java 25.
+- Crafter API'ye giden HTTPS ve WebSocket (`wss`, aynı sunucu) erişimi. WebSocket engelliyse bağlayıcı kendiliğinden HTTP'ye geçer.
+- Sunucu konsoluna erişim.
+
+## Kurulum
+
+<Steps>
+  <Step title="Eklentiyi indir">
+    Panelde **Ayarlar › Sunucular › Sunucu bağla** yolunu aç, **Hytale**'i seç ve **İndir** düğmesiyle `CrafterConnector-Hytale-<sürüm>.jar` dosyasını al.
+  </Step>
+  <Step title="mods klasörüne kopyala">
+    Jar dosyasını sunucunun `mods/` klasörüne koy ve sunucuyu başlat (ya da yeniden başlat). Konsolda `[Crafter] Connector <sürüm>, data folder <yol>` ve `Not linked yet` satırları görünür. Veri klasöründe `config.json` ve `state.json` bulunur.
+  </Step>
+  <Step title="Bağlan">
+    Pencerede kodu kopyala. **Sunucu konsolunda** (oyunda değil) şunu çalıştır:
+
+    ```
+    crafter connect <KOD>
+    ```
+
+    Konsolda `[Crafter] Linked to store "<mağaza adı>"` satırı görünür. Token `state.json` dosyasına kaydedilir. O dosyayı kimseyle paylaşma.
+  </Step>
+  <Step title="Kontrol et">
+    `crafter status` çalıştır. Sunucunun bağlı olup olmadığını, teslimatın çalışıp çalışmadığını ve aktarımı (`websocket` ya da `http`) gösterir.
+  </Step>
+</Steps>
+
+## Komutlar
+
+`connect`, `status` ve `reload` yalnızca sunucu konsolundan çalışır. `link` oyuncular içindir.
+
+| Komut | Kim | Ne yapar |
+|---|---|---|
+| `crafter connect <KOD>` | Konsol | Sunucuyu mağazana bağlar; yeni kod yeniden bağlar ve eski token çalışmaz olur |
+| `crafter status` | Konsol | Sürüm, bağlantı durumu, aktarım, API adresi |
+| `crafter reload` | Konsol | `config.json` dosyasını yeniden okur ve teslimatı yeniden başlatır |
+| `/crafter link` | Oyuncu | Mağaza sitesinde giriş yapmışken girilecek 6 karakterlik bir kod gösterir (10 dakika geçerli, yalnızca o oyuncuya görünür) |
+| `/crafter link <KOD>` | Oyuncu | Mağaza sitesinin gösterdiği bir kodu kullanır |
+
+## Oyuncu hesaplarını bağlama
+
+Hytale hesabını bağlayan alıcı (`/crafter link` ile, sitedeki bir kodla ya da "Hytale ile giriş yap" ile) profil UUID'siyle eşleşir; böylece aynı ada sahip başka bir oyuncu onun satın aldığını alamaz. Hesabını bağlamamış alıcı, doğrulanmamış mağaza kullanıcı adıyla eşleşir. Oyuncularından satın almadan önce hesaplarını bağlamalarını iste.
+
+## Ürünlerindeki komutlar
+
+Ürün komutu, sunucu konsolunda bir yönetici yazmış gibi çalışan tek bir satırdır (başta `/` olabilir). Değişkenler:
+
+| Değişken | Değer |
+|---|---|
+| `{player_id}` | Hesabını bağlamış alıcıda profil UUID'si, aksi halde mağaza kullanıcı adı |
+| `{player_uuid}` | Hytale profil UUID'si; hesabını bağlamamış alıcıda komut oyuncu çevrimiçi olana kadar bekler |
+| `{player_name}` | Oyun içi ad; komut oyuncu çevrimiçi olana kadar bekler |
+| `{username}` | Oyuncu çevrimiçiyse oyun içi ad, değilse mağaza adı |
+
+`{steamid64}` ve `{userid}` Hytale'de yoktur. Mağaza yer tutucusu `%username%` de çalışır. Örnekler (sunucunun ve eklentilerinin sunduğu komutları kullan):
+
+- `give {player_id} Weapon_Sword_Iron`
+- `perm group add {player_id} vip`
+- `say Thanks for supporting the server, {player_name}!`
+
+Çalışan ama kullanım hatası yazdıran bir komut başarıdan ayırt edilemez; teslim edilmiş sayılır. Her yeni ürünü önce konsolda dene.
+
+## Ayarlar (`config.json`)
+
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `apiUrl` | `https://api.crafter.net.tr` | Crafter API adresi |
+| `onlineOnly` | `true` | Yalnızca sunucudaki oyunculara teslim et |
+| `commandDelayMs` | `250` | Komutlar arası bekleme |
+| `pollIntervalSeconds` | `10` | HTTP modu: boş poll sonrası bekleme (en az 5) |
+| `debug` | `false` | Ayrıntılı log |
+
+Dosyayı düzenle, sonra `crafter reload` çalıştır.
+
+## Hytale için mağaza kuralları
+
+- Rastgele ödüller (sandık, loot box) yaş derecesi ne olursa olsun satılamaz.
+- Resmî Hytale ya da Hypixel markasını kullanma.
+- Mağazanın bir **yaş derecesi** olmalıdır ve vitrin ödemeden önce iade koşullarını gösterir.
+- Sunucu işletmecisi olarak satıcı sensin (merchant of record, Hytale EULA 7.7).
+
+Bkz. [Desteklenen oyunlar ve bağlayıcılar](/tr/guide/game-servers/connectors#oyun-başına-mağaza-kuralları).
+
+## Sorun giderme
+
+<AccordionGroup>
+  <Accordion title="Run this command on the server console">
+    `connect`, `status` ve `reload` oyun içinden çalışmaz. Bunları sunucu konsolunda çalıştır.
+  </Accordion>
+  <Accordion title="Kod geçersiz ya da süresi dolmuş">
+    Kod 15 dakika geçerlidir ve bir kez kullanılır. Panelde yeni kod oluştur.
+  </Accordion>
+  <Accordion title="Oyuncu eşyayı almıyor">
+    Oyuncunun çevrimiçi olduğunu kontrol et (komutlar oyuncuyu bekler); hesabını bağlamış alıcıda siparişteki hesabın eşleştiğini de kontrol et. Siparişi panelde kontrol et: **incelemeye düşer** komutun başarısız olduğunu gösterir, nedeni konsolda `[Crafter]` ardından görürsün.
+  </Accordion>
+  <Accordion title="Token iptal edildi">
+    Sunucu silinmiş ya da başka yerde yeniden bağlanmış. Yeni kodla `crafter connect` çalıştır.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Desteklenen oyunlar ve bağlayıcılar" href="/tr/guide/game-servers/connectors" />
+  <Card title="Oyun sunucunu bağla" href="/tr/guide/game-servers/connect-server" />
+</CardGroup>

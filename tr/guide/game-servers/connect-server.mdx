@@ -16,13 +16,13 @@ Oyun içi ürün satıyorsan (rütbe, eşya, para) sunucunu mağazana bağlaman 
     **Ayarlar › Sunucular**'ı aç ve **Sunucu bağla**'ya bas.
   </Step>
   <Step title="Oyununu seç (Adım 1/3)">
-    **Oyununu seç** adımında oyununu ve platformunu seç (ör. Minecraft · Paper). **Yakında** etiketli oyunlar henüz bağlanamaz, **Beta** etiketliler denemededir. Seçim yalnızca kurulum adımlarını gösterir; sunucunun oyununu eklenti bildirir.
+    **Oyununu seç** adımında oyununu ve platformunu seç (ör. Minecraft · Paper). **Yakında** etiketli oyunlar (FiveM ya da ARK gibi) henüz bağlanamaz. Seçim yalnızca kurulum adımlarını gösterir; sunucunun oyununu eklenti bildirir.
   </Step>
   <Step title="Eklentiyi kur (Adım 2/3)">
-    **Eklentiyi kur** adımında **İndir** düğmesiyle eklentiyi indir ve ekrandaki adımları izle. Minecraft Paper için: `crafter-connect-spigot-<sürüm>.jar` (Paper/Spigot; proxy için `velocity` veya `bungee` jar'ı) dosyasını sunucunun `plugins/` klasörüne koy ve sunucuyu yeniden başlat.
+    **Eklentiyi kur** adımında **İndir** düğmesiyle eklentiyi indir ve ekrandaki adımları izle. Minecraft Paper için: `crafter-connect-spigot-<sürüm>.jar` (Paper/Spigot; proxy için `velocity` veya `bungee` jar'ı) dosyasını sunucunun `plugins/` klasörüne koy ve sunucuyu yeniden başlat. Diğer oyunların kendi kurulum klasörü vardır; bkz. [oyun listesi](/tr/guide/game-servers/connectors).
   </Step>
   <Step title="Komutu çalıştır (Adım 3/3)">
-    **Oyunda bu komutu çalıştır** adımında panel bir kod üretir. **Komutu kopyala**'ya bas ve komutu sunucu konsolunda (ya da yetkili bir oyuncuyla) çalıştır. Minecraft'ta komut `/crafter connect K7QM-4XPD` biçimindedir. Kod 15 dakika geçerlidir ve bir kez kullanılır; **Kalan süre** sayacı ekranda görünür.
+    **Oyunda bu komutu çalıştır** adımında panel bir kod üretir. **Komutu kopyala**'ya bas ve komutu sunucu konsolunda (ya da yetkili bir oyuncuyla) çalıştır. Minecraft'ta komut `/crafter connect K7QM-4XPD` biçimindedir; Garry's Mod, MTA:SA ve SA-MP'de `crafter_connect K7QM-4XPD`. Rust, CS2, Unturned ve Hytale kendi konsol biçimlerini kullanır, [oyun listesinde](/tr/guide/game-servers/connectors) yazar. Kod 15 dakika geçerlidir ve bir kez kullanılır; **Kalan süre** sayacı ekranda görünür.
   </Step>
   <Step title="Bağlantıyı bekle">
     Panel **Sunucunun bağlanması bekleniyor…** yazar ve kendiliğinden kontrol eder. Bağlanınca **Sunucu bağlandı** ekranında platform, eklenti sürümü ve çevrimiçi durumu görünür. **Ürün ekle** ile bu sunucuya teslim edilecek ilk ürününü oluşturabilirsin.
@@ -90,7 +90,7 @@ Oyun içi teslimat yapmadan, sadece sunucu bilgisini vitrinde göstermek istiyor
     Eklenti komutu sıraya alır ve oyuncu sunucuya girdiğinde çalıştırır.
   </Accordion>
   <Accordion title="Eski bağlantı türü kaldırılıyor uyarısı görüyorum.">
-    Sunucun eski bir yöntemle (ör. RCON) bağlı. Teslimatın sürmesi için **Yeniden bağla** ile CrafterConnect'e geç.
+    Sunucun eski bir yöntemle (RCON ya da WebSender) bağlı. Teslimatın sürmesi için **Yeniden bağla** ile CrafterConnect'e geç.
   </Accordion>
 </AccordionGroup>
 
@@ -101,4 +101,5 @@ Oyun içi teslimat yapmadan, sadece sunucu bilgisini vitrinde göstermek istiyor
   <Card title="Ürünler" href="/tr/guide/products/products" />
   <Card title="CrafterConnect (geliştirici)" href="/tr/developers/crafterconnect" />
   <Card title="Minecraft kurulumu" href="/tr/game-servers/minecraft" />
+  <Card title="Rust, CS2, Unturned, Garry's Mod, Hytale" href="/tr/guide/game-servers/connectors" />
 </CardGroup>

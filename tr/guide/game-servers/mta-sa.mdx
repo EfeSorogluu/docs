@@ -1,0 +1,95 @@
+---
+title: "MTA:SA bağlayıcısı"
+description: "Crafter kaynağını Multi Theft Auto: San Andreas sunucuna kur, mağazana bağla ve satın alma komutlarını çalıştır."
+---
+
+Crafter kaynağı (resource), mağaza satın alımlarını MTA:SA sunucusuna teslim eder. Sunucu tarafında çalışan bir Lua kaynağıdır: oyuncuların bir şey indirmesi gerekmez.
+
+## Gereksinimler
+
+- **1.6.0 veya daha yeni** MTA:SA sunucusu.
+- Sunucudan Crafter API'ye giden HTTPS (443) erişimi. MTA:SA betiklerinde WebSocket yoktur, kaynak HTTP kullanır; teslimat yine de bir iki saniye içinde gelir.
+- `mods/deathmatch/acl.xml` dosyasına ve sunucu konsoluna erişim.
+
+## Kurulum
+
+<Steps>
+  <Step title="Kaynağı kopyala">
+    `crafter-connector-mtasa-<sürüm>.zip` dosyasını `mods/deathmatch/resources/` içine aç; `resources/crafter_connector/meta.xml` oluşmalı.
+  </Step>
+  <Step title="ACL haklarını ver">
+    Kaynak klasöründeki `acl-example.xml` içeriğini `mods/deathmatch/acl.xml` dosyasında `<acl>` içine yapıştır, sonra konsolda `aclreload` çalıştır.
+
+    | Hak | Ne için gerekli |
+    |---|---|
+    | `function.fetchRemote` | Zorunlu: Crafter'a yapılan tüm çağrılar. |
+    | `function.executeCommandHandler` | Başka bir kaynağın komut işleyicisini çalıştıran komutlar. |
+  </Step>
+  <Step title="Kaynağı başlat">
+    Konsolda `refresh`, ardından `start crafter_connector` çalıştır. Sunucuyla birlikte açılması için `mtaserver.conf` dosyasına `<resource src="crafter_connector" startup="1" protected="0" />` satırını ekle.
+  </Step>
+  <Step title="Bağlan">
+    Panelde **Ayarlar › Sunucular › Sunucu bağla** yolundan MTA:SA'yı seç ve kodu kopyala. **Sunucu konsolunda** şunu çalıştır:
+
+    ```
+    crafter_connect <KOD>
+    ```
+
+    `Linked to store "<mağaza adı>"` satırını görürsün. Token `resources/crafter_connector/data/state.json` dosyasına kaydedilir. O dosyayı kimseyle paylaşma.
+  </Step>
+</Steps>
+
+`crafter_status` bağlantıyı gösterir, `crafter_reload` `data/config.json` dosyasını yeniden okur. ACL grubunda `command.crafter_connect` hakkı olmayan oyuncular bu komutları kullanamaz.
+
+## Ürünlerindeki komutlar
+
+Ürün komutu, konsol satırı gibi yazılan tek bir satırdır. Boşluk içerebilecek değerleri `"çift tırnak"` içine al ve değişkenleri her zaman tırnakla.
+
+| Değişken | Değer |
+|---|---|
+| `{player_id}` | Alıcının mağaza kullanıcı adı |
+| `{username}` | Oyuncu çevrimiçiyse oyun içi ad, değilse mağaza kullanıcı adı |
+| `{player_name}` | Oyun içi ad; komut oyuncu çevrimiçi olana kadar bekler |
+
+Hazır komutlar:
+
+| Komut | Ne yapar |
+|---|---|
+| `givemoney "<oyuncu>" <miktar>`, `takemoney "<oyuncu>" <miktar>` | Para ekler ya da alır (1 ile 100.000.000) |
+| `giveweapon "<oyuncu>" <id veya ad> [mermi]` | Silah verir (varsayılan 100 mermi) |
+| `givevehicle "<oyuncu>" <model id veya ad>` | Aracı oyuncunun yanında oluşturur |
+| `sethealth`, `setarmor`, `setskin` | Can ve zırh 0-100, kostüm id |
+| `say <metin>`, `msg "<oyuncu>" <metin>` | Herkese ya da tek oyuncuya sohbet mesajı |
+
+Örnekler: `givemoney "{player_name}" 5000`, `giveweapon "{player_name}" ak-47 300`, `say "Teşekkürler {player_name}!"`.
+
+Kendi oyun modunu (banka, garaj, VIP sistemi) bağlamak için üç yolun var:
+
+- **Hook**: kaynağında `onCrafterCommand` olayını (`command, player, args, line`) dinle, işlediysen `cancelEvent()` çağır.
+- **Export**: `data/config.json` içindeki `allowedExports` listesine `"kaynak.fonksiyon"` ekle ve üründe `callexport <kaynak> <fonksiyon> [argümanlar]` kullan.
+- **Komut işleyici**: başka bir ilk kelime, o kaynağın komutunu alıcı olarak çalıştırır (alıcı çevrimiçi olmalı).
+
+Bir komut başarısız olursa (bilinmeyen komut, oyuncu bulunamadı, hatalı argüman) sipariş **inceleme gerekiyor** durumuna geçer; konsol yalnızca nedeni yazar.
+
+## Ayarlar (`data/config.json`)
+
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `apiUrl` | `https://api.crafter.net.tr` | Crafter API adresi |
+| `onlineOnly` | `true` | Yalnızca sunucuda olan oyunculara teslim et |
+| `identity` | `name` | `name`: mağaza kullanıcı adı oyuncu adına eşit olmalı; `account`: MTA:SA hesap adına eşit olmalı (oyuncu giriş yapmış olmalı) |
+| `allowedExports` | `[]` | Bir ürünün çağırabileceği export'lar |
+| `pollWaitSeconds` | `25` | Bir sorgunun ne kadar bekleyeceği; `0` ise her `pollIntervalSeconds` saniyede sorgular |
+| `commandDelayMs` | `250` | Komutlar arası bekleme |
+| `language` | `en` | Konsol yanıtlarının dili (`en` veya `tr`) |
+
+<Warning>
+Oyuncu adı doğrulanmaz. Giriş sistemi olmayan bir sunucuda başka bir oyuncu alıcının adıyla girebilir. Değerli ürünlerde giriş sistemiyle birlikte `identity: account` kullan.
+</Warning>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Desteklenen oyunlar ve bağlayıcılar" href="/tr/guide/game-servers/connectors" />
+  <Card title="SA-MP / open.mp bağlayıcısı" href="/tr/guide/game-servers/sa-mp" />
+</CardGroup>

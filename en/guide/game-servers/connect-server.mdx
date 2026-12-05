@@ -16,13 +16,13 @@ If you sell in-game items (ranks, items, currency), you need to connect your ser
     Open **Settings › Servers** and select **Connect a server**.
   </Step>
   <Step title="Choose your game (Step 1 of 3)">
-    In **Choose your game**, pick your game and platform (for example Minecraft · Paper). Games tagged **Coming soon** can't be connected yet; **Beta** games are in testing. The choice only sets the install steps; the plugin reports the server's game.
+    In **Choose your game**, pick your game and platform (for example Minecraft · Paper). Games tagged **Coming soon** (such as FiveM or ARK) can't be connected yet. The choice only sets the install steps; the plugin reports the server's game.
   </Step>
   <Step title="Install the plugin (Step 2 of 3)">
-    In **Install the plugin**, use the **Download** button and follow the steps on screen. For Minecraft Paper: put `crafter-connect-spigot-<version>.jar` (Paper/Spigot; use the `velocity` or `bungee` jar on a proxy) in the server's `plugins/` folder and restart the server.
+    In **Install the plugin**, use the **Download** button and follow the steps on screen. For Minecraft Paper: put `crafter-connect-spigot-<version>.jar` (Paper/Spigot; use the `velocity` or `bungee` jar on a proxy) in the server's `plugins/` folder and restart the server. Other games have their own install folder; see the [game list](/en/guide/game-servers/connectors).
   </Step>
   <Step title="Run the command (Step 3 of 3)">
-    In **Run this command in game**, the panel creates a code. Select **Copy command** and run it in the server console (or as an admin player). In Minecraft the command looks like `/crafter connect K7QM-4XPD`. The code is valid for 15 minutes and works once; the **Expires in** countdown is on screen.
+    In **Run this command in game**, the panel creates a code. Select **Copy command** and run it in the server console (or as an admin player). In Minecraft the command looks like `/crafter connect K7QM-4XPD`; in Garry's Mod, MTA:SA and SA-MP it is `crafter_connect K7QM-4XPD`. Rust, CS2, Unturned and Hytale use their own console form, listed on the [game list](/en/guide/game-servers/connectors). The code is valid for 15 minutes and works once; the **Expires in** countdown is on screen.
   </Step>
   <Step title="Wait for the connection">
     The panel shows **Waiting for the server to connect…** and checks by itself. Once connected, **Server connected** shows the platform, plugin version and online status. Select **Add product** to create the first product delivered to this server.
@@ -90,7 +90,7 @@ To show server details on your storefront without in-game delivery, use **List o
     The plugin queues the command and runs it when the player joins the server.
   </Accordion>
   <Accordion title="I see a warning that this connection type is being removed.">
-    Your server uses an older method (for example RCON). Select **Reconnect** to switch to CrafterConnect and keep deliveries working.
+    Your server uses an older method (RCON or WebSender). Select **Reconnect** to switch to CrafterConnect and keep deliveries working.
   </Accordion>
 </AccordionGroup>
 
@@ -101,4 +101,5 @@ To show server details on your storefront without in-game delivery, use **List o
   <Card title="Products" href="/en/guide/products/products" />
   <Card title="CrafterConnect (developers)" href="/en/developers/crafterconnect" />
   <Card title="Minecraft setup" href="/en/game-servers/minecraft" />
+  <Card title="Rust, CS2, Unturned, Garry's Mod, Hytale" href="/en/guide/game-servers/connectors" />
 </CardGroup>

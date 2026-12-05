@@ -1,0 +1,109 @@
+---
+title: "Rust connector"
+description: "Install the Crafter plugin on a Rust server (uMod/Oxide or Carbon), link it to your store and run purchase commands."
+---
+
+The Crafter connector delivers store purchases to a Rust server. It is a single plugin file, `CrafterConnector.cs`, that Oxide or Carbon compiles when the server starts. Players don't download anything.
+
+## Requirements
+
+- A Rust dedicated server with [uMod / Oxide](https://umod.org/games/rust) or [Carbon](https://carbonmod.gg/) installed.
+- Outbound HTTPS and WebSocket (`wss`, port 443) from the server to the Crafter API. If WebSocket is blocked, the connector switches to HTTP by itself.
+- Console or RCON access to the server.
+- Buyers sign in with Steam on your storefront (or link Steam to their store account). Crafter sends the verified SteamID64 to the server.
+
+## Install
+
+<Steps>
+  <Step title="Download the connector">
+    In the panel open **Settings › Servers › Connect a server**, choose **Rust** and use the **Download** button. Get `CrafterConnector.cs` (and, on Oxide, `Oxide.Ext.CrafterConnect.dll`).
+  </Step>
+  <Step title="Copy the plugin">
+    Put `CrafterConnector.cs` in `oxide/plugins/` (Carbon: `carbon/plugins/`). It loads by itself and creates its config in `oxide/config/CrafterConnector.json` (Carbon: `carbon/configs/`).
+  </Step>
+  <Step title="Connect">
+    In the same dialog copy the code. In the **server console** (or RCON) run:
+
+    ```
+    crafter.connect <CODE>
+    ```
+
+    The console shows `[Crafter] Linked to store "<store name>"`. The token is saved in the config file. Never share that file.
+
+    <Note>
+    The panel's copy button can show the command as `/crafter connect <CODE>`. On Rust the console command is `crafter.connect <CODE>`.
+    </Note>
+  </Step>
+  <Step title="Check">
+    Run `crafter.status`. It shows whether the server is linked and which transport it uses. The server shows **Online** in the panel within about 30 seconds.
+  </Step>
+</Steps>
+
+### WebSocket extension (Oxide, recommended)
+
+Oxide compiles plugins in a sandbox without network classes, so on Oxide the WebSocket comes from a small extension.
+
+1. Copy `Oxide.Ext.CrafterConnect.dll` to `RustDedicated_Data/Managed/` (next to `Oxide.Core.dll`).
+2. Restart the server. Extensions load at start-up, not on `oxide.reload`. The console shows `Loaded extension CrafterConnect`.
+3. `crafter.status` now shows `transport: websocket`.
+
+The extension is optional. Without it, deliveries arrive over HTTP long-poll, usually within about a second. **Carbon** doesn't need the extension.
+
+## Commands in your products
+
+A product command is one line that runs on the server console. The connector fills in these variables:
+
+| Variable | Value |
+|---|---|
+| `{steamid64}` / `{player_id}` | The buyer's SteamID64 |
+| `{player_name}` | The in-game name; the command waits until the player is online |
+| `{username}` | The in-game name if the player is online, otherwise the identity |
+
+The store placeholders `%steam_id%` and `%username%` also work. Examples:
+
+- `oxide.usergroup add {steamid64} vip`
+- `inventory.giveto {steamid64} rifle.ak 1`
+
+A value the connector fills in can't contain quotes, semicolons, backslashes or line breaks, so a player name can't add commands. Every command runs once: executed ids are kept in `oxide/data/CrafterConnector/executed.json`, so a redelivered command doesn't run twice.
+
+## Settings
+
+| Key | Default | Meaning |
+|---|---|---|
+| `apiUrl` | `https://api.crafter.net.tr` | Crafter API address |
+| `transport` | `auto` | `auto`: WebSocket with HTTP fallback; `http`: HTTP only |
+| `onlineOnly` | `true` | Deliver only to players who are on the server |
+| `commandDelayMs` | `250` | Pause between commands |
+| `pollIntervalSeconds` | `10` | HTTP mode: pause after a failed or busy cycle (minimum 5) |
+| `allowConsole` | `false` | Let the panel run console commands on this server |
+| `debug` | `false` | Verbose logs |
+
+After you edit the config, run `oxide.reload CrafterConnector`.
+
+## Store rules for Rust
+
+Rust items and ranks can be sold, but Facepunch DLC items can't. Products with random rewards (crates, loot boxes) can't be sold with CrafterPayments. See [Supported games and connectors](/en/guide/game-servers/connectors#store-rules-per-game).
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The server stays Not connected">
+    Check that `crafter.status` says it is linked. If not, the code expired (15 minutes, one use): create a new code and run `crafter.connect` again. Check that the server can reach the Crafter API on port 443.
+  </Accordion>
+  <Accordion title="The status says http long-poll instead of websocket">
+    On Oxide the extension isn't loaded. Install `Oxide.Ext.CrafterConnect.dll` and restart the server. Deliveries still work over HTTP.
+  </Accordion>
+  <Accordion title="A purchase didn't arrive">
+    By default commands run while the player is on the server. If the player is offline the command waits. Check the order in the panel: **needs review** means the command failed, and the console shows the reason after `[Crafter]`. Also check that the buyer signed in with Steam; without a SteamID64 checkout asks them to link Steam.
+  </Accordion>
+  <Accordion title="The token was revoked">
+    The console shows `The server token was revoked`. The server was deleted or reconnected somewhere else. Run `crafter.connect` with a new code.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Supported games and connectors" href="/en/guide/game-servers/connectors" />
+  <Card title="Connect your game server" href="/en/guide/game-servers/connect-server" />
+</CardGroup>

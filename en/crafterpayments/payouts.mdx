@@ -8,7 +8,7 @@ With CrafterPayments you do not need to request withdrawals. Your payable balanc
 ## How your balance builds up
 
 1. When a sale completes, the [commission and transaction fee](/en/crafterpayments/fees) are deducted from the sale amount; the rest is added to your balance in the store currency.
-2. The amount first goes through a **holding period**. Part of the earnings is held a while longer against refund and chargeback risk (a rolling reserve); the part whose period ends is released.
+2. The earnings go through a **7-day holding period (valor)**. **90%** of the net amount is released when the valor ends. The other **10%** is kept as a **rolling reserve** against refund and chargeback risk and is released later.
 3. Amounts past the holding period move to your **payable balance**.
 
 The dashboard shows pending and payable amounts separately.
@@ -22,6 +22,12 @@ Every Wednesday at 00:00 UTC:
 3. If there is no hold reason, a payout is created and sent. If there is one, the amount stays in your balance and you get an email.
 
 Wise converts the payout from your store currency to your bank account's currency.
+
+## Minimum payout and payout account
+
+- The **minimum payout is 25 USD** (or the equivalent in your currency). A smaller amount rolls over to the next week.
+- Payouts are sent through **Wise**.
+- When you add or change your payout account, payouts to the new account wait **72 hours**. You get an email telling you when they resume. This protects you if someone gets into your account.
 
 ## Why a payout is held
 

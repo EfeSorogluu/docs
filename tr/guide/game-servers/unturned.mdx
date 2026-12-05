@@ -1,0 +1,87 @@
+---
+title: "Unturned bağlayıcısı"
+description: "Crafter eklentisini Unturned sunucusuna (OpenMod) kur, mağazana bağla ve satın alma komutlarını çalıştır."
+---
+
+Crafter bağlayıcısı, mağaza satın alımlarını Unturned sunucusuna OpenMod eklentisi olarak teslim eder. Oyuncuların bir şey indirmesi gerekmez.
+
+## Gereksinimler
+
+- [OpenMod](https://openmod.github.io/openmod-docs/) 3.x kurulu bir Unturned dedicated server. RocketMod doğrudan desteklenmez; RocketMod eklentilerini OpenMod'un RocketMod köprüsüyle çalıştır.
+- Crafter API'ye giden HTTPS ve WebSocket (`wss`, 443) erişimi. WebSocket yoksa bağlayıcı HTTP kullanır.
+- Sunucu konsoluna erişim.
+- Alıcılar vitrinde Steam ile giriş yapar. Crafter doğrulanmış SteamID64'ü sunucuya gönderir.
+
+## Kurulum
+
+<Steps>
+  <Step title="Bağlayıcıyı indir">
+    Panelde **Ayarlar › Sunucular › Sunucu bağla** yolunu aç, **Unturned**'ı seç ve **İndir** düğmesini kullan.
+  </Step>
+  <Step title="Eklentiyi kur">
+    Sunucu konsolunda `openmod install Crafter.Connector.Unturned` çalıştır ya da `Crafter.Connector.Unturned.dll` dosyasını bağımlılıklarıyla birlikte `Servers/<ad>/OpenMod/plugins/` klasörüne kopyala. Sunucuyu yeniden başlat. Ayar dosyası `Servers/<ad>/OpenMod/plugins/Crafter.Connector/config.yaml` oluşur.
+  </Step>
+  <Step title="Bağlan">
+    Pencerede kodu kopyala. **Sunucu konsolunda** şunu çalıştır:
+
+    ```
+    crafter connect <KOD>
+    ```
+
+    Token `OpenMod/plugins/Crafter.Connector/data/state.json` dosyasına kaydedilir. O dosyayı kimseyle paylaşma.
+  </Step>
+  <Step title="Kontrol et">
+    `crafter status` çalıştır. Sunucunun bağlı olup olmadığını ve kullanılan aktarımı gösterir.
+  </Step>
+</Steps>
+
+## Ürünlerindeki komutlar
+
+Komutlar OpenMod konsolu olarak çalışır; hem OpenMod hem de vanilla Unturned komutları kullanılabilir. Değişkenler:
+
+| Değişken | Değer |
+|---|---|
+| `{steamid64}` / `{player_id}` | Alıcının SteamID64'ü |
+| `{player_name}` | Oyun içi ad; komut oyuncu çevrimiçi olana kadar bekler |
+| `{username}` | Oyuncu çevrimiçiyse oyun içi ad, değilse kimlik |
+
+Mağaza yer tutucuları `%steam_id%` ve `%username%` de çalışır. Örnekler:
+
+- `openmod role add {steamid64} vip`
+- `give {steamid64} 363 1`
+
+## Ayarlar (`config.yaml`)
+
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `apiUrl` | `https://api.crafter.net.tr` | Crafter API adresi |
+| `transport` | `auto` | `auto`: WebSocket, HTTP yedekli; `http`: yalnızca HTTP |
+| `onlineOnly` | `true` | Yalnızca sunucudaki oyunculara teslim et |
+| `commandDelayMs` | `250` | Komutlar arası bekleme |
+| `pollIntervalSeconds` | `10` | HTTP modu: başarısız ya da meşgul turdan sonra bekleme (en az 5) |
+| `debug` | `false` | Ayrıntılı log |
+
+## Unturned için mağaza kuralları
+
+Gold Upgrade ve Steam Market eşyaları satılamaz. Bir ürün oynanışı etkiliyorsa sunucunun gelir elde etme ayarını **Monetized** yap. Rastgele ödüllü ürünler (sandık, loot box) CrafterPayments ile satılamaz. Bkz. [Desteklenen oyunlar ve bağlayıcılar](/tr/guide/game-servers/connectors#oyun-başına-mağaza-kuralları).
+
+## Sorun giderme
+
+<AccordionGroup>
+  <Accordion title="WebSocket bağlanmıyor">
+    Unturned, Unity'nin Mono çalışma zamanında çalışır. Soket sunucunda sorun çıkarırsa `config.yaml` dosyasında `transport: http` yap ve yeniden başlat. Bağlanamayan soket kendiliğinden HTTP'ye de düşer.
+  </Accordion>
+  <Accordion title="crafter connect bulunamıyor">
+    Eklenti yüklenmemiş. OpenMod 3.x kurulu olduğunu ve eklenti dosyalarının `OpenMod/plugins/` içinde olduğunu kontrol et, sonra yeniden başlat.
+  </Accordion>
+  <Accordion title="Bir satın alma ulaşmadı">
+    Siparişi panelde kontrol et. **İncelemeye düşer** komutun başarısız olduğunu gösterir; nedeni konsolda `[Crafter]` ardından görürsün. Alıcının Steam ile giriş yaptığını kontrol et.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Desteklenen oyunlar ve bağlayıcılar" href="/tr/guide/game-servers/connectors" />
+  <Card title="Oyun sunucunu bağla" href="/tr/guide/game-servers/connect-server" />
+</CardGroup>

@@ -1,0 +1,137 @@
+---
+title: "Garry's Mod bağlayıcısı"
+description: "Crafter eklentisini Garry's Mod sunucusuna kur, mağazana bağla ve satın alma komutlarını çalıştır."
+---
+
+Crafter eklentisi, mağaza satın alımlarını Garry's Mod sunucusuna teslim eder. Sunucu tarafında çalışan bir GLua eklentisidir: oyunculara hiçbir şey gönderilmez ve Workshop'tan bir şey indirmeleri gerekmez.
+
+## Gereksinimler
+
+- Garry's Mod dedicated server (SteamCMD uygulaması `4020`), herhangi bir oyun modu (Sandbox, DarkRP, TTT ve diğerleri), ana ya da `x86-64` dalı.
+- Crafter API'ye giden HTTPS (WebSocket için aynı sunucuda `wss`) erişimi.
+- Önerilir: WebSocket için **GWSockets** modülü. Olmadan eklenti HTTP long-poll kullanır ve teslimatlar yine gelir, genelde bir saniye içinde.
+- Konsola ya da RCON'a erişim.
+- Alıcılar vitrinde Steam ile giriş yapar (ya da Steam'i mağaza hesabına bağlar).
+
+## Kurulum
+
+<Steps>
+  <Step title="Eklentiyi indir">
+    Panelde **Ayarlar › Sunucular › Sunucu bağla** yolunu aç, **Garry's Mod**'u seç ve **İndir** düğmesiyle `crafter-connector-gmod-<sürüm>.zip` dosyasını al.
+  </Step>
+  <Step title="addons klasörüne aç">
+    Zip'i `garrysmod/addons/` içine aç; `garrysmod/addons/crafter_connector/addon.json` ve `garrysmod/addons/crafter_connector/lua/` oluşmalı.
+  </Step>
+  <Step title="Sunucuyu yeniden başlat">
+    Konsolda `[Crafter] Connector <sürüm> loaded` ve `Not linked yet` satırları görünür.
+  </Step>
+  <Step title="Bağlan">
+    Pencerede kodu kopyala. **Sunucu konsolunda** (ya da RCON'da, oyunda değil) şunu çalıştır:
+
+    ```
+    crafter_connect <KOD>
+    ```
+
+    Konsolda `[Crafter] Linked to store "<mağaza adı>"` satırı görünür. Token `garrysmod/data/crafter/state.json` dosyasına kaydedilir. O dosyayı kimseyle paylaşma. `crafter_link <KOD>` aynı işi yapar.
+  </Step>
+  <Step title="Kontrol et">
+    `crafter_status` çalıştır. Sunucunun bağlı olup olmadığını, aktarımı ve GWSockets modülünün yüklü olup olmadığını gösterir.
+  </Step>
+</Steps>
+
+### GWSockets (WebSocket modülü, isteğe bağlı)
+
+GWSockets yerel bir ikili (binary) modüldür; bu yüzden sunucunun işletim sistemiyle ve 32 ya da 64 bit dalıyla eşleşmelidir.
+
+1. Konsolda `lua_run print(jit.arch)` çalıştır. `x86` ana (32 bit) dal, `x64` ise `x86-64` dalıdır.
+2. Uygun dosyayı [GWSockets sürümlerinden](https://github.com/FredyH/GWSockets/releases) indir (1.4.0-Beta2 ya da daha yeni):
+
+   | Sunucu | Dosya |
+   |---|---|
+   | Linux, ana dal | `gmsv_gwsockets_linux.dll` |
+   | Linux, `x86-64` dalı | `gmsv_gwsockets_linux64.dll` |
+   | Windows, ana dal | `gmsv_gwsockets_win32.dll` |
+   | Windows, `x86-64` dalı | `gmsv_gwsockets_win64.dll` |
+
+   Linux dosyaları da `.dll` ile biter; Garry's Mod ikili modülleri böyle adlandırır.
+3. Dosyayı `garrysmod/lua/bin/` klasörüne koy (yoksa oluştur) ve yeniden başlat. Windows'ta ayrıca uygun Visual C++ 2017 (ya da daha yeni) yeniden dağıtılabilir paketi gerekir.
+
+`crafter_status` bundan sonra `WebSocket module: GWSockets loaded` gösterir.
+
+## Komutlar
+
+Konsol komutları yalnızca sunucu konsolunda ya da RCON'da çalışır.
+
+| Komut | Ne yapar |
+|---|---|
+| `crafter_connect <KOD>` | Sunucuyu mağazana bağlar; yeni kod yeniden bağlar ve eski token çalışmaz olur |
+| `crafter_status` | Sürüm, bağlantı durumu, aktarım, WebSocket modülü, bekleyen komutlar |
+| `crafter_reload` | `garrysmod/data/crafter/config.json` dosyasını yeniden okur |
+
+Sohbette `!crafter` (ya da `/crafter`) oyunculara kısa yardım gösterir, `!crafter link` Steam'i mağazanda nasıl bağlayacaklarını anlatır. Süper yönetici ayrıca sunucuyu bağlamak için `!crafter link <KOD>` çalıştırabilir.
+
+## Ürünlerindeki komutlar
+
+Ürün komutu, sunucu konsolunda çalışan tek bir satırdır. Değişkenler:
+
+| Değişken | Değer |
+|---|---|
+| `{steamid64}` / `{player_id}` | Alıcının SteamID64'ü |
+| `{steamid}` | Eski biçimli SteamID (`STEAM_0:Y:Z`), örneğin ULX için; çevrimdışıyken de çalışır |
+| `{userid}` | Oyuncunun sunucu kullanıcı kimliği (`ply:UserID()`); komut oyuncu çevrimiçi olana kadar bekler |
+| `{player_name}` | Oyun içi ad; komut oyuncu çevrimiçi olana kadar bekler |
+| `{username}` | Oyuncu çevrimiçiyse oyun içi ad, değilse SteamID64 |
+
+Mağaza yer tutucuları `%steam_id%` ve `%username%` de çalışır. Örnekler:
+
+- `ulx adduserid {steamid} vip`
+- `say Thanks for supporting the server, {player_name}!`
+- Rütbe ya da ekonomi eklentinin sunduğu konsol komutu, `{steamid64}` ile.
+
+Source konsolu `;` karakterini ayırıcı sayar; yani tek bir ürün komutu birkaç komut çalıştırabilir. Bağlayıcının doldurduğu bir değer tırnak, noktalı virgül, ters eğik çizgi ya da satır sonu içeremez; böylece bir oyuncu adı komut ekleyemez.
+
+Oyun motoru bir konsol komutunun işe yarayıp yaramadığını bildirmez. Bilinmeyen bir komut da teslim edilmiş sayılır; bu yüzden her yeni ürünü önce sunucu konsolunda dene.
+
+## Ayarlar (`garrysmod/data/crafter/config.json`)
+
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `apiUrl` | `https://api.crafter.net.tr` | Crafter API adresi |
+| `transport` | `auto` | `auto`: WebSocket (GWSockets), HTTP yedekli; `http`: yalnızca HTTP |
+| `onlineOnly` | `true` | Yalnızca sunucudaki oyunculara teslim et |
+| `commandDelayMs` | `250` | Komutlar arası bekleme |
+| `language` | `en` | Yanıtların ve sohbet metinlerinin dili (`en` ya da `tr`) |
+| `storeUrl` | boş | `!crafter link` ile gösterilen mağaza adresi |
+| `keepAwake` | `true` | Boş sunucuyu uyanık tutar; teslimatlar ve ping'ler durmaz |
+| `console` | `false` | Panelin konsol komutu çalıştırmasına izin ver |
+| `debug` | `false` | Ayrıntılı log |
+
+Dosyayı düzenle, sonra `crafter_reload` çalıştır.
+
+## Garry's Mod için mağaza kuralları
+
+Rütbeler, ayrıcalıklar, kozmetikler ve kendi sunucu paran satılabilir. Facepunch DLC ya da eşyaları (Steam Marketplace eşyaları dahil) satılamaz ve mağazan resmî görünmemelidir. Rastgele ödüllü ürünler (sandık, loot box) CrafterPayments ile satılamaz. Bkz. [Desteklenen oyunlar ve bağlayıcılar](/tr/guide/game-servers/connectors#oyun-başına-mağaza-kuralları).
+
+## Sorun giderme
+
+<AccordionGroup>
+  <Accordion title="GWSockets kurulu ama yüklenemedi">
+    Dosya sunucunun dalıyla ya da işletim sistemiyle eşleşmiyor ya da Windows yeniden dağıtılabilir paketi eksik. `lua_run print(jit.arch)` çıktısını kontrol et. Düzelene kadar eklenti HTTP kullanır ve teslimatlar çalışmaya devam eder.
+  </Accordion>
+  <Accordion title="Linux'ta WebSocket el sıkışması başarısız">
+    GWSockets sertifikaları Ubuntu'nun sertifika yoluna göre doğrular; bu yüzden başka dağıtımlarda el sıkışma başarısız olabilir. Eklenti kendiliğinden HTTP'ye geçer.
+  </Accordion>
+  <Accordion title="Kimse çevrimiçi değilken hiçbir şey olmuyor">
+    `keepAwake` açık kalsın (varsayılan). Boş bir Garry's Mod sunucusu uyku moduna geçer ve zamanlayıcıları ile geri çağrıları durdurur.
+  </Accordion>
+  <Accordion title="Bir satın alma ulaşmadı">
+    Siparişi panelde kontrol et. **İncelemeye düşer** komutun başarısız olduğunu gösterir; nedeni konsolda `[Crafter]` ardından görürsün. Alıcının Steam ile giriş yaptığını kontrol et. Çevrimdışı oyuncular için bekleyen komutları görmek için `crafter_status` çalıştır.
+  </Accordion>
+</AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Desteklenen oyunlar ve bağlayıcılar" href="/tr/guide/game-servers/connectors" />
+  <Card title="Oyun sunucunu bağla" href="/tr/guide/game-servers/connect-server" />
+</CardGroup>

@@ -1,0 +1,137 @@
+---
+title: "Garry's Mod connector"
+description: "Install the Crafter addon on a Garry's Mod server, link it to your store and run purchase commands."
+---
+
+The Crafter addon delivers store purchases to a Garry's Mod server. It is a server-side GLua addon: nothing is sent to players and they don't download anything from the Workshop.
+
+## Requirements
+
+- A Garry's Mod dedicated server (SteamCMD app `4020`), any gamemode (Sandbox, DarkRP, TTT and others), main or `x86-64` branch.
+- Outbound HTTPS (and `wss` on the same host for WebSocket) to the Crafter API.
+- Recommended: the **GWSockets** module for WebSocket. Without it the addon uses HTTP long-poll and deliveries still arrive, usually within a second.
+- Console or RCON access.
+- Buyers sign in with Steam on your storefront (or link Steam to their store account).
+
+## Install
+
+<Steps>
+  <Step title="Download the addon">
+    In the panel open **Settings › Servers › Connect a server**, choose **Garry's Mod** and use the **Download** button to get `crafter-connector-gmod-<version>.zip`.
+  </Step>
+  <Step title="Unzip it into addons">
+    Unzip it into `garrysmod/addons/` so you have `garrysmod/addons/crafter_connector/addon.json` and `garrysmod/addons/crafter_connector/lua/`.
+  </Step>
+  <Step title="Restart the server">
+    The console shows `[Crafter] Connector <version> loaded` and `Not linked yet`.
+  </Step>
+  <Step title="Connect">
+    In the dialog copy the code. In the **server console** (or RCON, not in game) run:
+
+    ```
+    crafter_connect <CODE>
+    ```
+
+    The console shows `[Crafter] Linked to store "<store name>"`. The token is saved in `garrysmod/data/crafter/state.json`. Never share that file. `crafter_link <CODE>` does the same.
+  </Step>
+  <Step title="Check">
+    Run `crafter_status`. It shows whether the server is linked, the transport and whether the GWSockets module is loaded.
+  </Step>
+</Steps>
+
+### GWSockets (WebSocket module, optional)
+
+GWSockets is a native binary module, so it must match your server's operating system and its 32 or 64-bit branch.
+
+1. Run `lua_run print(jit.arch)` in the console. `x86` is the main (32-bit) branch, `x64` is the `x86-64` branch.
+2. Download the matching file from the [GWSockets releases](https://github.com/FredyH/GWSockets/releases) (1.4.0-Beta2 or newer):
+
+   | Server | File |
+   |---|---|
+   | Linux, main branch | `gmsv_gwsockets_linux.dll` |
+   | Linux, `x86-64` branch | `gmsv_gwsockets_linux64.dll` |
+   | Windows, main branch | `gmsv_gwsockets_win32.dll` |
+   | Windows, `x86-64` branch | `gmsv_gwsockets_win64.dll` |
+
+   Linux files also end in `.dll`; that's how Garry's Mod names binary modules.
+3. Put it in `garrysmod/lua/bin/` (create the folder if needed) and restart. On Windows you also need the matching Visual C++ 2017 (or newer) redistributable.
+
+`crafter_status` then shows `WebSocket module: GWSockets loaded`.
+
+## Commands
+
+Console commands only work on the server console or RCON.
+
+| Command | What it does |
+|---|---|
+| `crafter_connect <CODE>` | Links the server to your store; a new code relinks and the old token stops working |
+| `crafter_status` | Version, link state, transport, WebSocket module, held commands |
+| `crafter_reload` | Re-reads `garrysmod/data/crafter/config.json` |
+
+In chat, `!crafter` (or `/crafter`) shows players short help and `!crafter link` explains how to link Steam on your store. A superadmin can also run `!crafter link <CODE>` to connect the server.
+
+## Commands in your products
+
+A product command is one line that runs on the server console. Variables:
+
+| Variable | Value |
+|---|---|
+| `{steamid64}` / `{player_id}` | The buyer's SteamID64 |
+| `{steamid}` | The legacy SteamID (`STEAM_0:Y:Z`), for example for ULX; works offline too |
+| `{userid}` | The player's server user id (`ply:UserID()`); the command waits until the player is online |
+| `{player_name}` | The in-game name; the command waits until the player is online |
+| `{username}` | The in-game name if the player is online, otherwise the SteamID64 |
+
+The store placeholders `%steam_id%` and `%username%` also work. Examples:
+
+- `ulx adduserid {steamid} vip`
+- `say Thanks for supporting the server, {player_name}!`
+- The console command your rank or economy addon provides, with `{steamid64}`.
+
+The Source console treats `;` as a separator, so one product command can run several commands. A value the connector fills in can't contain quotes, semicolons, backslashes or line breaks, so a player name can't add commands.
+
+The engine doesn't report back whether a console command worked. An unknown command counts as delivered, so test every new product on the server console first.
+
+## Settings (`garrysmod/data/crafter/config.json`)
+
+| Key | Default | Meaning |
+|---|---|---|
+| `apiUrl` | `https://api.crafter.net.tr` | Crafter API address |
+| `transport` | `auto` | `auto`: WebSocket (GWSockets) with HTTP fallback; `http`: HTTP only |
+| `onlineOnly` | `true` | Deliver only to players who are on the server |
+| `commandDelayMs` | `250` | Pause between commands |
+| `language` | `en` | Language of replies and chat texts (`en` or `tr`) |
+| `storeUrl` | empty | Store address shown by `!crafter link` |
+| `keepAwake` | `true` | Keeps an empty server awake so deliveries and pings don't stop |
+| `console` | `false` | Let the panel run console commands |
+| `debug` | `false` | Verbose logs |
+
+Edit the file, then run `crafter_reload`.
+
+## Store rules for Garry's Mod
+
+Ranks, perks, cosmetics and your own server currency can be sold. Facepunch DLC or items (including Steam Marketplace items) can't, and your store must not look official. Products with random rewards (crates, loot boxes) can't be sold with CrafterPayments. See [Supported games and connectors](/en/guide/game-servers/connectors#store-rules-per-game).
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="GWSockets is installed but could not be loaded">
+    The file doesn't match the server's branch or operating system, or the Windows redistributable is missing. Check `lua_run print(jit.arch)`. Until it's fixed the addon uses HTTP and deliveries keep working.
+  </Accordion>
+  <Accordion title="The WebSocket handshake fails on Linux">
+    GWSockets checks certificates against Ubuntu's certificate path, so on other distributions the handshake can fail. The addon switches to HTTP by itself.
+  </Accordion>
+  <Accordion title="Nothing happens when nobody is online">
+    Keep `keepAwake` on (default). An empty Garry's Mod server hibernates and stops timers and callbacks.
+  </Accordion>
+  <Accordion title="A purchase didn't arrive">
+    Check the order in the panel. **Needs review** means the command failed; the console shows the reason after `[Crafter]`. Check that the buyer signed in with Steam. Run `crafter_status` to see held commands for offline players.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Supported games and connectors" href="/en/guide/game-servers/connectors" />
+  <Card title="Connect your game server" href="/en/guide/game-servers/connect-server" />
+</CardGroup>

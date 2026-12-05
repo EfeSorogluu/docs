@@ -131,11 +131,78 @@ Bütün şablon, bölüm ve snippet'lerde kullanılabilen başlıca nesneler:
 | `cart` | Sepet: `cart.items`, `cart.item_count`, `cart.total_price`, `cart.coupon`, `cart.currency` |
 | `catalog` | Mağazanın ürün, kategori, sunucu, sayfa ve yazı listeleri (okunduğunda yüklenir) |
 | `search` | Arama sayfasında `search.terms`, `search.performed`, `search.results_count`, `search.products`, `search.posts` |
-| `stats` | Herkese açık istatistikler; ör. `stats.totalMembers`, `stats.serverCount` |
+| `stats` | Herkese açık istatistikler; ör. `stats.totalMembers`, `stats.serverCount`. Aynı sayılara giriş yapmadan aşağıdaki herkese açık istatistik API'siyle de ulaşılır. |
 
 Sayfaya özel veriler (ürün sayfasında `product`, kategori sayfasında kategori ve ürünleri, yazı sayfasında yazı) ilgili şablonda gelir. Bölümlere özel değişkenler (`section`, `block`) için [Bölümler ve bloklar](/tr/developers/themes/sections) sayfasına bakın.
 
 `{% render 'snippet' %}` ile çağrılan snippet'ler sayfanın kök değişkenlerini (`settings`, `website`, `customer` …) doğrudan görür.
+
+## Herkese açık istatistik API'si
+
+Vitrin istatistikleri giriş yapmadan da sunulur; bir açılış sayfasında ya da uygulamada gösterebilirsin:
+
+```text
+GET https://api.crafter.net.tr/website/v2/<websiteId>/statistics/public
+```
+
+```json
+{
+  "onlinePlayers": 42,
+  "onlineServers": 2,
+  "totalSales": 1280,
+  "totalSalesAmount": null,
+  "totalMembers": 5400,
+  "forum": { "topics": 120, "posts": 860, "members": 210 },
+  "updatedAt": "2026-11-24T10:00:00.000Z"
+}
+```
+
+- Anahtar ya da token gerekmez ve kişisel veri içermez. Yalnızca sayılar döner.
+- Yanıt mağaza başına 60 saniye önbelleğe alınır; IP başına dakikada en çok 60 istek.
+- `onlinePlayers` bağlı sunucuların heartbeat'lerinden gelir; hiçbir sunucu sayı bildirmiyorsa `null` olur. Mağaza [Marka](/tr/guide/settings/branding) ayarlarında **Herkese açık istatistikler**'i açmadıysa `totalSales` ve `totalSalesAmount` `null` döner.
+
+## Canlı sunucu durumu
+
+`catalog.servers` içindeki her sunucu canlı durumunu taşır. Crafter bunu kendi backend'inde çeker (önce CrafterConnect eklentisinin heartbeat'i, sonra oyun sunucusuna sorgu, sonra son bilinen değer) ve 45 saniye önbellekler; ziyaretçinin tarayıcısı hiçbir oyun sunucusuna ya da üçüncü tarafa istek atmaz.
+
+| Alan | İçerik |
+|---|---|
+| `server.show_status` | Mağaza sahibi durumu herkese açık gösteriyorsa `true` (Ayarlar, Sunucular). `false` ise aşağıdaki alanlar boştur |
+| `server.status` | `online`, `offline`, `stale` (yanıt yok, son bilinen değerler gösterilir) ya da `unknown` (henüz kontrol edilmedi) |
+| `server.players`, `server.max_players` | Çevrimiçi oyuncu ve üst sınır; oyun bildiremiyorsa `nil`. `nil` kontrolü yapın, gerçek `0` geçerli bir değerdir |
+| `server.map`, `server.version`, `server.motd`, `server.ping` | Harita, sürüm, günün mesajı ve ms cinsinden gecikme; oyun bildirmiyorsa `nil` |
+| `server.join_url` | Tek tıkla katılma bağlantısı (`steam://connect/...`, `fivem://connect/cfx.re/join/...`, `mtasa://...`, `samp://...`, Roblox oyun sayfası); olmayan oyunlarda (Minecraft, Hytale) `nil` |
+| `server.copy_text` | Adresi kopyala düğmesinin kopyalayacağı metin; ör. `play.example.com:27015` |
+| `server.live` | Aynı veri tek nesne olarak (`status`, `online`, `players`, `max_players`, `name`, `motd`, `map`, `version`, `ping`, `join_url`, `copy_text`, `updated_at`) |
+
+```liquid
+{% for server in catalog.servers %}
+  {% if server.show_status and server.status == 'online' %}
+    {{ server.name }}: {{ server.players }}{% if server.max_players != nil %} / {{ server.max_players }}{% endif %}
+    {% if server.join_url %}<a href="{{ server.join_url }}">Katıl</a>{% endif %}
+  {% endif %}
+{% endfor %}
+```
+
+Eski Liquid temalar aynı veriyi ham sunucu kaydında `server.live` olarak okur (camelCase: `maxPlayers`, `joinUrl`, `copyText`).
+
+Oyun starter'ında her yere eklenebilen hazır bir `server-status` bölümü vardır: tek sunucu, bloklarla seçilen sunucular ya da tüm sunucular; kart, liste ya da kompakt şerit düzeni; oyuncu, üst sınır, harita ve sürüm satırları; katıl ve kopyala düğmeleri; tasarım token'larından vurgu rengi; yükleniyor, çevrimdışı ve son bilinen durumları. `assets/server-status.js` sayıları mağazanın kendi alan adındaki `/api/storefront/v1/config/servers/status` ucundan 30 saniyede bir yeniler. Sunucu listesi kartları da durumu gösterir.
+
+Headless mağazalar `GET /v1/catalog/servers` ucunu okur (yayınlanabilir anahtar; OpenAPI dokümanına bakın).
+
+### Her oyunun bildirdikleri
+
+| Oyun | Sorgu | Katılma bağlantısı | Durum alanları |
+|---|---|---|---|
+| Minecraft | MC-API.tr, sonra Server List Ping | yok (IP kopyala) | oyuncu, üst sınır, MOTD, sürüm, gecikme |
+| FiveM / RedM | sunucunun `/dynamic.json` ve `/info.json` ucu ya da katılma kodu için Cfx.re API | `fivem://connect/cfx.re/join/<kod>` ya da `fivem://connect/<ip:port>` | oyuncu, üst sınır, ad, harita, sürüm |
+| CS2, Garry's Mod, Rust, ARK, DayZ, Unturned, Valheim, Empyrion, Sons of the Forest | Steam A2S_INFO (UDP sorgu portu) | `steam://connect/<ip>:<port>` | oyuncu, üst sınır, ad, harita, sürüm, gecikme |
+| MTA:SA | ASE sorgusu (oyun portu + 123) | `mtasa://<ip>:<port>` | oyuncu, üst sınır, ad, harita, sürüm |
+| SA-MP / open.mp | SA-MP UDP sorgusu | `samp://<ip>:<port>` | oyuncu, üst sınır, ad, gecikme |
+| Roblox | herkese açık games API (place id) | `https://www.roblox.com/games/<placeId>` | oyuncu, üst sınır, ad |
+| Hytale | yalnızca CrafterConnect eklentisi | yok (IP kopyala) | oyuncu, üst sınır, sürüm |
+
+CrafterConnect eklentisi bağlı bir sunucu oyuncu sayısını ve sürümünü kendisi bildirir; sorgu eklentinin göndermediklerini tamamlar. Yalnızca mağaza sahibinin girdiği adrese bağlanılır; özel ve iç ağ adresleri reddedilir.
 
 ## Filtreler ve etiketler
 
