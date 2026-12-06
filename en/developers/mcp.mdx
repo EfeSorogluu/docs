@@ -91,7 +91,7 @@ The store server can't issue refunds, move money, change payouts, delete anythin
 | `list_orders`, `get_order` | Lists orders by status or customer, opens one order | All (Free: first page of 10) |
 | `get_delivery_status` | Whether in-game or digital deliveries went through | All |
 | `list_products`, `get_product` | Browses products and opens one | All (Free: first page of 10) |
-| `get_sales_stats` | Sales statistics for a period | All (Free: up to 30 days, others up to 90) |
+| `get_sales_stats` | Sales statistics for a period | All (up to 30 days on Free, 365 on Pro, 730 on Business) |
 | `get_customer` | One customer, personal data masked | Pro, Business |
 | `create_product_draft` | Creates a **hidden** product | Pro, Business |
 | `create_coupon_draft` | Creates an **inactive** coupon | Pro, Business |
@@ -122,7 +122,7 @@ Limits count per store and follow your plan.
 | | Free | Pro | Business |
 |---|---|---|---|
 | Requests per minute (per sign-in grant) | 20 | 60 | 120 |
-| Tool calls per month | See your panel | 20,000 | 100,000 |
+| Tool calls per month | None (not included) | 20,000 | 100,000 |
 | Draft tools and customer lookup | No | Yes | Yes |
 | Items per bulk draft | None | 25 | 100 |
 

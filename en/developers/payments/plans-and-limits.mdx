@@ -3,16 +3,17 @@ title: "Plans and limits"
 description: "Headless checkout on every Crafter plan: monthly live sessions, request rate limit, embedded checkout and what happens when you reach a limit."
 ---
 
-Headless checkout is available on every plan. The Free plan has a monthly session quota, a lower request limit and no embedded checkout; Pro and above have no session quota.
+Headless checkout is available on every plan. The Free plan has a monthly session quota, a lower request limit, and only hosted checkout sessions and status reads (no embedded checkout, no `order.*` webhooks, no REST API). Pro and above have no session quota and add webhooks, the REST API and API keys for it. Embedded checkout is Business only.
 
 | | Free | Pro | Business |
 | --- | --- | --- | --- |
-| Live sessions per month | 100 | Unlimited | Unlimited |
-| API requests per key, per minute | 30 | 100 | 100 |
+| Live sessions per month | 50 | Unlimited | Unlimited |
+| API requests per key, per minute | 30 | 100 | 300 |
 | Redirect and popup checkout | Yes | Yes | Yes |
-| Embedded and modal checkout (`uiMode: "embedded"`) | No | Yes | Yes |
+| Embedded and modal checkout (`uiMode: "embedded"`) | No | No | Yes |
 | `checkout.completed`, `checkout.expired` webhooks | Yes | Yes | Yes |
 | `order.*` webhooks (for example `order.chargeback`) | No | Yes | Yes |
+| REST API (subscriptions, refunds) and its API keys | No | Yes | Yes |
 
 For current plan contents and prices, see the [pricing page](https://crafter.net.tr/en/pricing). The **Plan and usage** section on **Settings → Advanced → Headless & API** shows this month's session count, your request limit and whether embedded checkout is available.
 
@@ -28,9 +29,13 @@ For current plan contents and prices, see the [pricing page](https://crafter.net
 - Above the limit the API returns `429 too_many_requests` with `details.limit`, `details.windowSeconds` (60) and a `Retry-After` header (seconds until the next window).
 - `@crafterpayments/node` retries `429` responses automatically after the `Retry-After` delay (up to `maxRetries`, default 2).
 
+## REST API
+
+- On Free, secret keys can only create hosted checkout sessions and read their status. The REST API endpoints (subscriptions, refunds) return `403 plan_feature_unavailable`; they need Pro or Business.
+
 ## Embedded checkout
 
-- Creating a session with `uiMode: "embedded"` on the Free plan returns `403 plan_feature_unavailable`.
+- Creating a session with `uiMode: "embedded"` on the Free or Pro plan returns `403 plan_feature_unavailable`. Embedded checkout needs Business.
 - The plan is checked again when the embedded page loads. If you move to a plan without embedded checkout, the feature turns off at the end of your billing period, and embedded pages of open sessions stop loading from then on. Redirect and popup keep working.
 
 ## Other limits

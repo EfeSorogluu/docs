@@ -9,8 +9,8 @@ You can show the payment page in four ways. In every mode, **your server** creat
 | --- | --- | --- | --- |
 | `redirect` | The payment page opens in the same tab. | `hosted` | Every plan |
 | `popup` | The payment page opens in a separate window; your page stays open. | `hosted` | Every plan |
-| `modal` | The payment page opens in a modal (iframe) over your page. | `embedded` | Pro and above |
-| Embedded | The payment page is placed inside an element on your page (iframe). | `embedded` | Pro and above |
+| `modal` | The payment page opens in a modal (iframe) over your page. | `embedded` | Business |
+| Embedded | The payment page is placed inside an element on your page (iframe). | `embedded` | Business |
 
 `auto` (the default) uses a popup on desktop and a same-tab redirect on phones (width under 800 px, a short viewport or a narrow touch screen). Change the phone behavior with `mobile: 'new_tab'` or `mobile: 'modal'`.
 
@@ -230,9 +230,9 @@ export default function CheckoutReturn() {
 
 The status in the URL only decides which screen to show. To check the `cp_sig` return signature on your server, see [Quickstart, step 4](/en/developers/payments/quickstart).
 
-## Modal and embedded (Pro and above)
+## Modal and embedded (Business)
 
-Create the session with `uiMode: "embedded"`. On the Free plan this returns `403 plan_feature_unavailable`; the plan is checked again when the embedded page loads, so the page does not open if the store's plan no longer includes it.
+Create the session with `uiMode: "embedded"`. On the Free and Pro plans this returns `403 plan_feature_unavailable`; the plan is checked again when the embedded page loads, so the page does not open if the store's plan no longer includes it.
 
 The embedded page can be framed only by the session's allowed **web** origins (`https://…` and verified wildcard subdomains). App schemes such as `mygame://` can never frame it. Add the origin of the page that hosts the checkout to the allowed origins.
 

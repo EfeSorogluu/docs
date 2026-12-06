@@ -9,8 +9,8 @@ description: "CrafterPayments ödeme sayfasını @crafterpayments/js ya da @craf
 | --- | --- | --- | --- |
 | `redirect` | Ödeme sayfası aynı sekmede açılır. | `hosted` | Her pakette |
 | `popup` | Ödeme sayfası ayrı bir pencerede açılır; sayfanız açık kalır. | `hosted` | Her pakette |
-| `modal` | Ödeme sayfası sayfanızın üstünde bir modal (iframe) içinde açılır. | `embedded` | Pro ve üstü |
-| Gömülü | Ödeme sayfası sayfanızdaki bir öğenin içine yerleşir (iframe). | `embedded` | Pro ve üstü |
+| `modal` | Ödeme sayfası sayfanızın üstünde bir modal (iframe) içinde açılır. | `embedded` | Business |
+| Gömülü | Ödeme sayfası sayfanızdaki bir öğenin içine yerleşir (iframe). | `embedded` | Business |
 
 `auto` (varsayılan) masaüstünde açılır pencere, telefonda (genişlik 800 px'ten az, kısa ekran ya da dar dokunmatik ekran) aynı sekmede yönlendirme kullanır. Telefondaki davranışı `mobile: 'new_tab'` ya da `mobile: 'modal'` ile değiştirebilirsiniz.
 
@@ -230,9 +230,9 @@ export default function CheckoutReturn() {
 
 Adresteki durum yalnızca hangi ekranın gösterileceğini belirler. `cp_sig` dönüş imzasını sunucunuzda doğrulamak için [Hızlı başlangıç, 4. adım](/tr/developers/payments/quickstart).
 
-## Modal ve gömülü (Pro ve üstü)
+## Modal ve gömülü (Business)
 
-Oturumu `uiMode: "embedded"` ile oluşturun. Free pakette bu istek `403 plan_feature_unavailable` döner. Paket, gömülü sayfa yüklenirken yeniden kontrol edilir; mağazanın paketi artık bu özelliği içermiyorsa sayfa açılmaz.
+Oturumu `uiMode: "embedded"` ile oluştur. Free ve Pro pakette bu istek `403 plan_feature_unavailable` döner. Paket, gömülü sayfa yüklenirken yeniden kontrol edilir; mağazanın paketi artık bu özelliği içermiyorsa sayfa açılmaz.
 
 Gömülü sayfa yalnızca oturumun izinli **web** adreslerinden (`https://…` ve doğrulanmış joker alt alan adları) çerçevelenebilir. `mygame://` gibi uygulama şemaları hiçbir zaman çerçeveleyemez. Checkout'u gösteren sayfanın adresini izinli adreslere ekleyin.
 

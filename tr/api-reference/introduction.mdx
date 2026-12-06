@@ -115,7 +115,7 @@ Hata yanıtı her zaman aynı biçimdedir:
 | 403 | `api_key_wrong_type` | Bu uç nokta diğer anahtar türünü ister. `details.expected`. | This endpoint requires a different API key type. Check details.expected. |
 | 403 | `api_key_exposed` | Gizli anahtar tarayıcıdan (`Origin` başlığıyla) kullanıldı. | Secret keys cannot be used from a browser. The key may be exposed; create a new key in the dashboard. |
 | 403 | `checkout_origin_not_allowed` | `/public` okumasında `Origin` izinli değil. | This origin is not allowed to access the checkout session. |
-| 403 | `plan_feature_unavailable` | Özellik paketinizde yok (ör. gömülü mod). | This feature is not available on the current plan. See details.requiredPlan. |
+| 403 | `plan_feature_unavailable` | Özellik paketinizde yok (ör. gömülü mod; Business gerekir). | This feature is not available on the current plan. See details.requiredPlan. |
 | 403 | `plan_limit_reached` | Paketinizin aylık oturum kotası doldu. | The plan limit for this feature has been reached. See details.limit. |
 | 404 | `checkout_session_not_found` | Oturum yok, başka mağazanın ya da diğer modun oturumu, ya da `X-Client-Secret` yanlış. | No such checkout session. |
 | 404 | `not_found` | Uç nokta yok ya da mağazanızda headless ödeme açık değil. | Not found. |
@@ -133,11 +133,11 @@ Hata mesajları (`message`) her zaman İngilizcedir ve `type`'tan üretilir; hen
 
 ### Paket bazında
 
-| | Free | Pro ve üstü |
-| --- | --- | --- |
-| Aylık canlı oturum (takvim ayı, UTC) | 100 | Sınırsız |
-| Anahtar başına istek (dakikada) | 30 | 100 |
-| Gömülü ödeme sayfası (`uiMode: "embedded"`) | Yok | Var |
+| | Free | Pro | Business |
+| --- | --- | --- | --- |
+| Aylık canlı oturum (takvim ayı, UTC) | 50 | Sınırsız | Sınırsız |
+| Anahtar başına istek (dakikada) | 30 | 100 | 300 |
+| Gömülü ödeme sayfası (`uiMode: "embedded"`) | Yok | Yok | Var |
 
 Test modu oturumları kotaya sayılmaz. Ayrıntılar ve her sınırda olanlar: [Paketler ve sınırlar](/tr/developers/payments/plans-and-limits).
 
