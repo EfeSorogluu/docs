@@ -1,24 +1,25 @@
 ---
 title: "Paketler ve sınırlar"
-description: "Headless checkout her Crafter paketinde: aylık canlı oturum, istek sınırı, gömülü checkout ve bir sınıra ulaştığınızda olanlar."
+description: "Headless checkout her Crafter paketinde: aylık canlı oturum, istek sınırı, gömülü checkout ve bir sınıra ulaştığında olanlar."
 ---
 
-Headless checkout her pakette açıktır. Free pakette aylık oturum kotası ve daha düşük bir istek sınırı vardır, gömülü checkout yoktur; Pro ve üstünde oturum kotası yoktur.
+Headless checkout her pakette açıktır. Free pakette aylık oturum kotası ve daha düşük bir istek sınırı vardır; yalnızca barındırılan (hosted) checkout oturumları açılır ve durumları okunur (gömülü checkout, `order.*` webhook'ları ve REST API yoktur). Pro ve üstünde oturum kotası yoktur; webhook'lar, REST API ve bunun API anahtarları açılır. Gömülü checkout yalnızca Business'ta vardır.
 
 | | Free | Pro | Business |
 | --- | --- | --- | --- |
-| Aylık canlı oturum | 100 | Sınırsız | Sınırsız |
-| Anahtar başına API isteği (dakikada) | 30 | 100 | 100 |
+| Aylık canlı oturum | 50 | Sınırsız | Sınırsız |
+| Anahtar başına API isteği (dakikada) | 30 | 100 | 300 |
 | Yönlendirme ve açılır pencere checkout | Var | Var | Var |
-| Gömülü ve modal checkout (`uiMode: "embedded"`) | Yok | Var | Var |
+| Gömülü ve modal checkout (`uiMode: "embedded"`) | Yok | Yok | Var |
 | `checkout.completed`, `checkout.expired` webhook'ları | Var | Var | Var |
 | `order.*` webhook'ları (ör. `order.chargeback`) | Yok | Var | Var |
+| REST API (abonelikler, iadeler) ve API anahtarları | Yok | Var | Var |
 
-Güncel paket içerikleri ve fiyatlar için [fiyatlandırma sayfasına](https://crafter.net.tr/tr/pricing) bakın. **Ayarlar → Gelişmiş → Headless ve API** sayfasındaki **Paket ve kullanım** bölümü bu ayki oturum sayısını, istek sınırınızı ve gömülü checkout'un açık olup olmadığını gösterir.
+Güncel paket içerikleri ve fiyatlar için [fiyatlandırma sayfasına](https://crafter.net.tr/tr/pricing) bak. **Ayarlar → Gelişmiş → Headless ve API** sayfasındaki **Paket ve kullanım** bölümü bu ayki oturum sayısını, istek sınırını ve gömülü checkout'un açık olup olmadığını gösterir.
 
 ## Aylık oturum kotası
 
-- Yalnızca **API ile** açılan **canlı** oturumlar sayılır. Test modu oturumları ve mağazanızın kendi sepet ödemesi sayılmaz.
+- Yalnızca **API ile** açılan **canlı** oturumlar sayılır. Test modu oturumları ve mağazanın kendi sepet ödemesi sayılmaz.
 - Ay, UTC'ye göre takvim ayıdır.
 - Kota dolduğunda canlı anahtarla `POST /v1/checkout/sessions` isteği `403 plan_limit_reached` döner (`details.limit`). Önceden açılmış oturumlar yine ödenebilir.
 
@@ -28,17 +29,21 @@ Güncel paket içerikleri ve fiyatlar için [fiyatlandırma sayfasına](https://
 - Sınır aşılınca API `429 too_many_requests` döner; `details.limit`, `details.windowSeconds` (60) ve `Retry-After` başlığı (bir sonraki pencereye kalan saniye) gelir.
 - `@crafterpayments/node`, `429` yanıtlarını `Retry-After` süresinden sonra kendiliğinden tekrar dener (en fazla `maxRetries`, varsayılan 2).
 
+## REST API
+
+- Free pakette gizli anahtarlar yalnızca barındırılan checkout oturumu açabilir ve oturum durumunu okuyabilir. REST API uçları (abonelikler, iadeler) `403 plan_feature_unavailable` döner; bunlar için Pro ya da Business gerekir.
+
 ## Gömülü checkout
 
-- Free pakette `uiMode: "embedded"` ile oturum açmak `403 plan_feature_unavailable` döner.
-- Paket, gömülü sayfa yüklenirken yeniden kontrol edilir. Gömülü checkout içermeyen bir pakete geçerseniz özellik fatura döneminizin sonunda kapanır; o andan sonra açık oturumların gömülü sayfası da yüklenmez. Yönlendirme ve açılır pencere çalışmaya devam eder.
+- Free ya da Pro pakette `uiMode: "embedded"` ile oturum açmak `403 plan_feature_unavailable` döner. Gömülü checkout için Business gerekir.
+- Paket, gömülü sayfa yüklenirken yeniden kontrol edilir. Gömülü checkout içermeyen bir pakete geçersen özellik fatura döneminin sonunda kapanır; o andan sonra açık oturumların gömülü sayfası da yüklenmez. Yönlendirme ve açılır pencere çalışmaya devam eder.
 
 ## Diğer sınırlar
 
 | Sınır | Değer |
 | --- | --- |
 | Etkin gizli anahtar | Mod başına en fazla 10 |
-| Ek izinli adres | Mod başına en fazla 20 (mağazanızın alan adları kendiliğinden eklenir) |
+| Ek izinli adres | Mod başına en fazla 20 (mağazanın alan adları kendiliğinden eklenir) |
 | Oturum başına satır | 1–50, satır başına adet 1–99 |
 | Oturum süresi | 900–86400 saniye (varsayılan 1800) |
 | Ödeme denemesi | Oturum başına en fazla 5 |
@@ -47,4 +52,4 @@ Alan sınırları (`metadata`, `clientReferenceId`, `customer.*`, dönüş adres
 
 ## Ücretler
 
-Her satıştan paketinize göre komisyon ve işlem ücreti düşülür. Ayrıntı: [Komisyon ve işlem ücreti](/tr/crafterpayments/fees).
+Her satıştan paketine göre komisyon ve işlem ücreti düşülür. Ayrıntı: [Komisyon ve işlem ücreti](/tr/crafterpayments/fees).

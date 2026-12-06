@@ -26,9 +26,10 @@ Cora'nın yapabildikleri mağazanın paketine bağlıdır. Sınırlar **mağaza 
 | Onaylanan işlem (taslak ya da değişiklik) | 10 | 300 | 2.000 |
 | Mağaza düzenlemesi (tema taslağı, mağaza bilgileri, bakım modu ve diğer mağaza ayarları) | Yok | 20 | Sınırsız |
 | Tek seferde toplu ürün taslağı | Yok | 25 | 100 |
-| Bağlı AI uygulaması (MCP) isteği | Panelinde gör | 20.000 | 100.000 |
+| Bağlı AI uygulaması (MCP) aylık araç çağrısı | Yok (pakete dahil değil) | 20.000 | 100.000 |
+| Bağlı AI uygulaması (MCP) dakikadaki istek (giriş izni başına) | 20 | 60 | 120 |
 
-Bu değerler güncel paket kataloğundan gelir. Mağaza düzenlemeleri de işlem hakkından düşer; Pro'daki 20 düzenleme sınırı her takvim ayının başında (UTC) yenilenir. Mağazanın güncel sınırları paketine göre panelde gösterilir. Bunlara ek olarak aylık bir kullanım güvenlik sınırı vardır; buna ulaşılırsa sayaçta **Aylık kullanım sınırına ulaşıldı** yazar ve Cora o ay için durur.
+Bu değerler güncel paket kataloğundan gelir. Free pakette katalog, bağlı AI uygulamalarına (MCP) aylık araç çağrısı tanımaz. Araç listesini almak ve oturum başlatmak aylık toplama sayılmaz. Mağaza düzenlemeleri de işlem hakkından düşer; Pro'daki 20 düzenleme sınırı her takvim ayının başında (UTC) yenilenir. Mağazanın güncel sınırları paketine göre panelde gösterilir. Bunlara ek olarak aylık bir kullanım güvenlik sınırı vardır; buna ulaşılırsa sayaçta **Aylık kullanım sınırına ulaşıldı** yazar ve Cora o ay için durur.
 
 ## Kalan hakkını gör
 

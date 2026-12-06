@@ -716,7 +716,7 @@
           "customer": { "$ref": "#/components/schemas/CustomerInput" },
           "locale": { "type": "string", "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$", "example": "en" },
           "currency": { "type": "string", "pattern": "^[A-Z]{3}$", "description": "A hint only. The display currency is decided by the server." },
-          "uiMode": { "type": "string", "enum": ["hosted", "embedded"], "default": "hosted", "description": "`embedded` is not available on the Free plan." },
+          "uiMode": { "type": "string", "enum": ["hosted", "embedded"], "default": "hosted", "description": "`embedded` needs the Business plan (`403 plan_feature_unavailable` on Free and Pro)." },
           "successUrl": { "type": "string", "maxLength": 2000, "description": "Required when `uiMode` is `hosted`. Must be on an allowed origin. `{CHECKOUT_SESSION_ID}` is replaced with the session id." },
           "cancelUrl": { "type": "string", "maxLength": 2000, "description": "Must be on an allowed origin." },
           "allowCoupons": { "type": "boolean", "default": true },

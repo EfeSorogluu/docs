@@ -91,7 +91,7 @@ Mağaza sunucusu iade yapamaz, para taşıyamaz, ödeme hesabını değiştireme
 | `list_orders`, `get_order` | Siparişleri duruma ya da müşteriye göre listeler, bir siparişi açar | Tümü (Free: ilk sayfa, 10 kayıt) |
 | `get_delivery_status` | Oyun içi ya da dijital teslimatın tamamlanıp tamamlanmadığı | Tümü |
 | `list_products`, `get_product` | Ürünlere göz atar, bir ürünü açar | Tümü (Free: ilk sayfa, 10 kayıt) |
-| `get_sales_stats` | Bir dönemin satış istatistikleri | Tümü (Free: 30 güne kadar, diğerleri 90 güne kadar) |
+| `get_sales_stats` | Bir dönemin satış istatistikleri | Tümü (Free'de 30 güne, Pro'da 365 güne, Business'ta 730 güne kadar) |
 | `get_customer` | Kişisel verisi maskelenmiş tek müşteri | Pro, Business |
 | `create_product_draft` | **Gizli** ürün oluşturur | Pro, Business |
 | `create_coupon_draft` | **Pasif** kupon oluşturur | Pro, Business |
@@ -122,7 +122,7 @@ Limitler mağaza başına sayılır ve planına göre değişir.
 | | Free | Pro | Business |
 |---|---|---|---|
 | Dakikadaki istek (giriş izni başına) | 20 | 60 | 120 |
-| Aylık araç çağrısı | Panelinde gör | 20.000 | 100.000 |
+| Aylık araç çağrısı | Yok (pakete dahil değil) | 20.000 | 100.000 |
 | Taslak araçları ve müşteri sorgusu | Hayır | Evet | Evet |
 | Toplu taslakta kayıt sayısı | Yok | 25 | 100 |
 

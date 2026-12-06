@@ -3,12 +3,12 @@ title: "Weekly payouts"
 description: "Your earnings are sent to your bank account automatically every Wednesday: holding period, cutoff and hold reasons."
 ---
 
-With CrafterPayments you do not need to request withdrawals. Your payable balance is sent to your bank account (through Wise) automatically at the **Wednesday 00:00 UTC** cutoff every week.
+With CrafterPayments you do not need to request withdrawals. Your payable balance is sent to your bank account automatically at the **Wednesday 00:00 UTC** cutoff every week.
 
 ## How your balance builds up
 
 1. When a sale completes, the [commission and transaction fee](/en/crafterpayments/fees) are deducted from the sale amount; the rest is added to your balance in the store currency.
-2. The earnings go through a **7-day holding period (valor)**. **90%** of the net amount is released when the valor ends. The other **10%** is kept as a **rolling reserve** against refund and chargeback risk and is released later.
+2. The earnings go through a holding period (valor), **7 days** by default. **90%** of the net amount is released when the valor ends. The other **10%** is kept as a **rolling reserve** against refund and chargeback risk and is released after the reserve period, also **7 days** by default.
 3. Amounts past the holding period move to your **payable balance**.
 
 The dashboard shows pending and payable amounts separately.
@@ -21,12 +21,12 @@ Every Wednesday at 00:00 UTC:
 2. The payable amount at the cutoff is calculated. Amounts released after the cutoff wait for the next week.
 3. If there is no hold reason, a payout is created and sent. If there is one, the amount stays in your balance and you get an email.
 
-Wise converts the payout from your store currency to your bank account's currency.
+If your bank account is in a different currency, the payout is converted from your store currency to it when it is sent.
 
 ## Minimum payout and payout account
 
 - The **minimum payout is 25 USD** (or the equivalent in your currency). A smaller amount rolls over to the next week.
-- Payouts are sent through **Wise**.
+- The **transfer fee** of a payout is paid by you. It is shown as **Transfer fee** in your payout history. If the fee would leave nothing, or less than the minimum payout, the payout is not sent and the amount rolls over to the next week.
 - When you add or change your payout account, payouts to the new account wait **72 hours**. You get an email telling you when they resume. This protects you if someone gets into your account.
 
 ## Why a payout is held
