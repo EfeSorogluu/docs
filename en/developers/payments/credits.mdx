@@ -1,0 +1,258 @@
+---
+title: "Credits"
+description: "Let your own users top up store credits and pay with them, keyed by your user id (externalId). No Crafter account needed."
+---
+
+<Warning>
+**Coming soon:** these endpoints open with the release. Until then they return `404`.
+</Warning>
+
+Store credits are the balance a buyer tops up in advance and spends later. With headless checkout, your buyers do not need a Crafter account: you identify them with **your own user id** (`externalId`) and the balance lives in your store's credit system, the same one described in [Store credits](/en/guide/settings/credits) (packs, bonus, crate rule). It is not a separate wallet.
+
+## Flow
+
+<Steps>
+  <Step title="Pick an externalId">
+    Use your own user id (1–128 characters, no spaces). The store keeps a shadow customer record for it; the balance is stored there. `customer.externalId` is **required for every session that uses credits** (top-up or credit payment). Card payments do not need it; guests keep working as before.
+  </Step>
+  <Step title="Read the packs and the balance">
+    `GET /v1/credit-packs` lists the active packs; `GET /v1/customers/{externalId}/credits` returns the balance.
+  </Step>
+  <Step title="Create a top-up session">
+    `POST /v1/checkout/sessions` with `purpose: "credit_pack"`. Send the buyer to `url`. After a successful payment the credits are added to the `externalId` balance and you receive the `checkout.completed` and `customer.credits.updated` webhooks.
+  </Step>
+  <Step title="Pay a cart with credits">
+    Create a normal cart session with `customer.externalId`, collect the consents on your own site, and call `POST /v1/checkout/sessions/{id}/pay-credits`. The order is created and delivered like a card order.
+  </Step>
+</Steps>
+
+All requests use your secret key (`Authorization: Bearer cp_sk_…`) on your server, in test and live mode. Never call these endpoints from the browser.
+
+## 1. List credit packs
+
+`GET https://api.crafterpayments.com/v1/credit-packs`
+
+Only active packs, priced in the store currency.
+
+```bash
+curl https://api.crafterpayments.com/v1/credit-packs \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12"
+```
+
+```json 200
+{
+  "data": [
+    {
+      "id": "pack_8fK2…",
+      "name": "500 credits",
+      "price": 5,
+      "currency": "USD",
+      "bonusPercent": 10,
+      "credits": 550,
+      "active": true
+    }
+  ]
+}
+```
+
+`credits` already includes the bonus.
+
+## 2. Read a balance
+
+`GET https://api.crafterpayments.com/v1/customers/{externalId}/credits`
+
+```bash
+curl https://api.crafterpayments.com/v1/customers/user_42/credits \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12"
+```
+
+```json 200
+{
+  "externalId": "user_42",
+  "currency": "USD",
+  "balance": 55,
+  "exists": true,
+  "updatedAt": "2026-12-09T10:15:00.000Z"
+}
+```
+
+A customer that does not exist yet is not an error: you get `200` with `exists: false` and `balance: 0`.
+
+## 3. Top up with a credit pack
+
+`POST https://api.crafterpayments.com/v1/checkout/sessions` with `purpose: "credit_pack"`.
+
+```bash
+curl https://api.crafterpayments.com/v1/checkout/sessions \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: topup_1234" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "purpose": "credit_pack",
+    "creditPackId": "pack_8fK2…",
+    "customer": {
+      "externalId": "user_42",
+      "email": "player@example.com",
+      "player": { "type": "minecraft_java", "username": "Notch" }
+    },
+    "successUrl": "https://shop.example.com/wallet?session={CHECKOUT_SESSION_ID}",
+    "cancelUrl": "https://shop.example.com/wallet"
+  }'
+```
+
+`customer.externalId` is required; `email` and `player` are optional. When `player` is sent, the player identity is also saved on the customer record (used for delivery and for the `%crafter_balance%` placeholder of CrafterConnect).
+
+The response is the normal [session object](/en/api-reference/checkout-sessions/retrieve#the-session-object) plus `purpose` and `creditPack`:
+
+```json 201
+{
+  "id": "cs_live_8fK2…",
+  "object": "checkout.session",
+  "livemode": true,
+  "status": "open",
+  "paymentStatus": "unpaid",
+  "uiMode": "hosted",
+  "url": "https://checkout.crafterpayments.com/c/cs_live_8fK2…",
+  "purpose": "credit_pack",
+  "creditPack": { "id": "pack_8fK2…", "credits": 550 },
+  "customer": { "email": "player@example.com", "externalId": "user_42", "player": { "type": "minecraft_java", "username": "Notch", "uuid": null } },
+  "…": "…"
+}
+```
+
+The fee is charged once, here (the same rule as in the store). Errors: `credit_pack_not_found` (404), `credit_pack_inactive` (409), `topup_amount_out_of_range` (422).
+
+## 4. Pay a cart with credits
+
+`POST https://api.crafterpayments.com/v1/checkout/sessions/{id}/pay-credits`
+
+The session is a cart session created with `customer.externalId`. You collect the same confirmations as in the card flow on your own site (the buyer's billing country, the digital content waiver, the pre-contract confirmation and, when you ask for it, the age declaration) and send them in the body:
+
+```bash
+curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-credits \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: pay_1234" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "billingCountry": "DE",
+    "digitalContentWaiver": { "accepted": true, "textVersion": "v1", "locale": "en" },
+    "ageDeclaration": { "accepted": true, "textVersion": "v1", "locale": "en" },
+    "preContractConfirmation": { "accepted": true, "textVersion": "v1", "locale": "en" }
+  }'
+```
+
+```json 200
+{
+  "status": "complete",
+  "orderId": "…",
+  "paymentMethod": "credits",
+  "amount": 10,
+  "currency": "USD",
+  "balanceAfter": 45
+}
+```
+
+- The call is **idempotent**: a second request for the same session returns the same order.
+- Paying with credits costs no fee. A refund of a product bought with credits goes back to the balance.
+- If the balance is too low you get `402 insufficient_credits`:
+
+```json 402
+{
+  "error": {
+    "type": "insufficient_credits",
+    "message": "…",
+    "details": { "balance": 3, "required": 10, "currency": "USD" },
+    "requestId": "req_4f1c…"
+  }
+}
+```
+
+Show the buyer a top-up (step 3) and try again.
+
+## Webhooks
+
+Both events are sent to your store webhook endpoints with the usual [envelope and signature](/en/developers/payments/webhooks). Deduplicate on the delivery id.
+
+### `checkout.completed` of a top-up session
+
+The body of `checkout.completed` gets two more fields, `purpose` and `credits`:
+
+```json
+{
+  "checkoutSession": { "id": "cs_live_8fK2…", "clientReferenceId": null, "metadata": {} },
+  "orderId": "…",
+  "paymentId": "…",
+  "websiteId": "…",
+  "amount": 5,
+  "currency": "USD",
+  "customer": { "externalId": "user_42", "email": "player@example.com", "player": null },
+  "basket": [],
+  "deliveryStatus": "pending",
+  "purpose": "credit_pack",
+  "credits": { "packId": "pack_8fK2…", "amount": 5, "credits": 550, "balanceAfter": 550 }
+}
+```
+
+### `customer.credits.updated`
+
+Sent every time a balance changes.
+
+```json
+{
+  "event": "customer.credits.updated",
+  "id": "whd_…",
+  "version": "2026-12",
+  "createdAt": "2026-12-09T10:15:00.000Z",
+  "livemode": true,
+  "data": {
+    "externalId": "user_42",
+    "currency": "USD",
+    "balance": 45,
+    "delta": -10,
+    "reason": "purchase",
+    "orderId": "…",
+    "sessionId": "cs_live_8fK2…"
+  }
+}
+```
+
+`reason` is `topup`, `purchase`, `refund` or `manual` (a change made by the store in the dashboard). `orderId` and `sessionId` are present when they apply.
+
+## Crates and keys (credits only)
+
+Products with a random reward (crates, keys, loot boxes) cannot be sold by card. In a session that has `customer.externalId` they can be added to the cart, and the session comes back with `creditsOnly: true`; the buyer pays with `pay-credits`. If someone tries to pay such a session by card, the request fails with `409 random_reward_credits_only`. Without an `externalId` these products are rejected, as before. See [why crates cannot be sold by card](https://crafter.net.tr/en/guides/why-crates-cannot-be-sold-by-card/).
+
+## Errors
+
+| Status | `type` | When |
+| --- | --- | --- |
+| 402 | `insufficient_credits` | The balance does not cover the session. `details`: `balance`, `required`, `currency`. |
+| 403 | `plan_required` | The store is on the Free plan. |
+| 404 | `credit_pack_not_found` | The pack does not exist in this store. |
+| 409 | `credit_pack_inactive` | The pack is switched off. |
+| 409 | `checkout_session_not_open` | The session is complete, expired or canceled. |
+| 409 | `random_reward_credits_only` | A card payment was tried on a credits-only session. |
+| 422 | `consent_required` | A required confirmation is missing in the `pay-credits` body. |
+| 422 | `topup_amount_out_of_range` | The pack price is outside the allowed top-up range. |
+
+The common errors (`api_key_invalid`, `validation_failed`, `too_many_requests`, …) are listed under [Error types](/en/api-reference/introduction#error-types).
+
+## Plans and limits
+
+The credit endpoints are open on **Pro** and **Business**. On **Free** they return `403 plan_required`. The usual [request limits](/en/developers/payments/plans-and-limits) apply.
+
+## Test mode
+
+With a test key (`cp_sk_test_…`) a top-up is simulated and no real money moves. The test balance is kept **separate** from the live balance of the same `externalId`: test credits cannot be spent in live mode and the other way round. Webhooks arrive with `livemode: false`. See [Test mode](/en/developers/payments/test-mode).
+
+## Storefront accounts and external ids
+
+A balance belongs to the customer record it was created on. A buyer who signs in to your Crafter storefront has a **storefront account** with its own balance. The `externalId` customer has a separate balance. If the same player uses both, the two balances are **not merged**. Pick one place for your buyers to spend credits, or tell them which balance is which.
+
+## SDKs
+
+`@crafterpayments/node` has `creditPacks.list()`, `customers.credits(externalId)`, `checkoutSessions.create({ purpose: "credit_pack", … })`, `checkoutSessions.payWithCredits(id, body)` and `InsufficientCreditsError`. `@crafterpayments/react` has the `useCredits(externalId)` hook. See the SDK READMEs for examples.

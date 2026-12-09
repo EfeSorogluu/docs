@@ -38,6 +38,9 @@ An open session past its expiry is returned as `expired`, even if the background
 <ResponseField name="clientReferenceId" type="string | null" />
 <ResponseField name="metadata" type="object">The metadata you sent; `{}` if none</ResponseField>
 <ResponseField name="orderId" type="string | null">The order number in the store once complete</ResponseField>
+<ResponseField name="purpose" type="string">`credit_pack` for a credit top-up session (**coming soon**); absent or `cart` otherwise</ResponseField>
+<ResponseField name="creditPack" type="object | null">`{ id, credits }` on credit top-up sessions (**coming soon**)</ResponseField>
+<ResponseField name="creditsOnly" type="boolean">`true` when the cart holds credits-only products (crates, keys): a card payment is refused with `random_reward_credits_only` (**coming soon**)</ResponseField>
 <ResponseField name="paymentId" type="string | null">The payment record once complete (`null` for an order made free by a coupon)</ResponseField>
 <ResponseField name="completedAt" type="string | null">ISO 8601</ResponseField>
 

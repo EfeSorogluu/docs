@@ -1,0 +1,103 @@
+---
+title: "Oturumu krediyle öde"
+description: "Bir sepet oturumunu müşterinin mağaza kredisi bakiyesinden öder."
+api: "POST https://api.crafterpayments.com/v1/checkout/sessions/{id}/pay-credits"
+playground: "none"
+---
+
+<Warning>
+**Yakında:** bu uç sürümle birlikte açılır.
+</Warning>
+
+Gizli anahtar gerekir. Oturum, `customer.externalId` ile oluşturulmuş açık bir sepet oturumu olmalıdır. Onayları (kart akışındakilerin aynısı) kendi sitenizde toplar ve gövdede gönderirsiniz. Yalnızca Pro ve Business (Free planda `403 plan_required`).
+
+Çağrı **idempotent**tir: aynı oturum için ikinci istek aynı siparişi döner. Krediyle ödemede ücret yoktur; iade bakiyeye döner. Yalnız krediyle satılan ürünler (sandık, anahtar) yalnızca bu yolla ödenebilir.
+
+<ParamField path="id" type="string" required>
+  Oturum kimliği, örneğin `cs_live_…`.
+</ParamField>
+
+<ParamField header="Authorization" type="string" required>
+  `Bearer cp_sk_…`
+</ParamField>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  İstek başına benzersiz bir değer, 1–255 karakter.
+</ParamField>
+
+### Gövde
+
+<ParamField body="billingCountry" type="string" required>
+  Alıcının ülkesi, ISO 3166-1 alpha-2 (örneğin `DE`).
+</ParamField>
+
+<ParamField body="digitalContentWaiver" type="object" required>
+  `{ accepted: true, textVersion, locale }`: alıcının dijital içerik cayma feragati onayı.
+</ParamField>
+
+<ParamField body="ageDeclaration" type="object">
+  `{ accepted: true, textVersion, locale }`: alıcının yaş beyanı.
+</ParamField>
+
+<ParamField body="preContractConfirmation" type="object" required>
+  `{ accepted: true, textVersion, locale }`: ön bilgilendirme onayı.
+</ParamField>
+
+### Yanıt
+
+`200 OK`
+
+<ResponseField name="status" type="string">`complete`</ResponseField>
+<ResponseField name="orderId" type="string" />
+<ResponseField name="paymentMethod" type="string">`credits`</ResponseField>
+<ResponseField name="amount" type="number">Harcanan kredi, `currency` cinsinden.</ResponseField>
+<ResponseField name="currency" type="string" />
+<ResponseField name="balanceAfter" type="number">Ödeme sonrası bakiye.</ResponseField>
+
+### Olası hatalar
+
+`insufficient_credits` (402, `details`: `balance`, `required`, `currency`), `checkout_session_not_open` (409), `consent_required` (422), `checkout_session_not_found` (404), `plan_required` (403), `api_key_invalid`, `too_many_requests`.
+
+<RequestExample>
+
+```bash curl
+curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-credits \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: pay_1234" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "billingCountry": "DE",
+    "digitalContentWaiver": { "accepted": true, "textVersion": "v1", "locale": "tr" },
+    "ageDeclaration": { "accepted": true, "textVersion": "v1", "locale": "tr" },
+    "preContractConfirmation": { "accepted": true, "textVersion": "v1", "locale": "tr" }
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "status": "complete",
+  "orderId": "…",
+  "paymentMethod": "credits",
+  "amount": 10,
+  "currency": "USD",
+  "balanceAfter": 45
+}
+```
+
+```json 402
+{
+  "error": {
+    "type": "insufficient_credits",
+    "message": "…",
+    "details": { "balance": 3, "required": 10, "currency": "USD" },
+    "requestId": "req_4f1c…"
+  }
+}
+```
+
+</ResponseExample>

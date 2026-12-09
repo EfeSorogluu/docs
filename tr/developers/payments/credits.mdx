@@ -1,0 +1,258 @@
+---
+title: "Krediler"
+description: "Kendi kullanıcılarınızın mağaza kredisi yüklemesini ve krediyle ödemesini kendi kullanıcı kimliğinizle (externalId) sağlayın. Crafter hesabı gerekmez."
+---
+
+<Warning>
+**Yakında:** bu uçlar sürümle birlikte açılır. O zamana kadar `404` döner.
+</Warning>
+
+Mağaza kredisi, alıcının önceden yüklediği ve sonra harcadığı bakiyedir. Headless ödemede alıcılarınızın Crafter hesabı olması gerekmez: onları **kendi kullanıcı kimliğinizle** (`externalId`) tanırsınız ve bakiye mağazanızın kredi sisteminde tutulur. Bu, [Mağaza kredisi](/tr/guide/settings/credits) sayfasındaki sistemin aynısıdır (paketler, bonus, sandık kuralı); ayrı bir cüzdan değildir.
+
+## Akış
+
+<Steps>
+  <Step title="Bir externalId seçin">
+    Kendi kullanıcı kimliğinizi kullanın (1–128 karakter, boşluksuz). Mağaza bunun için bir "gölge" müşteri kaydı tutar; bakiye bu kayıttadır. `customer.externalId`, **kredi kullanan her oturumda zorunludur** (yükleme ya da krediyle ödeme). Kartla ödeme için gerekmez; misafirler eskisi gibi devam eder.
+  </Step>
+  <Step title="Paketleri ve bakiyeyi okuyun">
+    `GET /v1/credit-packs` aktif paketleri, `GET /v1/customers/{externalId}/credits` bakiyeyi döner.
+  </Step>
+  <Step title="Yükleme oturumu oluşturun">
+    `POST /v1/checkout/sessions` ile `purpose: "credit_pack"`. Alıcıyı `url` adresine yönlendirin. Ödeme başarılı olunca krediler `externalId` bakiyesine yazılır; `checkout.completed` ve `customer.credits.updated` webhook'ları gelir.
+  </Step>
+  <Step title="Sepeti krediyle ödeyin">
+    `customer.externalId` ile normal bir sepet oturumu oluşturun, onayları kendi sitenizde toplayın ve `POST /v1/checkout/sessions/{id}/pay-credits` çağırın. Sipariş, kartlı sipariş gibi oluşturulur ve teslim edilir.
+  </Step>
+</Steps>
+
+Tüm istekler sunucunuzdan gizli anahtarla (`Authorization: Bearer cp_sk_…`), test ve canlı modda yapılır. Bu uçları tarayıcıdan çağırmayın.
+
+## 1. Kredi paketlerini listeleyin
+
+`GET https://api.crafterpayments.com/v1/credit-packs`
+
+Yalnızca aktif paketler, mağaza para biriminde.
+
+```bash
+curl https://api.crafterpayments.com/v1/credit-packs \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12"
+```
+
+```json 200
+{
+  "data": [
+    {
+      "id": "pack_8fK2…",
+      "name": "500 kredi",
+      "price": 5,
+      "currency": "USD",
+      "bonusPercent": 10,
+      "credits": 550,
+      "active": true
+    }
+  ]
+}
+```
+
+`credits` bonusu zaten içerir.
+
+## 2. Bakiyeyi okuyun
+
+`GET https://api.crafterpayments.com/v1/customers/{externalId}/credits`
+
+```bash
+curl https://api.crafterpayments.com/v1/customers/user_42/credits \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12"
+```
+
+```json 200
+{
+  "externalId": "user_42",
+  "currency": "USD",
+  "balance": 55,
+  "exists": true,
+  "updatedAt": "2026-12-09T10:15:00.000Z"
+}
+```
+
+Henüz olmayan bir müşteri hata değildir: `200` ile `exists: false` ve `balance: 0` döner.
+
+## 3. Kredi paketiyle yükleme
+
+`POST https://api.crafterpayments.com/v1/checkout/sessions` ve `purpose: "credit_pack"`.
+
+```bash
+curl https://api.crafterpayments.com/v1/checkout/sessions \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: topup_1234" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "purpose": "credit_pack",
+    "creditPackId": "pack_8fK2…",
+    "customer": {
+      "externalId": "user_42",
+      "email": "player@example.com",
+      "player": { "type": "minecraft_java", "username": "Notch" }
+    },
+    "successUrl": "https://shop.example.com/wallet?session={CHECKOUT_SESSION_ID}",
+    "cancelUrl": "https://shop.example.com/wallet"
+  }'
+```
+
+`customer.externalId` zorunludur; `email` ve `player` isteğe bağlıdır. `player` gönderilirse oyuncu kimliği müşteri kaydına da yazılır (teslimat ve CrafterConnect'in `%crafter_balance%` yer tutucusu için).
+
+Yanıt, normal [oturum nesnesi](/tr/api-reference/checkout-sessions/retrieve#oturum-nesnesi) artı `purpose` ve `creditPack` alanlarıdır:
+
+```json 201
+{
+  "id": "cs_live_8fK2…",
+  "object": "checkout.session",
+  "livemode": true,
+  "status": "open",
+  "paymentStatus": "unpaid",
+  "uiMode": "hosted",
+  "url": "https://checkout.crafterpayments.com/c/cs_live_8fK2…",
+  "purpose": "credit_pack",
+  "creditPack": { "id": "pack_8fK2…", "credits": 550 },
+  "customer": { "email": "player@example.com", "externalId": "user_42", "player": { "type": "minecraft_java", "username": "Notch", "uuid": null } },
+  "…": "…"
+}
+```
+
+İşlem ücreti yüklemede bir kez alınır (mağazadaki kuralın aynısı). Hatalar: `credit_pack_not_found` (404), `credit_pack_inactive` (409), `topup_amount_out_of_range` (422).
+
+## 4. Sepeti krediyle ödeyin
+
+`POST https://api.crafterpayments.com/v1/checkout/sessions/{id}/pay-credits`
+
+Oturum, `customer.externalId` ile oluşturulmuş bir sepet oturumudur. Kart akışındaki onayların aynısını kendi sitenizde toplar ve gövdede gönderirsiniz (alıcının fatura ülkesi, dijital içerik cayma feragati, ön bilgilendirme onayı ve istiyorsanız yaş beyanı):
+
+```bash
+curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-credits \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: pay_1234" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "billingCountry": "DE",
+    "digitalContentWaiver": { "accepted": true, "textVersion": "v1", "locale": "tr" },
+    "ageDeclaration": { "accepted": true, "textVersion": "v1", "locale": "tr" },
+    "preContractConfirmation": { "accepted": true, "textVersion": "v1", "locale": "tr" }
+  }'
+```
+
+```json 200
+{
+  "status": "complete",
+  "orderId": "…",
+  "paymentMethod": "credits",
+  "amount": 10,
+  "currency": "USD",
+  "balanceAfter": 45
+}
+```
+
+- Çağrı **idempotent**tir: aynı oturum için ikinci istek aynı siparişi döner.
+- Krediyle ödemede ücret yoktur. Krediyle alınan ürünün iadesi bakiyeye döner.
+- Bakiye yetmezse `402 insufficient_credits` alırsınız:
+
+```json 402
+{
+  "error": {
+    "type": "insufficient_credits",
+    "message": "…",
+    "details": { "balance": 3, "required": 10, "currency": "USD" },
+    "requestId": "req_4f1c…"
+  }
+}
+```
+
+Alıcıya bir yükleme gösterin (3. adım) ve yeniden deneyin.
+
+## Webhook'lar
+
+İki olay da mağaza webhook uç noktalarınıza her zamanki [zarf ve imzayla](/tr/developers/payments/webhooks) gelir. Teslimat kimliğiyle tekilleştirin.
+
+### Yükleme oturumunun `checkout.completed` olayı
+
+`checkout.completed` gövdesine iki alan eklenir: `purpose` ve `credits`.
+
+```json
+{
+  "checkoutSession": { "id": "cs_live_8fK2…", "clientReferenceId": null, "metadata": {} },
+  "orderId": "…",
+  "paymentId": "…",
+  "websiteId": "…",
+  "amount": 5,
+  "currency": "USD",
+  "customer": { "externalId": "user_42", "email": "player@example.com", "player": null },
+  "basket": [],
+  "deliveryStatus": "pending",
+  "purpose": "credit_pack",
+  "credits": { "packId": "pack_8fK2…", "amount": 5, "credits": 550, "balanceAfter": 550 }
+}
+```
+
+### `customer.credits.updated`
+
+Bir bakiye her değiştiğinde gönderilir.
+
+```json
+{
+  "event": "customer.credits.updated",
+  "id": "whd_…",
+  "version": "2026-12",
+  "createdAt": "2026-12-09T10:15:00.000Z",
+  "livemode": true,
+  "data": {
+    "externalId": "user_42",
+    "currency": "USD",
+    "balance": 45,
+    "delta": -10,
+    "reason": "purchase",
+    "orderId": "…",
+    "sessionId": "cs_live_8fK2…"
+  }
+}
+```
+
+`reason`: `topup`, `purchase`, `refund` veya `manual` (mağazanın panelden yaptığı değişiklik). `orderId` ve `sessionId` geçerliyse bulunur.
+
+## Sandık ve anahtarlar (yalnız kredi)
+
+Rastgele ödül veren ürünler (sandık, anahtar, loot box) kartla satılamaz. `customer.externalId` verilen oturumlarda sepete alınabilirler ve oturum `creditsOnly: true` döner; alıcı `pay-credits` ile öder. Böyle bir oturum kartla ödenmeye çalışılırsa istek `409 random_reward_credits_only` ile reddedilir. `externalId` yoksa bu ürünler eskisi gibi reddedilir. Bkz. [sandıklar neden kartla satılamaz](https://crafter.net.tr/rehber/sandiklar-neden-kartla-satilamaz/).
+
+## Hatalar
+
+| Durum | `type` | Ne zaman |
+| --- | --- | --- |
+| 402 | `insufficient_credits` | Bakiye oturumu karşılamıyor. `details`: `balance`, `required`, `currency`. |
+| 403 | `plan_required` | Mağaza Free planda. |
+| 404 | `credit_pack_not_found` | Paket bu mağazada yok. |
+| 409 | `credit_pack_inactive` | Paket kapalı. |
+| 409 | `checkout_session_not_open` | Oturum tamamlanmış, süresi dolmuş veya iptal edilmiş. |
+| 409 | `random_reward_credits_only` | Yalnız krediyle ödenebilen oturum kartla ödenmeye çalışıldı. |
+| 422 | `consent_required` | `pay-credits` gövdesinde zorunlu bir onay eksik. |
+| 422 | `topup_amount_out_of_range` | Paket fiyatı izin verilen yükleme aralığının dışında. |
+
+Ortak hatalar (`api_key_invalid`, `validation_failed`, `too_many_requests` …) [Hata tipleri](/tr/api-reference/introduction#hata-tipleri) bölümünde listelenir.
+
+## Planlar ve sınırlar
+
+Kredi uçları **Pro** ve **Business** planlarında açıktır. **Free** planda `403 plan_required` döner. Olağan [istek sınırları](/tr/developers/payments/plans-and-limits) geçerlidir.
+
+## Test modu
+
+Test anahtarıyla (`cp_sk_test_…`) yükleme simüle edilir ve gerçek para hareket etmez. Test bakiyesi, aynı `externalId` için canlı bakiyeden **ayrı** tutulur: test kredisi canlıda harcanamaz, tersi de geçerlidir. Webhook'lar `livemode: false` ile gelir. Bkz. [Test modu](/tr/developers/payments/test-mode).
+
+## Vitrin hesapları ve dış kimlikler
+
+Bakiye, oluşturulduğu müşteri kaydına aittir. Crafter vitrininize giriş yapan bir alıcının kendi bakiyesi olan bir **vitrin hesabı** vardır. `externalId` müşterisinin bakiyesi ayrıdır. Aynı oyuncu ikisini de kullanırsa iki bakiye **birleştirilmez**. Alıcılarınızın kredi harcayacağı tek bir yer seçin ya da hangi bakiyenin hangisi olduğunu onlara söyleyin.
+
+## SDK'lar
+
+`@crafterpayments/node` içinde `creditPacks.list()`, `customers.credits(externalId)`, `checkoutSessions.create({ purpose: "credit_pack", … })`, `checkoutSessions.payWithCredits(id, body)` ve `InsufficientCreditsError` vardır. `@crafterpayments/react` içinde `useCredits(externalId)` hook'u vardır. Örnekler için SDK README dosyalarına bakın.

@@ -273,6 +273,7 @@
                   "tr/developers/payments/checkout-modes",
                   "tr/developers/payments/keys-and-modes",
                   "tr/developers/payments/test-mode",
+                  "tr/developers/payments/credits",
                   "tr/developers/payments/webhooks",
                   "tr/developers/payments/plans-and-limits",
                   "tr/developers/payments/platform-rules"
@@ -288,7 +289,16 @@
                       "tr/api-reference/checkout-sessions/create",
                       "tr/api-reference/checkout-sessions/retrieve",
                       "tr/api-reference/checkout-sessions/retrieve-public",
-                      "tr/api-reference/checkout-sessions/cancel"
+                      "tr/api-reference/checkout-sessions/cancel",
+                      "tr/api-reference/checkout-sessions/create-credit-pack",
+                      "tr/api-reference/checkout-sessions/pay-with-credits"
+                    ]
+                  },
+                  {
+                    "group": "Krediler",
+                    "pages": [
+                      "tr/api-reference/credits/list-packs",
+                      "tr/api-reference/credits/retrieve-balance"
                     ]
                   },
                   {
@@ -596,6 +606,7 @@
                   "en/developers/payments/checkout-modes",
                   "en/developers/payments/keys-and-modes",
                   "en/developers/payments/test-mode",
+                  "en/developers/payments/credits",
                   "en/developers/payments/webhooks",
                   "en/developers/payments/plans-and-limits",
                   "en/developers/payments/platform-rules"
@@ -611,7 +622,16 @@
                       "en/api-reference/checkout-sessions/create",
                       "en/api-reference/checkout-sessions/retrieve",
                       "en/api-reference/checkout-sessions/retrieve-public",
-                      "en/api-reference/checkout-sessions/cancel"
+                      "en/api-reference/checkout-sessions/cancel",
+                      "en/api-reference/checkout-sessions/create-credit-pack",
+                      "en/api-reference/checkout-sessions/pay-with-credits"
+                    ]
+                  },
+                  {
+                    "group": "Credits",
+                    "pages": [
+                      "en/api-reference/credits/list-packs",
+                      "en/api-reference/credits/retrieve-balance"
                     ]
                   },
                   {

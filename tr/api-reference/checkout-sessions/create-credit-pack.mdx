@@ -1,0 +1,106 @@
+---
+title: "Kredi yükleme oturumu oluştur"
+description: "Kullanıcılarınızdan birinin bakiyesine kredi ekleyen bir checkout oturumu oluşturur."
+api: "POST https://api.crafterpayments.com/v1/checkout/sessions"
+playground: "none"
+---
+
+<Warning>
+**Yakında:** `purpose: "credit_pack"` sürümle birlikte açılır.
+</Warning>
+
+Bu, `lineItems` yerine `purpose: "credit_pack"` kullanan [Oturum oluştur](/tr/api-reference/checkout-sessions/create) çağrısıdır. Gizli anahtar ve `Idempotency-Key` başlığı gerekir. Yalnızca Pro ve Business (Free planda `403 plan_required`).
+
+Ödeme başarılı olunca krediler `customer.externalId` bakiyesine yazılır. `checkout.completed` webhook'u `purpose: "credit_pack"` ve `credits` taşır; ardından `customer.credits.updated` gelir. İşlem ücreti yüklemede bir kez alınır.
+
+### Gövde
+
+<ParamField body="purpose" type="string" required>
+  `credit_pack`
+</ParamField>
+
+<ParamField body="creditPackId" type="string" required>
+  [Kredi paketlerini listele](/tr/api-reference/credits/list-packs) yanıtındaki bir paket.
+</ParamField>
+
+<ParamField body="customer" type="object" required>
+  <Expandable title="alanlar">
+    <ParamField body="externalId" type="string" required>
+      Kendi kullanıcı kimliğiniz, 1–128 karakter, boşluksuz. Bakiye bunun altında tutulur.
+    </ParamField>
+    <ParamField body="email" type="string">
+      Makbuz e-postası.
+    </ParamField>
+    <ParamField body="player" type="object">
+      Oyuncu kimliği ([Oturum oluştur](/tr/api-reference/checkout-sessions/create) ile aynı biçim). Teslimat ve CrafterConnect'in `%crafter_balance%` yer tutucusu için müşteri kaydına yazılır.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+<ParamField body="successUrl" type="string">
+  Ödeme sonrası dönüş adresi; sepet oturumlarıyla aynı kurallar. `{CHECKOUT_SESSION_ID}` oturum kimliğiyle değiştirilir.
+</ParamField>
+
+<ParamField body="cancelUrl" type="string">
+  Alıcı ödeme sayfasından ayrılırsa gideceği adres.
+</ParamField>
+
+### Yanıt
+
+`201 Created`; [oturum nesnesi](/tr/api-reference/checkout-sessions/retrieve#oturum-nesnesi) artı:
+
+<ResponseField name="purpose" type="string">`credit_pack`</ResponseField>
+<ResponseField name="creditPack" type="object">`{ id, credits }`: paket ve verdiği kredi.</ResponseField>
+
+### Olası hatalar
+
+`credit_pack_not_found` (404), `credit_pack_inactive` (409), `topup_amount_out_of_range` (422), `plan_required` (403), `validation_failed`, `idempotency_key_required`, `idempotency_key_reused`, `api_key_invalid`, `too_many_requests`.
+
+<RequestExample>
+
+```bash curl
+curl https://api.crafterpayments.com/v1/checkout/sessions \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: topup_1234" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "purpose": "credit_pack",
+    "creditPackId": "pack_8fK2…",
+    "customer": { "externalId": "user_42", "email": "player@example.com" },
+    "successUrl": "https://shop.example.com/wallet?session={CHECKOUT_SESSION_ID}",
+    "cancelUrl": "https://shop.example.com/wallet"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 201
+{
+  "id": "cs_live_8fK2…",
+  "object": "checkout.session",
+  "livemode": true,
+  "status": "open",
+  "paymentStatus": "unpaid",
+  "uiMode": "hosted",
+  "url": "https://checkout.crafterpayments.com/c/cs_live_8fK2…",
+  "purpose": "credit_pack",
+  "creditPack": { "id": "pack_8fK2…", "credits": 550 },
+  "customer": { "email": "player@example.com", "externalId": "user_42", "player": null },
+  "…": "…"
+}
+```
+
+```json 409
+{
+  "error": {
+    "type": "credit_pack_inactive",
+    "message": "…",
+    "requestId": "req_4f1c…"
+  }
+}
+```
+
+</ResponseExample>
