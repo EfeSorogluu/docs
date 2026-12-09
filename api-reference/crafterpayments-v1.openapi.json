@@ -11,7 +11,7 @@
   "security": [{ "secretKey": [] }],
   "tags": [
     { "name": "Checkout sessions" },
-    { "name": "Credits", "description": "Store credits for your own users, identified by `externalId`. Pro and Business plans. Coming soon." },
+    { "name": "Credits", "description": "Store credits for your own users, identified by `externalId`. Pro and Business plans." },
     { "name": "Health" },
     { "name": "Apps", "description": "REST API for installed apps (app access token, scopes). Cursor pagination, rate limit 120 requests per minute per installation." }
   ],
@@ -133,7 +133,7 @@
           "Credits"
         ],
         "summary": "List credit packs",
-        "description": "Active credit packs of the store, priced in the store currency. Requires a secret key (live or test). Pro and Business plans; Free gets `403 plan_feature_unavailable`. Coming soon: opens with the release.",
+        "description": "Active credit packs of the store, priced in the store currency. Requires a secret key (live or test). Pro and Business plans; Free gets `403 plan_feature_unavailable`.",
         "operationId": "listCreditPacks",
         "security": [
           {
@@ -174,7 +174,7 @@
           "Credits"
         ],
         "summary": "Retrieve a credit balance",
-        "description": "Store credit balance of the customer identified by your own user id. An unknown `externalId` returns `200` with `exists: false` and `balance: 0`. Test keys read the separate test balance. A storefront account of the same person has its own balance (not merged). Pro and Business plans. Coming soon: opens with the release.",
+        "description": "Store credit balance of the customer identified by your own user id. An unknown `externalId` returns `200` with `exists: false` and `balance: 0`. Test keys read the separate test balance. A storefront account of the same person has its own balance (not merged). Pro and Business plans.",
         "operationId": "retrieveCustomerCredits",
         "security": [
           {
@@ -227,7 +227,7 @@
           "Checkout sessions"
         ],
         "summary": "Pay a checkout session with credits",
-        "description": "Pays an open cart session that has `customer.externalId` from the customer's store credit balance. You collect the confirmations on your own site (the same ones as the card flow). Idempotent: a second request for the same session returns the same order. No fee for paying with credits. Errors: `insufficient_credits` (402, `details`: `balance`, `required`, `currency`), `checkout_session_not_open` (409), `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required` (400), `checkout_amount_changed` (409), `plan_feature_unavailable` (403). Coming soon: opens with the release.",
+        "description": "Pays an open cart session that has `customer.externalId` from the customer's store credit balance. You collect the confirmations on your own site (the same ones as the card flow). Idempotent: a second request for the same session returns the same order. No fee for paying with credits. Errors: `insufficient_credits` (402, `details`: `balance`, `required`, `currency`), `checkout_session_not_open` (409), `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required` (400), `checkout_amount_changed` (409), `plan_feature_unavailable` (403).",
         "operationId": "payCheckoutSessionWithCredits",
         "security": [
           {
@@ -983,9 +983,9 @@
           "orderId": { "type": "string", "nullable": true },
           "paymentId": { "type": "string", "nullable": true },
           "completedAt": { "type": "string", "format": "date-time", "nullable": true },
-          "purpose": { "type": "string", "enum": ["cart", "credit_pack"], "description": "`cart` or `credit_pack` (credit top-up session). Present on every session. Coming soon." },
-          "creditPack": { "type": "object", "nullable": true, "description": "`{ id, credits }` on credit top-up sessions, null otherwise. Coming soon.", "properties": { "id": { "type": "string" }, "credits": { "type": "number" } } },
-          "creditsOnly": { "type": "boolean", "description": "`true` when the cart holds credits-only products (crates, keys): a card payment is refused with `random_reward_credits_only`. Coming soon." }
+          "purpose": { "type": "string", "enum": ["cart", "credit_pack"], "description": "`cart` or `credit_pack` (credit top-up session). Present on every session." },
+          "creditPack": { "type": "object", "nullable": true, "description": "`{ id, credits }` on credit top-up sessions, null otherwise.", "properties": { "id": { "type": "string" }, "credits": { "type": "number" } } },
+          "creditsOnly": { "type": "boolean", "description": "`true` when the cart holds credits-only products (crates, keys): a card payment is refused with `random_reward_credits_only`." }
         }
       },
       "CheckoutSessionPublic": {
@@ -1075,7 +1075,7 @@
           "customer"
         ],
         "additionalProperties": false,
-        "description": "Tops up the store credit balance of `customer.externalId`. Errors: `credit_pack_required` (400), `customer_external_id_required` (400), `store_test_mode_top_up_unavailable` (400), `credit_pack_not_found` (404), `credit_pack_inactive` (409), `balance_top_up_unavailable` (403), `topup_amount_out_of_range` (422), `plan_feature_unavailable` (403). Coming soon.",
+        "description": "Tops up the store credit balance of `customer.externalId`. Errors: `credit_pack_required` (400), `customer_external_id_required` (400), `store_test_mode_top_up_unavailable` (400), `credit_pack_not_found` (404), `credit_pack_inactive` (409), `balance_top_up_unavailable` (403), `topup_amount_out_of_range` (422), `plan_feature_unavailable` (403).",
         "properties": {
           "purpose": {
             "type": "string",
@@ -1225,7 +1225,7 @@
       },
       "CustomerCreditsUpdatedEvent": {
         "type": "object",
-        "description": "Webhook `customer.credits.updated` (envelope: `event`, `id`, `version`, `createdAt`, `livemode`, `data`). Sent every time a balance changes. Coming soon.",
+        "description": "Webhook `customer.credits.updated` (envelope: `event`, `id`, `version`, `createdAt`, `livemode`, `data`). Sent every time a balance changes.",
         "properties": {
           "event": {
             "type": "string",

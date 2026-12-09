@@ -71,7 +71,6 @@ Mağaza kataloğundaki görünür ve satışta olan ürünler. Şu ürünler hea
 ## Mağaza kredisi ve headless
 
 <Warning>
-**Yakında:** kredi uçları sürümle birlikte açılır.
 </Warning>
 
 Mağaza kredisi (alıcının önceden yüklediği bakiye) kendi kullanıcı sisteminizle de çalışır. Alıcıyı kendi kullanıcı kimliğinizle (`customer.externalId`) tanırsınız; bakiye mağazanın o kimlik için tuttuğu müşteri kaydında durur ve alıcının Crafter hesabı olması gerekmez. Kredi paketlerini listeleyebilir, bakiyeyi okuyabilir, yükleme oturumu (`purpose: "credit_pack"`) oluşturabilir ve sepeti krediyle (`pay-credits`) ödeyebilirsiniz. Rastgele ödül veren ürünler (sandık, anahtar) `externalId` olan oturumlara eklenebilir ve yalnızca krediyle ödenir; kartla ödeme reddedilir. Kartla ödeme `externalId` olmadan eskisi gibi çalışır.
