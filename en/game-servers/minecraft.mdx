@@ -3,21 +3,36 @@ title: "Minecraft"
 description: "Install the CrafterConnect plugin on your Minecraft server, link it with a connection code and run delivery commands."
 ---
 
-CrafterConnect is Crafter's official Minecraft plugin. It delivers purchases to your server, confirms them and runs the in-game store and chest menus. It works with Paper and Spigot (Purpur too), and with Velocity and BungeeCord/Waterfall proxies. Java and Bedrock (Geyser) players are supported.
+CrafterConnect is Crafter's official Minecraft plugin. It delivers purchases to your server, confirms them and runs the in-game store and chest menus. It works with Paper, Spigot and Folia (Purpur too), with Velocity and BungeeCord/Waterfall proxies, and with the Bedrock servers Nukkit and PowerNukkitX. Java and Bedrock players are supported, including Bedrock players on Java servers through Geyser.
 
 Setup uses a **connection code**: you don't copy a website ID, secret key or server ID by hand. Details of the plugin, security and the command queue: [CrafterConnect plugin](/en/developers/crafterconnect).
 
 ## Requirements
 
-- Paper or Spigot, or a Velocity or BungeeCord/Waterfall proxy. Plugin version **2.0.0 or newer**.
+- One of the platforms in the table below. Plugin version **2.2.1 or newer**.
+- Java 17 or newer (PowerNukkitX 3.x needs Java 21).
 - Outbound HTTPS and WebSocket (443) from the server to the Crafter API. No external firewall ports need to be opened.
 - Console access.
+
+## Supported platforms
+
+Every platform has its own jar, attached to the [v2.2.1 release](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/tag/v2.2.1). Install the one that matches your server software.
+
+| Platform | Jar | Folder |
+|---|---|---|
+| Paper, Spigot, Folia (Minecraft 1.18 or newer) | [`crafter-connect-spigot-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-spigot-2.2.1.jar) | the server's `plugins/` |
+| Velocity | [`crafter-connect-velocity-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-velocity-2.2.1.jar) | the proxy's `plugins/` |
+| BungeeCord, Waterfall | [`crafter-connect-bungee-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-bungee-2.2.1.jar) | the proxy's `plugins/` |
+| Nukkit 1.x (Cloudburst Nukkit, Bedrock) | [`crafter-connect-nukkit-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-nukkit-2.2.1.jar) | the server's `plugins/` |
+| PowerNukkitX 3.x (Bedrock, Java 21) | [`crafter-connect-pnx-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-pnx-2.2.1.jar) | the server's `plugins/` |
+
+Nukkit and PowerNukkitX have incompatible plugin APIs, so there is one jar for each. Installing the Nukkit jar on PowerNukkitX 3 fails with "The major version is not compatible"; use the `pnx` jar there.
 
 ## Install
 
 <Steps>
   <Step title="Download the plugin">
-    Download the latest `crafter-connect-spigot-<version>.jar` (Paper/Spigot; use the `velocity` or `bungee` jar on a proxy) from [GitHub Releases](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/latest) or with the **Download** button in the panel. Put it in the server's `plugins/` folder (on a proxy, the proxy's `plugins/` folder) and restart.
+    Download the jar for your platform from the table above (see [GitHub Releases](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/latest) for newer versions) or with the **Download** button in the panel. Put it in the server's `plugins/` folder (on a proxy, the proxy's `plugins/` folder) and restart.
   </Step>
   <Step title="Get a connection code">
     In the panel open **Settings › Servers › Connect a server**, choose **Minecraft** and your platform (for example Paper). The panel creates a code, valid for 15 minutes and for one use.
@@ -38,6 +53,10 @@ Setup uses a **connection code**: you don't copy a website ID, secret key or ser
 
 On a proxy, install the plugin on the proxy and run the command in the proxy console. The `crafter status` command shows the connection.
 
+<Note>
+  **PowerNukkitX:** start the server the way PowerNukkitX documents, with its own launcher. The launcher adds the `--add-opens java.base/java.lang` flag that PowerNukkitX's event system needs; a plain `java -jar` does not. PowerNukkitX 1.x and 2.x were not tested; try the `nukkit` jar there. On Nukkit and PowerNukkitX the in-game store and chest open as Bedrock forms, and playtime and AFK reporting, the live console in the panel and PlaceholderAPI are not available yet.
+</Note>
+
 ## Commands in your products
 
 Delivery commands run in the server console. You can use these placeholders:
@@ -56,6 +75,12 @@ give %username% diamond 16
 eco give %username% 5000
 ```
 
+## Bedrock players
+
+A Bedrock player is identified by their Xbox gamertag and their Xbox user id (XUID). On Nukkit and PowerNukkitX every player is a Bedrock player; the name can contain spaces (the plugin passes it as one quoted argument) and the XUID is reported when the player signed in with Xbox Live. On a Java server with Geyser and Floodgate, the plugin reads the Floodgate prefix and reports Bedrock players separately. Use `%xuid%` in commands when you need the Xbox id.
+
+To let Bedrock players sign in to your store with their Microsoft account, turn on **Allow Bedrock players** under the **Microsoft (Minecraft)** sign-in option in the store's player sign-in settings ([Player sign-in](/en/guide/settings/player-sign-in)). Delivery to a player who linked their account uses the verified id, so it reaches the right account even if the gamertag changes.
+
 If the player is offline when they buy, the plugin queues the command and runs it when they join. Players can open the in-game store with `/crafter magaza` and the chest with `/crafter sandik`.
 
 ## Store rules for Minecraft
@@ -69,7 +94,7 @@ Capes and Minecoins can't be sold. Products with random rewards (crates, loot bo
     A code is valid for 15 minutes and works once. In the panel select **Generate a new code**.
   </Accordion>
   <Accordion title="The server stays Not connected">
-    Check that the plugin version is 2.0.0 or newer and that the server can reach the Crafter API on port 443. Run `crafter status` in the console.
+    Check that the plugin version is 2.2.1 or newer and that the server can reach the Crafter API on port 443. Run `crafter status` in the console.
   </Accordion>
   <Accordion title="A purchase didn't arrive">
     Check the order in the panel. **Needs review** means the command failed or an allowed-prefix rule rejected it. If the player is offline, the command waits until they join.
@@ -83,10 +108,10 @@ Capes and Minecoins can't be sold. Products with random rewards (crates, loot bo
 
 <AccordionGroup>
   <Accordion title="Plugin older than 2.0 (config.yml)">
-    Plugins older than 2.0 are set up with a `website-id`, `plugin-secret` and `server-id` in `plugins/CrafterConnect/config.yml`. Old connections keep working, but update the plugin to 2.0 and use **Reconnect** on the server in **Settings › Servers**: the server's id and products stay the same.
+    Plugins older than 2.0 are set up with a `website-id`, `plugin-secret` and `server-id` in `plugins/CrafterConnect/config.yml`. Old connections keep working, but update the plugin to 2.2.1 or newer and use **Reconnect** on the server in **Settings › Servers**: the server's id and products stay the same.
   </Accordion>
   <Accordion title="RCON and WebSender">
-    RCON and WebSender connections are being removed. A server that still uses one shows a warning in the panel. Update to CrafterConnect 2.0 and select **Reconnect** to keep deliveries working.
+    RCON and WebSender connections are being removed. A server that still uses one shows a warning in the panel. Update to CrafterConnect 2.2.1 or newer and select **Reconnect** to keep deliveries working.
   </Accordion>
 </AccordionGroup>
 

@@ -3,21 +3,36 @@ title: "Minecraft"
 description: "CrafterConnect eklentisini Minecraft sunucuna kur, bağlantı koduyla bağla ve teslimat komutlarını çalıştır."
 ---
 
-CrafterConnect, Crafter'ın resmî Minecraft eklentisidir. Satın alımları sunucuna teslim eder, onaylar ve oyun içi mağaza ile sandık menülerini çalıştırır. Paper ve Spigot (Purpur dahil) ile Velocity ve BungeeCord/Waterfall proxy'lerinde çalışır. Java ve Bedrock (Geyser) oyuncuları desteklenir.
+CrafterConnect, Crafter'ın resmî Minecraft eklentisidir. Satın alımları sunucuna teslim eder, onaylar ve oyun içi mağaza ile sandık menülerini çalıştırır. Paper, Spigot ve Folia (Purpur dahil), Velocity ve BungeeCord/Waterfall proxy'leri ile Nukkit ve PowerNukkitX Bedrock sunucularında çalışır. Java ve Bedrock oyuncuları desteklenir; Java sunucudaki Bedrock oyuncular Geyser ile gelir.
 
 Kurulum bir **bağlantı koduyla** yapılır: website ID, gizli anahtar ya da server ID'yi elle kopyalamazsın. Eklenti, güvenlik ve komut kuyruğu ayrıntıları: [CrafterConnect eklentisi](/tr/developers/crafterconnect).
 
 ## Gereksinimler
 
-- Paper ya da Spigot, ya da Velocity veya BungeeCord/Waterfall proxy. Eklenti sürümü **2.0.0 veya daha yeni**.
+- Aşağıdaki tablodaki platformlardan biri. Eklenti sürümü **2.2.1 veya daha yeni**.
+- Java 17 veya daha yeni (PowerNukkitX 3.x için Java 21).
 - Sunucudan Crafter API'ye giden HTTPS ve WebSocket (443) erişimi. Dışarıdan güvenlik duvarı portu açmak gerekmez.
 - Konsol erişimi.
+
+## Desteklenen platformlar
+
+Her platformun kendi jar dosyası var; hepsi [v2.2.1 sürümüne](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/tag/v2.2.1) ekli. Sunucu yazılımına uyanı kur.
+
+| Platform | Jar | Klasör |
+|---|---|---|
+| Paper, Spigot, Folia (Minecraft 1.18 ve üzeri) | [`crafter-connect-spigot-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-spigot-2.2.1.jar) | sunucunun `plugins/` klasörü |
+| Velocity | [`crafter-connect-velocity-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-velocity-2.2.1.jar) | proxy'nin `plugins/` klasörü |
+| BungeeCord, Waterfall | [`crafter-connect-bungee-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-bungee-2.2.1.jar) | proxy'nin `plugins/` klasörü |
+| Nukkit 1.x (Cloudburst Nukkit, Bedrock) | [`crafter-connect-nukkit-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-nukkit-2.2.1.jar) | sunucunun `plugins/` klasörü |
+| PowerNukkitX 3.x (Bedrock, Java 21) | [`crafter-connect-pnx-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-pnx-2.2.1.jar) | sunucunun `plugins/` klasörü |
+
+Nukkit ve PowerNukkitX'in eklenti API'leri uyumsuz olduğu için her biri için ayrı jar var. Nukkit jar'ını PowerNukkitX 3'e koyarsan "The major version is not compatible" hatası alırsın; orada `pnx` jar'ını kullan.
 
 ## Kurulum
 
 <Steps>
   <Step title="Eklentiyi indir">
-    Güncel `crafter-connect-spigot-<sürüm>.jar` dosyasını (Paper/Spigot; proxy'de `velocity` ya da `bungee` jar'ı) [GitHub Releases](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/latest) sayfasından ya da paneldeki **İndir** düğmesiyle indir. Sunucunun `plugins/` klasörüne koy (proxy'de proxy'nin `plugins/` klasörüne) ve yeniden başlat.
+    Platformuna uyan jar'ı yukarıdaki tablodan indir (yeni sürümler için [GitHub Releases](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/latest) sayfasına bak) ya da paneldeki **İndir** düğmesini kullan. Sunucunun `plugins/` klasörüne koy (proxy'de proxy'nin `plugins/` klasörüne) ve yeniden başlat.
   </Step>
   <Step title="Bağlantı kodu al">
     Panelde **Ayarlar › Sunucular › Sunucu bağla** yolunu aç, **Minecraft**'ı ve platformunu seç (ör. Paper). Panel 15 dakika geçerli, tek kullanımlık bir kod üretir.
@@ -38,6 +53,10 @@ Kurulum bir **bağlantı koduyla** yapılır: website ID, gizli anahtar ya da se
 
 Proxy'de eklentiyi proxy'ye kur ve komutu proxy konsolunda çalıştır. `crafter status` komutu bağlantıyı gösterir.
 
+<Note>
+  **PowerNukkitX:** sunucuyu PowerNukkitX'in belgelediği gibi, kendi başlatıcısıyla aç. Başlatıcı, olay sisteminin ihtiyaç duyduğu `--add-opens java.base/java.lang` bayrağını ekler; düz `java -jar` eklemez. PowerNukkitX 1.x ve 2.x test edilmedi; orada `nukkit` jar'ını dene. Nukkit ve PowerNukkitX'te oyun içi mağaza ve sandık Bedrock formlarıyla açılır; oyun süresi ve AFK raporu, panelden canlı konsol ve PlaceholderAPI henüz yok.
+</Note>
+
 ## Ürünlerindeki komutlar
 
 Teslimat komutları sunucu konsolunda çalışır. Şu yer tutucuları kullanabilirsin:
@@ -56,6 +75,12 @@ give %username% diamond 16
 eco give %username% 5000
 ```
 
+## Bedrock oyuncuları
+
+Bedrock oyuncusu Xbox gamertag'i ve Xbox kullanıcı kimliğiyle (XUID) tanınır. Nukkit ve PowerNukkitX'te her oyuncu Bedrock oyuncusudur; ad boşluk içerebilir (eklenti tek bir tırnaklı argüman olarak geçirir) ve oyuncu Xbox Live ile girdiyse XUID bildirilir. Geyser ve Floodgate kurulu bir Java sunucuda eklenti Floodgate önekini okur ve Bedrock oyuncuları ayrı bildirir. Xbox kimliği gerektiğinde komutlarda `%xuid%` kullan.
+
+Bedrock oyuncularının mağazana Microsoft hesabıyla girebilmesi için mağazanın oyuncu girişi ayarlarında **Microsoft (Minecraft)** seçeneğinin altındaki **Bedrock oyuncularına izin ver**'i aç ([Oyuncu girişi](/tr/guide/settings/player-sign-in)). Hesabını bağlamış oyuncuya teslimat doğrulanmış kimlikle yapılır; gamertag değişse de doğru hesaba ulaşır.
+
 Oyuncu satın alırken çevrimdışıysa eklenti komutu sıraya alır ve oyuncu girince çalıştırır. Oyuncular oyun içi mağazayı `/crafter magaza` ile, sandığı `/crafter sandik` ile açabilir.
 
 ## Minecraft için mağaza kuralları
@@ -69,7 +94,7 @@ Pelerin ve Minecoin satılamaz. Rastgele ödüllü ürünler (sandık, loot box)
     Kod 15 dakika geçerlidir ve bir kez kullanılır. Panelde **Yeni kod üret**'e bas.
   </Accordion>
   <Accordion title="Sunucu Bağlı değil kalıyor">
-    Eklenti sürümünün 2.0.0 veya daha yeni olduğunu ve sunucunun 443 portundan Crafter API'ye ulaşabildiğini kontrol et. Konsolda `crafter status` çalıştır.
+    Eklenti sürümünün 2.2.1 veya daha yeni olduğunu ve sunucunun 443 portundan Crafter API'ye ulaşabildiğini kontrol et. Konsolda `crafter status` çalıştır.
   </Accordion>
   <Accordion title="Bir satın alma ulaşmadı">
     Siparişi panelde kontrol et. **İncelemeye düşer** komutun başarısız olduğunu ya da izinli önek kuralına takıldığını gösterir. Oyuncu çevrimdışıysa komut, oyuncu girene kadar bekler.
@@ -83,10 +108,10 @@ Pelerin ve Minecoin satılamaz. Rastgele ödüllü ürünler (sandık, loot box)
 
 <AccordionGroup>
   <Accordion title="2.0'dan eski eklenti (config.yml)">
-    2.0'dan eski eklentiler `plugins/CrafterConnect/config.yml` içindeki `website-id`, `plugin-secret` ve `server-id` ile kurulur. Eski bağlantılar çalışmaya devam eder; ancak eklentiyi 2.0'a güncelle ve **Ayarlar › Sunucular**'da sunucuda **Yeniden bağla**'yı kullan: sunucunun kimliği ve ürünleri aynı kalır.
+    2.0'dan eski eklentiler `plugins/CrafterConnect/config.yml` içindeki `website-id`, `plugin-secret` ve `server-id` ile kurulur. Eski bağlantılar çalışmaya devam eder; ancak eklentiyi 2.2.1 veya daha yeni bir sürüme güncelle ve **Ayarlar › Sunucular**'da sunucuda **Yeniden bağla**'yı kullan: sunucunun kimliği ve ürünleri aynı kalır.
   </Accordion>
   <Accordion title="RCON ve WebSender">
-    RCON ve WebSender bağlantıları kaldırılıyor. Hâlâ bunlardan birini kullanan sunucu için panel uyarı gösterir. CrafterConnect 2.0'a geç ve teslimatın sürmesi için **Yeniden bağla**'yı seç.
+    RCON ve WebSender bağlantıları kaldırılıyor. Hâlâ bunlardan birini kullanan sunucu için panel uyarı gösterir. CrafterConnect 2.2.1 veya daha yeni sürüme geç ve teslimatın sürmesi için **Yeniden bağla**'yı seç.
   </Accordion>
 </AccordionGroup>
 

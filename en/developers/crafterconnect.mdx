@@ -13,7 +13,7 @@ CrafterConnect is the official plugin that connects your game server to your Cra
 
 | Game | Platform | Status | Setup |
 |---|---|---|---|
-| Minecraft | Paper / Spigot, Spigot, Velocity, BungeeCord / Waterfall | Available | [Minecraft](/en/game-servers/minecraft) |
+| Minecraft | Paper / Spigot / Folia, Velocity, BungeeCord / Waterfall, Nukkit 1.x, PowerNukkitX 3.x | Available | [Minecraft](/en/game-servers/minecraft) |
 | Rust | Oxide / uMod, Carbon | Available | [Rust](/en/guide/game-servers/rust) |
 | Counter-Strike 2 | CounterStrikeSharp | Available | [CS2](/en/guide/game-servers/cs2) |
 | Unturned | OpenMod, RocketMod (through the OpenMod bridge) | Available | [Unturned](/en/guide/game-servers/unturned) |
@@ -23,9 +23,17 @@ CrafterConnect is the official plugin that connects your game server to your Cra
 | SA-MP / open.mp | open.mp component, SA-MP plugin | Available | [SA-MP / open.mp](/en/guide/game-servers/sa-mp) |
 | FiveM / RedM, ARK, The Forest, DayZ, Valheim, Empyrion | — | Coming soon | |
 
-The Minecraft plugin must be at least version **2.0.0**; the other connectors start at 1.0.0. Game connectors speak WebSocket protocol 3 and fall back to HTTP by themselves.
+The Minecraft plugin should be version **2.2.1 or newer** (2.0.0 is the minimum for the connection-code flow); the other connectors start at 1.0.0. Game connectors speak WebSocket protocol 3 and fall back to HTTP by themselves.
 
-Get the Minecraft plugin from [GitHub Releases](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/latest) or the **Download** button in the dashboard.
+Get the Minecraft plugin from [GitHub Releases](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/latest) or the **Download** button in the dashboard. The v2.2.1 release has one jar per platform:
+
+| Platform | Jar |
+|---|---|
+| Paper / Spigot / Folia | [`crafter-connect-spigot-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-spigot-2.2.1.jar) |
+| Velocity | [`crafter-connect-velocity-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-velocity-2.2.1.jar) |
+| BungeeCord / Waterfall | [`crafter-connect-bungee-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-bungee-2.2.1.jar) |
+| Nukkit 1.x | [`crafter-connect-nukkit-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-nukkit-2.2.1.jar) |
+| PowerNukkitX 3.x (Java 21) | [`crafter-connect-pnx-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-pnx-2.2.1.jar) |
 
 ## Setup
 
@@ -34,11 +42,15 @@ Get the Minecraft plugin from [GitHub Releases](https://github.com/crafterhq/Cra
     On [Dashboard → Settings → Servers](https://app.crafter.net.tr/en/dashboard/settings/servers), click **Connect a server** and pick your game. This choice only shows the setup steps; the connecting plugin reports the server's game.
   </Step>
   <Step title="Install the plugin">
-    Other games: follow the setup page of your game in the table above. **Minecraft, Paper / Spigot:** put `crafter-connect-spigot-<version>.jar` in the server's `plugins/` folder and restart the server.
+    Other games: follow the setup page of your game in the table above. **Minecraft, Paper / Spigot / Folia:** put `crafter-connect-spigot-<version>.jar` in the server's `plugins/` folder and restart the server.
 
     **Velocity:** put `crafter-connect-velocity-<version>.jar` in the Velocity proxy's `plugins/` folder and restart the proxy.
 
     **BungeeCord / Waterfall:** put `crafter-connect-bungee-<version>.jar` in the proxy's `plugins/` folder and restart the proxy.
+
+    **Nukkit 1.x:** put `crafter-connect-nukkit-<version>.jar` in the server's `plugins/` folder and restart.
+
+    **PowerNukkitX 3.x:** put `crafter-connect-pnx-<version>.jar` in the server's `plugins/` folder and start the server with PowerNukkitX's own launcher, which adds the `--add-opens java.base/java.lang` flag its event system needs (a plain `java -jar` does not). The Nukkit jar does not load on PowerNukkitX 3 ("The major version is not compatible").
   </Step>
   <Step title="Use the connection code">
     Click **Create connection code** in the dashboard and run the command it shows in the server (or proxy) console, or as an authorized player:
@@ -67,7 +79,7 @@ Error codes you may see in the plugin console:
 | `plan_limit_reached` | Your plan's connected server limit is reached | Delete a server you no longer use or upgrade your plan |
 | `server_not_found` | The server being reconnected was deleted | Connect it as a new server |
 | `game_not_supported` | The game or platform is not supported | See the supported platforms |
-| `plugin_protocol_unsupported` | The plugin version is too old | Update the plugin (2.0.0 or later) |
+| `plugin_protocol_unsupported` | The plugin version is too old | Update the plugin (2.2.1 or newer) |
 
 At most 10 connection attempts per minute are allowed from the same IP. A store can have at most 5 pending codes at a time; if you reach that, try again in a few minutes.
 
@@ -100,13 +112,13 @@ CrafterConnect 2.0 does not use this key; each server connects with its own toke
 
 ### Player identity and cracked servers
 
-On Minecraft, delivery uses the player's username. Username matching is case-insensitive.
+On Minecraft, delivery uses the player's username. Username matching is case-insensitive. Bedrock players are identified by their Xbox gamertag (spaces are allowed on Nukkit and PowerNukkitX, a Floodgate prefix on Geyser servers) and, when they signed in with Xbox Live, their XUID (`%xuid%`).
 
 <Warning>
   If your server does not verify original (premium) accounts (cracked), you **must** run CrafterConnect together with AuthMe, LimboAuth or a similar login plugin. Otherwise a player can join with someone else's name and take the products or chest items that person bought.
 </Warning>
 
-When Microsoft sign-in is enabled in the store, commands for players who linked their account are sent with their verified Minecraft UUID, so delivery reaches the right account even if the player changes their name.
+When Microsoft sign-in is enabled in the store, commands for players who linked their account are sent with their verified Minecraft UUID, so delivery reaches the right account even if the player changes their name. For Bedrock players, turn on **Allow Bedrock players** in the store's [player sign-in settings](/en/guide/settings/player-sign-in).
 
 ### Command safety
 
