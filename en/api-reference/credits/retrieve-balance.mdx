@@ -1,0 +1,67 @@
+---
+title: "Retrieve a credit balance"
+description: "Returns the store credit balance of one of your users, identified by your own user id."
+api: "GET https://api.crafterpayments.com/v1/customers/{externalId}/credits"
+playground: "none"
+---
+
+<Warning>
+</Warning>
+
+Requires a secret key. The balance of a test key is separate from the live balance. A storefront account of the same person has its own balance; the two are not merged. Pro and Business only (`403 plan_feature_unavailable` on Free). See the [Credits guide](/en/developers/payments/credits).
+
+<ParamField path="externalId" type="string" required>
+  Your own user id, 1–128 characters, no spaces. URL-encode it.
+</ParamField>
+
+<ParamField header="Authorization" type="string" required>
+  `Bearer cp_sk_…`
+</ParamField>
+
+### Response
+
+`200 OK`. A customer that does not exist yet is not an error: `exists` is `false` and `balance` is `0`.
+
+<ResponseField name="externalId" type="string" />
+<ResponseField name="currency" type="string">The store currency.</ResponseField>
+<ResponseField name="balance" type="number">Current balance in `currency`.</ResponseField>
+<ResponseField name="exists" type="boolean">`false` when no customer exists for this `externalId` yet.</ResponseField>
+<ResponseField name="updatedAt" type="string | null">ISO 8601 time of the last balance change; `null` when the customer does not exist.</ResponseField>
+
+### Possible errors
+
+`validation_failed`, `customer_external_id_required` (400), `plan_feature_unavailable`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+
+<RequestExample>
+
+```bash curl
+curl https://api.crafterpayments.com/v1/customers/user_42/credits \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12"
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "externalId": "user_42",
+  "currency": "USD",
+  "balance": 55,
+  "exists": true,
+  "updatedAt": "2026-12-09T10:15:00.000Z"
+}
+```
+
+```json 200 (unknown customer)
+{
+  "externalId": "user_43",
+  "currency": "USD",
+  "balance": 0,
+  "exists": false,
+  "updatedAt": null
+}
+```
+
+</ResponseExample>

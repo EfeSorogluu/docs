@@ -54,4 +54,13 @@ Rastgele ödül veren ürünler (sandık, anahtar, loot box) kartla satılamaz; 
 
 ## Headless mağazalar
 
-Krediyle ödeme bugün yalnızca Crafter vitrini üzerinden giriş yapan alıcılar için çalışır. Kendi sitenden API ile oluşturduğun ödeme oturumlarında kredi kullanılamaz; bu oturumlar kartla ödenir.
+<Warning>
+</Warning>
+
+Kendi sitenden ya da uygulamandan satış yapıyorsan alıcıların Crafter hesabı olmadan kredi kullanabilir. Onları kendi kullanıcı kimliğinle (`externalId`) tanırsın; API ile kredi paketlerini listeleyebilir, bakiyeyi okuyabilir, yükleme oturumu oluşturabilir ve sepeti krediyle ödeyebilirsin. Bunlar bu sayfada anlatılan aynı kredilerdir: aynı paketler, bonus, sandık kuralı, işlem ücreti (yüklemede bir kez alınır) ve iade (bakiyeye döner). Sandık ve anahtarlar `externalId` olan oturumlarda satılabilir ve yalnızca krediyle alınır.
+
+- Pro ve Business planlarında açıktır.
+- Test modunda yükleme simüle edilir ve test bakiyesi ayrı tutulur.
+- Alıcının vitrin hesabı ile `externalId` müşterisinin **bakiyeleri ayrıdır**; birleştirilmez.
+
+Geliştirici ayrıntıları: [Krediler (headless)](/tr/developers/payments/credits).

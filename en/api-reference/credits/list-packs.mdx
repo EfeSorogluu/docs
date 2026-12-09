@@ -1,0 +1,69 @@
+---
+title: "List credit packs"
+description: "Returns the store's active credit packs, priced in the store currency."
+api: "GET https://api.crafterpayments.com/v1/credit-packs"
+playground: "none"
+---
+
+<Warning>
+</Warning>
+
+Requires a secret key (live or test). Only active packs are returned. Available on Pro and Business; the Free plan gets `403 plan_feature_unavailable`. See the [Credits guide](/en/developers/payments/credits).
+
+<ParamField header="Authorization" type="string" required>
+  `Bearer cp_sk_…`
+</ParamField>
+
+<ParamField header="Crafter-Version" type="string">
+  `2026-12`
+</ParamField>
+
+### Response
+
+`200 OK`
+
+<ResponseField name="data" type="object[]">
+  <Expandable title="credit pack">
+    <ResponseField name="id" type="string">Pack id; use it as `creditPackId`.</ResponseField>
+    <ResponseField name="name" type="string" />
+    <ResponseField name="price" type="number">Price in `currency`.</ResponseField>
+    <ResponseField name="currency" type="string">The store currency, for example `USD`.</ResponseField>
+    <ResponseField name="bonusPercent" type="number">Bonus on top of the price, in percent.</ResponseField>
+    <ResponseField name="credits" type="number">Credits the buyer receives, bonus included.</ResponseField>
+    <ResponseField name="active" type="boolean">Always `true` here.</ResponseField>
+  </Expandable>
+</ResponseField>
+
+### Possible errors
+
+`plan_feature_unavailable`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`. See [Error types](/en/api-reference/introduction#error-types).
+
+<RequestExample>
+
+```bash curl
+curl https://api.crafterpayments.com/v1/credit-packs \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12"
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "data": [
+    {
+      "id": "pack_8fK2…",
+      "name": "500 credits",
+      "price": 5,
+      "currency": "USD",
+      "bonusPercent": 10,
+      "credits": 550,
+      "active": true
+    }
+  ]
+}
+```
+
+</ResponseExample>

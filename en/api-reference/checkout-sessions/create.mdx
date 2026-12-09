@@ -5,6 +5,8 @@ api: "POST https://api.crafterpayments.com/v1/checkout/sessions"
 playground: "none"
 ---
 
+To top up store credits instead of selling products, see [Create a credit top-up session](/en/api-reference/checkout-sessions/create-credit-pack) (**coming soon**).
+
 Requires a secret key. There are no price fields: the unit price always comes from the store catalog (product discount included). If you send an unknown field, the request is rejected with `validation_failed`.
 
 ### Headers

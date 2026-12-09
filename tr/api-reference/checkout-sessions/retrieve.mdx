@@ -38,6 +38,9 @@ Süresi geçmiş açık oturum, arka plan görevi henüz kapatmamış olsa bile 
 <ResponseField name="clientReferenceId" type="string | null" />
 <ResponseField name="metadata" type="object">Gönderdiğiniz metadata; yoksa `{}`</ResponseField>
 <ResponseField name="orderId" type="string | null">Tamamlanınca mağazadaki sipariş numarası</ResponseField>
+<ResponseField name="purpose" type="string">`cart` ya da `credit_pack` (kredi yükleme oturumu). Her oturumda bulunur (**yakında**)</ResponseField>
+<ResponseField name="creditPack" type="object | null">Kredi yükleme oturumlarında `{ id, credits }`, aksi hâlde `null` (**yakında**)</ResponseField>
+<ResponseField name="creditsOnly" type="boolean">Sepette yalnız krediyle satılan ürünler (sandık, anahtar) varsa `true`: kartla ödeme `random_reward_credits_only` ile reddedilir (**yakında**)</ResponseField>
 <ResponseField name="paymentId" type="string | null">Tamamlanınca ödeme kaydı (kuponla ücretsiz siparişte `null`)</ResponseField>
 <ResponseField name="completedAt" type="string | null">ISO 8601</ResponseField>
 

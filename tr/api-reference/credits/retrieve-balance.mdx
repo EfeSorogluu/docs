@@ -1,0 +1,67 @@
+---
+title: "Kredi bakiyesini getir"
+description: "Kendi kullanıcı kimliğinizle tanıdığınız bir kullanıcının mağaza kredisi bakiyesini döner."
+api: "GET https://api.crafterpayments.com/v1/customers/{externalId}/credits"
+playground: "none"
+---
+
+<Warning>
+</Warning>
+
+Gizli anahtar gerekir. Test anahtarının bakiyesi canlı bakiyeden ayrıdır. Aynı kişinin vitrin hesabının kendi bakiyesi vardır; ikisi birleştirilmez. Yalnızca Pro ve Business (Free planda `403 plan_feature_unavailable`). Bkz. [Krediler rehberi](/tr/developers/payments/credits).
+
+<ParamField path="externalId" type="string" required>
+  Kendi kullanıcı kimliğiniz, 1–128 karakter, boşluksuz. URL'de kodlayın.
+</ParamField>
+
+<ParamField header="Authorization" type="string" required>
+  `Bearer cp_sk_…`
+</ParamField>
+
+### Yanıt
+
+`200 OK`. Henüz olmayan bir müşteri hata değildir: `exists` `false`, `balance` `0` olur.
+
+<ResponseField name="externalId" type="string" />
+<ResponseField name="currency" type="string">Mağaza para birimi.</ResponseField>
+<ResponseField name="balance" type="number">`currency` cinsinden güncel bakiye.</ResponseField>
+<ResponseField name="exists" type="boolean">Bu `externalId` için henüz müşteri yoksa `false`.</ResponseField>
+<ResponseField name="updatedAt" type="string | null">Son bakiye değişikliğinin ISO 8601 zamanı; müşteri yoksa `null`.</ResponseField>
+
+### Olası hatalar
+
+`validation_failed`, `customer_external_id_required` (400), `plan_feature_unavailable`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+
+<RequestExample>
+
+```bash curl
+curl https://api.crafterpayments.com/v1/customers/user_42/credits \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12"
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "externalId": "user_42",
+  "currency": "USD",
+  "balance": 55,
+  "exists": true,
+  "updatedAt": "2026-12-09T10:15:00.000Z"
+}
+```
+
+```json 200 (bilinmeyen müşteri)
+{
+  "externalId": "user_43",
+  "currency": "USD",
+  "balance": 0,
+  "exists": false,
+  "updatedAt": null
+}
+```
+
+</ResponseExample>

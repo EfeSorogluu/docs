@@ -1,0 +1,107 @@
+---
+title: "Create a credit top-up session"
+description: "Creates a checkout session that adds credits to the balance of one of your users."
+api: "POST https://api.crafterpayments.com/v1/checkout/sessions"
+playground: "none"
+---
+
+<Warning>
+</Warning>
+
+This is [Create a session](/en/api-reference/checkout-sessions/create) with `purpose: "credit_pack"` instead of `lineItems`. Requires a secret key and an `Idempotency-Key` header. Pro and Business only (`403 plan_feature_unavailable` on Free).
+
+After a successful payment the credits are added to the balance of `customer.externalId`. The `checkout.completed` webhook carries `purpose: "credit_pack"` and `credits`; `customer.credits.updated` follows. The fee is charged once, at top-up.
+
+### Body
+
+<ParamField body="purpose" type="string" required>
+  `credit_pack`
+</ParamField>
+
+<ParamField body="creditPackId" type="string" required>
+  A pack from [List credit packs](/en/api-reference/credits/list-packs).
+</ParamField>
+
+<ParamField body="customer" type="object" required>
+  <Expandable title="fields">
+    <ParamField body="externalId" type="string" required>
+      Your own user id, 1–128 characters, no spaces. The balance is stored under it.
+    </ParamField>
+    <ParamField body="email" type="string">
+      Receipt email.
+    </ParamField>
+    <ParamField body="player" type="object">
+      Player identity (same shape as in [Create a session](/en/api-reference/checkout-sessions/create)). Saved on the customer record for delivery and for the `%crafter_balance%` placeholder of CrafterConnect.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+<ParamField body="successUrl" type="string">
+  Return URL after payment, same rules as for cart sessions. `{CHECKOUT_SESSION_ID}` is replaced with the session id.
+</ParamField>
+
+<ParamField body="cancelUrl" type="string">
+  Where the buyer goes if they leave the payment page.
+</ParamField>
+
+### Response
+
+`201 Created` with the [session object](/en/api-reference/checkout-sessions/retrieve#the-session-object) plus:
+
+<ResponseField name="purpose" type="string">`credit_pack`</ResponseField>
+<ResponseField name="creditPack" type="object">`{ id, credits }`: the pack and the credits it grants.</ResponseField>
+
+A credit-pack session has `lineItems: []` and `amountSubtotal` equal to the pack price. The digital content withdrawal waiver is collected on the hosted payment page, not in this body.
+
+### Possible errors
+
+`credit_pack_required` (400), `customer_external_id_required` (400), `store_test_mode_top_up_unavailable` (400), `credit_pack_not_found` (404), `credit_pack_inactive` (409), `balance_top_up_unavailable` (403), `topup_amount_out_of_range` (422), `plan_feature_unavailable` (403), `validation_failed`, `idempotency_key_required`, `idempotency_key_reused`, `api_key_invalid`, `too_many_requests`.
+
+<RequestExample>
+
+```bash curl
+curl https://api.crafterpayments.com/v1/checkout/sessions \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: topup_1234" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "purpose": "credit_pack",
+    "creditPackId": "pack_8fK2…",
+    "customer": { "externalId": "user_42", "email": "player@example.com" },
+    "successUrl": "https://shop.example.com/wallet?session={CHECKOUT_SESSION_ID}",
+    "cancelUrl": "https://shop.example.com/wallet"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 201
+{
+  "id": "cs_live_8fK2…",
+  "object": "checkout.session",
+  "livemode": true,
+  "status": "open",
+  "paymentStatus": "unpaid",
+  "uiMode": "hosted",
+  "url": "https://checkout.crafterpayments.com/c/cs_live_8fK2…",
+  "purpose": "credit_pack",
+  "creditPack": { "id": "pack_8fK2…", "credits": 550 },
+  "customer": { "email": "player@example.com", "externalId": "user_42", "player": null },
+  "…": "…"
+}
+```
+
+```json 409
+{
+  "error": {
+    "type": "credit_pack_inactive",
+    "message": "…",
+    "requestId": "req_4f1c…"
+  }
+}
+```
+
+</ResponseExample>
