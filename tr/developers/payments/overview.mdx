@@ -67,3 +67,9 @@ Mağaza kataloğundaki görünür ve satışta olan ürünler. Şu ürünler hea
     Mobil, konsol ve oyun platformlarında kullanım.
   </Card>
 </CardGroup>
+
+## Mağaza kredisi ve headless
+
+Mağaza kredisi (alıcının önceden yüklediği bakiye) alıcının Crafter mağaza hesabına bağlıdır ve bugün yalnızca Crafter vitrininde giriş yapmış alıcılar için çalışır. API ile oluşturduğunuz ödeme oturumları kartla ödenir; `pay-credits` aksiyonu headless oturumlarda kullanılamaz. Rastgele ödül veren ürünler (sandık, anahtar) kartla satılamadığı için bu ürünler headless akışta da satılamaz; bkz. [Mağaza kredisi](/tr/guide/settings/credits).
+
+Kendi kullanıcı sisteminizle kredi kullanmak (dış kimlikle bakiye, yükleme ve krediyle ödeme) planlanan bir özelliktir; hazır olduğunda `externalId` üzerinden çalışacak ve bu sayfada duyurulacaktır.

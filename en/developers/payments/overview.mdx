@@ -67,3 +67,9 @@ Visible, on-sale products in your store catalog. These products cannot be sold i
     Using checkout on mobile, console and game platforms.
   </Card>
 </CardGroup>
+
+## Store credits and headless
+
+Store credits (a balance the buyer tops up in advance) belong to the buyer's Crafter store account and currently work only for buyers signed in to the Crafter storefront. Checkout sessions you create through the API are paid by card; the `pay-credits` action is not available on headless sessions. Products with a random reward (crates, keys) cannot be sold by card, so they cannot be sold through the headless flow either; see [Store credits](/en/guide/settings/credits).
+
+Using credits with your own user system (balance, top-up and credit payment keyed by an external id) is a planned feature; when it ships it will work through `externalId` and be announced on this page.
