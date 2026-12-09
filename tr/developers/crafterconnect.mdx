@@ -13,7 +13,7 @@ CrafterConnect, oyun sunucunuzu Crafter mağazanıza bağlayan resmî eklentidir
 
 | Oyun | Platform | Durum | Kurulum |
 |---|---|---|---|
-| Minecraft | Paper / Spigot, Spigot, Velocity, BungeeCord / Waterfall | Kullanılabilir | [Minecraft](/tr/game-servers/minecraft) |
+| Minecraft | Paper / Spigot / Folia, Velocity, BungeeCord / Waterfall, Nukkit 1.x, PowerNukkitX 3.x | Kullanılabilir | [Minecraft](/tr/game-servers/minecraft) |
 | Rust | Oxide / uMod, Carbon | Kullanılabilir | [Rust](/tr/guide/game-servers/rust) |
 | Counter-Strike 2 | CounterStrikeSharp | Kullanılabilir | [CS2](/tr/guide/game-servers/cs2) |
 | Unturned | OpenMod, RocketMod (OpenMod köprüsüyle) | Kullanılabilir | [Unturned](/tr/guide/game-servers/unturned) |
@@ -23,7 +23,15 @@ CrafterConnect, oyun sunucunuzu Crafter mağazanıza bağlayan resmî eklentidir
 | SA-MP / open.mp | open.mp bileşeni, SA-MP eklentisi | Kullanılabilir | [SA-MP / open.mp](/tr/guide/game-servers/sa-mp) |
 | FiveM / RedM, ARK, The Forest, DayZ, Valheim, Empyrion | — | Yakında | |
 
-Minecraft eklentisinin en az **2.0.0** sürümü gerekir; diğer bağlayıcılar 1.0.0'dan başlar. Oyun bağlayıcıları WebSocket protokol 3 konuşur ve kendiliğinden HTTP'ye düşer. Minecraft eklentisini [GitHub Releases](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/latest) sayfasından ya da paneldeki **İndir** düğmesinden alın.
+Minecraft eklentisi için **2.2.1 veya daha yeni** sürümü kullan (bağlantı kodu akışı için en düşük sürüm 2.0.0'dır); diğer bağlayıcılar 1.0.0'dan başlar. Oyun bağlayıcıları WebSocket protokol 3 konuşur ve kendiliğinden HTTP'ye düşer. Minecraft eklentisini [GitHub Releases](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/latest) sayfasından ya da paneldeki **İndir** düğmesinden alabilirsin. v2.2.1 sürümünde her platform için bir jar var:
+
+| Platform | Jar |
+|---|---|
+| Paper / Spigot / Folia | [`crafter-connect-spigot-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-spigot-2.2.1.jar) |
+| Velocity | [`crafter-connect-velocity-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-velocity-2.2.1.jar) |
+| BungeeCord / Waterfall | [`crafter-connect-bungee-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-bungee-2.2.1.jar) |
+| Nukkit 1.x | [`crafter-connect-nukkit-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-nukkit-2.2.1.jar) |
+| PowerNukkitX 3.x (Java 21) | [`crafter-connect-pnx-2.2.1.jar`](https://github.com/crafterhq/CrafterConnect-Minecraft/releases/download/v2.2.1/crafter-connect-pnx-2.2.1.jar) |
 
 ## Kurulum
 
@@ -32,11 +40,15 @@ Minecraft eklentisinin en az **2.0.0** sürümü gerekir; diğer bağlayıcılar
     [Panel → Ayarlar → Sunucular](https://app.crafter.net.tr/tr/dashboard/settings/servers) sayfasında **Sunucu bağla**'ya tıklayın ve oyununuzu seçin. Bu seçim yalnızca kurulum adımlarını gösterir; sunucunun oyununu bağlanan eklenti bildirir.
   </Step>
   <Step title="Eklentiyi kurun">
-    **Paper / Spigot:** `crafter-connect-spigot-<version>.jar` dosyasını sunucunun `plugins/` klasörüne koyun ve sunucuyu yeniden başlatın.
+    **Paper / Spigot / Folia:** `crafter-connect-spigot-<version>.jar` dosyasını sunucunun `plugins/` klasörüne koyun ve sunucuyu yeniden başlatın.
 
     **Velocity:** `crafter-connect-velocity-<version>.jar` dosyasını Velocity proxy'nin `plugins/` klasörüne koyun ve proxy'yi yeniden başlatın.
 
     **BungeeCord / Waterfall:** `crafter-connect-bungee-<version>.jar` dosyasını proxy'nin `plugins/` klasörüne koyun ve proxy'yi yeniden başlatın.
+
+    **Nukkit 1.x:** `crafter-connect-nukkit-<version>.jar` dosyasını sunucunun `plugins/` klasörüne koy ve yeniden başlat.
+
+    **PowerNukkitX 3.x:** `crafter-connect-pnx-<version>.jar` dosyasını sunucunun `plugins/` klasörüne koy ve sunucuyu PowerNukkitX'in kendi başlatıcısıyla aç; başlatıcı, olay sisteminin ihtiyaç duyduğu `--add-opens java.base/java.lang` bayrağını ekler (düz `java -jar` eklemez). Nukkit jar'ı PowerNukkitX 3'te yüklenmez ("The major version is not compatible").
   </Step>
   <Step title="Bağlantı kodunu kullanın">
     Panelde **Bağlantı kodu oluştur**'a tıklayın ve gösterilen komutu sunucu (ya da proxy) konsolunda veya yetkili bir oyuncuyla çalıştırın:
@@ -65,7 +77,7 @@ Eklenti konsolunda görebileceğiniz hata kodları:
 | `plan_limit_reached` | Paketinizdeki bağlı sunucu sınırı dolu | Kullanmadığınız bir sunucuyu silin ya da paketinizi yükseltin |
 | `server_not_found` | Yeniden bağlanacak sunucu silinmiş | Yeni sunucu olarak bağlayın |
 | `game_not_supported` | Oyun ya da platform desteklenmiyor | Desteklenen platformlara bakın |
-| `plugin_protocol_unsupported` | Eklenti sürümü çok eski | Eklentiyi güncelleyin (en az 2.0.0) |
+| `plugin_protocol_unsupported` | Eklenti sürümü çok eski | Eklentiyi güncelle (2.2.1 veya daha yeni) |
 
 Aynı IP'den dakikada en çok 10 bağlantı denemesi yapılabilir. Bir mağazada aynı anda en çok 5 bekleyen kod olabilir; sınıra ulaşırsanız birkaç dakika sonra tekrar deneyin.
 
@@ -98,13 +110,13 @@ CrafterConnect 2.0 bu anahtarı kullanmaz; her sunucu kendi token'ıyla bağlan�
 
 ### Oyuncu kimliği ve cracked sunucular
 
-Minecraft'ta teslimat oyuncunun kullanıcı adıyla yapılır. Kullanıcı adı eşlemesi büyük/küçük harf duyarsızdır.
+Minecraft'ta teslimat oyuncunun kullanıcı adıyla yapılır. Kullanıcı adı eşlemesi büyük/küçük harf duyarsızdır. Bedrock oyuncuları Xbox gamertag'iyle (Nukkit ve PowerNukkitX'te boşluk olabilir, Geyser sunucularında Floodgate öneki olur) ve Xbox Live ile girdilerse XUID'leriyle (`%xuid%`) tanınır.
 
 <Warning>
   Sunucunuz orijinal (premium) hesap doğrulaması yapmıyorsa (cracked) CrafterConnect'i **mutlaka** AuthMe, LimboAuth ya da benzeri bir giriş eklentisiyle birlikte kullanın. Aksi halde bir oyuncu başkasının adıyla girip onun satın aldığı ürünleri ya da sandığını alabilir.
 </Warning>
 
-Mağazada Microsoft ile giriş açık olduğunda, hesabını bağlamış oyuncular için komutlar doğrulanmış Minecraft UUID'siyle gönderilir; oyuncu ad değiştirse de doğru hesaba teslim edilir.
+Mağazada Microsoft ile giriş açık olduğunda, hesabını bağlamış oyuncular için komutlar doğrulanmış Minecraft UUID'siyle gönderilir; oyuncu ad değiştirse de doğru hesaba teslim edilir. Bedrock oyuncuları için mağazanın [oyuncu girişi ayarlarında](/tr/guide/settings/player-sign-in) **Bedrock oyuncularına izin ver**'i aç.
 
 ### Komut güvenliği
 
