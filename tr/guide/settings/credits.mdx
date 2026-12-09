@@ -1,0 +1,57 @@
+---
+title: "Mağaza kredisi"
+description: "Kredi paketlerini düzenle, bonus ver, alıcıların krediyle nasıl ödediğini ve sandık ürünlerinin neden yalnızca krediyle satıldığını öğren."
+---
+
+Mağaza kredisi, alıcının mağazanda harcamak üzere önceden satın aldığı bakiyedir. 1 kredi, mağaza para biriminin 1 birimine eşittir: 100 ₺'lik ürün 100 kredi tutar. Krediler yalnızca senin mağazanda geçerlidir, devredilemez ve nakde çevrilemez. Sistem her mağazada açıktır; ayrıca bağlaman gereken bir şey yoktur.
+
+<Info>
+  Kredi, alıcının mağaza hesabına bağlıdır. Alıcı krediyle ödemek ya da kredi yüklemek için mağazana giriş yapmış olmalıdır; misafir ödemesinde kredi kullanılamaz.
+</Info>
+
+## Kredi paketlerini düzenle
+
+Alıcılar yalnızca senin tanımladığın paketleri satın alabilir; serbest tutar giremezler. Yeni mağazalarda varsayılan paketler hazır gelir.
+
+<Steps>
+  <Step title="Kredi paketlerini aç">
+    **Ayarlar › Kredi paketleri**'ne git. Bu sayfa için **Ödemeleri Yönet** iznin olmalı.
+  </Step>
+  <Step title="Paket ekle ya da düzenle">
+    **Paket ekle**'ye tıkla. **Paket adı** ve **Fiyat** gir; fiyat aynı zamanda temel kredidir (100 ₺ = 100 kredi). **Bonus (%)** alanına ekstra kredi oranı yazabilirsin: 10 yazarsan 100 ₺'lik pakette 110 kredi verilir. Önizleme satırı alıcının kaç kredi alacağını gösterir.
+  </Step>
+  <Step title="Görünürlüğü seç">
+    **Alıcılara açık** olan paketler vitrinde listelenir; **Gizli** paketler satılmaz. Bir mağazada en fazla 12 paket olabilir.
+  </Step>
+  <Step title="Kaydet">
+    Paketi kaydet. Bir paketi silersen artık sunulmaz; alıcıların elindeki krediler etkilenmez.
+  </Step>
+</Steps>
+
+<Tip>
+  Bonus, kredi yüklemeyi kart ödemesine göre cazip kılar. %5–10 bonus çoğu mağaza için yeterlidir; bonus kredinin maliyeti sana aittir.
+</Tip>
+
+## Yükleme sınırları
+
+Tek seferde yüklenebilecek en düşük ve en yüksek tutar **Ayarlar › Ödemeler** sayfasındaki **Bakiye yükleme sınırları** bölümünden ayarlanır. Ayrıntı için [Ödemeler](/tr/guide/settings/payments) sayfasına bak.
+
+## Alıcı tarafında nasıl görünür
+
+- Vitrin menüsündeki **Kredi Yükle** sayfası paketleri listeler; alıcı paketi seçer ve CrafterPayments ile öder. Kredi hesabına hemen yazılır.
+- Sepette **Mağaza kredisi** ödeme seçeneği bakiyeyi gösterir. Bakiye yeterliyse sipariş kartsız tamamlanır ve ürün normal şekilde teslim edilir; yetersizse alıcı yükleme sayfasına yönlendirilir ve sepetine geri döner.
+- Oyun içinde CrafterConnect'in `%crafter_balance%` yer tutucusu bakiyeyi gösterir; satın alma ve sandık kullanımından sonra bakiye otomatik yenilenir.
+
+## Sandık ve anahtar ürünleri
+
+Rastgele ödül veren ürünler (sandık, anahtar, loot box) kartla satılamaz; yalnızca krediyle alınabilir. Ürün adından otomatik tespit edilir ve vitrinde **Sadece kredi** rozetiyle gösterilir. Nedenini [Sandıklar neden kartla satılamaz?](https://crafter.net.tr/rehber/sandiklar-neden-kartla-satilamaz/) rehberinde anlattık.
+
+## İade ve muhasebe
+
+- Teslim edilen krediler, yasanın gerektirdiği haller dışında nakit olarak iade edilmez. Krediyle alınan bir ürünü iade edersen tutar alıcının kredi bakiyesine döner.
+- Komisyon ve işlem ücreti kredi yüklenirken bir kez alınır; krediyle yapılan harcamalarda tekrar ücret kesilmez.
+- Kredi satışları **Finans** raporlarında ayrı bir kalem olarak görünür; krediyle yapılan harcamalar sipariş listesinde "Mağaza kredisi" ödeme yöntemiyle listelenir.
+
+## Headless mağazalar
+
+Krediyle ödeme bugün yalnızca Crafter vitrini üzerinden giriş yapan alıcılar için çalışır. Kendi sitenden API ile oluşturduğun ödeme oturumlarında kredi kullanılamaz; bu oturumlar kartla ödenir.

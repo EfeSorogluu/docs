@@ -1,0 +1,57 @@
+---
+title: "Store credits"
+description: "Set up credit packs and bonuses, see how buyers pay with credits, and why crate products are sold for credits only."
+---
+
+Store credits are a balance a buyer purchases in advance to spend in your store. 1 credit equals 1 unit of your store currency: a 100 USD product costs 100 credits. Credits only work in your store, cannot be transferred and cannot be exchanged for money. The system is on in every store; there is nothing to connect.
+
+<Info>
+  Credits belong to the buyer's store account. A buyer must be signed in to your store to top up or to pay with credits; guest checkout cannot use credits.
+</Info>
+
+## Set up credit packs
+
+Buyers can only buy the packs you define; there is no free amount. New stores come with default packs.
+
+<Steps>
+  <Step title="Open credit packs">
+    Go to **Settings › Credit packs**. You need the **Manage Payments** permission.
+  </Step>
+  <Step title="Add or edit a pack">
+    Click **Add pack**. Enter a **Pack name** and a **Price**; the price is also the base credit (100 USD = 100 credits). **Bonus (%)** adds extra credits on top: 10 gives 110 credits for a 100 pack. The preview line shows what the buyer gets.
+  </Step>
+  <Step title="Choose visibility">
+    Packs marked **Available to buyers** are listed in the storefront; **Hidden** packs are not sold. A store can have at most 12 packs.
+  </Step>
+  <Step title="Save">
+    Save the pack. Deleting a pack stops offering it; credits buyers already hold are not affected.
+  </Step>
+</Steps>
+
+<Tip>
+  A bonus makes topping up more attractive than paying by card. 5–10% is enough for most stores; the bonus credits are your cost.
+</Tip>
+
+## Top-up limits
+
+The minimum and maximum amount of a single top-up is set under **Settings › Payments**, in **Top-up limits**. See [Payments](/en/guide/settings/payments).
+
+## What buyers see
+
+- The **Top up credits** page in the storefront menu lists your packs; the buyer picks one and pays with CrafterPayments. Credits are added instantly.
+- In the cart, the **Store credits** payment option shows the balance. If it covers the cart, the order completes without a card and the products are delivered as usual; if not, the buyer is sent to the top-up page and returned to the cart.
+- In game, CrafterConnect's `%crafter_balance%` placeholder shows the balance; it refreshes after purchases and chest use.
+
+## Crates and keys
+
+Products with a random reward (crates, keys, loot boxes) cannot be sold by card; they are credits-only. They are detected from the product name and shown with a **Credits only** badge in the storefront. The reasons are in [Why can't crates be sold by card?](https://crafter.net.tr/en/guides/why-crates-cannot-be-sold-by-card/).
+
+## Refunds and accounting
+
+- Delivered credits are not refunded as cash except where the law requires it. Refunding a product bought with credits returns the amount to the buyer's credit balance.
+- The commission and processing fee are taken once, when credits are bought; spending credits costs nothing extra.
+- Credit sales appear as their own line in **Finance** reports; purchases paid with credits are listed in orders with the "Store credits" payment method.
+
+## Headless stores
+
+Paying with credits currently works only for buyers signed in to the Crafter storefront. Checkout sessions you create from your own site through the API cannot use credits; they are paid by card.
