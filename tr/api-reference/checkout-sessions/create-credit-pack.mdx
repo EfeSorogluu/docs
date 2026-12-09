@@ -9,7 +9,7 @@ playground: "none"
 **Yakında:** `purpose: "credit_pack"` sürümle birlikte açılır.
 </Warning>
 
-Bu, `lineItems` yerine `purpose: "credit_pack"` kullanan [Oturum oluştur](/tr/api-reference/checkout-sessions/create) çağrısıdır. Gizli anahtar ve `Idempotency-Key` başlığı gerekir. Yalnızca Pro ve Business (Free planda `403 plan_required`).
+Bu, `lineItems` yerine `purpose: "credit_pack"` kullanan [Oturum oluştur](/tr/api-reference/checkout-sessions/create) çağrısıdır. Gizli anahtar ve `Idempotency-Key` başlığı gerekir. Yalnızca Pro ve Business (Free planda `403 plan_feature_unavailable`).
 
 Ödeme başarılı olunca krediler `customer.externalId` bakiyesine yazılır. `checkout.completed` webhook'u `purpose: "credit_pack"` ve `credits` taşır; ardından `customer.credits.updated` gelir. İşlem ücreti yüklemede bir kez alınır.
 
@@ -52,9 +52,11 @@ Bu, `lineItems` yerine `purpose: "credit_pack"` kullanan [Oturum oluştur](/tr/a
 <ResponseField name="purpose" type="string">`credit_pack`</ResponseField>
 <ResponseField name="creditPack" type="object">`{ id, credits }`: paket ve verdiği kredi.</ResponseField>
 
+Kredi paketi oturumunda `lineItems: []` ve `amountSubtotal` paket fiyatına eşittir. Dijital içerik cayma feragati bu gövdede değil, barındırılan ödeme sayfasında toplanır.
+
 ### Olası hatalar
 
-`credit_pack_not_found` (404), `credit_pack_inactive` (409), `topup_amount_out_of_range` (422), `plan_required` (403), `validation_failed`, `idempotency_key_required`, `idempotency_key_reused`, `api_key_invalid`, `too_many_requests`.
+`credit_pack_required` (400), `customer_external_id_required` (400), `store_test_mode_top_up_unavailable` (400), `credit_pack_not_found` (404), `credit_pack_inactive` (409), `balance_top_up_unavailable` (403), `topup_amount_out_of_range` (422), `plan_feature_unavailable` (403), `validation_failed`, `idempotency_key_required`, `idempotency_key_reused`, `api_key_invalid`, `too_many_requests`.
 
 <RequestExample>
 

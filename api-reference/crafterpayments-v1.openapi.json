@@ -133,7 +133,7 @@
           "Credits"
         ],
         "summary": "List credit packs",
-        "description": "Active credit packs of the store, priced in the store currency. Requires a secret key (live or test). Pro and Business plans; Free gets `403 plan_required`. Coming soon: opens with the release.",
+        "description": "Active credit packs of the store, priced in the store currency. Requires a secret key (live or test). Pro and Business plans; Free gets `403 plan_feature_unavailable`. Coming soon: opens with the release.",
         "operationId": "listCreditPacks",
         "security": [
           {
@@ -227,7 +227,7 @@
           "Checkout sessions"
         ],
         "summary": "Pay a checkout session with credits",
-        "description": "Pays an open cart session that has `customer.externalId` from the customer's store credit balance. You collect the confirmations on your own site (the same ones as the card flow). Idempotent: a second request for the same session returns the same order. No fee for paying with credits. Errors: `insufficient_credits` (402, `details`: `balance`, `required`, `currency`), `checkout_session_not_open` (409), `consent_required` (422), `plan_required` (403). Coming soon: opens with the release.",
+        "description": "Pays an open cart session that has `customer.externalId` from the customer's store credit balance. You collect the confirmations on your own site (the same ones as the card flow). Idempotent: a second request for the same session returns the same order. No fee for paying with credits. Errors: `insufficient_credits` (402, `details`: `balance`, `required`, `currency`), `checkout_session_not_open` (409), `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required` (400), `checkout_amount_changed` (409), `plan_feature_unavailable` (403). Coming soon: opens with the release.",
         "operationId": "payCheckoutSessionWithCredits",
         "security": [
           {
@@ -264,11 +264,7 @@
                   "textVersion": "v1",
                   "locale": "en"
                 },
-                "preContractConfirmation": {
-                  "accepted": true,
-                  "textVersion": "v1",
-                  "locale": "en"
-                }
+                "expectedAmount": 10
               }
             }
           }
@@ -316,7 +312,7 @@
             "$ref": "#/components/responses/NotFound"
           },
           "409": {
-            "description": "`checkout_session_not_open`, `idempotency_key_reused`, `idempotency_in_progress`.",
+            "description": "`checkout_session_not_open`, `checkout_amount_changed`, `idempotency_key_reused`, `idempotency_in_progress`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -325,8 +321,8 @@
               }
             }
           },
-          "422": {
-            "description": "`consent_required`: a required confirmation is missing.",
+          "400": {
+            "description": "`digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required` (the same types as the card flow).",
             "content": {
               "application/json": {
                 "schema": {
@@ -987,8 +983,8 @@
           "orderId": { "type": "string", "nullable": true },
           "paymentId": { "type": "string", "nullable": true },
           "completedAt": { "type": "string", "format": "date-time", "nullable": true },
-          "purpose": { "type": "string", "enum": ["cart", "credit_pack"], "description": "`credit_pack` for a credit top-up session. Coming soon." },
-          "creditPack": { "type": "object", "nullable": true, "description": "Credit top-up sessions only. Coming soon.", "properties": { "id": { "type": "string" }, "credits": { "type": "number" } } },
+          "purpose": { "type": "string", "enum": ["cart", "credit_pack"], "description": "`cart` or `credit_pack` (credit top-up session). Present on every session. Coming soon." },
+          "creditPack": { "type": "object", "nullable": true, "description": "`{ id, credits }` on credit top-up sessions, null otherwise. Coming soon.", "properties": { "id": { "type": "string" }, "credits": { "type": "number" } } },
           "creditsOnly": { "type": "boolean", "description": "`true` when the cart holds credits-only products (crates, keys): a card payment is refused with `random_reward_credits_only`. Coming soon." }
         }
       },
@@ -1079,7 +1075,7 @@
           "customer"
         ],
         "additionalProperties": false,
-        "description": "Tops up the store credit balance of `customer.externalId`. Errors: `credit_pack_not_found` (404), `credit_pack_inactive` (409), `topup_amount_out_of_range` (422), `plan_required` (403). Coming soon.",
+        "description": "Tops up the store credit balance of `customer.externalId`. Errors: `credit_pack_required` (400), `customer_external_id_required` (400), `store_test_mode_top_up_unavailable` (400), `credit_pack_not_found` (404), `credit_pack_inactive` (409), `balance_top_up_unavailable` (403), `topup_amount_out_of_range` (422), `plan_feature_unavailable` (403). Coming soon.",
         "properties": {
           "purpose": {
             "type": "string",
@@ -1149,8 +1145,7 @@
         "type": "object",
         "required": [
           "billingCountry",
-          "digitalContentWaiver",
-          "preContractConfirmation"
+          "digitalContentWaiver"
         ],
         "additionalProperties": false,
         "properties": {
@@ -1166,7 +1161,16 @@
             "$ref": "#/components/schemas/CheckoutConsent"
           },
           "preContractConfirmation": {
-            "$ref": "#/components/schemas/CheckoutConsent"
+            "$ref": "#/components/schemas/CheckoutConsent",
+            "description": "Required only when `billingCountry` is `TR`."
+          },
+          "expectedAmount": {
+            "type": "number",
+            "description": "If the amount to charge differs, the call fails with `409 checkout_amount_changed`."
+          },
+          "coupon": {
+            "type": "string",
+            "description": "Coupon code to apply to the cart."
           }
         }
       },
@@ -1266,7 +1270,6 @@
                 "enum": [
                   "topup",
                   "purchase",
-                  "refund",
                   "manual"
                 ]
               },

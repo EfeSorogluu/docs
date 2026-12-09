@@ -9,7 +9,7 @@ playground: "none"
 **Yakında:** bu uç sürümle birlikte açılır.
 </Warning>
 
-Gizli anahtar gerekir (canlı veya test). Yalnızca aktif paketler döner. Pro ve Business planlarında açıktır; Free planda `403 plan_required` alırsınız. Bkz. [Krediler rehberi](/tr/developers/payments/credits).
+Gizli anahtar gerekir (canlı veya test). Yalnızca aktif paketler döner. Pro ve Business planlarında açıktır; Free planda `403 plan_feature_unavailable` alırsınız. Bkz. [Krediler rehberi](/tr/developers/payments/credits).
 
 <ParamField header="Authorization" type="string" required>
   `Bearer cp_sk_…`
@@ -37,7 +37,7 @@ Gizli anahtar gerekir (canlı veya test). Yalnızca aktif paketler döner. Pro v
 
 ### Olası hatalar
 
-`plan_required`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`. Bkz. [Hata tipleri](/tr/api-reference/introduction#hata-tipleri).
+`plan_feature_unavailable`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`. Bkz. [Hata tipleri](/tr/api-reference/introduction#hata-tipleri).
 
 <RequestExample>
 

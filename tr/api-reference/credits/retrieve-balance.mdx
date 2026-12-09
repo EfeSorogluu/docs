@@ -9,7 +9,7 @@ playground: "none"
 **Yakında:** bu uç sürümle birlikte açılır.
 </Warning>
 
-Gizli anahtar gerekir. Test anahtarının bakiyesi canlı bakiyeden ayrıdır. Aynı kişinin vitrin hesabının kendi bakiyesi vardır; ikisi birleştirilmez. Yalnızca Pro ve Business (Free planda `403 plan_required`). Bkz. [Krediler rehberi](/tr/developers/payments/credits).
+Gizli anahtar gerekir. Test anahtarının bakiyesi canlı bakiyeden ayrıdır. Aynı kişinin vitrin hesabının kendi bakiyesi vardır; ikisi birleştirilmez. Yalnızca Pro ve Business (Free planda `403 plan_feature_unavailable`). Bkz. [Krediler rehberi](/tr/developers/payments/credits).
 
 <ParamField path="externalId" type="string" required>
   Kendi kullanıcı kimliğiniz, 1–128 karakter, boşluksuz. URL'de kodlayın.
@@ -31,7 +31,7 @@ Gizli anahtar gerekir. Test anahtarının bakiyesi canlı bakiyeden ayrıdır. A
 
 ### Olası hatalar
 
-`plan_required`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+`validation_failed`, `customer_external_id_required` (400), `plan_feature_unavailable`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
 
 <RequestExample>
 

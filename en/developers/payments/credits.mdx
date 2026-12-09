@@ -22,7 +22,7 @@ Store credits are the balance a buyer tops up in advance and spends later. With 
     `POST /v1/checkout/sessions` with `purpose: "credit_pack"`. Send the buyer to `url`. After a successful payment the credits are added to the `externalId` balance and you receive the `checkout.completed` and `customer.credits.updated` webhooks.
   </Step>
   <Step title="Pay a cart with credits">
-    Create a normal cart session with `customer.externalId`, collect the consents on your own site, and call `POST /v1/checkout/sessions/{id}/pay-credits`. The order is created and delivered like a card order.
+    Create a normal cart session with `customer.externalId`, collect the consents on your own site (the withdrawal waiver of a top-up is collected on the hosted payment page instead), and call `POST /v1/checkout/sessions/{id}/pay-credits`. The order is created and delivered like a card order.
   </Step>
 </Steps>
 
@@ -78,7 +78,7 @@ curl https://api.crafterpayments.com/v1/customers/user_42/credits \
 }
 ```
 
-A customer that does not exist yet is not an error: you get `200` with `exists: false` and `balance: 0`.
+A customer that does not exist yet is not an error: you get `200` with `exists: false` and `balance: 0`. An invalid id returns `400 validation_failed` or `customer_external_id_required`.
 
 ## 3. Top up with a credit pack
 
@@ -118,18 +118,21 @@ The response is the normal [session object](/en/api-reference/checkout-sessions/
   "url": "https://checkout.crafterpayments.com/c/cs_live_8fK2…",
   "purpose": "credit_pack",
   "creditPack": { "id": "pack_8fK2…", "credits": 550 },
+  "creditsOnly": false,
+  "lineItems": [],
+  "amountSubtotal": 5,
   "customer": { "email": "player@example.com", "externalId": "user_42", "player": { "type": "minecraft_java", "username": "Notch", "uuid": null } },
   "…": "…"
 }
 ```
 
-The fee is charged once, here (the same rule as in the store). Errors: `credit_pack_not_found` (404), `credit_pack_inactive` (409), `topup_amount_out_of_range` (422).
+The fee is charged once, here (the same rule as in the store). The request needs an `Idempotency-Key` header. A credit-pack session has `lineItems: []` and `amountSubtotal` equal to the pack price. The digital content withdrawal waiver is collected on the hosted payment page, not in this body. Errors: `credit_pack_required` (400), `customer_external_id_required` (400), `credit_pack_not_found` (404), `credit_pack_inactive` (409), `balance_top_up_unavailable` (403), `store_test_mode_top_up_unavailable` (400), `topup_amount_out_of_range` (422).
 
 ## 4. Pay a cart with credits
 
 `POST https://api.crafterpayments.com/v1/checkout/sessions/{id}/pay-credits`
 
-The session is a cart session created with `customer.externalId`. You collect the same confirmations as in the card flow on your own site (the buyer's billing country, the digital content waiver, the pre-contract confirmation and, when you ask for it, the age declaration) and send them in the body:
+The session is a cart session created with `customer.externalId`. You collect the same confirmations as in the card flow on your own site (the buyer's billing country, the digital content waiver and, when you ask for it, the age declaration; the pre-contract confirmation only when the billing country is Türkiye) and send them in the body. You can also send `expectedAmount` (the call fails with `409 checkout_amount_changed` if the amount to charge differs) and `coupon`:
 
 ```bash
 curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-credits \
@@ -141,7 +144,8 @@ curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-cr
     "billingCountry": "DE",
     "digitalContentWaiver": { "accepted": true, "textVersion": "v1", "locale": "en" },
     "ageDeclaration": { "accepted": true, "textVersion": "v1", "locale": "en" },
-    "preContractConfirmation": { "accepted": true, "textVersion": "v1", "locale": "en" }
+    "expectedAmount": 10,
+    "coupon": "WINTER"
   }'
 ```
 
@@ -220,7 +224,7 @@ Sent every time a balance changes.
 }
 ```
 
-`reason` is `topup`, `purchase`, `refund` or `manual` (a change made by the store in the dashboard). `orderId` and `sessionId` are present when they apply.
+`reason` is `topup`, `purchase` or `manual` (a change made by the store in the dashboard). A refund back to the balance is not sent as an event today. `orderId` and `sessionId` are present when they apply. Apps receive this event with the `read_balance` scope.
 
 ## Crates and keys (credits only)
 
@@ -231,23 +235,26 @@ Products with a random reward (crates, keys, loot boxes) cannot be sold by card.
 | Status | `type` | When |
 | --- | --- | --- |
 | 402 | `insufficient_credits` | The balance does not cover the session. `details`: `balance`, `required`, `currency`. |
-| 403 | `plan_required` | The store is on the Free plan. |
+| 403 | `plan_feature_unavailable` | The store is on the Free plan. |
 | 404 | `credit_pack_not_found` | The pack does not exist in this store. |
 | 409 | `credit_pack_inactive` | The pack is switched off. |
 | 409 | `checkout_session_not_open` | The session is complete, expired or canceled. |
 | 409 | `random_reward_credits_only` | A card payment was tried on a credits-only session. |
-| 422 | `consent_required` | A required confirmation is missing in the `pay-credits` body. |
+| 409 | `checkout_amount_changed` | `expectedAmount` was sent and the amount to charge differs. |
+| 400 | `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required` | A required confirmation is missing in the `pay-credits` body (the same types as the card flow). |
+| 400 | `credit_pack_required`, `customer_external_id_required`, `store_test_mode_top_up_unavailable` | Missing `creditPackId` or `customer.externalId`, or the store cannot top up in test mode. |
+| 403 | `balance_top_up_unavailable` | Top-up is switched off for the store. |
 | 422 | `topup_amount_out_of_range` | The pack price is outside the allowed top-up range. |
 
 The common errors (`api_key_invalid`, `validation_failed`, `too_many_requests`, …) are listed under [Error types](/en/api-reference/introduction#error-types).
 
 ## Plans and limits
 
-The credit endpoints are open on **Pro** and **Business**. On **Free** they return `403 plan_required`. The usual [request limits](/en/developers/payments/plans-and-limits) apply.
+The credit endpoints are open on **Pro** and **Business**. On **Free** they return `403 plan_feature_unavailable`. The usual [request limits](/en/developers/payments/plans-and-limits) apply.
 
 ## Test mode
 
-With a test key (`cp_sk_test_…`) a top-up is simulated and no real money moves. The test balance is kept **separate** from the live balance of the same `externalId`: test credits cannot be spent in live mode and the other way round. Webhooks arrive with `livemode: false`. See [Test mode](/en/developers/payments/test-mode).
+With a test key (`cp_sk_test_…`) a top-up is simulated and no real money moves. `pay-credits` in test mode returns an `orderId` like `test_order_<uuid>` and delivers nothing. The test balance is kept **separate** from the live balance of the same `externalId`: test credits cannot be spent in live mode and the other way round. Webhooks arrive with `livemode: false`. See [Test mode](/en/developers/payments/test-mode).
 
 ## Storefront accounts and external ids
 

@@ -9,7 +9,7 @@ playground: "none"
 **Coming soon:** `purpose: "credit_pack"` opens with the release.
 </Warning>
 
-This is [Create a session](/en/api-reference/checkout-sessions/create) with `purpose: "credit_pack"` instead of `lineItems`. Requires a secret key and an `Idempotency-Key` header. Pro and Business only (`403 plan_required` on Free).
+This is [Create a session](/en/api-reference/checkout-sessions/create) with `purpose: "credit_pack"` instead of `lineItems`. Requires a secret key and an `Idempotency-Key` header. Pro and Business only (`403 plan_feature_unavailable` on Free).
 
 After a successful payment the credits are added to the balance of `customer.externalId`. The `checkout.completed` webhook carries `purpose: "credit_pack"` and `credits`; `customer.credits.updated` follows. The fee is charged once, at top-up.
 
@@ -52,9 +52,11 @@ After a successful payment the credits are added to the balance of `customer.ext
 <ResponseField name="purpose" type="string">`credit_pack`</ResponseField>
 <ResponseField name="creditPack" type="object">`{ id, credits }`: the pack and the credits it grants.</ResponseField>
 
+A credit-pack session has `lineItems: []` and `amountSubtotal` equal to the pack price. The digital content withdrawal waiver is collected on the hosted payment page, not in this body.
+
 ### Possible errors
 
-`credit_pack_not_found` (404), `credit_pack_inactive` (409), `topup_amount_out_of_range` (422), `plan_required` (403), `validation_failed`, `idempotency_key_required`, `idempotency_key_reused`, `api_key_invalid`, `too_many_requests`.
+`credit_pack_required` (400), `customer_external_id_required` (400), `store_test_mode_top_up_unavailable` (400), `credit_pack_not_found` (404), `credit_pack_inactive` (409), `balance_top_up_unavailable` (403), `topup_amount_out_of_range` (422), `plan_feature_unavailable` (403), `validation_failed`, `idempotency_key_required`, `idempotency_key_reused`, `api_key_invalid`, `too_many_requests`.
 
 <RequestExample>
 

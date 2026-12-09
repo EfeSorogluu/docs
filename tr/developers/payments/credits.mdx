@@ -22,7 +22,7 @@ Mağaza kredisi, alıcının önceden yüklediği ve sonra harcadığı bakiyedi
     `POST /v1/checkout/sessions` ile `purpose: "credit_pack"`. Alıcıyı `url` adresine yönlendirin. Ödeme başarılı olunca krediler `externalId` bakiyesine yazılır; `checkout.completed` ve `customer.credits.updated` webhook'ları gelir.
   </Step>
   <Step title="Sepeti krediyle ödeyin">
-    `customer.externalId` ile normal bir sepet oturumu oluşturun, onayları kendi sitenizde toplayın ve `POST /v1/checkout/sessions/{id}/pay-credits` çağırın. Sipariş, kartlı sipariş gibi oluşturulur ve teslim edilir.
+    `customer.externalId` ile normal bir sepet oturumu oluşturun, onayları kendi sitenizde toplayın (yükleme için cayma feragati ise barındırılan ödeme sayfasında toplanır) ve `POST /v1/checkout/sessions/{id}/pay-credits` çağırın. Sipariş, kartlı sipariş gibi oluşturulur ve teslim edilir.
   </Step>
 </Steps>
 
@@ -78,7 +78,7 @@ curl https://api.crafterpayments.com/v1/customers/user_42/credits \
 }
 ```
 
-Henüz olmayan bir müşteri hata değildir: `200` ile `exists: false` ve `balance: 0` döner.
+Henüz olmayan bir müşteri hata değildir: `200` ile `exists: false` ve `balance: 0` döner. Geçersiz kimlik `400 validation_failed` veya `customer_external_id_required` döner.
 
 ## 3. Kredi paketiyle yükleme
 
@@ -118,18 +118,21 @@ Yanıt, normal [oturum nesnesi](/tr/api-reference/checkout-sessions/retrieve#otu
   "url": "https://checkout.crafterpayments.com/c/cs_live_8fK2…",
   "purpose": "credit_pack",
   "creditPack": { "id": "pack_8fK2…", "credits": 550 },
+  "creditsOnly": false,
+  "lineItems": [],
+  "amountSubtotal": 5,
   "customer": { "email": "player@example.com", "externalId": "user_42", "player": { "type": "minecraft_java", "username": "Notch", "uuid": null } },
   "…": "…"
 }
 ```
 
-İşlem ücreti yüklemede bir kez alınır (mağazadaki kuralın aynısı). Hatalar: `credit_pack_not_found` (404), `credit_pack_inactive` (409), `topup_amount_out_of_range` (422).
+İşlem ücreti yüklemede bir kez alınır (mağazadaki kuralın aynısı). İstek `Idempotency-Key` başlığı ister. Kredi paketi oturumunda `lineItems: []` ve `amountSubtotal` paket fiyatına eşittir. Dijital içerik cayma feragati bu gövdede değil, barındırılan ödeme sayfasında toplanır. Hatalar: `credit_pack_required` (400), `customer_external_id_required` (400), `credit_pack_not_found` (404), `credit_pack_inactive` (409), `balance_top_up_unavailable` (403), `store_test_mode_top_up_unavailable` (400), `topup_amount_out_of_range` (422).
 
 ## 4. Sepeti krediyle ödeyin
 
 `POST https://api.crafterpayments.com/v1/checkout/sessions/{id}/pay-credits`
 
-Oturum, `customer.externalId` ile oluşturulmuş bir sepet oturumudur. Kart akışındaki onayların aynısını kendi sitenizde toplar ve gövdede gönderirsiniz (alıcının fatura ülkesi, dijital içerik cayma feragati, ön bilgilendirme onayı ve istiyorsanız yaş beyanı):
+Oturum, `customer.externalId` ile oluşturulmuş bir sepet oturumudur. Kart akışındaki onayların aynısını kendi sitenizde toplar ve gövdede gönderirsiniz (alıcının fatura ülkesi, dijital içerik cayma feragati, istiyorsanız yaş beyanı; ön bilgilendirme onayı yalnızca fatura ülkesi Türkiye ise). İsteğe bağlı `expectedAmount` (tahsil edilecek tutar farklıysa çağrı `409 checkout_amount_changed` ile düşer) ve `coupon` da gönderebilirsiniz:
 
 ```bash
 curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-credits \
@@ -141,7 +144,8 @@ curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-cr
     "billingCountry": "DE",
     "digitalContentWaiver": { "accepted": true, "textVersion": "v1", "locale": "tr" },
     "ageDeclaration": { "accepted": true, "textVersion": "v1", "locale": "tr" },
-    "preContractConfirmation": { "accepted": true, "textVersion": "v1", "locale": "tr" }
+    "expectedAmount": 10,
+    "coupon": "WINTER"
   }'
 ```
 
@@ -220,7 +224,7 @@ Bir bakiye her değiştiğinde gönderilir.
 }
 ```
 
-`reason`: `topup`, `purchase`, `refund` veya `manual` (mağazanın panelden yaptığı değişiklik). `orderId` ve `sessionId` geçerliyse bulunur.
+`reason`: `topup`, `purchase` veya `manual` (mağazanın panelden yaptığı değişiklik). Bakiyeye iade bugün olay olarak gönderilmez. `orderId` ve `sessionId` geçerliyse bulunur. Uygulamalar bu olayı `read_balance` kapsamıyla alır.
 
 ## Sandık ve anahtarlar (yalnız kredi)
 
@@ -231,23 +235,26 @@ Rastgele ödül veren ürünler (sandık, anahtar, loot box) kartla satılamaz. 
 | Durum | `type` | Ne zaman |
 | --- | --- | --- |
 | 402 | `insufficient_credits` | Bakiye oturumu karşılamıyor. `details`: `balance`, `required`, `currency`. |
-| 403 | `plan_required` | Mağaza Free planda. |
+| 403 | `plan_feature_unavailable` | Mağaza Free planda. |
 | 404 | `credit_pack_not_found` | Paket bu mağazada yok. |
 | 409 | `credit_pack_inactive` | Paket kapalı. |
 | 409 | `checkout_session_not_open` | Oturum tamamlanmış, süresi dolmuş veya iptal edilmiş. |
 | 409 | `random_reward_credits_only` | Yalnız krediyle ödenebilen oturum kartla ödenmeye çalışıldı. |
-| 422 | `consent_required` | `pay-credits` gövdesinde zorunlu bir onay eksik. |
+| 409 | `checkout_amount_changed` | `expectedAmount` gönderildi ve tahsil edilecek tutar farklı. |
+| 400 | `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required` | `pay-credits` gövdesinde zorunlu bir onay eksik (kart akışıyla aynı tipler). |
+| 400 | `credit_pack_required`, `customer_external_id_required`, `store_test_mode_top_up_unavailable` | `creditPackId` ya da `customer.externalId` eksik veya mağaza test modunda yükleme yapamıyor. |
+| 403 | `balance_top_up_unavailable` | Mağazada bakiye yükleme kapalı. |
 | 422 | `topup_amount_out_of_range` | Paket fiyatı izin verilen yükleme aralığının dışında. |
 
 Ortak hatalar (`api_key_invalid`, `validation_failed`, `too_many_requests` …) [Hata tipleri](/tr/api-reference/introduction#hata-tipleri) bölümünde listelenir.
 
 ## Planlar ve sınırlar
 
-Kredi uçları **Pro** ve **Business** planlarında açıktır. **Free** planda `403 plan_required` döner. Olağan [istek sınırları](/tr/developers/payments/plans-and-limits) geçerlidir.
+Kredi uçları **Pro** ve **Business** planlarında açıktır. **Free** planda `403 plan_feature_unavailable` döner. Olağan [istek sınırları](/tr/developers/payments/plans-and-limits) geçerlidir.
 
 ## Test modu
 
-Test anahtarıyla (`cp_sk_test_…`) yükleme simüle edilir ve gerçek para hareket etmez. Test bakiyesi, aynı `externalId` için canlı bakiyeden **ayrı** tutulur: test kredisi canlıda harcanamaz, tersi de geçerlidir. Webhook'lar `livemode: false` ile gelir. Bkz. [Test modu](/tr/developers/payments/test-mode).
+Test anahtarıyla (`cp_sk_test_…`) yükleme simüle edilir ve gerçek para hareket etmez. Test modunda `pay-credits` `test_order_<uuid>` biçiminde bir `orderId` döner ve teslimat yapmaz. Test bakiyesi, aynı `externalId` için canlı bakiyeden **ayrı** tutulur: test kredisi canlıda harcanamaz, tersi de geçerlidir. Webhook'lar `livemode: false` ile gelir. Bkz. [Test modu](/tr/developers/payments/test-mode).
 
 ## Vitrin hesapları ve dış kimlikler
 
