@@ -123,6 +123,7 @@ The response is the normal [session object](/en/api-reference/checkout-sessions/
   "url": "https://checkout.crafterpayments.com/c/cs_live_8fK2…",
   "purpose": "credit_pack",
   "creditPack": { "id": "pack_8fK2…", "credits": 550 },
+  "creditsOnly": false,
   "lineItems": [],
   "amountSubtotal": 5,
   "customer": { "email": "player@example.com", "externalId": "user_42", "player": { "type": "minecraft_java", "username": "Notch", "uuid": null } },
@@ -260,8 +261,10 @@ Sent every time a balance changes.
 
 Products with a random reward (crates, keys, loot boxes) can be paid for by card or with credits. Two rules apply to them:
 
-- **Age confirmation.** The buyer must confirm they are 18 or older before paying. The hosted payment page shows the confirmation. If you collect confirmations yourself and it is missing when you pay, the request fails with `400 random_reward_age_required`.
-- **Region block.** Buyers in Belgium and the Netherlands cannot buy these products; the request fails with `random_reward_region_blocked`.
+- **Age confirmation.** The buyer must confirm they are 18 or older before paying. The hosted payment page shows the confirmation. If you collect confirmations yourself and it is missing when you pay (card pay or `pay-credits`), the request fails with `403 random_reward_age_required`.
+- **Region block.** Buyers in Belgium and the Netherlands cannot buy these products; the pay request fails with `403 random_reward_region_blocked`.
+
+`creditsOnly` is still returned on the session object but is deprecated and always `false`.
 
 The product badge reads "Crate: rewards are in-game items, not redeemable for cash · 18+".
 
@@ -280,8 +283,8 @@ The product badge reads "Crate: rewards are in-game items, not redeemable for ca
 | 403 | `balance_top_up_unavailable` | Top-up is switched off for the store. |
 | 422 | `topup_amount_out_of_range` | The pack price or the free amount is outside the allowed top-up range. For a free amount, `details`: `min`, `max`, `currency`. |
 | 400 | `credit_free_amount_disabled` | A `credit_topup` session was requested but the seller has not enabled free amount. |
-| 400 | `random_reward_age_required` | The cart holds a crate, key or loot box and the 18+ confirmation is missing. |
-| 4xx | `random_reward_region_blocked` | The buyer is in Belgium or the Netherlands and the cart holds a random-reward product. |
+| 403 | `random_reward_age_required` | The session holds a crate, key or loot box and the 18+ confirmation is missing. Raised on pay (card pay and `pay-credits`). |
+| 403 | `random_reward_region_blocked` | The buyer is in Belgium or the Netherlands and the session holds a random-reward product. Raised on pay (card pay and `pay-credits`). |
 
 The common errors (`api_key_invalid`, `validation_failed`, `too_many_requests`, …) are listed under [Error types](/en/api-reference/introduction#error-types).
 

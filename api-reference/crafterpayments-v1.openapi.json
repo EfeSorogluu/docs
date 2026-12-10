@@ -227,7 +227,7 @@
           "Checkout sessions"
         ],
         "summary": "Pay a checkout session with credits",
-        "description": "Pays an open cart session that has `customer.externalId` from the customer's store credit balance. You collect the confirmations on your own site (the same ones as the card flow). Idempotent: a second request for the same session returns the same order. No fee for paying with credits. Errors: `insufficient_credits` (402, `details`: `balance`, `required`, `currency`), `checkout_session_not_open` (409), `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required` (400), `checkout_amount_changed` (409), `random_reward_age_required` (400, the cart holds a crate/key and the 18+ confirmation is missing), `random_reward_region_blocked` (Belgium and the Netherlands), `plan_feature_unavailable` (403).",
+        "description": "Pays an open cart session that has `customer.externalId` from the customer's store credit balance. You collect the confirmations on your own site (the same ones as the card flow). Idempotent: a second request for the same session returns the same order. No fee for paying with credits. Errors: `insufficient_credits` (402, `details`: `balance`, `required`, `currency`), `checkout_session_not_open` (409), `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required` (400), `checkout_amount_changed` (409), `random_reward_age_required` (403, the session holds a crate/key and the 18+ confirmation is missing), `random_reward_region_blocked` (403, Belgium and the Netherlands); both are raised on pay, card pay too, `plan_feature_unavailable` (403).",
         "operationId": "payCheckoutSessionWithCredits",
         "security": [
           {
@@ -871,8 +871,8 @@
     }
   },
   "x-webhooks": {
-    "customer.credits.updated": { "description": "A store credit balance changed (coming soon). Body: `CustomerCreditsUpdatedEvent`.", "schema": { "$ref": "#/components/schemas/CustomerCreditsUpdatedEvent" } },
-    "checkout.completed": { "description": "`data` of a credit top-up session also carries `purpose: \"credit_pack\"` and `credits` (`CheckoutCompletedCredits`, coming soon). `purpose` is `credit_pack` or `credit_topup`.." }
+    "customer.credits.updated": { "description": "A store credit balance changed. Body: `CustomerCreditsUpdatedEvent`.", "schema": { "$ref": "#/components/schemas/CustomerCreditsUpdatedEvent" } },
+    "checkout.completed": { "description": "`data` of a credit top-up session also carries `purpose: \"credit_pack\"` and `credits` (`CheckoutCompletedCredits`). `purpose` is `credit_pack` or `credit_topup`.." }
   },
   "components": {
     "securitySchemes": {
@@ -985,6 +985,7 @@
           "completedAt": { "type": "string", "format": "date-time", "nullable": true },
           "purpose": { "type": "string", "enum": ["cart", "credit_pack", "credit_topup"], "description": "`cart`, `credit_pack` or `credit_topup` (credit top-up sessions). Present on every session." },
           "creditPack": { "type": "object", "nullable": true, "description": "`{ id, credits }` on credit pack top-up sessions, null otherwise.", "properties": { "id": { "type": "string" }, "credits": { "type": "number" } } },
+          "creditsOnly": { "type": "boolean", "deprecated": true, "description": "Deprecated, always `false`; crates are sold by card too." },
           "creditTopup": { "type": "object", "nullable": true, "description": "`{ amount, credits }` on free-amount top-up sessions (`purpose: \"credit_topup\"`), null otherwise.", "properties": { "amount": { "type": "number" }, "credits": { "type": "number" } } }
         }
       },

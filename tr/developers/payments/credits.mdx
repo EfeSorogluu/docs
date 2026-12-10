@@ -123,6 +123,7 @@ Yanıt, normal [oturum nesnesi](/tr/api-reference/checkout-sessions/retrieve#otu
   "url": "https://checkout.crafterpayments.com/c/cs_live_8fK2…",
   "purpose": "credit_pack",
   "creditPack": { "id": "pack_8fK2…", "credits": 550 },
+  "creditsOnly": false,
   "lineItems": [],
   "amountSubtotal": 5,
   "customer": { "email": "player@example.com", "externalId": "user_42", "player": { "type": "minecraft_java", "username": "Notch", "uuid": null } },
@@ -260,8 +261,10 @@ Bir bakiye her değiştiğinde gönderilir.
 
 Rastgele ödül veren ürünler (sandık, anahtar, loot box) kartla ya da krediyle satın alınabilir. Bunlar için iki kural geçerlidir:
 
-- **Yaş onayı.** Alıcı ödemeden önce 18 yaşından büyük olduğunu onaylamalıdır. Barındırılan ödeme sayfası onayı gösterir. Onayları kendi sitenizde topluyorsanız ve ödeme sırasında eksikse istek `400 random_reward_age_required` ile reddedilir.
-- **Bölge engeli.** Belçika ve Hollanda'daki alıcılar bu ürünleri satın alamaz; istek `random_reward_region_blocked` ile reddedilir.
+- **Yaş onayı.** Alıcı ödemeden önce 18 yaşından büyük olduğunu onaylamalıdır. Barındırılan ödeme sayfası onayı gösterir. Onayları kendi sitenizde topluyorsanız ve ödeme sırasında (kartlı ödeme ya da `pay-credits`) eksikse istek `403 random_reward_age_required` ile reddedilir.
+- **Bölge engeli.** Belçika ve Hollanda'daki alıcılar bu ürünleri satın alamaz; ödeme isteği `403 random_reward_region_blocked` ile reddedilir.
+
+`creditsOnly` oturum nesnesinde hâlâ döner ama kullanımdan kalktı ve her zaman `false`'tur.
 
 Ürün rozeti "Sandık: ödüller oyun içi öğelerdir, nakde çevrilemez · 18+" şeklindedir.
 
@@ -280,8 +283,8 @@ Rastgele ödül veren ürünler (sandık, anahtar, loot box) kartla ya da krediy
 | 403 | `balance_top_up_unavailable` | Mağazada bakiye yükleme kapalı. |
 | 422 | `topup_amount_out_of_range` | Paket fiyatı ya da serbest tutar izin verilen yükleme aralığının dışında. Serbest tutarda `details`: `min`, `max`, `currency`. |
 | 400 | `credit_free_amount_disabled` | `credit_topup` oturumu istendi ama satıcı serbest tutarı açmamış. |
-| 400 | `random_reward_age_required` | Sepette sandık, anahtar ya da loot box var ve 18+ onayı eksik. |
-| 4xx | `random_reward_region_blocked` | Alıcı Belçika ya da Hollanda'da ve sepette rastgele ödüllü ürün var. |
+| 403 | `random_reward_age_required` | Oturumda sandık, anahtar ya da loot box var ve 18+ onayı eksik. Ödeme sırasında (kartlı ödeme ve `pay-credits`) döner. |
+| 403 | `random_reward_region_blocked` | Alıcı Belçika ya da Hollanda'da ve oturumda rastgele ödüllü ürün var. Ödeme sırasında (kartlı ödeme ve `pay-credits`) döner. |
 
 Ortak hatalar (`api_key_invalid`, `validation_failed`, `too_many_requests` …) [Hata tipleri](/tr/api-reference/introduction#hata-tipleri) bölümünde listelenir.
 
