@@ -6,7 +6,7 @@ description: "Let your own users top up store credits and pay with them, keyed b
 <Warning>
 </Warning>
 
-Store credits are the balance a buyer tops up in advance and spends later. With headless checkout, your buyers do not need a Crafter account: you identify them with **your own user id** (`externalId`) and the balance lives in your store's credit system, the same one described in [Store credits](/en/guide/settings/credits) (packs, bonus, crate rule). It is not a separate wallet.
+Store credits are the balance a buyer tops up in advance and spends later. With headless checkout, your buyers do not need a Crafter account: you identify them with **your own user id** (`externalId`) and the balance lives in your store's credit system, the same one described in [Store credits](/en/guide/settings/credits) (packs, free amount, bonus, crate rules). It is not a separate wallet.
 
 ## Flow
 
@@ -15,10 +15,10 @@ Store credits are the balance a buyer tops up in advance and spends later. With 
     Use your own user id (1–128 characters, no spaces). The store keeps a shadow customer record for it; the balance is stored there. `customer.externalId` is **required for every session that uses credits** (top-up or credit payment). Card payments do not need it; guests keep working as before.
   </Step>
   <Step title="Read the packs and the balance">
-    `GET /v1/credit-packs` lists the active packs; `GET /v1/customers/{externalId}/credits` returns the balance.
+    `GET /v1/credit-packs` lists the active packs and the free-amount settings; `GET /v1/customers/{externalId}/credits` returns the balance.
   </Step>
   <Step title="Create a top-up session">
-    `POST /v1/checkout/sessions` with `purpose: "credit_pack"`. Send the buyer to `url`. After a successful payment the credits are added to the `externalId` balance and you receive the `checkout.completed` and `customer.credits.updated` webhooks.
+    `POST /v1/checkout/sessions` with `purpose: "credit_pack"` (a pack) or `purpose: "credit_topup"` (a free amount). Send the buyer to `url`. After a successful payment the credits are added to the `externalId` balance and you receive the `checkout.completed` and `customer.credits.updated` webhooks.
   </Step>
   <Step title="Pay a cart with credits">
     Create a normal cart session with `customer.externalId`, collect the consents on your own site (the withdrawal waiver of a top-up is collected on the hosted payment page instead), and call `POST /v1/checkout/sessions/{id}/pay-credits`. The order is created and delivered like a card order.
@@ -51,11 +51,17 @@ curl https://api.crafterpayments.com/v1/credit-packs \
       "credits": 550,
       "active": true
     }
-  ]
+  ],
+  "freeAmount": {
+    "enabled": true,
+    "minAmount": 1,
+    "maxAmount": 500,
+    "currency": "USD"
+  }
 }
 ```
 
-`credits` already includes the bonus.
+`credits` already includes the bonus. `freeAmount` tells you whether the seller accepts free-amount top-ups and the allowed range (in the store currency). When `enabled` is `false`, `minAmount` and `maxAmount` may be `null`, and a `credit_topup` session fails with `400 credit_free_amount_disabled`. Packs are optional: `data` can be empty when only free amount is on.
 
 ## 2. Read a balance
 
@@ -79,7 +85,7 @@ curl https://api.crafterpayments.com/v1/customers/user_42/credits \
 
 A customer that does not exist yet is not an error: you get `200` with `exists: false` and `balance: 0`. An invalid id returns `400 validation_failed` or `customer_external_id_required`.
 
-## 3. Top up with a credit pack
+## 3. Top up with a credit pack or a free amount
 
 `POST https://api.crafterpayments.com/v1/checkout/sessions` with `purpose: "credit_pack"`.
 
@@ -117,7 +123,6 @@ The response is the normal [session object](/en/api-reference/checkout-sessions/
   "url": "https://checkout.crafterpayments.com/c/cs_live_8fK2…",
   "purpose": "credit_pack",
   "creditPack": { "id": "pack_8fK2…", "credits": 550 },
-  "creditsOnly": false,
   "lineItems": [],
   "amountSubtotal": 5,
   "customer": { "email": "player@example.com", "externalId": "user_42", "player": { "type": "minecraft_java", "username": "Notch", "uuid": null } },
@@ -125,7 +130,33 @@ The response is the normal [session object](/en/api-reference/checkout-sessions/
 }
 ```
 
-The fee is charged once, here (the same rule as in the store). The request needs an `Idempotency-Key` header. A credit-pack session has `lineItems: []` and `amountSubtotal` equal to the pack price. The digital content withdrawal waiver is collected on the hosted payment page, not in this body. Errors: `credit_pack_required` (400), `customer_external_id_required` (400), `credit_pack_not_found` (404), `credit_pack_inactive` (409), `balance_top_up_unavailable` (403), `store_test_mode_top_up_unavailable` (400), `topup_amount_out_of_range` (422).
+The fee is charged once, here (the same rule as in the store). The request needs an `Idempotency-Key` header. A credit-pack session has `lineItems: []` and `amountSubtotal` equal to the pack price. The digital content withdrawal waiver is collected on the hosted payment page, not in this body. Errors: `credit_pack_required` (400), `customer_external_id_required` (400), `credit_pack_not_found` (404), `credit_pack_inactive` (409), `balance_top_up_unavailable` (403), `store_test_mode_top_up_unavailable` (400), `topup_amount_out_of_range` (422), `credit_free_amount_disabled` (400).
+
+### Free amount (`credit_topup`)
+
+To let the buyer choose the amount, send `purpose: "credit_topup"` and `amount` (a number in the store currency) instead of `creditPackId`:
+
+```json
+{
+  "purpose": "credit_topup",
+  "amount": 25,
+  "customer": { "externalId": "user_42" },
+  "successUrl": "https://shop.example.com/wallet?session={CHECKOUT_SESSION_ID}",
+  "cancelUrl": "https://shop.example.com/wallet"
+}
+```
+
+The buyer is credited `amount` credits once the payment succeeds (1 credit = 1 currency unit, no bonus). The response has `creditTopup: { amount, credits }` and `creditPack: null`:
+
+```json
+"purpose": "credit_topup",
+"creditPack": null,
+"creditTopup": { "amount": 25, "credits": 25 }
+```
+
+- Sending both `creditPackId` and `amount` returns `400 validation_failed` (param `amount`).
+- An amount outside the seller's range returns `422 topup_amount_out_of_range` with `details: { min, max, currency }`. Read the range from `freeAmount` in [List credit packs](#1-list-credit-packs) first.
+- If the seller has not enabled free amount, you get `400 credit_free_amount_disabled`.
 
 ## 4. Pay a cart with credits
 
@@ -182,7 +213,7 @@ Both events are sent to your store webhook endpoints with the usual [envelope an
 
 ### `checkout.completed` of a top-up session
 
-The body of `checkout.completed` gets two more fields, `purpose` and `credits`:
+The body of `checkout.completed` gets two more fields, `purpose` and `credits`. `purpose` is `credit_pack` or `credit_topup`; the credited amount is in the same `credits` field for both:
 
 ```json
 {
@@ -225,9 +256,14 @@ Sent every time a balance changes.
 
 `reason` is `topup`, `purchase` or `manual` (a change made by the store in the dashboard). A refund back to the balance is not sent as an event today. `orderId` and `sessionId` are present when they apply. Apps receive this event with the `read_balance` scope.
 
-## Crates and keys (credits only)
+## Crates and keys
 
-Products with a random reward (crates, keys, loot boxes) cannot be sold by card. In a session that has `customer.externalId` they can be added to the cart, and the session comes back with `creditsOnly: true`; the buyer pays with `pay-credits`. If someone tries to pay such a session by card, the request fails with `409 random_reward_credits_only`. Without an `externalId` these products are rejected, as before. See [why crates cannot be sold by card](https://crafter.net.tr/en/guides/why-crates-cannot-be-sold-by-card/).
+Products with a random reward (crates, keys, loot boxes) can be paid for by card or with credits. Two rules apply to them:
+
+- **Age confirmation.** The buyer must confirm they are 18 or older before paying. The hosted payment page shows the confirmation. If you collect confirmations yourself and it is missing when you pay, the request fails with `400 random_reward_age_required`.
+- **Region block.** Buyers in Belgium and the Netherlands cannot buy these products; the request fails with `random_reward_region_blocked`.
+
+The product badge reads "Crate: rewards are in-game items, not redeemable for cash · 18+".
 
 ## Errors
 
@@ -238,12 +274,14 @@ Products with a random reward (crates, keys, loot boxes) cannot be sold by card.
 | 404 | `credit_pack_not_found` | The pack does not exist in this store. |
 | 409 | `credit_pack_inactive` | The pack is switched off. |
 | 409 | `checkout_session_not_open` | The session is complete, expired or canceled. |
-| 409 | `random_reward_credits_only` | A card payment was tried on a credits-only session. |
 | 409 | `checkout_amount_changed` | `expectedAmount` was sent and the amount to charge differs. |
 | 400 | `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required` | A required confirmation is missing in the `pay-credits` body (the same types as the card flow). |
 | 400 | `credit_pack_required`, `customer_external_id_required`, `store_test_mode_top_up_unavailable` | Missing `creditPackId` or `customer.externalId`, or the store cannot top up in test mode. |
 | 403 | `balance_top_up_unavailable` | Top-up is switched off for the store. |
-| 422 | `topup_amount_out_of_range` | The pack price is outside the allowed top-up range. |
+| 422 | `topup_amount_out_of_range` | The pack price or the free amount is outside the allowed top-up range. For a free amount, `details`: `min`, `max`, `currency`. |
+| 400 | `credit_free_amount_disabled` | A `credit_topup` session was requested but the seller has not enabled free amount. |
+| 400 | `random_reward_age_required` | The cart holds a crate, key or loot box and the 18+ confirmation is missing. |
+| 4xx | `random_reward_region_blocked` | The buyer is in Belgium or the Netherlands and the cart holds a random-reward product. |
 
 The common errors (`api_key_invalid`, `validation_failed`, `too_many_requests`, …) are listed under [Error types](/en/api-reference/introduction#error-types).
 
@@ -261,4 +299,4 @@ A balance belongs to the customer record it was created on. A buyer who signs in
 
 ## SDKs
 
-`@crafterpayments/node` has `creditPacks.list()`, `customers.credits(externalId)`, `checkoutSessions.create({ purpose: "credit_pack", … })`, `checkoutSessions.payWithCredits(id, body)` and `InsufficientCreditsError`. `@crafterpayments/react` has the `useCredits(externalId)` hook. See the SDK READMEs for examples.
+`@crafterpayments/node` has `creditPacks.list()`, `customers.credits(externalId)`, `checkoutSessions.create({ purpose: "credit_pack" | "credit_topup", … })`, `checkoutSessions.payWithCredits(id, body)` and `InsufficientCreditsError`. `@crafterpayments/react` has the `useCredits(externalId)` hook. See the SDK READMEs for examples.

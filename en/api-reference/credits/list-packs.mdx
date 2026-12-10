@@ -34,6 +34,16 @@ Requires a secret key (live or test). Only active packs are returned. Available 
   </Expandable>
 </ResponseField>
 
+<ResponseField name="freeAmount" type="object">
+  Free-amount top-up settings of the seller. Packs are optional, so `data` can be empty when only free amount is on.
+  <Expandable title="free amount">
+    <ResponseField name="enabled" type="boolean">`true` when the seller accepts free-amount top-ups (`purpose: "credit_topup"`).</ResponseField>
+    <ResponseField name="minAmount" type="number | null">Smallest allowed amount, in `currency`.</ResponseField>
+    <ResponseField name="maxAmount" type="number | null">Largest allowed amount, in `currency`.</ResponseField>
+    <ResponseField name="currency" type="string">The store currency.</ResponseField>
+  </Expandable>
+</ResponseField>
+
 ### Possible errors
 
 `plan_feature_unavailable`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`. See [Error types](/en/api-reference/introduction#error-types).
@@ -62,7 +72,13 @@ curl https://api.crafterpayments.com/v1/credit-packs \
       "credits": 550,
       "active": true
     }
-  ]
+  ],
+  "freeAmount": {
+    "enabled": true,
+    "minAmount": 1,
+    "maxAmount": 500,
+    "currency": "USD"
+  }
 }
 ```
 

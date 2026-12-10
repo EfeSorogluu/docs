@@ -10,7 +10,7 @@ playground: "none"
 
 Requires a secret key. The session must be an open cart session created with `customer.externalId`. You collect the confirmations on your own site (the same ones as in the card flow) and send them in the body. Pro and Business only (`403 plan_feature_unavailable` on Free).
 
-The call is **idempotent**: a second request for the same session returns the same order. Paying with credits has no fee; a refund goes back to the balance. Credits-only products (crates, keys) can only be paid this way.
+The call is **idempotent**: a second request for the same session returns the same order. Paying with credits has no fee; a refund goes back to the balance. Crates and keys can be paid with credits too; the 18+ confirmation is required (`random_reward_age_required`) and buyers in Belgium and the Netherlands are blocked (`random_reward_region_blocked`).
 
 <ParamField path="id" type="string" required>
   Session id, for example `cs_live_…`.

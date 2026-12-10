@@ -1,6 +1,6 @@
 ---
 title: "Mağaza kredisi"
-description: "Kredi paketlerini düzenle, bonus ver, alıcıların krediyle nasıl ödediğini ve sandık ürünlerinin neden yalnızca krediyle satıldığını öğren."
+description: "Kredi paketlerini düzenle, bonus ver, alıcıların krediyle nasıl ödediğini serbest tutarlı yüklemeyi ve sandık ürünlerinin nasıl satıldığını öğren."
 ---
 
 Mağaza kredisi, alıcının mağazanda harcamak üzere önceden satın aldığı bakiyedir. 1 kredi, mağaza para biriminin 1 birimine eşittir: 100 ₺'lik ürün 100 kredi tutar. Krediler yalnızca senin mağazanda geçerlidir, devredilemez ve nakde çevrilemez. Sistem her mağazada açıktır; ayrıca bağlaman gereken bir şey yoktur.
@@ -11,7 +11,7 @@ Mağaza kredisi, alıcının mağazanda harcamak üzere önceden satın aldığ�
 
 ## Kredi paketlerini düzenle
 
-Alıcılar yalnızca senin tanımladığın paketleri satın alabilir; serbest tutar giremezler. Yeni mağazalarda varsayılan paketler hazır gelir.
+Alıcılar senin tanımladığın paketleri satın alabilir. Paketler isteğe bağlıdır: alıcıların kendi tutarını girmesine de izin verebilirsin ([Serbest tutar](#serbest-tutar)). Yeni mağazalarda varsayılan paketler hazır gelir.
 
 <Steps>
   <Step title="Kredi paketlerini aç">
@@ -32,19 +32,37 @@ Alıcılar yalnızca senin tanımladığın paketleri satın alabilir; serbest t
   Bonus, kredi yüklemeyi kart ödemesine göre cazip kılar. %5–10 bonus çoğu mağaza için yeterlidir; bonus kredinin maliyeti sana aittir.
 </Tip>
 
+## Serbest tutar
+
+Paketlerin yerine (ya da yanında) alıcıların istediği tutarı yüklemesine izin verebilirsin.
+
+<Steps>
+  <Step title="Aç">
+    **Ayarlar › Krediler**'e git ve **Serbest tutar**'ı aç.
+  </Step>
+  <Step title="Aralığı belirle">
+    Tek bir yükleme için **En düşük tutar** ve **En yüksek tutar**'ı mağaza para biriminde gir.
+  </Step>
+</Steps>
+
+Alıcı girdiği tutarın tamamını kredi olarak alır (1 kredi = 1 para birimi); serbest tutarda bonus yoktur. Açıkken barındırılan ödeme sayfasında ve Crafter vitrin temalarında paketlerin yanında bir **Özel tutar** alanı görünür. Aralığın dışındaki tutarlar reddedilir.
+
 ## Yükleme sınırları
 
 Tek seferde yüklenebilecek en düşük ve en yüksek tutar **Ayarlar › Ödemeler** sayfasındaki **Bakiye yükleme sınırları** bölümünden ayarlanır. Ayrıntı için [Ödemeler](/tr/guide/settings/payments) sayfasına bak.
 
 ## Alıcı tarafında nasıl görünür
 
-- Vitrin menüsündeki **Kredi Yükle** sayfası paketleri listeler; alıcı paketi seçer ve CrafterPayments ile öder. Kredi hesabına hemen yazılır.
+- Vitrin menüsündeki **Kredi Yükle** sayfası paketleri (serbest tutar açıksa bir **Özel tutar** alanını da) listeler; alıcı paketi seçer ya da bir tutar girer ve CrafterPayments ile öder. Kredi hesabına hemen yazılır.
 - Sepette **Mağaza kredisi** ödeme seçeneği bakiyeyi gösterir. Bakiye yeterliyse sipariş kartsız tamamlanır ve ürün normal şekilde teslim edilir; yetersizse alıcı yükleme sayfasına yönlendirilir ve sepetine geri döner.
 - Oyun içinde CrafterConnect'in `%crafter_balance%` yer tutucusu bakiyeyi gösterir; satın alma ve sandık kullanımından sonra bakiye otomatik yenilenir.
 
 ## Sandık ve anahtar ürünleri
 
-Rastgele ödül veren ürünler (sandık, anahtar, loot box) kartla satılamaz; yalnızca krediyle alınabilir. Ürün adından otomatik tespit edilir ve vitrinde **Sadece kredi** rozetiyle gösterilir. Nedenini [Sandıklar neden kartla satılamaz?](https://crafter.net.tr/rehber/sandiklar-neden-kartla-satilamaz/) rehberinde anlattık.
+Rastgele ödül veren ürünler (sandık, anahtar, loot box) kartla ya da krediyle satın alınabilir. Ürün adından otomatik tespit edilir ve vitrinde "Sandık: ödüller oyun içi öğelerdir, nakde çevrilemez · 18+" rozetiyle gösterilir.
+
+- Alıcı ödemeden önce 18 yaşından büyük olduğunu onaylamalıdır. Ödeme sayfasında yaş onayı gösterilir.
+- Belçika ve Hollanda'daki alıcılar bu ürünleri satın alamaz.
 
 ## İade ve muhasebe
 
@@ -57,7 +75,7 @@ Rastgele ödül veren ürünler (sandık, anahtar, loot box) kartla satılamaz; 
 <Warning>
 </Warning>
 
-Kendi sitenden ya da uygulamandan satış yapıyorsan alıcıların Crafter hesabı olmadan kredi kullanabilir. Onları kendi kullanıcı kimliğinle (`externalId`) tanırsın; API ile kredi paketlerini listeleyebilir, bakiyeyi okuyabilir, yükleme oturumu oluşturabilir ve sepeti krediyle ödeyebilirsin. Bunlar bu sayfada anlatılan aynı kredilerdir: aynı paketler, bonus, sandık kuralı, işlem ücreti (yüklemede bir kez alınır) ve iade (bakiyeye döner). Sandık ve anahtarlar `externalId` olan oturumlarda satılabilir ve yalnızca krediyle alınır.
+Kendi sitenden ya da uygulamandan satış yapıyorsan alıcıların Crafter hesabı olmadan kredi kullanabilir. Onları kendi kullanıcı kimliğinle (`externalId`) tanırsın; API ile kredi paketlerini listeleyebilir, bakiyeyi okuyabilir, yükleme oturumu oluşturabilir ve sepeti krediyle ödeyebilirsin. Bunlar bu sayfada anlatılan aynı kredilerdir: aynı paketler, serbest tutar, bonus, sandık kuralları, işlem ücreti (yüklemede bir kez alınır) ve iade (bakiyeye döner). Sandık ve anahtarlar `externalId` olan oturumlarda kartla ya da krediyle satılabilir; alıcı 18 yaşından büyük olduğunu onaylamalıdır.
 
 - Pro ve Business planlarında açıktır.
 - Test modunda yükleme simüle edilir ve test bakiyesi ayrı tutulur.

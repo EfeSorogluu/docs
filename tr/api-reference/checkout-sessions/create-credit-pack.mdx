@@ -8,18 +8,22 @@ playground: "none"
 <Warning>
 </Warning>
 
-Bu, `lineItems` yerine `purpose: "credit_pack"` kullanan [Oturum oluştur](/tr/api-reference/checkout-sessions/create) çağrısıdır. Gizli anahtar ve `Idempotency-Key` başlığı gerekir. Yalnızca Pro ve Business (Free planda `403 plan_feature_unavailable`).
+Bu, `lineItems` yerine `purpose: "credit_pack"` (paket) ya da `purpose: "credit_topup"` (serbest tutar) kullanan [Oturum oluştur](/tr/api-reference/checkout-sessions/create) çağrısıdır. Gizli anahtar ve `Idempotency-Key` başlığı gerekir. Yalnızca Pro ve Business (Free planda `403 plan_feature_unavailable`).
 
-Ödeme başarılı olunca krediler `customer.externalId` bakiyesine yazılır. `checkout.completed` webhook'u `purpose: "credit_pack"` ve `credits` taşır; ardından `customer.credits.updated` gelir. İşlem ücreti yüklemede bir kez alınır.
+Ödeme başarılı olunca krediler `customer.externalId` bakiyesine yazılır. `checkout.completed` webhook'u `purpose` (`credit_pack` ya da `credit_topup`) ve `credits` taşır; ardından `customer.credits.updated` gelir. İşlem ücreti yüklemede bir kez alınır.
 
 ### Gövde
 
 <ParamField body="purpose" type="string" required>
-  `credit_pack`
+  `credit_pack` ya da `credit_topup`
 </ParamField>
 
-<ParamField body="creditPackId" type="string" required>
-  [Kredi paketlerini listele](/tr/api-reference/credits/list-packs) yanıtındaki bir paket.
+<ParamField body="creditPackId" type="string">
+  [Kredi paketlerini listele](/tr/api-reference/credits/list-packs) yanıtındaki bir paket. `purpose` `credit_pack` ise zorunludur. `amount` ile birlikte göndermeyin.
+</ParamField>
+
+<ParamField body="amount" type="number">
+  Serbest tutar, mağaza para biriminde. `purpose` `credit_topup` ise zorunludur; alıcıya tam bu kadar kredi yazılır (1 kredi = 1 para birimi, bonus yok). Satıcının aralığı içinde olmalıdır ([Kredi paketlerini listele](/tr/api-reference/credits/list-packs) yanıtındaki `freeAmount`).
 </ParamField>
 
 <ParamField body="customer" type="object" required>
@@ -48,14 +52,15 @@ Bu, `lineItems` yerine `purpose: "credit_pack"` kullanan [Oturum oluştur](/tr/a
 
 `201 Created`; [oturum nesnesi](/tr/api-reference/checkout-sessions/retrieve#oturum-nesnesi) artı:
 
-<ResponseField name="purpose" type="string">`credit_pack`</ResponseField>
-<ResponseField name="creditPack" type="object">`{ id, credits }`: paket ve verdiği kredi.</ResponseField>
+<ResponseField name="purpose" type="string">`credit_pack` ya da `credit_topup`</ResponseField>
+<ResponseField name="creditPack" type="object | null">`{ id, credits }`: paket ve verdiği kredi. `credit_topup` için `null`.</ResponseField>
+<ResponseField name="creditTopup" type="object | null">`{ amount, credits }`: serbest tutar ve verdiği kredi. `credit_pack` için `null`.</ResponseField>
 
-Kredi paketi oturumunda `lineItems: []` ve `amountSubtotal` paket fiyatına eşittir. Dijital içerik cayma feragati bu gövdede değil, barındırılan ödeme sayfasında toplanır.
+Kredi yükleme oturumunda `lineItems: []` ve `amountSubtotal` paket fiyatına (ya da serbest tutara) eşittir. Dijital içerik cayma feragati bu gövdede değil, barındırılan ödeme sayfasında toplanır.
 
 ### Olası hatalar
 
-`credit_pack_required` (400), `customer_external_id_required` (400), `store_test_mode_top_up_unavailable` (400), `credit_pack_not_found` (404), `credit_pack_inactive` (409), `balance_top_up_unavailable` (403), `topup_amount_out_of_range` (422), `plan_feature_unavailable` (403), `validation_failed`, `idempotency_key_required`, `idempotency_key_reused`, `api_key_invalid`, `too_many_requests`.
+`credit_pack_required` (400), `customer_external_id_required` (400), `store_test_mode_top_up_unavailable` (400), `credit_pack_not_found` (404), `credit_pack_inactive` (409), `balance_top_up_unavailable` (403), `topup_amount_out_of_range` (422, `details`: `min`, `max`, `currency`), `credit_free_amount_disabled` (400), `plan_feature_unavailable` (403), `validation_failed` (`creditPackId` ve `amount` birlikte gönderilirse de, param `amount`), `idempotency_key_required`, `idempotency_key_reused`, `api_key_invalid`, `too_many_requests`.
 
 <RequestExample>
 
@@ -74,6 +79,20 @@ curl https://api.crafterpayments.com/v1/checkout/sessions \
   }'
 ```
 
+
+```bash curl (serbest tutar)
+curl https://api.crafterpayments.com/v1/checkout/sessions \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: topup_1235" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "purpose": "credit_topup",
+    "amount": 25,
+    "customer": { "externalId": "user_42" }
+  }'
+```
+
 </RequestExample>
 
 <ResponseExample>
@@ -89,6 +108,7 @@ curl https://api.crafterpayments.com/v1/checkout/sessions \
   "url": "https://checkout.crafterpayments.com/c/cs_live_8fK2…",
   "purpose": "credit_pack",
   "creditPack": { "id": "pack_8fK2…", "credits": 550 },
+  "creditTopup": null,
   "customer": { "email": "player@example.com", "externalId": "user_42", "player": null },
   "…": "…"
 }

@@ -6,7 +6,7 @@ description: "Kendi kullanıcılarınızın mağaza kredisi yüklemesini ve kred
 <Warning>
 </Warning>
 
-Mağaza kredisi, alıcının önceden yüklediği ve sonra harcadığı bakiyedir. Headless ödemede alıcılarınızın Crafter hesabı olması gerekmez: onları **kendi kullanıcı kimliğinizle** (`externalId`) tanırsınız ve bakiye mağazanızın kredi sisteminde tutulur. Bu, [Mağaza kredisi](/tr/guide/settings/credits) sayfasındaki sistemin aynısıdır (paketler, bonus, sandık kuralı); ayrı bir cüzdan değildir.
+Mağaza kredisi, alıcının önceden yüklediği ve sonra harcadığı bakiyedir. Headless ödemede alıcılarınızın Crafter hesabı olması gerekmez: onları **kendi kullanıcı kimliğinizle** (`externalId`) tanırsınız ve bakiye mağazanızın kredi sisteminde tutulur. Bu, [Mağaza kredisi](/tr/guide/settings/credits) sayfasındaki sistemin aynısıdır (paketler, serbest tutar, bonus, sandık kuralları); ayrı bir cüzdan değildir.
 
 ## Akış
 
@@ -15,10 +15,10 @@ Mağaza kredisi, alıcının önceden yüklediği ve sonra harcadığı bakiyedi
     Kendi kullanıcı kimliğinizi kullanın (1–128 karakter, boşluksuz). Mağaza bunun için bir "gölge" müşteri kaydı tutar; bakiye bu kayıttadır. `customer.externalId`, **kredi kullanan her oturumda zorunludur** (yükleme ya da krediyle ödeme). Kartla ödeme için gerekmez; misafirler eskisi gibi devam eder.
   </Step>
   <Step title="Paketleri ve bakiyeyi okuyun">
-    `GET /v1/credit-packs` aktif paketleri, `GET /v1/customers/{externalId}/credits` bakiyeyi döner.
+    `GET /v1/credit-packs` aktif paketleri ve serbest tutar ayarını, `GET /v1/customers/{externalId}/credits` bakiyeyi döner.
   </Step>
   <Step title="Yükleme oturumu oluşturun">
-    `POST /v1/checkout/sessions` ile `purpose: "credit_pack"`. Alıcıyı `url` adresine yönlendirin. Ödeme başarılı olunca krediler `externalId` bakiyesine yazılır; `checkout.completed` ve `customer.credits.updated` webhook'ları gelir.
+    `POST /v1/checkout/sessions` ile `purpose: "credit_pack"` (paket) ya da `purpose: "credit_topup"` (serbest tutar). Alıcıyı `url` adresine yönlendirin. Ödeme başarılı olunca krediler `externalId` bakiyesine yazılır; `checkout.completed` ve `customer.credits.updated` webhook'ları gelir.
   </Step>
   <Step title="Sepeti krediyle ödeyin">
     `customer.externalId` ile normal bir sepet oturumu oluşturun, onayları kendi sitenizde toplayın (yükleme için cayma feragati ise barındırılan ödeme sayfasında toplanır) ve `POST /v1/checkout/sessions/{id}/pay-credits` çağırın. Sipariş, kartlı sipariş gibi oluşturulur ve teslim edilir.
@@ -51,11 +51,17 @@ curl https://api.crafterpayments.com/v1/credit-packs \
       "credits": 550,
       "active": true
     }
-  ]
+  ],
+  "freeAmount": {
+    "enabled": true,
+    "minAmount": 1,
+    "maxAmount": 500,
+    "currency": "USD"
+  }
 }
 ```
 
-`credits` bonusu zaten içerir.
+`credits` bonusu zaten içerir. `freeAmount`, satıcının serbest tutarlı yüklemeyi kabul edip etmediğini ve izin verilen aralığı (mağaza para biriminde) söyler. `enabled` `false` ise `minAmount` ve `maxAmount` `null` olabilir ve `credit_topup` oturumu `400 credit_free_amount_disabled` ile reddedilir. Paketler isteğe bağlıdır: yalnız serbest tutar açıksa `data` boş olabilir.
 
 ## 2. Bakiyeyi okuyun
 
@@ -79,7 +85,7 @@ curl https://api.crafterpayments.com/v1/customers/user_42/credits \
 
 Henüz olmayan bir müşteri hata değildir: `200` ile `exists: false` ve `balance: 0` döner. Geçersiz kimlik `400 validation_failed` veya `customer_external_id_required` döner.
 
-## 3. Kredi paketiyle yükleme
+## 3. Kredi paketi ya da serbest tutarla yükleme
 
 `POST https://api.crafterpayments.com/v1/checkout/sessions` ve `purpose: "credit_pack"`.
 
@@ -117,7 +123,6 @@ Yanıt, normal [oturum nesnesi](/tr/api-reference/checkout-sessions/retrieve#otu
   "url": "https://checkout.crafterpayments.com/c/cs_live_8fK2…",
   "purpose": "credit_pack",
   "creditPack": { "id": "pack_8fK2…", "credits": 550 },
-  "creditsOnly": false,
   "lineItems": [],
   "amountSubtotal": 5,
   "customer": { "email": "player@example.com", "externalId": "user_42", "player": { "type": "minecraft_java", "username": "Notch", "uuid": null } },
@@ -125,7 +130,33 @@ Yanıt, normal [oturum nesnesi](/tr/api-reference/checkout-sessions/retrieve#otu
 }
 ```
 
-İşlem ücreti yüklemede bir kez alınır (mağazadaki kuralın aynısı). İstek `Idempotency-Key` başlığı ister. Kredi paketi oturumunda `lineItems: []` ve `amountSubtotal` paket fiyatına eşittir. Dijital içerik cayma feragati bu gövdede değil, barındırılan ödeme sayfasında toplanır. Hatalar: `credit_pack_required` (400), `customer_external_id_required` (400), `credit_pack_not_found` (404), `credit_pack_inactive` (409), `balance_top_up_unavailable` (403), `store_test_mode_top_up_unavailable` (400), `topup_amount_out_of_range` (422).
+İşlem ücreti yüklemede bir kez alınır (mağazadaki kuralın aynısı). İstek `Idempotency-Key` başlığı ister. Kredi paketi oturumunda `lineItems: []` ve `amountSubtotal` paket fiyatına eşittir. Dijital içerik cayma feragati bu gövdede değil, barındırılan ödeme sayfasında toplanır. Hatalar: `credit_pack_required` (400), `customer_external_id_required` (400), `credit_pack_not_found` (404), `credit_pack_inactive` (409), `balance_top_up_unavailable` (403), `store_test_mode_top_up_unavailable` (400), `topup_amount_out_of_range` (422), `credit_free_amount_disabled` (400).
+
+### Serbest tutar (`credit_topup`)
+
+Tutarı alıcı belirlesin istiyorsanız `creditPackId` yerine `purpose: "credit_topup"` ve `amount` (mağaza para biriminde sayı) gönderin:
+
+```json
+{
+  "purpose": "credit_topup",
+  "amount": 25,
+  "customer": { "externalId": "user_42" },
+  "successUrl": "https://shop.example.com/wallet?session={CHECKOUT_SESSION_ID}",
+  "cancelUrl": "https://shop.example.com/wallet"
+}
+```
+
+Ödeme başarılı olunca alıcıya `amount` kadar kredi yazılır (1 kredi = 1 para birimi, bonus yok). Yanıtta `creditTopup: { amount, credits }` bulunur ve `creditPack` `null` olur:
+
+```json
+"purpose": "credit_topup",
+"creditPack": null,
+"creditTopup": { "amount": 25, "credits": 25 }
+```
+
+- Hem `creditPackId` hem `amount` gönderirseniz `400 validation_failed` döner (param `amount`).
+- Satıcının aralığının dışındaki tutar `422 topup_amount_out_of_range` döner; `details: { min, max, currency }` içerir. Aralığı önce [Kredi paketlerini listeleyin](#1-kredi-paketlerini-listeleyin) yanıtındaki `freeAmount` alanından okuyun.
+- Satıcı serbest tutarı açmadıysa `400 credit_free_amount_disabled` alırsınız.
 
 ## 4. Sepeti krediyle ödeyin
 
@@ -182,7 +213,7 @@ Alıcıya bir yükleme gösterin (3. adım) ve yeniden deneyin.
 
 ### Yükleme oturumunun `checkout.completed` olayı
 
-`checkout.completed` gövdesine iki alan eklenir: `purpose` ve `credits`.
+`checkout.completed` gövdesine iki alan eklenir: `purpose` ve `credits`. `purpose` `credit_pack` ya da `credit_topup` olur; yüklenen kredi her ikisinde de aynı `credits` alanındadır.
 
 ```json
 {
@@ -225,9 +256,14 @@ Bir bakiye her değiştiğinde gönderilir.
 
 `reason`: `topup`, `purchase` veya `manual` (mağazanın panelden yaptığı değişiklik). Bakiyeye iade bugün olay olarak gönderilmez. `orderId` ve `sessionId` geçerliyse bulunur. Uygulamalar bu olayı `read_balance` kapsamıyla alır.
 
-## Sandık ve anahtarlar (yalnız kredi)
+## Sandık ve anahtarlar
 
-Rastgele ödül veren ürünler (sandık, anahtar, loot box) kartla satılamaz. `customer.externalId` verilen oturumlarda sepete alınabilirler ve oturum `creditsOnly: true` döner; alıcı `pay-credits` ile öder. Böyle bir oturum kartla ödenmeye çalışılırsa istek `409 random_reward_credits_only` ile reddedilir. `externalId` yoksa bu ürünler eskisi gibi reddedilir. Bkz. [sandıklar neden kartla satılamaz](https://crafter.net.tr/rehber/sandiklar-neden-kartla-satilamaz/).
+Rastgele ödül veren ürünler (sandık, anahtar, loot box) kartla ya da krediyle satın alınabilir. Bunlar için iki kural geçerlidir:
+
+- **Yaş onayı.** Alıcı ödemeden önce 18 yaşından büyük olduğunu onaylamalıdır. Barındırılan ödeme sayfası onayı gösterir. Onayları kendi sitenizde topluyorsanız ve ödeme sırasında eksikse istek `400 random_reward_age_required` ile reddedilir.
+- **Bölge engeli.** Belçika ve Hollanda'daki alıcılar bu ürünleri satın alamaz; istek `random_reward_region_blocked` ile reddedilir.
+
+Ürün rozeti "Sandık: ödüller oyun içi öğelerdir, nakde çevrilemez · 18+" şeklindedir.
 
 ## Hatalar
 
@@ -238,12 +274,14 @@ Rastgele ödül veren ürünler (sandık, anahtar, loot box) kartla satılamaz. 
 | 404 | `credit_pack_not_found` | Paket bu mağazada yok. |
 | 409 | `credit_pack_inactive` | Paket kapalı. |
 | 409 | `checkout_session_not_open` | Oturum tamamlanmış, süresi dolmuş veya iptal edilmiş. |
-| 409 | `random_reward_credits_only` | Yalnız krediyle ödenebilen oturum kartla ödenmeye çalışıldı. |
 | 409 | `checkout_amount_changed` | `expectedAmount` gönderildi ve tahsil edilecek tutar farklı. |
 | 400 | `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required` | `pay-credits` gövdesinde zorunlu bir onay eksik (kart akışıyla aynı tipler). |
 | 400 | `credit_pack_required`, `customer_external_id_required`, `store_test_mode_top_up_unavailable` | `creditPackId` ya da `customer.externalId` eksik veya mağaza test modunda yükleme yapamıyor. |
 | 403 | `balance_top_up_unavailable` | Mağazada bakiye yükleme kapalı. |
-| 422 | `topup_amount_out_of_range` | Paket fiyatı izin verilen yükleme aralığının dışında. |
+| 422 | `topup_amount_out_of_range` | Paket fiyatı ya da serbest tutar izin verilen yükleme aralığının dışında. Serbest tutarda `details`: `min`, `max`, `currency`. |
+| 400 | `credit_free_amount_disabled` | `credit_topup` oturumu istendi ama satıcı serbest tutarı açmamış. |
+| 400 | `random_reward_age_required` | Sepette sandık, anahtar ya da loot box var ve 18+ onayı eksik. |
+| 4xx | `random_reward_region_blocked` | Alıcı Belçika ya da Hollanda'da ve sepette rastgele ödüllü ürün var. |
 
 Ortak hatalar (`api_key_invalid`, `validation_failed`, `too_many_requests` …) [Hata tipleri](/tr/api-reference/introduction#hata-tipleri) bölümünde listelenir.
 
@@ -261,4 +299,4 @@ Bakiye, oluşturulduğu müşteri kaydına aittir. Crafter vitrininize giriş ya
 
 ## SDK'lar
 
-`@crafterpayments/node` içinde `creditPacks.list()`, `customers.credits(externalId)`, `checkoutSessions.create({ purpose: "credit_pack", … })`, `checkoutSessions.payWithCredits(id, body)` ve `InsufficientCreditsError` vardır. `@crafterpayments/react` içinde `useCredits(externalId)` hook'u vardır. Örnekler için SDK README dosyalarına bakın.
+`@crafterpayments/node` içinde `creditPacks.list()`, `customers.credits(externalId)`, `checkoutSessions.create({ purpose: "credit_pack" | "credit_topup", … })`, `checkoutSessions.payWithCredits(id, body)` ve `InsufficientCreditsError` vardır. `@crafterpayments/react` içinde `useCredits(externalId)` hook'u vardır. Örnekler için SDK README dosyalarına bakın.

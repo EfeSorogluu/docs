@@ -85,7 +85,7 @@ App endpoints are created for live or for test: a live endpoint receives only `l
 }
 ```
 
-- Sessions with `purpose: "credit_pack"` add `purpose` and `credits: { packId, amount, credits, balanceAfter }` to this body (**coming soon**). See [Credits](/en/developers/payments/credits#checkout-completed-of-a-top-up-session).
+- Sessions with `purpose: "credit_pack"` or `"credit_topup"` add `purpose` and `credits: { packId, amount, credits, balanceAfter }` to this body (**coming soon**). See [Credits](/en/developers/payments/credits#checkout-completed-of-a-top-up-session).
 - `amount` and `currency`: the amount charged to the buyer and its currency (tax included). For an order made free by a coupon, `amount` is 0 and `paymentId` is `null`.
 - `basket[].price`: catalog unit price in the store currency.
 - `deliveryStatus`: `pending` at event time. Your store delivers as it does today; you can follow the current status with `delivery.status` in the `/public` read.

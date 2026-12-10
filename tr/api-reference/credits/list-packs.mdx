@@ -34,6 +34,16 @@ Gizli anahtar gerekir (canlı veya test). Yalnızca aktif paketler döner. Pro v
   </Expandable>
 </ResponseField>
 
+<ResponseField name="freeAmount" type="object">
+  Satıcının serbest tutarlı yükleme ayarları. Paketler isteğe bağlıdır; yalnız serbest tutar açıksa `data` boş olabilir.
+  <Expandable title="serbest tutar">
+    <ResponseField name="enabled" type="boolean">Satıcı serbest tutarlı yüklemeyi (`purpose: "credit_topup"`) kabul ediyorsa `true`.</ResponseField>
+    <ResponseField name="minAmount" type="number | null">İzin verilen en düşük tutar, `currency` cinsinden.</ResponseField>
+    <ResponseField name="maxAmount" type="number | null">İzin verilen en yüksek tutar, `currency` cinsinden.</ResponseField>
+    <ResponseField name="currency" type="string">Mağaza para birimi.</ResponseField>
+  </Expandable>
+</ResponseField>
+
 ### Olası hatalar
 
 `plan_feature_unavailable`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`. Bkz. [Hata tipleri](/tr/api-reference/introduction#hata-tipleri).
@@ -62,7 +72,13 @@ curl https://api.crafterpayments.com/v1/credit-packs \
       "credits": 550,
       "active": true
     }
-  ]
+  ],
+  "freeAmount": {
+    "enabled": true,
+    "minAmount": 1,
+    "maxAmount": 500,
+    "currency": "USD"
+  }
 }
 ```
 
