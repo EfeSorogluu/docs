@@ -10,7 +10,7 @@ playground: "none"
 
 Gizli anahtar gerekir. Oturum, `customer.externalId` ile oluşturulmuş açık bir sepet oturumu olmalıdır. Onayları (kart akışındakilerin aynısı) kendi sitenizde toplar ve gövdede gönderirsiniz. Yalnızca Pro ve Business (Free planda `403 plan_feature_unavailable`).
 
-Çağrı **idempotent**tir: aynı oturum için ikinci istek aynı siparişi döner. Krediyle ödemede ücret yoktur; iade bakiyeye döner. Yalnız krediyle satılan ürünler (sandık, anahtar) yalnızca bu yolla ödenebilir.
+Çağrı **idempotent**tir: aynı oturum için ikinci istek aynı siparişi döner. Krediyle ödemede ücret yoktur; iade bakiyeye döner. Sandık ve anahtarlar da krediyle ödenebilir; 18+ onayı gerekir (`random_reward_age_required`) ve Belçika ile Hollanda'daki alıcılar engellenir (`random_reward_region_blocked`).
 
 <ParamField path="id" type="string" required>
   Oturum kimliği, örneğin `cs_live_…`.

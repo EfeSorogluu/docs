@@ -12,7 +12,7 @@ Headless ödeme olayları mağaza webhook'larıyla gönderilir. Panelde mağaza 
 | `checkout.completed` | API ile açılan oturum tamamlandı (ödeme alındı ya da kuponla toplam 0 oldu). Oturum başına bir kez. | Her pakette |
 | `checkout.expired` | API ile açılan oturumun süresi doldu. Oturum başına bir kez. | Her pakette |
 | `order.chargeback` | Bir sipariş için ters ibraz açıldı, kazanıldı ya da kaybedildi. Vaka ve durum başına bir kez. | Webhook özelliği olan paketlerde |
-| `customer.credits.updated` | Bir `externalId` müşterisinin mağaza kredisi bakiyesi değişti (**yakında**). Bkz. [Krediler](/tr/developers/payments/credits). | Pro ve Business |
+| `customer.credits.updated` | Bir `externalId` müşterisinin mağaza kredisi bakiyesi değişti. Bkz. [Krediler](/tr/developers/payments/credits). | Pro ve Business |
 
 <Note>
 `checkout.*` olayları yalnızca API ile açılan oturumlar için gönderilir. Mağazanızın kendi sepet ödemeleri bugünkü `order.*` olaylarıyla bildirilir. Paketinizde webhook özelliği yoksa `order.chargeback` gönderilmez ve teslimat kaydı "atlandı" olarak görünür.
@@ -85,7 +85,7 @@ Uygulama uç noktaları canlı ya da test için ayrı açılır: canlı uç nokt
 }
 ```
 
-- `purpose: "credit_pack"` olan oturumlarda bu gövdeye `purpose` ve `credits: { packId, amount, credits, balanceAfter }` eklenir (**yakında**). Bkz. [Krediler](/tr/developers/payments/credits).
+- `purpose: "credit_pack"` ya da `"credit_topup"` olan oturumlarda bu gövdeye `purpose` ve `credits: { packId, amount, credits, balanceAfter }` eklenir. Bkz. [Krediler](/tr/developers/payments/credits).
 - `amount` ve `currency`: alıcıdan tahsil edilen tutar ve para birimi (vergi dahil). Kuponla ücretsiz siparişte `amount` 0 olur ve `paymentId` `null` gelir.
 - `basket[].price`: mağaza para biriminde katalog birim fiyatı.
 - `deliveryStatus`: olay anında `pending`. Mağazanın teslimatı bugünkü gibi çalışır; güncel durumu `/public` okumasındaki `delivery.status` alanıyla izleyebilirsiniz.

@@ -1,6 +1,6 @@
 ---
 title: "Store credits"
-description: "Set up credit packs and bonuses, see how buyers pay with credits, and why crate products are sold for credits only."
+description: "Set up credit packs and bonuses, see how buyers pay with credits, free-amount top-ups, and how crate products are sold."
 ---
 
 Store credits are a balance a buyer purchases in advance to spend in your store. 1 credit equals 1 unit of your store currency: a 100 USD product costs 100 credits. Credits only work in your store, cannot be transferred and cannot be exchanged for money. The system is on in every store; there is nothing to connect.
@@ -11,7 +11,7 @@ Store credits are a balance a buyer purchases in advance to spend in your store.
 
 ## Set up credit packs
 
-Buyers can only buy the packs you define; there is no free amount. New stores come with default packs.
+Buyers can buy the packs you define. Packs are optional: you can also let buyers enter their own amount (see [Free amount](#free-amount)). New stores come with default packs.
 
 <Steps>
   <Step title="Open credit packs">
@@ -32,19 +32,37 @@ Buyers can only buy the packs you define; there is no free amount. New stores co
   A bonus makes topping up more attractive than paying by card. 5–10% is enough for most stores; the bonus credits are your cost.
 </Tip>
 
+## Free amount
+
+Instead of (or next to) packs, you can let buyers top up any amount they choose.
+
+<Steps>
+  <Step title="Turn it on">
+    Go to **Settings › Credit packs** and switch on **Free amount**.
+  </Step>
+  <Step title="Set the range">
+    Enter the **Minimum amount** and **Maximum amount** of a single top-up, in your store currency.
+  </Step>
+</Steps>
+
+The buyer gets exactly the amount they enter as credits (1 credit = 1 currency unit); there is no bonus on a free amount. When it is on, the hosted checkout page and the Crafter storefront themes show a **Custom amount** field next to the packs. Amounts outside your range are rejected.
+
 ## Top-up limits
 
 The minimum and maximum amount of a single top-up is set under **Settings › Payments**, in **Top-up limits**. See [Payments](/en/guide/settings/payments).
 
 ## What buyers see
 
-- The **Top up credits** page in the storefront menu lists your packs; the buyer picks one and pays with CrafterPayments. Credits are added instantly.
+- The **Top up credits** page in the storefront menu lists your packs (and a **Custom amount** field when free amount is on); the buyer picks one or enters an amount and pays with CrafterPayments. Credits are added instantly.
 - In the cart, the **Store credits** payment option shows the balance. If it covers the cart, the order completes without a card and the products are delivered as usual; if not, the buyer is sent to the top-up page and returned to the cart.
 - In game, CrafterConnect's `%crafter_balance%` placeholder shows the balance; it refreshes after purchases and chest use.
 
 ## Crates and keys
 
-Products with a random reward (crates, keys, loot boxes) cannot be sold by card; they are credits-only. They are detected from the product name and shown with a **Credits only** badge in the storefront. The reasons are in [Why can't crates be sold by card?](https://crafter.net.tr/en/guides/why-crates-cannot-be-sold-by-card/).
+Products with a random reward (crates, keys, loot boxes) can be paid for by card or with credits. They are detected from the product name and shown with the badge "Crate: rewards are in-game items, not redeemable for cash · 18+".
+
+- Before paying, the buyer must confirm they are 18 or older. The checkout page shows an age confirmation.
+- Buyers in Belgium and the Netherlands cannot buy these products.
 
 ## Refunds and accounting
 
@@ -57,7 +75,7 @@ Products with a random reward (crates, keys, loot boxes) cannot be sold by card;
 <Warning>
 </Warning>
 
-If you sell from your own site or app, your buyers can use credits without a Crafter account. You identify them with your own user id (`externalId`), and through the API you can list your credit packs, read a balance, create a top-up session and pay a cart with credits. These are the same credits described on this page: the same packs, bonus, crate rule, fee (taken once, at top-up) and refunds (back to the balance). Crates and keys can be sold in sessions that have an `externalId`, and only for credits.
+If you sell from your own site or app, your buyers can use credits without a Crafter account. You identify them with your own user id (`externalId`), and through the API you can list your credit packs, read a balance, create a top-up session and pay a cart with credits. These are the same credits described on this page: the same packs, free amount, bonus, crate rules, fee (taken once, at top-up) and refunds (back to the balance). Crates and keys can be sold in sessions that have an `externalId`, by card or with credits; the buyer must confirm they are 18+.
 
 - Available on the Pro and Business plans.
 - In test mode, top-ups are simulated and the test balance is kept separate.

@@ -227,7 +227,7 @@
           "Checkout sessions"
         ],
         "summary": "Pay a checkout session with credits",
-        "description": "Pays an open cart session that has `customer.externalId` from the customer's store credit balance. You collect the confirmations on your own site (the same ones as the card flow). Idempotent: a second request for the same session returns the same order. No fee for paying with credits. Errors: `insufficient_credits` (402, `details`: `balance`, `required`, `currency`), `checkout_session_not_open` (409), `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required` (400), `checkout_amount_changed` (409), `plan_feature_unavailable` (403).",
+        "description": "Pays an open cart session that has `customer.externalId` from the customer's store credit balance. You collect the confirmations on your own site (the same ones as the card flow). Idempotent: a second request for the same session returns the same order. No fee for paying with credits. Errors: `insufficient_credits` (402, `details`: `balance`, `required`, `currency`), `checkout_session_not_open` (409), `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required` (400), `checkout_amount_changed` (409), `random_reward_age_required` (403, the session holds a crate/key and the 18+ confirmation is missing), `random_reward_region_blocked` (403, Belgium and the Netherlands); both are raised on pay, card pay too, `plan_feature_unavailable` (403).",
         "operationId": "payCheckoutSessionWithCredits",
         "security": [
           {
@@ -871,8 +871,8 @@
     }
   },
   "x-webhooks": {
-    "customer.credits.updated": { "description": "A store credit balance changed (coming soon). Body: `CustomerCreditsUpdatedEvent`.", "schema": { "$ref": "#/components/schemas/CustomerCreditsUpdatedEvent" } },
-    "checkout.completed": { "description": "`data` of a credit top-up session also carries `purpose: \"credit_pack\"` and `credits` (`CheckoutCompletedCredits`, coming soon)." }
+    "customer.credits.updated": { "description": "A store credit balance changed. Body: `CustomerCreditsUpdatedEvent`.", "schema": { "$ref": "#/components/schemas/CustomerCreditsUpdatedEvent" } },
+    "checkout.completed": { "description": "`data` of a credit top-up session also carries `purpose: \"credit_pack\"` and `credits` (`CheckoutCompletedCredits`). `purpose` is `credit_pack` or `credit_topup`.." }
   },
   "components": {
     "securitySchemes": {
@@ -983,9 +983,10 @@
           "orderId": { "type": "string", "nullable": true },
           "paymentId": { "type": "string", "nullable": true },
           "completedAt": { "type": "string", "format": "date-time", "nullable": true },
-          "purpose": { "type": "string", "enum": ["cart", "credit_pack"], "description": "`cart` or `credit_pack` (credit top-up session). Present on every session." },
-          "creditPack": { "type": "object", "nullable": true, "description": "`{ id, credits }` on credit top-up sessions, null otherwise.", "properties": { "id": { "type": "string" }, "credits": { "type": "number" } } },
-          "creditsOnly": { "type": "boolean", "description": "`true` when the cart holds credits-only products (crates, keys): a card payment is refused with `random_reward_credits_only`." }
+          "purpose": { "type": "string", "enum": ["cart", "credit_pack", "credit_topup"], "description": "`cart`, `credit_pack` or `credit_topup` (credit top-up sessions). Present on every session." },
+          "creditPack": { "type": "object", "nullable": true, "description": "`{ id, credits }` on credit pack top-up sessions, null otherwise.", "properties": { "id": { "type": "string" }, "credits": { "type": "number" } } },
+          "creditsOnly": { "type": "boolean", "deprecated": true, "description": "Deprecated, always `false`; crates are sold by card too." },
+          "creditTopup": { "type": "object", "nullable": true, "description": "`{ amount, credits }` on free-amount top-up sessions (`purpose: \"credit_topup\"`), null otherwise.", "properties": { "amount": { "type": "number" }, "credits": { "type": "number" } } }
         }
       },
       "CheckoutSessionPublic": {
@@ -1040,6 +1041,33 @@
             "items": {
               "$ref": "#/components/schemas/CreditPack"
             }
+          },
+          "freeAmount": {
+            "$ref": "#/components/schemas/CreditFreeAmount"
+          }
+        }
+      },
+      "CreditFreeAmount": {
+        "type": "object",
+        "description": "Free-amount top-up settings of the seller.",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "`true` when the seller accepts free-amount top-ups (`purpose: \"credit_topup\"`)."
+          },
+          "minAmount": {
+            "type": "number",
+            "nullable": true,
+            "description": "Smallest allowed amount, in `currency`."
+          },
+          "maxAmount": {
+            "type": "number",
+            "nullable": true,
+            "description": "Largest allowed amount, in `currency`."
+          },
+          "currency": {
+            "type": "string",
+            "example": "USD"
           }
         }
       },
@@ -1071,20 +1099,25 @@
         "type": "object",
         "required": [
           "purpose",
-          "creditPackId",
           "customer"
         ],
         "additionalProperties": false,
-        "description": "Tops up the store credit balance of `customer.externalId`. Errors: `credit_pack_required` (400), `customer_external_id_required` (400), `store_test_mode_top_up_unavailable` (400), `credit_pack_not_found` (404), `credit_pack_inactive` (409), `balance_top_up_unavailable` (403), `topup_amount_out_of_range` (422), `plan_feature_unavailable` (403).",
+        "description": "Tops up the store credit balance of `customer.externalId`, with a pack (`purpose: \"credit_pack\"`, `creditPackId`) or a free amount (`purpose: \"credit_topup\"`, `amount`; 1 credit = 1 currency unit, no bonus). Sending both `creditPackId` and `amount` returns `400 validation_failed` (param `amount`). Errors: `credit_free_amount_disabled` (400), `topup_amount_out_of_range` (422, `details`: `min`, `max`, `currency`), `credit_pack_required` (400), `customer_external_id_required` (400), `store_test_mode_top_up_unavailable` (400), `credit_pack_not_found` (404), `credit_pack_inactive` (409), `balance_top_up_unavailable` (403), `topup_amount_out_of_range` (422), `plan_feature_unavailable` (403).",
         "properties": {
           "purpose": {
             "type": "string",
             "enum": [
-              "credit_pack"
+              "credit_pack",
+              "credit_topup"
             ]
           },
           "creditPackId": {
-            "type": "string"
+            "type": "string",
+            "description": "Required for `credit_pack`. Do not send together with `amount`."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Free amount in the store currency. Required for `credit_topup`; credited 1:1 as credits."
           },
           "customer": {
             "type": "object",
@@ -1205,7 +1238,7 @@
       },
       "CheckoutCompletedCredits": {
         "type": "object",
-        "description": "Added to the `data` of the `checkout.completed` webhook of a credit top-up session, next to `purpose: \"credit_pack\"`.",
+        "description": "Added to the `data` of the `checkout.completed` webhook of a credit top-up session, next to `purpose` (`credit_pack` or `credit_topup`).",
         "properties": {
           "packId": {
             "type": "string"

@@ -12,7 +12,7 @@ Headless payment events are sent through store webhooks. In the dashboard, add a
 | `checkout.completed` | A session created through the API completed (payment received, or the total became 0 with a coupon). Once per session. | Every plan |
 | `checkout.expired` | A session created through the API expired. Once per session. | Every plan |
 | `order.chargeback` | A chargeback on an order was opened, won or lost. Once per case and status. | Plans with webhooks |
-| `customer.credits.updated` | The store credit balance of an `externalId` customer changed (**coming soon**). See [Credits](/en/developers/payments/credits#customer-credits-updated). | Pro and Business |
+| `customer.credits.updated` | The store credit balance of an `externalId` customer changed. See [Credits](/en/developers/payments/credits#customer-credits-updated). | Pro and Business |
 
 <Note>
 `checkout.*` events are sent only for sessions created through the API. Your store's own cart payments are reported with the existing `order.*` events. If your plan does not include webhooks, `order.chargeback` is not sent and the delivery shows as "skipped".
@@ -85,7 +85,7 @@ App endpoints are created for live or for test: a live endpoint receives only `l
 }
 ```
 
-- Sessions with `purpose: "credit_pack"` add `purpose` and `credits: { packId, amount, credits, balanceAfter }` to this body (**coming soon**). See [Credits](/en/developers/payments/credits#checkout-completed-of-a-top-up-session).
+- Sessions with `purpose: "credit_pack"` or `"credit_topup"` add `purpose` and `credits: { packId, amount, credits, balanceAfter }` to this body. See [Credits](/en/developers/payments/credits#checkout-completed-of-a-top-up-session).
 - `amount` and `currency`: the amount charged to the buyer and its currency (tax included). For an order made free by a coupon, `amount` is 0 and `paymentId` is `null`.
 - `basket[].price`: catalog unit price in the store currency.
 - `deliveryStatus`: `pending` at event time. Your store delivers as it does today; you can follow the current status with `delivery.status` in the `/public` read.
