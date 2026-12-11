@@ -120,6 +120,9 @@ Hata yanıtı her zaman aynı biçimdedir:
 | 400 | `product_pricing_invalid` | Ürün fiyatlandırması geçersiz: dinamik fiyat için `0 < min <= max` olan `min` ve `max` gerekir. | The pricing is invalid. A dynamic price needs min and max with 0 < min <= max. |
 | 400 | `off_session_consent_invalid` | `pay-credits` içindeki `offSession` kaydı geçersiz. | The off-session consent is invalid. consentedAt must be in the past and consentReference is required. |
 | 400 | `credit_grant_limit_exceeded` | Kredi hediyesi çağrı başına üst sınırı aşıyor. `details.max`, `details.currency`. | The grant is above the per-call limit. See details.max and details.currency. |
+| 400 | `ownership_attestation_required` | Bu oyunların ürünleri için sahiplik onayı gerekir (`details.games`). | Products of these games need the ownership attestation. Send ownershipAttested: true. See details.games. |
+| 400 | `game_product_rule_violation` | Ürün, oyunun içerik kurallarını ihlal ediyor (`details.violations`). | The product breaks the content rules of its game. See details.violations. |
+| 400 | `store_age_rating_required` | Önce panelde mağaza yaş derecelendirmesi ayarlanmalı (`details.games`). | Set the store age rating in the dashboard before selling products of these games. See details.games. |
 | 400 | `price_out_of_range` | `price.amount`, ürünün `pricing.min`–`pricing.max` aralığının dışında. | The price is outside the minimum and maximum the product allows. See details.min and details.max. |
 | 403 | `dynamic_price_plan_required` | Dinamik fiyat Business paketi gerektirir. | Dynamic prices are available on the Business plan only. |
 | 403 | `plan_feature_unavailable` | Özellik paketinizde yok (ör. gömülü mod; Business gerekir). | This feature is not available on the current plan. See details.requiredPlan. |

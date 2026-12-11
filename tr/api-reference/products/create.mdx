@@ -61,6 +61,10 @@ Gizli anahtar gerekir. Yalnızca Pro ve Business (Free planda `403 plan_feature_
   Ürünün vergi kategorisi.
 </ParamField>
 
+<ParamField body="ownershipAttested" type="boolean">
+  `true`, ürünün sattığı oyun içeriğinin sahibi olduğunuzu ya da lisansınız bulunduğunu onaylar. Bunu gerektiren oyunların her görünür ürünü için bir kez zorunludur; aksi halde çağrı `400 ownership_attestation_required` (`details.games`) ile düşer.
+</ParamField>
+
 ### Yanıt
 
 `201 Created`.
@@ -79,7 +83,7 @@ Gizli anahtar gerekir. Yalnızca Pro ve Business (Free planda `403 plan_feature_
 
 ### Olası hatalar
 
-`product_exists` (409), `product_pricing_invalid` (400), `validation_failed` (400), `dynamic_price_plan_required` (403), `plan_feature_unavailable` (403), `idempotency_key_required`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+`product_exists` (409), `product_pricing_invalid` (400), `ownership_attestation_required`, `game_product_rule_violation` (`details.violations`), `store_age_rating_required` (`details.games`),  `validation_failed` (400), `dynamic_price_plan_required` (403), `plan_feature_unavailable` (403), `idempotency_key_required`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
 
 <RequestExample>
 

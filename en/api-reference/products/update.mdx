@@ -21,11 +21,11 @@ Requires a secret key. Pro and Business only (`403 plan_feature_unavailable` on 
 
 ### Body
 
-The same fields as [Create a product](/en/api-reference/products/create#body): `name`, `description`, `price`, `pricing`, `categoryId`, `externalId`, `active`, `taxCategory`. Send only the fields you want to change. `externalId` cannot be changed (`400`). Returns `200 OK` with the same product object as [Create a product](/en/api-reference/products/create#response).
+The same fields as [Create a product](/en/api-reference/products/create#body): `name`, `description`, `price`, `pricing`, `categoryId`, `externalId`, `active`, `taxCategory`. Send only the fields you want to change (`ownershipAttested` included; see [Create a product](/en/api-reference/products/create#body)). `externalId` cannot be changed (`400`). Returns `200 OK` with the same product object as [Create a product](/en/api-reference/products/create#response).
 
 ### Possible errors
 
-`validation_failed` (400), `product_pricing_invalid` (400), `dynamic_price_plan_required` (403), `plan_feature_unavailable` (403), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+`validation_failed` (400), `product_pricing_invalid` (400), `ownership_attestation_required`, `game_product_rule_violation` (`details.violations`), `store_age_rating_required` (`details.games`),  `dynamic_price_plan_required` (403), `plan_feature_unavailable` (403), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
 
 <RequestExample>
 

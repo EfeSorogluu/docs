@@ -21,11 +21,11 @@ Gizli anahtar gerekir. Yalnızca Pro ve Business (Free planda `403 plan_feature_
 
 ### Gövde
 
-[Ürün oluştur](/tr/api-reference/products/create) ile aynı alanlar: `name`, `description`, `price`, `pricing`, `categoryId`, `externalId`, `active`, `taxCategory`. Yalnızca değiştirmek istediklerinizi gönderin. `externalId` değiştirilemez (`400`). `200 OK` ile [Ürün oluştur](/tr/api-reference/products/create#yanıt) ile aynı ürün nesnesini döner.
+[Ürün oluştur](/tr/api-reference/products/create) ile aynı alanlar: `name`, `description`, `price`, `pricing`, `categoryId`, `externalId`, `active`, `taxCategory`. Yalnızca değiştirmek istediklerinizi gönderin (`ownershipAttested` dahil; bkz. [Ürün oluştur](/tr/api-reference/products/create#gövde)). `externalId` değiştirilemez (`400`). `200 OK` ile [Ürün oluştur](/tr/api-reference/products/create#yanıt) ile aynı ürün nesnesini döner.
 
 ### Olası hatalar
 
-`validation_failed` (400), `product_pricing_invalid` (400), `dynamic_price_plan_required` (403), `plan_feature_unavailable` (403), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+`validation_failed` (400), `product_pricing_invalid` (400), `ownership_attestation_required`, `game_product_rule_violation` (`details.violations`), `store_age_rating_required` (`details.games`),  `dynamic_price_plan_required` (403), `plan_feature_unavailable` (403), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
 
 <RequestExample>
 

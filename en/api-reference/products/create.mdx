@@ -61,6 +61,10 @@ Requires a secret key. Pro and Business only (`403 plan_feature_unavailable` on 
   The tax category of the product.
 </ParamField>
 
+<ParamField body="ownershipAttested" type="boolean">
+  `true` confirms that you own or are licensed for the game content the product sells. Required once per visible product of games that need it; otherwise the call fails with `400 ownership_attestation_required` (`details.games`).
+</ParamField>
+
 ### Response
 
 `201 Created`.
@@ -79,7 +83,7 @@ Requires a secret key. Pro and Business only (`403 plan_feature_unavailable` on 
 
 ### Possible errors
 
-`product_exists` (409), `product_pricing_invalid` (400), `validation_failed` (400), `dynamic_price_plan_required` (403), `plan_feature_unavailable` (403), `idempotency_key_required`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+`product_exists` (409), `product_pricing_invalid` (400), `ownership_attestation_required`, `game_product_rule_violation` (`details.violations`), `store_age_rating_required` (`details.games`),  `validation_failed` (400), `dynamic_price_plan_required` (403), `plan_feature_unavailable` (403), `idempotency_key_required`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
 
 <RequestExample>
 
