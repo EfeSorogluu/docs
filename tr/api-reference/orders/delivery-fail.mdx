@@ -1,0 +1,53 @@
+---
+title: "Teslimatı başarısız olarak bildir"
+description: "Siparişi kendi sisteminizin teslim edemediğini Crafter'a bildirir."
+api: "POST https://api.crafterpayments.com/v1/orders/{id}/delivery/fail"
+playground: "none"
+---
+
+Gizli anahtar gerekir. Siparişi kendiniz teslim ediyorsanız ve teslimat başarısız olduysa kullanın. Sipariş panelde başarısız olarak görünür ve bir `delivery.failed` webhook'u gönderilir.
+
+Çağrı **idempotent**'tir: aynı son durumu yeniden bildirmek `200` ile güncel durumu döner. Sipariş daha önce tamamlandı bildirildiyse çağrı `409 delivery_state_conflict` döner.
+
+<ParamField path="id" type="string" required>
+  Sipariş kimliği.
+</ParamField>
+
+<ParamField header="Authorization" type="string" required>
+  `Bearer cp_sk_…`
+</ParamField>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  İstek başına benzersiz değer, 1–255 karakter.
+</ParamField>
+
+### Gövde
+
+<ParamField body="reason" type="string" required>
+  Teslimatın neden başarısız olduğu, 1–300 karakter.
+</ParamField>
+
+<ParamField body="retryable" type="boolean">
+  Yeniden deneyip denemeyeceğiniz.
+</ParamField>
+
+### Olası hatalar
+
+`delivery_state_conflict` (409), `validation_failed` (400), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+
+<RequestExample>
+
+```bash curl
+curl https://api.crafterpayments.com/v1/orders/ORDER_ID/delivery/fail \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: failed_ORDER_ID" \
+  -H "Content-Type: application/json" \
+  -d '{ "reason": "Seçilen bölgede kapasite yok", "retryable": true }'
+```
+
+```ts Node
+await crafter.orders.delivery.fail(orderId, { reason: 'Seçilen bölgede kapasite yok', retryable: true });
+```
+
+</RequestExample>

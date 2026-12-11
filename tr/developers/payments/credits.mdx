@@ -208,6 +208,22 @@ curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-cr
 
 Alıcıya bir yükleme gösterin (3. adım) ve yeniden deneyin.
 
+### Yenileme ve oturum dışı ödemeler
+
+Alıcı yokken ödeme yaptığınızda (örneğin yenileme), `pay-credits` gövdesine bir `offSession` kaydı ekleyin: `{ "reason": "renewal" | "auto_topup_spend" | "other", "consentedAt": "…", "consentReference": "…" }`. Siparişe yazılır ve itiraz kanıtı olarak kullanılır. Bkz. [Oturumu krediyle öde](/tr/api-reference/checkout-sessions/pay-with-credits) ve [Kendi sistemini bağla](/tr/developers/payments/own-system).
+
+## 5. Bonus kredi verin
+
+`POST https://api.crafterpayments.com/v1/customers/{externalId}/credits/grant`
+
+Bir müşteriye **bonus kredi** (ödenmiş bakiye değil) ekler, örneğin SLA kredisi. Gövde: `{ "amount": 25, "reason": "manual" | "goodwill" | "compensation", "note": "…" }`, `Idempotency-Key` başlığıyla. Yanıt, 2. adımdaki bakiye gövdesi ve ek olarak bir `grant` nesnesidir. `reason: "manual"` ile bir `customer.credits.updated` olayı gönderilir. Bkz. [Kredi ver](/tr/api-reference/credits/grant).
+
+Ödenmiş siparişlerin iadesi kredi vermekle değil, `POST /v1/refunds` ile yapılmalıdır.
+
+## Kendi sisteminizden kredi harcamak
+
+Bakiyeyi doğrudan düşen bir endpoint yoktur. Her harcama bir sipariştir: dinamik fiyatlı bir checkout oturumu oluşturun ([Kendi sistemini bağla](/tr/developers/payments/own-system)) ve 4. adımla ödeyin.
+
 ## Webhook'lar
 
 İki olay da mağaza webhook uç noktalarınıza her zamanki [zarf ve imzayla](/tr/developers/payments/webhooks) gelir. Teslimat kimliğiyle tekilleştirin.
@@ -255,7 +271,7 @@ Bir bakiye her değiştiğinde gönderilir.
 }
 ```
 
-`reason`: `topup`, `purchase` veya `manual` (mağazanın panelden yaptığı değişiklik). Bakiyeye iade bugün olay olarak gönderilmez. `orderId` ve `sessionId` geçerliyse bulunur. Uygulamalar bu olayı `read_balance` kapsamıyla alır.
+`reason`: `topup`, `purchase` veya `manual` (mağazanın panelden yaptığı değişiklik ya da API ile verilen kredi). Bakiyeye iade bugün olay olarak gönderilmez. `orderId` ve `sessionId` geçerliyse bulunur. Uygulamalar bu olayı `read_balance` kapsamıyla alır.
 
 ## Sandık ve anahtarlar
 
@@ -302,4 +318,4 @@ Bakiye, oluşturulduğu müşteri kaydına aittir. Crafter vitrininize giriş ya
 
 ## SDK'lar
 
-`@crafterpayments/node` içinde `creditPacks.list()`, `customers.credits(externalId)`, `checkoutSessions.create({ purpose: "credit_pack" | "credit_topup", … })`, `checkoutSessions.payWithCredits(id, body)` ve `InsufficientCreditsError` vardır. `@crafterpayments/react` içinde `useCredits(externalId)` hook'u vardır. Örnekler için SDK README dosyalarına bakın.
+`@crafterpayments/node` içinde `creditPacks.list()`, `customers.credits(externalId)`, `checkoutSessions.create({ purpose: "credit_pack" | "credit_topup", … })`, `checkoutSessions.payWithCredits(id, body)` (yenileme için `offSession` ile), `customers.credits.grant(externalId, body)` ve `InsufficientCreditsError` vardır. `@crafterpayments/react` içinde `useCredits(externalId)` hook'u vardır. Örnekler için SDK README dosyalarına bakın.

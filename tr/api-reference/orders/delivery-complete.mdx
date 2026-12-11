@@ -1,0 +1,53 @@
+---
+title: "Teslimatı tamamlandı olarak bildir"
+description: "Siparişi kendi sisteminizin teslim ettiğini Crafter'a bildirir."
+api: "POST https://api.crafterpayments.com/v1/orders/{id}/delivery/complete"
+playground: "none"
+---
+
+Gizli anahtar gerekir. Siparişi kendiniz teslim ediyorsanız kullanın (örneğin `delivery.requested` sonrasında bir hizmeti kurarsınız). Sipariş panelde teslim edildi olarak görünür ve teslim zamanı itiraz kanıtı olarak kullanılır. Bir `delivery.completed` webhook'u gönderilir.
+
+Çağrı **idempotent**'tir: aynı son durumu yeniden bildirmek `200` ile güncel durumu döner. Sipariş daha önce başarısız bildirildiyse çağrı `409 delivery_state_conflict` döner.
+
+<ParamField path="id" type="string" required>
+  Sipariş kimliği.
+</ParamField>
+
+<ParamField header="Authorization" type="string" required>
+  `Bearer cp_sk_…`
+</ParamField>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  İstek başına benzersiz değer, 1–255 karakter.
+</ParamField>
+
+### Gövde
+
+<ParamField body="reference" type="string">
+  Teslimat için kendi referansınız, örneğin kurduğunuz hizmetin kimliği.
+</ParamField>
+
+<ParamField body="note" type="string">
+  Serbest metin not.
+</ParamField>
+
+### Olası hatalar
+
+`delivery_state_conflict` (409), `validation_failed` (400), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+
+<RequestExample>
+
+```bash curl
+curl https://api.crafterpayments.com/v1/orders/ORDER_ID/delivery/complete \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: delivered_ORDER_ID" \
+  -H "Content-Type: application/json" \
+  -d '{ "reference": "vps-1042", "note": "İstanbul’da kuruldu" }'
+```
+
+```ts Node
+await crafter.orders.delivery.complete(orderId, { reference: 'vps-1042', note: 'İstanbul’da kuruldu' });
+```
+
+</RequestExample>

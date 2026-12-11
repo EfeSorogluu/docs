@@ -274,6 +274,7 @@
                   "tr/developers/payments/keys-and-modes",
                   "tr/developers/payments/test-mode",
                   "tr/developers/payments/credits",
+                  "tr/developers/payments/own-system",
                   "tr/developers/payments/webhooks",
                   "tr/developers/payments/plans-and-limits",
                   "tr/developers/payments/platform-rules"
@@ -298,7 +299,22 @@
                     "group": "Krediler",
                     "pages": [
                       "tr/api-reference/credits/list-packs",
-                      "tr/api-reference/credits/retrieve-balance"
+                      "tr/api-reference/credits/retrieve-balance",
+                      "tr/api-reference/credits/grant"
+                    ]
+                  },
+                  {
+                    "group": "Siparişler",
+                    "pages": [
+                      "tr/api-reference/orders/delivery-complete",
+                      "tr/api-reference/orders/delivery-fail"
+                    ]
+                  },
+                  {
+                    "group": "Ürünler",
+                    "pages": [
+                      "tr/api-reference/products/create",
+                      "tr/api-reference/products/update"
                     ]
                   },
                   {
@@ -607,6 +623,7 @@
                   "en/developers/payments/keys-and-modes",
                   "en/developers/payments/test-mode",
                   "en/developers/payments/credits",
+                  "en/developers/payments/own-system",
                   "en/developers/payments/webhooks",
                   "en/developers/payments/plans-and-limits",
                   "en/developers/payments/platform-rules"
@@ -631,7 +648,22 @@
                     "group": "Credits",
                     "pages": [
                       "en/api-reference/credits/list-packs",
-                      "en/api-reference/credits/retrieve-balance"
+                      "en/api-reference/credits/retrieve-balance",
+                      "en/api-reference/credits/grant"
+                    ]
+                  },
+                  {
+                    "group": "Orders",
+                    "pages": [
+                      "en/api-reference/orders/delivery-complete",
+                      "en/api-reference/orders/delivery-fail"
+                    ]
+                  },
+                  {
+                    "group": "Products",
+                    "pages": [
+                      "en/api-reference/products/create",
+                      "en/api-reference/products/update"
                     ]
                   },
                   {

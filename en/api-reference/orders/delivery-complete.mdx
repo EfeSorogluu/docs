@@ -1,0 +1,53 @@
+---
+title: "Report a delivery as complete"
+description: "Tells Crafter that your own system delivered the order."
+api: "POST https://api.crafterpayments.com/v1/orders/{id}/delivery/complete"
+playground: "none"
+---
+
+Requires a secret key. Use it when you deliver an order yourself (for example you provision a service after `delivery.requested`). The order shows as delivered in the panel, and the delivered time is used as dispute evidence. A `delivery.completed` webhook is sent.
+
+The call is **idempotent**: reporting the same terminal state again returns `200` with the current state. If the order was already reported as failed, the call returns `409 delivery_state_conflict`.
+
+<ParamField path="id" type="string" required>
+  The order id.
+</ParamField>
+
+<ParamField header="Authorization" type="string" required>
+  `Bearer cp_sk_…`
+</ParamField>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  A unique value per request, 1–255 characters.
+</ParamField>
+
+### Body
+
+<ParamField body="reference" type="string">
+  Your own reference for the delivery, for example the id of the service you provisioned.
+</ParamField>
+
+<ParamField body="note" type="string">
+  A free-text note.
+</ParamField>
+
+### Possible errors
+
+`delivery_state_conflict` (409), `validation_failed` (400), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+
+<RequestExample>
+
+```bash curl
+curl https://api.crafterpayments.com/v1/orders/ORDER_ID/delivery/complete \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: delivered_ORDER_ID" \
+  -H "Content-Type: application/json" \
+  -d '{ "reference": "vps-1042", "note": "Provisioned in Istanbul" }'
+```
+
+```ts Node
+await crafter.orders.delivery.complete(orderId, { reference: 'vps-1042', note: 'Provisioned in Istanbul' });
+```
+
+</RequestExample>

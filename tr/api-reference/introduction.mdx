@@ -115,6 +115,10 @@ Hata yanıtı her zaman aynı biçimdedir:
 | 403 | `api_key_wrong_type` | Bu uç nokta diğer anahtar türünü ister. `details.expected`. | This endpoint requires a different API key type. Check details.expected. |
 | 403 | `api_key_exposed` | Gizli anahtar tarayıcıdan (`Origin` başlığıyla) kullanıldı. | Secret keys cannot be used from a browser. The key may be exposed; create a new key in the dashboard. |
 | 403 | `checkout_origin_not_allowed` | `/public` okumasında `Origin` izinli değil. | This origin is not allowed to access the checkout session. |
+| 400 | `price_required` | Dinamik fiyatlı ürün için satırda `price` gerekir. | — |
+| 400 | `price_not_allowed` | Sabit fiyatlı ürün için ya da yayınlanabilir anahtarla `price` gönderildi. | — |
+| 400 | `price_out_of_range` | `price.amount`, ürünün `pricing.min`–`pricing.max` aralığının dışında. | — |
+| 403 | `dynamic_price_plan_required` | Dinamik fiyat Business paketi gerektirir. | — |
 | 403 | `plan_feature_unavailable` | Özellik paketinizde yok (ör. gömülü mod; Business gerekir). | This feature is not available on the current plan. See details.requiredPlan. |
 | 403 | `plan_limit_reached` | Paketinizin aylık oturum kotası doldu. | The plan limit for this feature has been reached. See details.limit. |
 | 404 | `checkout_session_not_found` | Oturum yok, başka mağazanın ya da diğer modun oturumu, ya da `X-Client-Secret` yanlış. | No such checkout session. |
@@ -124,6 +128,9 @@ Hata yanıtı her zaman aynı biçimdedir:
 | 409 | `checkout_session_not_open` | Oturum iptal edilemez (tamamlandı ya da süresi doldu). `details.status`. | This checkout session is no longer open. |
 | 409 | `checkout_payment_in_progress` | Ödeme işleniyor; oturum şu an iptal edilemez. | A payment for this checkout session is being processed. Try again shortly. |
 | 409 | `checkout_already_paid` | Oturum zaten ödenmiş; iptal edilemez. | This checkout session has already been paid. |
+| 409 | `delivery_state_conflict` | Bir siparişin teslimatı hem tamamlandı hem başarısız olarak bildirildi. | — |
+| 409 | `product_exists` | Bu `externalId` ile bir ürün zaten var. | — |
+| 429 | `dynamic_price_daily_cap` | Mağazanın bugünkü (UTC) dinamik fiyat toplamı günlük sınırı aşacak. Bir sonraki UTC gününde açılır. | — |
 | 429 | `too_many_requests` | Dakikalık istek sınırı aşıldı. `details.limit`, `details.windowSeconds`, `Retry-After`. | Too many requests. Retry after the Retry-After delay. |
 | 500 | `internal_server_error` | Beklenmeyen hata. | An internal error occurred. |
 

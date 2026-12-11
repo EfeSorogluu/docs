@@ -1,0 +1,91 @@
+---
+title: "Create a product"
+description: "Creates a catalog product from your own system, with the same validation as the panel."
+api: "POST https://api.crafterpayments.com/v1/products"
+playground: "none"
+---
+
+Requires a secret key with the `write_products` scope. The product goes through exactly the same validation and service as the panel product editor, including the review status, the prohibited categories and, for LLC stores, the random reward (crate and key) name rule.
+
+`externalId` is unique per store. Creating a product whose `externalId` already exists returns `409 product_exists`; use [Update a product](/en/api-reference/products/update) with `ext:<externalId>` to change it.
+
+<ParamField header="Authorization" type="string" required>
+  `Bearer cp_sk_…`
+</ParamField>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  A unique value per request, 1–255 characters.
+</ParamField>
+
+### Body
+
+<ParamField body="name" type="string" required>
+  The product name.
+</ParamField>
+
+<ParamField body="description" type="string">
+  The product description.
+</ParamField>
+
+<ParamField body="price" type="number">
+  The fixed price in the store currency. Ignored for dynamic price products.
+</ParamField>
+
+<ParamField body="pricing" type="object">
+  <Expandable title="fields">
+    <ParamField body="mode" type="string" required>
+      `fixed` or `dynamic`. A dynamic price product is not sold from the storefront; you set the price on each checkout session line. Business plan only.
+    </ParamField>
+    <ParamField body="min" type="number">
+      Required for `dynamic`. In the store currency, `0 < min <= max`.
+    </ParamField>
+    <ParamField body="max" type="number">
+      Required for `dynamic`. In the store currency.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+<ParamField body="categoryId" type="string">
+  The category of the product.
+</ParamField>
+
+<ParamField body="externalId" type="string">
+  Your own product id, unique per store. You can use it as `ext:<externalId>` wherever a product id is accepted in this API.
+</ParamField>
+
+<ParamField body="active" type="boolean">
+  Whether the product is active.
+</ParamField>
+
+<ParamField body="taxCategory" type="string">
+  The tax category of the product.
+</ParamField>
+
+### Possible errors
+
+`product_exists` (409), `validation_failed` (400), `dynamic_price_plan_required` (403), `idempotency_key_required`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+
+<RequestExample>
+
+```bash curl
+curl https://api.crafterpayments.com/v1/products \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: product_vps-4" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "VPS-4",
+    "externalId": "vps-4",
+    "pricing": { "mode": "dynamic", "min": 10, "max": 5000 }
+  }'
+```
+
+```ts Node
+await crafter.products.create({
+  name: 'VPS-4',
+  externalId: 'vps-4',
+  pricing: { mode: 'dynamic', min: 10, max: 5000 },
+});
+```
+
+</RequestExample>

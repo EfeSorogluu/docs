@@ -1,0 +1,96 @@
+---
+title: "Kredi ver"
+description: "Kendi kullanıcı kimliğinizle tanıdığınız bir kullanıcının bakiyesine bonus kredi ekler."
+api: "POST https://api.crafterpayments.com/v1/customers/{externalId}/credits/grant"
+playground: "none"
+---
+
+Gizli anahtar gerekir. Verilen krediler **bonus kredidir**, ödenmiş bakiye değildir; bu yüzden müşteriye ödenecek bir borç doğurmaz. Diğer bakiye değişiklikleriyle aynı kredi defterinden geçer ve `reason: "manual"` ile bir `customer.credits.updated` webhook'u gönderir.
+
+<Warning>
+Ödenmiş bir siparişi iade etmek için kredi vermeyin. Ödenmiş siparişlerin iadesi `POST /v1/refunds` ile yapılmalıdır.
+</Warning>
+
+<ParamField path="externalId" type="string" required>
+  Kendi kullanıcı kimliğiniz, 1–128 karakter, boşluksuz. URL'de kodlayın.
+</ParamField>
+
+<ParamField header="Authorization" type="string" required>
+  `Bearer cp_sk_…`
+</ParamField>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  İstek başına benzersiz değer, 1–255 karakter. Aynı anahtarla tekrarlanan istek iki kez kredi vermez.
+</ParamField>
+
+### Gövde
+
+<ParamField body="amount" type="number" required>
+  0'dan büyük, mağaza para biriminde. Çağrı başına üst sınırı platform belirler (varsayılan 500 USD karşılığı).
+</ParamField>
+
+<ParamField body="reason" type="string" required>
+  `manual`, `goodwill` ya da `compensation`.
+</ParamField>
+
+<ParamField body="note" type="string">
+  Serbest metin not, örneğin `SLA credit Dec`.
+</ParamField>
+
+### Yanıt
+
+[Kredi bakiyesini getir](/tr/api-reference/credits/retrieve-balance) ile aynı gövde ve ek olarak bir `grant` nesnesi:
+
+<ResponseField name="grant" type="object">
+  <Expandable title="alanlar">
+    <ResponseField name="id" type="string" />
+    <ResponseField name="amount" type="number" />
+    <ResponseField name="reason" type="string" />
+    <ResponseField name="createdAt" type="string">ISO 8601 zamanı.</ResponseField>
+  </Expandable>
+</ResponseField>
+
+### Olası hatalar
+
+`validation_failed`, `customer_external_id_required` (400), `plan_feature_unavailable` (403), `idempotency_key_required`, `idempotency_key_reused`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+
+<RequestExample>
+
+```bash curl
+curl https://api.crafterpayments.com/v1/customers/user_42/credits/grant \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: grant_1234" \
+  -H "Content-Type: application/json" \
+  -d '{ "amount": 25, "reason": "compensation", "note": "SLA credit Dec" }'
+```
+
+```ts Node
+const result = await crafter.customers.credits.grant('user_42', {
+  amount: 25,
+  reason: 'compensation',
+  note: 'SLA credit Dec',
+});
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "externalId": "user_42",
+  "currency": "USD",
+  "balance": 80,
+  "exists": true,
+  "updatedAt": "2026-12-11T10:15:00.000Z",
+  "grant": {
+    "id": "…",
+    "amount": 25,
+    "reason": "compensation",
+    "createdAt": "2026-12-11T10:15:00.000Z"
+  }
+}
+```
+
+</ResponseExample>

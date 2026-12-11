@@ -1,0 +1,53 @@
+---
+title: "Report a delivery as failed"
+description: "Tells Crafter that your own system could not deliver the order."
+api: "POST https://api.crafterpayments.com/v1/orders/{id}/delivery/fail"
+playground: "none"
+---
+
+Requires a secret key. Use it when you deliver an order yourself and delivery failed. The order shows as failed in the panel and a `delivery.failed` webhook is sent.
+
+The call is **idempotent**: reporting the same terminal state again returns `200` with the current state. If the order was already reported as complete, the call returns `409 delivery_state_conflict`.
+
+<ParamField path="id" type="string" required>
+  The order id.
+</ParamField>
+
+<ParamField header="Authorization" type="string" required>
+  `Bearer cp_sk_…`
+</ParamField>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  A unique value per request, 1–255 characters.
+</ParamField>
+
+### Body
+
+<ParamField body="reason" type="string" required>
+  Why the delivery failed, 1–300 characters.
+</ParamField>
+
+<ParamField body="retryable" type="boolean">
+  Whether you will try again.
+</ParamField>
+
+### Possible errors
+
+`delivery_state_conflict` (409), `validation_failed` (400), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+
+<RequestExample>
+
+```bash curl
+curl https://api.crafterpayments.com/v1/orders/ORDER_ID/delivery/fail \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: failed_ORDER_ID" \
+  -H "Content-Type: application/json" \
+  -d '{ "reason": "No capacity in the chosen region", "retryable": true }'
+```
+
+```ts Node
+await crafter.orders.delivery.fail(orderId, { reason: 'No capacity in the chosen region', retryable: true });
+```
+
+</RequestExample>

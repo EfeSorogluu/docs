@@ -50,6 +50,22 @@ Gizli anahtar gerekir. Oturum, `customer.externalId` ile oluşturulmuş açık b
   Sepete uygulanacak kupon kodu.
 </ParamField>
 
+<ParamField body="offSession" type="object">
+  Alıcı yokken başlattığınız ödeme (örneğin yenileme) için onay kaydı. Siparişe (`offSessionConsent`) yazılır ve itiraz kanıtına eklenir. Olmadan çağrı eskisi gibi çalışır.
+
+  <Expandable title="alanlar">
+    <ParamField body="reason" type="string" required>
+      `renewal`, `auto_topup_spend` ya da `other`.
+    </ParamField>
+    <ParamField body="consentedAt" type="string" required>
+      Müşterinin onayı verdiği an, ISO 8601. Geçmişte olmalı.
+    </ParamField>
+    <ParamField body="consentReference" type="string" required>
+      Onayın sizdeki referansı, 1–100 karakter (örneğin otomatik yenileme kaydının kimliği).
+    </ParamField>
+  </Expandable>
+</ParamField>
+
 ### Yanıt
 
 `200 OK`
@@ -78,6 +94,23 @@ curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-cr
     "digitalContentWaiver": { "accepted": true, "textVersion": "v1", "locale": "tr" },
     "ageDeclaration": { "accepted": true, "textVersion": "v1", "locale": "tr" },
     "expectedAmount": 10
+  }'
+```
+
+```bash curl (yenileme)
+curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-credits \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: renew_1234" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "billingCountry": "DE",
+    "digitalContentWaiver": { "accepted": true, "textVersion": "v1", "locale": "tr" },
+    "offSession": {
+      "reason": "renewal",
+      "consentedAt": "2026-12-01T10:00:00Z",
+      "consentReference": "autorenew-123"
+    }
   }'
 ```
 

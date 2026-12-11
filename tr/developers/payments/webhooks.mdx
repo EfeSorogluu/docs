@@ -13,6 +13,7 @@ Headless ödeme olayları mağaza webhook'larıyla gönderilir. Panelde mağaza 
 | `checkout.expired` | API ile açılan oturumun süresi doldu. Oturum başına bir kez. | Her pakette |
 | `order.chargeback` | Bir sipariş için ters ibraz açıldı, kazanıldı ya da kaybedildi. Vaka ve durum başına bir kez. | Webhook özelliği olan paketlerde |
 | `customer.credits.updated` | Bir `externalId` müşterisinin mağaza kredisi bakiyesi değişti. Bkz. [Krediler](/tr/developers/payments/credits). | Pro ve Business |
+| `delivery.completed`, `delivery.failed` | Teslimat bildirimi çağrılarıyla bir siparişin teslimatını bildirdiniz. Bkz. [Kendi sistemini bağla](/tr/developers/payments/own-system). | |
 
 <Note>
 `checkout.*` olayları yalnızca API ile açılan oturumlar için gönderilir. Mağazanızın kendi sepet ödemeleri bugünkü `order.*` olaylarıyla bildirilir. Paketinizde webhook özelliği yoksa `order.chargeback` gönderilmez ve teslimat kaydı "atlandı" olarak görünür.
@@ -31,10 +32,12 @@ Bütün webhook olayları tek bir katalogdan gelir (sürüm `2026-12`). Bir sür
 | `checkout.completed` | API ile açılan oturum tamamlandı. Oturum başına bir kez. | Mağaza, uygulama | `read_orders` | Her pakette |
 | `checkout.expired` | API ile açılan oturumun süresi doldu. Oturum başına bir kez. | Mağaza, uygulama | `read_orders` | Her pakette |
 | `delivery.requested` | Webhook ile teslim edilen bir ürün satın alındı. Sipariş satırı başına bir kez. | Mağaza | | Her pakette |
+| `delivery.completed` | [Teslimatı tamamlandı olarak bildir](/tr/api-reference/orders/delivery-complete) ile bir siparişi teslim edildi olarak bildirdiniz. | Mağaza | | |
+| `delivery.failed` | [Teslimatı başarısız olarak bildir](/tr/api-reference/orders/delivery-fail) ile bir siparişi teslim edilemedi olarak bildirdiniz. | Mağaza | | |
 | `app.installed` | Uygulama bir mağazaya kuruldu. | Uygulama (yalnızca kendi kurulumu) | | |
 | `app.uninstalled` | Uygulama kaldırıldı; ardından başka olay gelmez. | Uygulama (yalnızca kendi kurulumu) | | |
 
-Yakında (katalogda tanımlı, henüz gönderilmiyor): `delivery.completed`, `player.joined`, `player.registered`, `player.linked`, `player.role_changed`, `subscription.created`, `subscription.renewed`, `subscription.cancelled`.
+Yakında (katalogda tanımlı, henüz gönderilmiyor): `player.joined`, `player.registered`, `player.linked`, `player.role_changed`, `subscription.created`, `subscription.renewed`, `subscription.cancelled`.
 
 <Note>
 Uygulama uç noktaları, uygulama platformuyla birlikte açılır. Bir uygulama yalnızca manifestinde tanımladığı ve mağaza sahibinin izin verdiği olayları alır; uç noktalarını `webhooks:write` izniyle yönetir. `read_customers` izni olmayan uygulamaya giden gövdelerde müşteri adı ve e-postası `null` olur.

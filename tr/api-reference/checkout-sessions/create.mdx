@@ -7,7 +7,7 @@ playground: "none"
 
 Ürün satmak yerine mağaza kredisi yüklemek için bkz. [Kredi yükleme oturumu oluştur](/tr/api-reference/checkout-sessions/create-credit-pack).
 
-Gizli anahtar gerekir. Fiyat alanı yoktur: birim fiyat her zaman mağaza kataloğundan (ürün indirimi dahil) alınır. Bilinmeyen alan gönderirseniz istek `validation_failed` ile reddedilir.
+Gizli anahtar gerekir. Birim fiyat mağaza kataloğundan (ürün indirimi dahil) alınır. Tek istisna fiyatı sizin verdiğiniz [dinamik fiyat](#dinamik-fiyat) satırıdır. Bilinmeyen alan gönderirseniz istek `validation_failed` ile reddedilir.
 
 ### Başlıklar
 
@@ -34,6 +34,18 @@ Gizli anahtar gerekir. Fiyat alanı yoktur: birim fiyat her zaman mağaza katalo
     </ParamField>
     <ParamField body="quantity" type="integer" required>
       1–99. Stoklu üründe toplam adet stoğu aşamaz.
+    </ParamField>
+    <ParamField body="price" type="object">
+      Dinamik fiyatlı satırın birim fiyatı. `pricing.mode: "dynamic"` olan ürün için zorunlu, sabit fiyatlı ürün için yasak. Bkz. [Dinamik fiyat](#dinamik-fiyat).
+
+      <Expandable title="alanlar">
+        <ParamField body="amount" type="number" required>
+          Mağaza para biriminde birim fiyat, 2 ondalık, ürünün `pricing.min` ve `pricing.max` değerleri arasında.
+        </ParamField>
+        <ParamField body="description" type="string" required>
+          1–120 karakter, düz metin. Sipariş satırına (`lineDescription`) kaydedilir ve makbuzda ve fatura satırında yazdırılır.
+        </ParamField>
+      </Expandable>
     </ParamField>
   </Expandable>
 </ParamField>
@@ -94,6 +106,30 @@ Gizli anahtar gerekir. Fiyat alanı yoktur: birim fiyat her zaman mağaza katalo
   En fazla 20 anahtar-değer. Anahtar `^[A-Za-z0-9_.-]{1,40}$`, değer metin ve en fazla 500 karakter. Kart numarasına benzeyen değer reddedilir. Teslimat komutlarına aktarılmaz.
 </ParamField>
 
+### Dinamik fiyat
+
+Dinamik fiyatlı ürünün satırı kendi fiyatını taşır:
+
+```json
+{ "productId": "prod_…", "quantity": 1,
+  "price": { "amount": 349.90, "description": "VPS-4 · İstanbul · 1 ay" } }
+```
+
+- Gizli anahtar ve Business paketi gerekir. Dinamik fiyatlı ürünler yalnızca API ile satılır: vitrinde görünmez ve vitrin sepetine eklenemez.
+- Mağaza başına günlük bir üst sınır, dinamik fiyatlı oturumların toplamını sınırlar (UTC günü).
+- Vergi, komisyon, işlem ücreti, iade ve itiraz satır tutarı üzerinden hesaplanır.
+- Oturum barındırılan sayfada (kart ya da kredi) ya da sunucunuzda [`pay-credits`](/tr/api-reference/checkout-sessions/pay-with-credits) ile ödenebilir.
+
+| Durum | `type` | Ne zaman |
+| --- | --- | --- |
+| 400 | `price_required` | Ürün dinamik fiyatlı ve satırda `price` yok. |
+| 400 | `price_not_allowed` | Ürün sabit fiyatlı ya da yayınlanabilir anahtar kullanıldı. |
+| 400 | `price_out_of_range` | `price.amount`, `pricing.min`–`pricing.max` aralığının dışında. |
+| 403 | `dynamic_price_plan_required` | Çalışma alanı Business paketinde değil. |
+| 429 | `dynamic_price_daily_cap` | Mağazanın bugünkü (UTC) dinamik fiyat toplamı günlük sınırı aşacak. |
+
+Eksiksiz bir örnek için bkz. [Kendi sistemini bağla](/tr/developers/payments/own-system).
+
 ### Yanıt
 
 `201 Created` ile [oturum nesnesi](/tr/api-reference/checkout-sessions/retrieve#oturum-nesnesi) döner.
@@ -104,7 +140,7 @@ Oturum açıldığında `amountTotal` ve `currency` **`null`** gelir. Vergi öde
 
 ### Olası hatalar
 
-`validation_failed`, `checkout_line_items_invalid`, `checkout_player_invalid`, `checkout_return_url_not_allowed`, `checkout_metadata_invalid`, `idempotency_key_required`, `idempotency_key_reused`, `idempotency_in_progress`, `plan_limit_reached`, `plan_feature_unavailable`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`. Ayrıntı: [Hata tipleri](/tr/api-reference/introduction#hata-tipleri).
+`validation_failed`, `checkout_line_items_invalid`, `checkout_player_invalid`, `checkout_return_url_not_allowed`, `checkout_metadata_invalid`, `idempotency_key_required`, `idempotency_key_reused`, `idempotency_in_progress`, `plan_limit_reached`, `plan_feature_unavailable`, `price_required`, `price_not_allowed`, `price_out_of_range`, `dynamic_price_plan_required`, `dynamic_price_daily_cap`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`. Ayrıntı: [Hata tipleri](/tr/api-reference/introduction#hata-tipleri).
 
 <RequestExample>
 

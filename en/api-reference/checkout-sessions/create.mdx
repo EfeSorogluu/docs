@@ -7,7 +7,7 @@ playground: "none"
 
 To top up store credits instead of selling products, see [Create a credit top-up session](/en/api-reference/checkout-sessions/create-credit-pack).
 
-Requires a secret key. There are no price fields: the unit price always comes from the store catalog (product discount included). If you send an unknown field, the request is rejected with `validation_failed`.
+Requires a secret key. The unit price comes from the store catalog (product discount included). The only exception is a [dynamic price](#dynamic-price) line, where you set the price. If you send an unknown field, the request is rejected with `validation_failed`.
 
 ### Headers
 
@@ -34,6 +34,18 @@ Requires a secret key. There are no price fields: the unit price always comes fr
     </ParamField>
     <ParamField body="quantity" type="integer" required>
       1–99. For stocked products, the total quantity cannot exceed stock.
+    </ParamField>
+    <ParamField body="price" type="object">
+      The unit price of a dynamic price line. Required for a product with `pricing.mode: "dynamic"`, not allowed for a fixed price product. See [Dynamic price](#dynamic-price).
+
+      <Expandable title="fields">
+        <ParamField body="amount" type="number" required>
+          Unit price in the store currency, 2 decimals, between the product's `pricing.min` and `pricing.max`.
+        </ParamField>
+        <ParamField body="description" type="string" required>
+          1–120 characters, plain text. Stored on the order line (`lineDescription`) and printed on the receipt and invoice line.
+        </ParamField>
+      </Expandable>
     </ParamField>
   </Expandable>
 </ParamField>
@@ -94,6 +106,30 @@ Requires a secret key. There are no price fields: the unit price always comes fr
   Up to 20 key-value pairs. Key `^[A-Za-z0-9_.-]{1,40}$`, value a string of up to 500 characters. Values that look like card numbers are rejected. Not passed to delivery commands.
 </ParamField>
 
+### Dynamic price
+
+A line for a dynamic price product carries its own price:
+
+```json
+{ "productId": "prod_…", "quantity": 1,
+  "price": { "amount": 349.90, "description": "VPS-4 · Istanbul · 1 month" } }
+```
+
+- Needs a secret key and the Business plan. Dynamic price products are API only: they are not shown in the storefront and cannot be in its cart.
+- A daily cap per store limits the total of dynamic price sessions (UTC day).
+- Tax, commission, transaction fee, refunds and disputes are computed on the line amount.
+- The session can be paid on the hosted page (card or credits) or on your server with [`pay-credits`](/en/api-reference/checkout-sessions/pay-with-credits).
+
+| Status | `type` | When |
+| --- | --- | --- |
+| 400 | `price_required` | The product is dynamic and the line has no `price`. |
+| 400 | `price_not_allowed` | The product has a fixed price, or a publishable key was used. |
+| 400 | `price_out_of_range` | `price.amount` is outside `pricing.min`–`pricing.max`. |
+| 403 | `dynamic_price_plan_required` | The workspace is not on the Business plan. |
+| 429 | `dynamic_price_daily_cap` | The store's dynamic price total today (UTC) would exceed the daily cap. |
+
+See [Connect your own system](/en/developers/payments/own-system) for a complete example.
+
 ### Response
 
 `201 Created` with the [session object](/en/api-reference/checkout-sessions/retrieve#the-session-object).
@@ -104,7 +140,7 @@ When the session is created, `amountTotal` and `currency` are **`null`**. Tax is
 
 ### Possible errors
 
-`validation_failed`, `checkout_line_items_invalid`, `checkout_player_invalid`, `checkout_return_url_not_allowed`, `checkout_metadata_invalid`, `idempotency_key_required`, `idempotency_key_reused`, `idempotency_in_progress`, `plan_limit_reached`, `plan_feature_unavailable`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`. See [Error types](/en/api-reference/introduction#error-types).
+`validation_failed`, `checkout_line_items_invalid`, `checkout_player_invalid`, `checkout_return_url_not_allowed`, `checkout_metadata_invalid`, `idempotency_key_required`, `idempotency_key_reused`, `idempotency_in_progress`, `plan_limit_reached`, `plan_feature_unavailable`, `price_required`, `price_not_allowed`, `price_out_of_range`, `dynamic_price_plan_required`, `dynamic_price_daily_cap`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`. See [Error types](/en/api-reference/introduction#error-types).
 
 <RequestExample>
 

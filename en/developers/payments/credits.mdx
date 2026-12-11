@@ -208,6 +208,22 @@ curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-cr
 
 Show the buyer a top-up (step 3) and try again.
 
+### Renewals and off-session payments
+
+When you pay without the buyer present (for example a renewal), add an `offSession` record to the `pay-credits` body: `{ "reason": "renewal" | "auto_topup_spend" | "other", "consentedAt": "…", "consentReference": "…" }`. It is stored on the order and used as dispute evidence. See [Pay a session with credits](/en/api-reference/checkout-sessions/pay-with-credits) and [Connect your own system](/en/developers/payments/own-system).
+
+## 5. Grant bonus credits
+
+`POST https://api.crafterpayments.com/v1/customers/{externalId}/credits/grant`
+
+Adds **bonus credits** (never paid balance) to a customer, for example an SLA credit. Body: `{ "amount": 25, "reason": "manual" | "goodwill" | "compensation", "note": "…" }`, with an `Idempotency-Key` header. The response is the balance body of step 2 plus a `grant` object. A `customer.credits.updated` event with `reason: "manual"` is sent. See [Grant credits](/en/api-reference/credits/grant).
+
+Refunds of paid orders must use `POST /v1/refunds`, not a grant.
+
+## Spending credits from your own system
+
+There is no endpoint that debits a balance directly. Every spend is an order: create a checkout session with a dynamic price ([Connect your own system](/en/developers/payments/own-system)) and pay it with step 4.
+
 ## Webhooks
 
 Both events are sent to your store webhook endpoints with the usual [envelope and signature](/en/developers/payments/webhooks). Deduplicate on the delivery id.
@@ -255,7 +271,7 @@ Sent every time a balance changes.
 }
 ```
 
-`reason` is `topup`, `purchase` or `manual` (a change made by the store in the dashboard). A refund back to the balance is not sent as an event today. `orderId` and `sessionId` are present when they apply. Apps receive this event with the `read_balance` scope.
+`reason` is `topup`, `purchase` or `manual` (a change made by the store in the dashboard, or a credit grant through the API). A refund back to the balance is not sent as an event today. `orderId` and `sessionId` are present when they apply. Apps receive this event with the `read_balance` scope.
 
 ## Crates and keys
 
@@ -302,4 +318,4 @@ A balance belongs to the customer record it was created on. A buyer who signs in
 
 ## SDKs
 
-`@crafterpayments/node` has `creditPacks.list()`, `customers.credits(externalId)`, `checkoutSessions.create({ purpose: "credit_pack" | "credit_topup", … })`, `checkoutSessions.payWithCredits(id, body)` and `InsufficientCreditsError`. `@crafterpayments/react` has the `useCredits(externalId)` hook. See the SDK READMEs for examples.
+`@crafterpayments/node` has `creditPacks.list()`, `customers.credits(externalId)`, `checkoutSessions.create({ purpose: "credit_pack" | "credit_topup", … })`, `checkoutSessions.payWithCredits(id, body)` (with `offSession` for renewals), `customers.credits.grant(externalId, body)` and `InsufficientCreditsError`. `@crafterpayments/react` has the `useCredits(externalId)` hook. See the SDK READMEs for examples.

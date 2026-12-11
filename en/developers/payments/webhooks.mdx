@@ -13,6 +13,7 @@ Headless payment events are sent through store webhooks. In the dashboard, add a
 | `checkout.expired` | A session created through the API expired. Once per session. | Every plan |
 | `order.chargeback` | A chargeback on an order was opened, won or lost. Once per case and status. | Plans with webhooks |
 | `customer.credits.updated` | The store credit balance of an `externalId` customer changed. See [Credits](/en/developers/payments/credits#customer-credits-updated). | Pro and Business |
+| `delivery.completed`, `delivery.failed` | You reported the delivery of an order with the delivery report calls. See [Connect your own system](/en/developers/payments/own-system#4-report-the-delivery). | |
 
 <Note>
 `checkout.*` events are sent only for sessions created through the API. Your store's own cart payments are reported with the existing `order.*` events. If your plan does not include webhooks, `order.chargeback` is not sent and the delivery shows as "skipped".
@@ -31,10 +32,12 @@ Every webhook event comes from one catalog (version `2026-12`). Within a version
 | `checkout.completed` | A session created through the API completed. Once per session. | Store, app | `read_orders` | Every plan |
 | `checkout.expired` | A session created through the API expired. Once per session. | Store, app | `read_orders` | Every plan |
 | `delivery.requested` | A product delivered by webhook was bought. Once per order line. | Store | | Every plan |
+| `delivery.completed` | You reported an order as delivered with [Report a delivery as complete](/en/api-reference/orders/delivery-complete). | Store | | |
+| `delivery.failed` | You reported an order as not delivered with [Report a delivery as failed](/en/api-reference/orders/delivery-fail). | Store | | |
 | `app.installed` | The app was installed on a store. | App (own installation only) | | |
 | `app.uninstalled` | The app was uninstalled; no further events follow. | App (own installation only) | | |
 
-Coming later (in the catalog, not sent yet): `delivery.completed`, `player.joined`, `player.registered`, `player.linked`, `player.role_changed`, `subscription.created`, `subscription.renewed`, `subscription.cancelled`.
+Coming later (in the catalog, not sent yet): `player.joined`, `player.registered`, `player.linked`, `player.role_changed`, `subscription.created`, `subscription.renewed`, `subscription.cancelled`.
 
 <Note>
 App endpoints open with the app platform. An app receives only the events declared in its manifest and granted by the store owner, and manages its endpoints with the `webhooks:write` scope. For apps without the `read_customers` scope, customer name and e-mail are `null` in the body.
