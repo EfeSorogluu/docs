@@ -1,0 +1,184 @@
+---
+title: "Kendi sistemini bağla"
+description: "CrafterPayments'ı kendi faturalama sisteminizin ödeme altyapısı olarak kullanın: dinamik fiyat, krediyle yenileme, yükleme, teslimat bildirimi ve bonus kredi. Örnek: bir hosting şirketi."
+---
+
+Bazı satıcıların zaten kendi sistemi vardır: kendi faturalama ve kurulum sistemi olan bir hosting şirketi, planlı bir SaaS, lisans satan bir mağaza. Sisteminizi olduğu gibi tutar, CrafterPayments'ı yalnızca parayı almak, makbuzu kesmek ve vergi, iade ve itiraz kanıtını tek yerde tutmak için kullanırsınız. Alıcının Crafter mağaza kredisi tek bakiyedir.
+
+Bu sayfa tek bir örneği baştan sona izler: **Acme Hosting**, VPS planlarını kendi panelinden satıyor. Tüm örnekler [`@crafterpayments/node`](/tr/developers/sdk) 0.4.0 ve sunucunuzdaki gizli anahtarla çalışır.
+
+<Note>
+**"Krediden düş" diye bir endpoint yoktur.** Her harcama bir sipariştir; böylece vergi, fatura, iade ve itiraz kanıtı tek yolda kalır. Kredi harcamak şu demektir: dinamik fiyatlı bir checkout oturumu oluşturun, sonra [`pay-credits`](/tr/api-reference/checkout-sessions/pay-with-credits) ile ödeyin.
+</Note>
+
+## Neler var
+
+| Parça | Ne yapar | Referans |
+| --- | --- | --- |
+| Dinamik fiyat | Sipariş oluşurken satırın fiyatını sizin sisteminiz belirler. | [Oturum oluştur](/tr/api-reference/checkout-sessions/create) |
+| Oturum dışı kredi ödemesi | Yenilemeyi müşterinin kredisinden öder ve müşterinin onayını siparişe kaydeder. | [Oturumu krediyle öde](/tr/api-reference/checkout-sessions/pay-with-credits) |
+| Kredi yükleme | Alıcı istediği tutarı yükler. | [Krediler](/tr/developers/payments/credits) |
+| Teslimat bildirimi | Siparişi teslim ettiğinizi (ya da edemediğinizi) Crafter'a bildirir. | [Tamamlandı](/tr/api-reference/orders/delivery-complete), [Başarısız](/tr/api-reference/orders/delivery-fail) |
+| Kredi hediyesi | Bonus kredi ekler, örneğin SLA kredisi. | [Kredi ver](/tr/api-reference/credits/grant) |
+| Ürünler API'si | Katalog ürünlerini kendi sisteminizden oluşturur ve günceller. | [Oluştur](/tr/api-reference/products/create), [Güncelle](/tr/api-reference/products/update) |
+
+## 1. Ürünü hazırlayın
+
+Dinamik fiyatlı ürünün sabit fiyatı yoktur: `pricing` alanı, sisteminizin tahsil edebileceği aralığı söyler. Panelden ya da API ile oluşturun (`POST /v1/products`, Pro ve Business; doğrulama panelle aynıdır ve uyum incelemesini de içerir; bu yüzden yeni ürün satılabilmeden önce `reviewStatus: "review"` gösterebilir).
+
+```ts
+import { CrafterPayments } from '@crafterpayments/node';
+
+const crafter = new CrafterPayments(process.env.CRAFTER_SECRET_KEY!);
+
+await crafter.products.create({
+  name: 'VPS-4',
+  categoryId: 'CATEGORY_ID',
+  externalId: 'vps-4', // kendi ürün kimliğiniz, mağaza içinde benzersiz
+  pricing: { mode: 'dynamic', min: 10, max: 5000 }, // mağaza para birimi
+});
+```
+
+Dinamik fiyat kuralları:
+
+- Yalnızca Business paketinde (aksi halde `403 dynamic_price_plan_required`).
+- Üründe `min` ve `max` zorunludur, `0 < min <= max`.
+- Dinamik fiyatlı ürünler **yalnızca API ile** satılır: vitrinde ve herkese açık katalogda gizlenir, vitrin sepetine eklenemez.
+- Satır fiyatı kesindir: ürün indirimi, kampanya, toplu alım indirimi, kupon ve fiyat farkı uygulanmaz. Aynı dinamik ürünün birden çok satırı aynı fiyat ve açıklamayı taşımalıdır.
+- Mağaza başına günlük bir üst sınır (varsayılan yaklaşık 5000 USD karşılığı, UTC günü, test anahtarlarına uygulanmaz) dinamik fiyatlı oturumların toplamını sınırlar. Aşılırsa oturum `Retry-After` başlığıyla `429 dynamic_price_daily_cap` ile reddedilir; SDK bu hatayı yeniden denemez.
+- Bu sayfadaki tüm rotalar Pro ya da Business paketinde gizli anahtar gerektirir (Free planda `403 plan_feature_unavailable`); dinamik fiyat için Business gerekir.
+
+## 2. Yeni sipariş
+
+Sisteminizin hesapladığı fiyatla oturum oluşturun. `description` (1–120 düz karakter) sipariş satırına kaydedilir ve makbuzda ile fatura satırında ürün adından sonra yazdırılır (`<ürün adı> · <description>`).
+
+```ts
+const session = await crafter.checkoutSessions.create({
+  lineItems: [
+    {
+      productId: 'ext-or-crafter-product-id',
+      quantity: 1,
+      price: { amount: 349.9, description: 'VPS-4 · İstanbul · 1 ay' },
+    },
+  ],
+  customer: { externalId: 'user_42', email: 'buyer@example.com' },
+  successUrl: 'https://panel.acme-hosting.example/orders?session={CHECKOUT_SESSION_ID}',
+  cancelUrl: 'https://panel.acme-hosting.example/cart',
+  clientReferenceId: 'acme-order-1234',
+});
+// Alıcıyı session.url adresine yönlendirin; kartla ya da kredisiyle öder.
+```
+
+`successUrl` (ve `cancelUrl`) mağazanın izinli kaynaklarından birinde olmalıdır; aksi halde çağrı `checkout_return_url_not_allowed` ile düşer. `price` yalnızca gizli anahtarla çalışır. Vergi, komisyon, işlem ücreti, iade ve itiraz her zamanki gibi satır tutarı üzerinden hesaplanır.
+
+Ödeme tamamlanınca önce `checkout.completed`, sonra `delivery.requested` alırsınız. Hizmeti sisteminizde kurun, ardından teslimatı bildirin (aşağıdaki 4. adım).
+
+## 3. Yenileme: kredi ya da ödeme bağlantısı
+
+Yenileme, sisteminizin alıcı yokken oluşturduğu yeni bir dinamik oturumdur. Önce müşterinin kredisini deneyin; yetmezse barındırılan ödeme bağlantısını gönderin.
+
+```ts
+import { InsufficientCreditsError } from '@crafterpayments/node';
+
+const renewal = await crafter.checkoutSessions.create({
+  lineItems: [
+    { productId: 'ext-or-crafter-product-id', quantity: 1, price: { amount: 349.9, description: 'VPS-4 · İstanbul · yenileme' } },
+  ],
+  customer: { externalId: 'user_42' },
+  successUrl: 'https://panel.acme-hosting.example/renewed',
+});
+
+try {
+  const paid = await crafter.checkoutSessions.payWithCredits(renewal.id, {
+    billingCountry: 'TR',
+    digitalContentWaiver: { accepted: true, textVersion: 'v1', locale: 'tr' },
+    preContractConfirmation: { accepted: true, textVersion: 'v1', locale: 'tr' },
+    offSession: {
+      reason: 'renewal',
+      consentedAt: '2026-12-01T10:00:00Z', // müşterinin otomatik yenilemeyi kabul ettiği an
+      consentReference: 'acme-autorenew-123', // bu onayın sizdeki kaydı
+    },
+  });
+  // paid.orderId: yenilemeyi kurun, sonra teslimatı bildirin
+} catch (error) {
+  if (error instanceof InsufficientCreditsError) {
+    // Kredi yetmiyor: renewal.url adresini müşteriye e-postayla gönderin (barındırılan sayfa, kart ya da kredi)
+  } else {
+    throw error;
+  }
+}
+```
+
+Onay, kartlı akıştaki gibi çalışır: onayları **kendi sitenizde siz toplarsınız**, sonra gövdede `billingCountry`, `digitalContentWaiver`, `preContractConfirmation` ve mağaza istiyorsa `ageDeclaration` (her biri `{ accepted: true, textVersion, locale }`) gönderirsiniz; yenilemede ayrıca `offSession` kaydı eklenir. Oturum dışı yenilemelerde de bu onayları siz topladığınız şekilde göndermeniz gerekir. `offSession` kaydı siparişe yazılır ve itiraz kanıtına eklenir. `consentedAt` geçmişte olmalı, `consentReference` 1–100 karakter olmalıdır. `offSession` olmadan çağrı eskisi gibi çalışır.
+
+## 4. Teslimatı bildirin
+
+Crafter, hizmeti sisteminizde ne zaman kurduğunuzu bilemez. Ona söyleyin:
+
+```ts
+await crafter.orders.delivery.complete(orderId, { reference: 'vps-1042', note: 'İstanbul’da kuruldu' });
+
+// kurulum başarısız olduysa
+await crafter.orders.delivery.fail(orderId, { reason: 'Seçilen bölgede kapasite yok', retryable: true });
+```
+
+İki çağrı da teslimat raporunu döner: `{ id, object: "order_delivery", state, reference, note, reason, retryable, reportedAt }`.
+
+- Çağrılar idempotent'tir ve `Idempotency-Key` gerektirmez: aynı durumu yeniden bildirmek saklanan raporu döner ve yeni olay göndermez.
+- `retryable: true` ile bildirilen başarısızlık sonradan tamamlanabilir. Diğer tüm durum değişiklikleri (yeniden denenemez başarısızlıktan sonra tamamlama, tamamlandıktan sonra başarısız bildirme) `409 delivery_state_conflict` döner.
+- Sipariş kimliği, kartlı sipariş ya da kredi siparişi (`CRF-…`) kimliğidir. Sipariş tamamlanmış olmalı ve anahtarınızın moduna ait olmalıdır, aksi halde `404 order_not_found`.
+- Sipariş panelde teslim edildi ya da başarısız olarak görünür. Teslim zamanı itiraz kanıtı olarak kullanılır.
+- `delivery.completed` ve `delivery.failed` webhook'ları mağaza webhook uç noktalarınıza gönderilir (bkz. [Webhook'lar](/tr/developers/payments/webhooks)).
+
+## 5. Yükleme
+
+Müşteri, sonraki yenilemeler için serbest tutarlı bir yükleme oturumuyla kredi ekleyebilir. Bu, var olan `credit_topup` akışıdır; bkz. [Krediler](/tr/developers/payments/credits).
+
+```ts
+const topUp = await crafter.checkoutSessions.create({
+  purpose: 'credit_topup',
+  amount: 100, // mağaza para birimi
+  customer: { externalId: 'user_42' },
+  successUrl: 'https://panel.acme-hosting.example/wallet',
+});
+```
+
+## 6. Kredi vermek mi, iade mi?
+
+| Ne yapmak istiyorsunuz | Kullanın |
+| --- | --- |
+| Müşteriye ekstra bir şey vermek (SLA kredisi, jest, tazminat) | [`customers.credits.grant`](/tr/api-reference/credits/grant): **bonus kredi** ekler |
+| Müşterinin ödediği siparişin parasını iade etmek | `refunds.create` (`POST /v1/refunds`): siparişi iade eder |
+
+```ts
+await crafter.customers.credits.grant('user_42', {
+  amount: 25,
+  reason: 'compensation', // 'manual' | 'goodwill' | 'compensation'
+  note: 'Aralık SLA kredisi',
+});
+```
+
+Verilen kredi (`201`, kimlik `cg_…`; test anahtarıyla test bakiyesine yazılır) bonus kredidir, ödenmiş bakiye değildir; bu yüzden müşteriye ödenecek bir borç doğurmaz. **Ödenmiş siparişi iade etmek için kredi vermeyin**: ödenmiş siparişlerin iadesi `POST /v1/refunds` ile yapılmalıdır; işlem ücreti, vergi ve itiraz kaydı orada ele alınır.
+
+## Hatalar
+
+| Durum | `type` | Ne zaman |
+| --- | --- | --- |
+| 400 | `price_required` | Ürün dinamik fiyatlı ve satırda `price` yok. |
+| 400 | `price_not_allowed` | Sabit fiyatlı ürün için `price` gönderildi. |
+| 400 | `price_out_of_range` | `price.amount`, ürünün `min`–`max` aralığının dışında. |
+| 403 | `dynamic_price_plan_required` | Çalışma alanı Business paketinde değil. |
+| 429 | `dynamic_price_daily_cap` | Mağazanın bugünkü (UTC) dinamik fiyat toplamı günlük sınırı aşacak (`Retry-After`, `details.retryAfter`). |
+| 409 | `delivery_state_conflict` | Teslimat zaten ters sonuçla bildirildi (`details.state`, `details.retryable`). |
+| 400 | `product_pricing_invalid` | Dinamik ürün için `0 < min <= max` olan `min` ve `max` gerekir. |
+| 400 | `off_session_consent_invalid` | `offSession` kaydı geçersiz. |
+| 400 | `credit_grant_limit_exceeded` | Kredi hediyesi çağrı başına üst sınırı aşıyor (`details.max`). |
+| 409 | `product_exists` | Bu `externalId` ile bir ürün zaten var. |
+
+Diğer hatalar [Hata tipleri](/tr/api-reference/introduction#hata-tipleri) altında listelenir.
+
+## Sonraki adımlar
+
+- `checkout.completed`, `delivery.requested`, `delivery.completed` ve `delivery.failed` için [Webhook'lar](/tr/developers/payments/webhooks).
+- Bakiyeler, paketler ve yüklemeler için [Krediler](/tr/developers/payments/credits).
+- Akışı test anahtarıyla denemek için [Test modu](/tr/developers/payments/test-mode). Test modunda `pay-credits` `orderId: "test_order_…"` döner ve sipariş oluşturmaz; bu yüzden bu sipariş için teslimat bildirimi `404 order_not_found` döner. Teslimat bildirimleri canlı siparişlerde çalışır; bir test mağazasının canlı siparişleriyle deneyin ya da test modunda atlayın.

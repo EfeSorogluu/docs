@@ -35,11 +35,11 @@ Gizli anahtar gerekir. Oturum, `customer.externalId` ile oluşturulmuş açık b
 </ParamField>
 
 <ParamField body="ageDeclaration" type="object">
-  `{ accepted: true, textVersion, locale }`: alıcının yaş beyanı.
+  `{ accepted: true, textVersion, locale }`: alıcının yaş beyanı. Mağaza istiyorsa zorunludur (`age_declaration_required`).
 </ParamField>
 
-<ParamField body="preContractConfirmation" type="object">
-  `{ accepted: true, textVersion, locale }`: ön bilgilendirme onayı. Yalnızca `billingCountry` `TR` ise zorunludur.
+<ParamField body="preContractConfirmation" type="object" required>
+  `{ accepted: true, textVersion, locale }`: müşterinin ödemeden önce ön bilgilendirmeyi gördüğünün onayı. Kendi sitenizde toplarsınız; oturum dışı yenilemelerde de gereklidir.
 </ParamField>
 
 <ParamField body="expectedAmount" type="number">
@@ -48,6 +48,22 @@ Gizli anahtar gerekir. Oturum, `customer.externalId` ile oluşturulmuş açık b
 
 <ParamField body="coupon" type="string">
   Sepete uygulanacak kupon kodu.
+</ParamField>
+
+<ParamField body="offSession" type="object">
+  Alıcı yokken başlattığınız ödeme (örneğin yenileme) için onay kaydı. Siparişe (`offSessionConsent`) yazılır ve itiraz kanıtına eklenir. Geçersiz kayıt `400 off_session_consent_invalid` ile reddedilir. Olmadan çağrı eskisi gibi çalışır.
+
+  <Expandable title="alanlar">
+    <ParamField body="reason" type="string" required>
+      `renewal`, `auto_topup_spend` ya da `other`.
+    </ParamField>
+    <ParamField body="consentedAt" type="string" required>
+      Müşterinin onayı verdiği an, ISO 8601. Geçmişte olmalı.
+    </ParamField>
+    <ParamField body="consentReference" type="string" required>
+      Onayın sizdeki referansı, 1–100 karakter (örneğin otomatik yenileme kaydının kimliği).
+    </ParamField>
+  </Expandable>
 </ParamField>
 
 ### Yanıt
@@ -63,7 +79,7 @@ Gizli anahtar gerekir. Oturum, `customer.externalId` ile oluşturulmuş açık b
 
 ### Olası hatalar
 
-`insufficient_credits` (402, `details`: `balance`, `required`, `currency`), `checkout_session_not_open` (409), `checkout_amount_changed` (409), `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required` (400), `checkout_session_not_found` (404), `plan_feature_unavailable` (403), `api_key_invalid`, `too_many_requests`.
+`insufficient_credits` (402, `details`: `balance`, `required`, `currency`), `checkout_session_not_open` (409), `checkout_amount_changed` (409), `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required`, `off_session_consent_invalid` (400), `checkout_session_not_found` (404), `plan_feature_unavailable` (403), `api_key_invalid`, `too_many_requests`.
 
 <RequestExample>
 
@@ -76,8 +92,27 @@ curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-cr
   -d '{
     "billingCountry": "DE",
     "digitalContentWaiver": { "accepted": true, "textVersion": "v1", "locale": "tr" },
+    "preContractConfirmation": { "accepted": true, "textVersion": "v1", "locale": "tr" },
     "ageDeclaration": { "accepted": true, "textVersion": "v1", "locale": "tr" },
     "expectedAmount": 10
+  }'
+```
+
+```bash curl (yenileme)
+curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-credits \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: renew_1234" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "billingCountry": "DE",
+    "digitalContentWaiver": { "accepted": true, "textVersion": "v1", "locale": "tr" },
+    "preContractConfirmation": { "accepted": true, "textVersion": "v1", "locale": "tr" },
+    "offSession": {
+      "reason": "renewal",
+      "consentedAt": "2026-12-01T10:00:00Z",
+      "consentReference": "autorenew-123"
+    }
   }'
 ```
 

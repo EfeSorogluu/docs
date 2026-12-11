@@ -163,7 +163,7 @@ The buyer is credited `amount` credits once the payment succeeds (1 credit = 1 c
 
 `POST https://api.crafterpayments.com/v1/checkout/sessions/{id}/pay-credits`
 
-The session is a cart session created with `customer.externalId`. You collect the same confirmations as in the card flow on your own site (the buyer's billing country, the digital content waiver and, when you ask for it, the age declaration; the pre-contract confirmation only when the billing country is Türkiye) and send them in the body. You can also send `expectedAmount` (the call fails with `409 checkout_amount_changed` if the amount to charge differs) and `coupon`:
+The session is a cart session created with `customer.externalId`. You collect the same confirmations as in the card flow on your own site (the buyer's billing country, the digital content waiver and, when you ask for it, the pre-contract confirmation and, when the store requires it, the age declaration) and send them in the body. You can also send `expectedAmount` (the call fails with `409 checkout_amount_changed` if the amount to charge differs) and `coupon`:
 
 ```bash
 curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-credits \
@@ -174,6 +174,7 @@ curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-cr
   -d '{
     "billingCountry": "DE",
     "digitalContentWaiver": { "accepted": true, "textVersion": "v1", "locale": "en" },
+    "preContractConfirmation": { "accepted": true, "textVersion": "v1", "locale": "en" },
     "ageDeclaration": { "accepted": true, "textVersion": "v1", "locale": "en" },
     "expectedAmount": 10,
     "coupon": "WINTER"
@@ -207,6 +208,22 @@ curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-cr
 ```
 
 Show the buyer a top-up (step 3) and try again.
+
+### Renewals and off-session payments
+
+When you pay without the buyer present (for example a renewal), add an `offSession` record to the `pay-credits` body: `{ "reason": "renewal" | "auto_topup_spend" | "other", "consentedAt": "…", "consentReference": "…" }`. It is stored on the order and used as dispute evidence. See [Pay a session with credits](/en/api-reference/checkout-sessions/pay-with-credits) and [Connect your own system](/en/developers/payments/own-system).
+
+## 5. Grant bonus credits
+
+`POST https://api.crafterpayments.com/v1/customers/{externalId}/credits/grant`
+
+Adds **bonus credits** (never paid balance) to a customer, for example an SLA credit. Body: `{ "amount": 25, "reason": "manual" | "goodwill" | "compensation", "note": "…" }`, with an `Idempotency-Key` header; `reason` is required, `amount` has at most 2 decimals and `note` up to 200 characters. Above the per-call limit (default 500 USD equivalent) the call fails with `400 credit_grant_limit_exceeded`. The response (`201`) is the balance body of step 2 plus a `grant` object (`id` is `cg_…`). With a test key the grant goes to the test balance. A `customer.credits.updated` event with `reason: "manual"` is sent. See [Grant credits](/en/api-reference/credits/grant).
+
+Refunds of paid orders must use `POST /v1/refunds`, not a grant.
+
+## Spending credits from your own system
+
+There is no endpoint that debits a balance directly. Every spend is an order: create a checkout session with a dynamic price ([Connect your own system](/en/developers/payments/own-system)) and pay it with step 4.
 
 ## Webhooks
 
@@ -255,7 +272,7 @@ Sent every time a balance changes.
 }
 ```
 
-`reason` is `topup`, `purchase` or `manual` (a change made by the store in the dashboard). A refund back to the balance is not sent as an event today. `orderId` and `sessionId` are present when they apply. Apps receive this event with the `read_balance` scope.
+`reason` is `topup`, `purchase` or `manual` (a change made by the store in the dashboard, or a credit grant through the API). A refund back to the balance is not sent as an event today. `orderId` and `sessionId` are present when they apply. Apps receive this event with the `read_balance` scope.
 
 ## Crates and keys
 
@@ -282,6 +299,8 @@ The product badge reads "Crate: rewards are in-game items, not redeemable for ca
 | 400 | `credit_pack_required`, `customer_external_id_required`, `store_test_mode_top_up_unavailable` | Missing `creditPackId` or `customer.externalId`, or the store cannot top up in test mode. |
 | 403 | `balance_top_up_unavailable` | Top-up is switched off for the store. |
 | 422 | `topup_amount_out_of_range` | The pack price or the free amount is outside the allowed top-up range. For a free amount, `details`: `min`, `max`, `currency`. |
+| 400 | `credit_grant_limit_exceeded` | A credit grant is above the per-call limit. `details`: `max`, `currency`. |
+| 400 | `off_session_consent_invalid` | The `offSession` record of `pay-credits` is invalid (`consentedAt` must be in the past, `consentReference` is required). |
 | 400 | `credit_free_amount_disabled` | A `credit_topup` session was requested but the seller has not enabled free amount. |
 | 403 | `random_reward_age_required` | The session holds a crate, key or loot box and the 18+ confirmation is missing. Raised on pay (card pay and `pay-credits`). |
 | 403 | `random_reward_region_blocked` | The buyer is in Belgium or the Netherlands and the session holds a random-reward product. Raised on pay (card pay and `pay-credits`). |
@@ -302,4 +321,4 @@ A balance belongs to the customer record it was created on. A buyer who signs in
 
 ## SDKs
 
-`@crafterpayments/node` has `creditPacks.list()`, `customers.credits(externalId)`, `checkoutSessions.create({ purpose: "credit_pack" | "credit_topup", … })`, `checkoutSessions.payWithCredits(id, body)` and `InsufficientCreditsError`. `@crafterpayments/react` has the `useCredits(externalId)` hook. See the SDK READMEs for examples.
+`@crafterpayments/node` has `creditPacks.list()`, `customers.credits(externalId)`, `checkoutSessions.create({ purpose: "credit_pack" | "credit_topup", … })`, `checkoutSessions.payWithCredits(id, body)` (with `offSession` for renewals), `customers.credits.grant(externalId, body)` and `InsufficientCreditsError`. `@crafterpayments/react` has the `useCredits(externalId)` hook. See the SDK READMEs for examples.

@@ -163,7 +163,7 @@ Tutarı alıcı belirlesin istiyorsanız `creditPackId` yerine `purpose: "credit
 
 `POST https://api.crafterpayments.com/v1/checkout/sessions/{id}/pay-credits`
 
-Oturum, `customer.externalId` ile oluşturulmuş bir sepet oturumudur. Kart akışındaki onayların aynısını kendi sitenizde toplar ve gövdede gönderirsiniz (alıcının fatura ülkesi, dijital içerik cayma feragati, istiyorsanız yaş beyanı; ön bilgilendirme onayı yalnızca fatura ülkesi Türkiye ise). İsteğe bağlı `expectedAmount` (tahsil edilecek tutar farklıysa çağrı `409 checkout_amount_changed` ile düşer) ve `coupon` da gönderebilirsiniz:
+Oturum, `customer.externalId` ile oluşturulmuş bir sepet oturumudur. Kart akışındaki onayların aynısını kendi sitenizde toplar ve gövdede gönderirsiniz (alıcının fatura ülkesi, dijital içerik cayma feragati, ön bilgilendirme onayı ve mağaza istiyorsa yaş beyanı). İsteğe bağlı `expectedAmount` (tahsil edilecek tutar farklıysa çağrı `409 checkout_amount_changed` ile düşer) ve `coupon` da gönderebilirsiniz:
 
 ```bash
 curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-credits \
@@ -174,6 +174,7 @@ curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-cr
   -d '{
     "billingCountry": "DE",
     "digitalContentWaiver": { "accepted": true, "textVersion": "v1", "locale": "tr" },
+    "preContractConfirmation": { "accepted": true, "textVersion": "v1", "locale": "tr" },
     "ageDeclaration": { "accepted": true, "textVersion": "v1", "locale": "tr" },
     "expectedAmount": 10,
     "coupon": "WINTER"
@@ -207,6 +208,22 @@ curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-cr
 ```
 
 Alıcıya bir yükleme gösterin (3. adım) ve yeniden deneyin.
+
+### Yenileme ve oturum dışı ödemeler
+
+Alıcı yokken ödeme yaptığınızda (örneğin yenileme), `pay-credits` gövdesine bir `offSession` kaydı ekleyin: `{ "reason": "renewal" | "auto_topup_spend" | "other", "consentedAt": "…", "consentReference": "…" }`. Siparişe yazılır ve itiraz kanıtı olarak kullanılır. Bkz. [Oturumu krediyle öde](/tr/api-reference/checkout-sessions/pay-with-credits) ve [Kendi sistemini bağla](/tr/developers/payments/own-system).
+
+## 5. Bonus kredi verin
+
+`POST https://api.crafterpayments.com/v1/customers/{externalId}/credits/grant`
+
+Bir müşteriye **bonus kredi** (ödenmiş bakiye değil) ekler, örneğin SLA kredisi. Gövde: `{ "amount": 25, "reason": "manual" | "goodwill" | "compensation", "note": "…" }`, `Idempotency-Key` başlığıyla; `reason` zorunludur, `amount` en fazla 2 ondalık taşır, `note` en fazla 200 karakterdir. Çağrı başına üst sınır (varsayılan 500 USD karşılığı) aşılırsa çağrı `400 credit_grant_limit_exceeded` ile düşer. Yanıt (`201`), 2. adımdaki bakiye gövdesi ve ek olarak bir `grant` nesnesidir (`id`, `cg_…` biçimindedir). Test anahtarıyla verilen kredi test bakiyesine yazılır. `reason: "manual"` ile bir `customer.credits.updated` olayı gönderilir. Bkz. [Kredi ver](/tr/api-reference/credits/grant).
+
+Ödenmiş siparişlerin iadesi kredi vermekle değil, `POST /v1/refunds` ile yapılmalıdır.
+
+## Kendi sisteminizden kredi harcamak
+
+Bakiyeyi doğrudan düşen bir endpoint yoktur. Her harcama bir sipariştir: dinamik fiyatlı bir checkout oturumu oluşturun ([Kendi sistemini bağla](/tr/developers/payments/own-system)) ve 4. adımla ödeyin.
 
 ## Webhook'lar
 
@@ -255,7 +272,7 @@ Bir bakiye her değiştiğinde gönderilir.
 }
 ```
 
-`reason`: `topup`, `purchase` veya `manual` (mağazanın panelden yaptığı değişiklik). Bakiyeye iade bugün olay olarak gönderilmez. `orderId` ve `sessionId` geçerliyse bulunur. Uygulamalar bu olayı `read_balance` kapsamıyla alır.
+`reason`: `topup`, `purchase` veya `manual` (mağazanın panelden yaptığı değişiklik ya da API ile verilen kredi). Bakiyeye iade bugün olay olarak gönderilmez. `orderId` ve `sessionId` geçerliyse bulunur. Uygulamalar bu olayı `read_balance` kapsamıyla alır.
 
 ## Sandık ve anahtarlar
 
@@ -282,6 +299,8 @@ Rastgele ödül veren ürünler (sandık, anahtar, loot box) kartla ya da krediy
 | 400 | `credit_pack_required`, `customer_external_id_required`, `store_test_mode_top_up_unavailable` | `creditPackId` ya da `customer.externalId` eksik veya mağaza test modunda yükleme yapamıyor. |
 | 403 | `balance_top_up_unavailable` | Mağazada bakiye yükleme kapalı. |
 | 422 | `topup_amount_out_of_range` | Paket fiyatı ya da serbest tutar izin verilen yükleme aralığının dışında. Serbest tutarda `details`: `min`, `max`, `currency`. |
+| 400 | `credit_grant_limit_exceeded` | Kredi hediyesi çağrı başına üst sınırı aşıyor. `details`: `max`, `currency`. |
+| 400 | `off_session_consent_invalid` | `pay-credits` içindeki `offSession` kaydı geçersiz (`consentedAt` geçmişte olmalı, `consentReference` zorunlu). |
 | 400 | `credit_free_amount_disabled` | `credit_topup` oturumu istendi ama satıcı serbest tutarı açmamış. |
 | 403 | `random_reward_age_required` | Oturumda sandık, anahtar ya da loot box var ve 18+ onayı eksik. Ödeme sırasında (kartlı ödeme ve `pay-credits`) döner. |
 | 403 | `random_reward_region_blocked` | Alıcı Belçika ya da Hollanda'da ve oturumda rastgele ödüllü ürün var. Ödeme sırasında (kartlı ödeme ve `pay-credits`) döner. |
@@ -302,4 +321,4 @@ Bakiye, oluşturulduğu müşteri kaydına aittir. Crafter vitrininize giriş ya
 
 ## SDK'lar
 
-`@crafterpayments/node` içinde `creditPacks.list()`, `customers.credits(externalId)`, `checkoutSessions.create({ purpose: "credit_pack" | "credit_topup", … })`, `checkoutSessions.payWithCredits(id, body)` ve `InsufficientCreditsError` vardır. `@crafterpayments/react` içinde `useCredits(externalId)` hook'u vardır. Örnekler için SDK README dosyalarına bakın.
+`@crafterpayments/node` içinde `creditPacks.list()`, `customers.credits(externalId)`, `checkoutSessions.create({ purpose: "credit_pack" | "credit_topup", … })`, `checkoutSessions.payWithCredits(id, body)` (yenileme için `offSession` ile), `customers.credits.grant(externalId, body)` ve `InsufficientCreditsError` vardır. `@crafterpayments/react` içinde `useCredits(externalId)` hook'u vardır. Örnekler için SDK README dosyalarına bakın.

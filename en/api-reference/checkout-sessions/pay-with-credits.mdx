@@ -35,11 +35,11 @@ The call is **idempotent**: a second request for the same session returns the sa
 </ParamField>
 
 <ParamField body="ageDeclaration" type="object">
-  `{ accepted: true, textVersion, locale }`: the buyer's age declaration.
+  `{ accepted: true, textVersion, locale }`: the buyer's age declaration. Required when the store requires it (`age_declaration_required`).
 </ParamField>
 
-<ParamField body="preContractConfirmation" type="object">
-  `{ accepted: true, textVersion, locale }`: the pre-contract information confirmation. Required only when `billingCountry` is `TR`.
+<ParamField body="preContractConfirmation" type="object" required>
+  `{ accepted: true, textVersion, locale }`: the confirmation that the customer saw the pre-contract information before paying. You collect it on your own site, also for off-session renewals.
 </ParamField>
 
 <ParamField body="expectedAmount" type="number">
@@ -48,6 +48,22 @@ The call is **idempotent**: a second request for the same session returns the sa
 
 <ParamField body="coupon" type="string">
   A coupon code to apply to the cart.
+</ParamField>
+
+<ParamField body="offSession" type="object">
+  Consent record for a payment you start without the buyer present, such as a renewal. Stored on the order (`offSessionConsent`) and included in dispute evidence. An invalid record fails with `400 off_session_consent_invalid`. Without it the call behaves as before.
+
+  <Expandable title="fields">
+    <ParamField body="reason" type="string" required>
+      `renewal`, `auto_topup_spend` or `other`.
+    </ParamField>
+    <ParamField body="consentedAt" type="string" required>
+      When the customer gave the consent, ISO 8601. Must be in the past.
+    </ParamField>
+    <ParamField body="consentReference" type="string" required>
+      Your own reference of the consent, 1–100 characters (for example the id of the auto-renew record).
+    </ParamField>
+  </Expandable>
 </ParamField>
 
 ### Response
@@ -63,7 +79,7 @@ The call is **idempotent**: a second request for the same session returns the sa
 
 ### Possible errors
 
-`insufficient_credits` (402, `details`: `balance`, `required`, `currency`), `checkout_session_not_open` (409), `checkout_amount_changed` (409), `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required` (400), `checkout_session_not_found` (404), `plan_feature_unavailable` (403), `api_key_invalid`, `too_many_requests`.
+`insufficient_credits` (402, `details`: `balance`, `required`, `currency`), `checkout_session_not_open` (409), `checkout_amount_changed` (409), `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required`, `off_session_consent_invalid` (400), `checkout_session_not_found` (404), `plan_feature_unavailable` (403), `api_key_invalid`, `too_many_requests`.
 
 <RequestExample>
 
@@ -76,8 +92,27 @@ curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-cr
   -d '{
     "billingCountry": "DE",
     "digitalContentWaiver": { "accepted": true, "textVersion": "v1", "locale": "en" },
+    "preContractConfirmation": { "accepted": true, "textVersion": "v1", "locale": "en" },
     "ageDeclaration": { "accepted": true, "textVersion": "v1", "locale": "en" },
     "expectedAmount": 10
+  }'
+```
+
+```bash curl (renewal)
+curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-credits \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: renew_1234" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "billingCountry": "DE",
+    "digitalContentWaiver": { "accepted": true, "textVersion": "v1", "locale": "en" },
+    "preContractConfirmation": { "accepted": true, "textVersion": "v1", "locale": "en" },
+    "offSession": {
+      "reason": "renewal",
+      "consentedAt": "2026-12-01T10:00:00Z",
+      "consentReference": "autorenew-123"
+    }
   }'
 ```
 

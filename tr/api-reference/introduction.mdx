@@ -115,6 +115,18 @@ Hata yanıtı her zaman aynı biçimdedir:
 | 403 | `api_key_wrong_type` | Bu uç nokta diğer anahtar türünü ister. `details.expected`. | This endpoint requires a different API key type. Check details.expected. |
 | 403 | `api_key_exposed` | Gizli anahtar tarayıcıdan (`Origin` başlığıyla) kullanıldı. | Secret keys cannot be used from a browser. The key may be exposed; create a new key in the dashboard. |
 | 403 | `checkout_origin_not_allowed` | `/public` okumasında `Origin` izinli değil. | This origin is not allowed to access the checkout session. |
+| 400 | `price_required` | Dinamik fiyatlı ürün için satırda `price` gerekir. | This product is priced per order. Send price.amount and price.description on the line. |
+| 400 | `price_not_allowed` | Sabit fiyatlı ürün için `price` gönderildi. (Yayınlanabilir anahtar zaten `api_key_wrong_type` ile reddedilir.) | A line price is only accepted for dynamic-price products and only with a secret key. |
+| 400 | `product_pricing_invalid` | Ürün fiyatlandırması geçersiz: dinamik fiyat için `0 < min <= max` olan `min` ve `max` gerekir. | The pricing is invalid. A dynamic price needs min and max with 0 < min <= max. |
+| 400 | `off_session_consent_invalid` | `pay-credits` içindeki `offSession` kaydı geçersiz. | The off-session consent is invalid. consentedAt must be in the past and consentReference is required. |
+| 400 | `credit_grant_limit_exceeded` | Kredi hediyesi çağrı başına üst sınırı aşıyor. `details.max`, `details.currency`. | The grant is above the per-call limit. See details.max and details.currency. |
+| 400 | `ownership_attestation_required` | Bu oyunların ürünleri için sahiplik onayı gerekir (`details.games`). | Products of these games need the ownership attestation. Send ownershipAttested: true. See details.games. |
+| 400 | `game_product_rule_violation` | Ürün, oyunun içerik kurallarını ihlal ediyor (`details.violations`). | The product breaks the content rules of its game. See details.violations. |
+| 400 | `store_age_rating_required` | Önce panelde mağaza yaş derecelendirmesi ayarlanmalı (`details.games`). | Set the store age rating in the dashboard before selling products of these games. See details.games. |
+| 400 | `pre_contract_confirmation_required` | `pay-credits` için `preContractConfirmation` gerekir. | Send preContractConfirmation: the customer confirmed the pre-contract information before paying. |
+| 400 | `age_declaration_required` | Mağaza istediği için `pay-credits` için `ageDeclaration` gerekir. | Send ageDeclaration: this store requires the customer to declare their age before paying. |
+| 400 | `price_out_of_range` | `price.amount`, ürünün `pricing.min`–`pricing.max` aralığının dışında. | The price is outside the minimum and maximum the product allows. See details.min and details.max. |
+| 403 | `dynamic_price_plan_required` | Dinamik fiyat Business paketi gerektirir. | Dynamic prices are available on the Business plan only. |
 | 403 | `plan_feature_unavailable` | Özellik paketinizde yok (ör. gömülü mod; Business gerekir). | This feature is not available on the current plan. See details.requiredPlan. |
 | 403 | `plan_limit_reached` | Paketinizin aylık oturum kotası doldu. | The plan limit for this feature has been reached. See details.limit. |
 | 404 | `checkout_session_not_found` | Oturum yok, başka mağazanın ya da diğer modun oturumu, ya da `X-Client-Secret` yanlış. | No such checkout session. |
@@ -124,6 +136,10 @@ Hata yanıtı her zaman aynı biçimdedir:
 | 409 | `checkout_session_not_open` | Oturum iptal edilemez (tamamlandı ya da süresi doldu). `details.status`. | This checkout session is no longer open. |
 | 409 | `checkout_payment_in_progress` | Ödeme işleniyor; oturum şu an iptal edilemez. | A payment for this checkout session is being processed. Try again shortly. |
 | 409 | `checkout_already_paid` | Oturum zaten ödenmiş; iptal edilemez. | This checkout session has already been paid. |
+| 404 | `order_not_found` | Bu anahtarın modunda böyle bir sipariş yok ya da sipariş tamamlanmamış (teslimat bildirimleri). | No such order. |
+| 409 | `delivery_state_conflict` | Siparişin teslimatı zaten ters sonuçla bildirildi. `details.state`, `details.retryable`. | The delivery of this order was already reported with the opposite result. See details.state. |
+| 409 | `product_exists` | Bu `externalId` ile bir ürün zaten var. | A product with this externalId already exists. |
+| 429 | `dynamic_price_daily_cap` | Mağazanın bugünkü (UTC) dinamik fiyat toplamı günlük sınırı aşacak. `Retry-After` başlığı ve `details.retryAfter`. | The daily dynamic-price total of this store has been reached. See details.cap and details.retryAfter. |
 | 429 | `too_many_requests` | Dakikalık istek sınırı aşıldı. `details.limit`, `details.windowSeconds`, `Retry-After`. | Too many requests. Retry after the Retry-After delay. |
 | 500 | `internal_server_error` | Beklenmeyen hata. | An internal error occurred. |
 

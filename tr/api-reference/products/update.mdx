@@ -1,0 +1,45 @@
+---
+title: "Ürün güncelle"
+description: "Kendi sisteminizden, panelle aynı doğrulamayla katalog ürününü değiştirir."
+api: "PATCH https://api.crafterpayments.com/v1/products/{id}"
+playground: "none"
+---
+
+Gizli anahtar gerekir. Yalnızca Pro ve Business (Free planda `403 plan_feature_unavailable`). Değişiklik, panel ürün düzenleyicisiyle aynı doğrulamadan ve servisten geçer.
+
+<ParamField path="id" type="string" required>
+  Crafter ürün kimliği ya da ürünü kendi kimliğinizle belirtmek için `ext:<externalId>` (örneğin `ext:vps-4`).
+</ParamField>
+
+<ParamField header="Authorization" type="string" required>
+  `Bearer cp_sk_…`
+</ParamField>
+
+<ParamField header="Idempotency-Key" type="string">
+  Bu çağrıda isteğe bağlı. `@crafterpayments/node` bir tane gönderir.
+</ParamField>
+
+### Gövde
+
+[Ürün oluştur](/tr/api-reference/products/create) ile aynı alanlar: `name`, `description`, `price`, `pricing`, `categoryId`, `externalId`, `active`, `taxCategory`. Yalnızca değiştirmek istediklerinizi gönderin (`ownershipAttested` dahil; bkz. [Ürün oluştur](/tr/api-reference/products/create#gövde)). `externalId` değiştirilemez (`400`). `200 OK` ile [Ürün oluştur](/tr/api-reference/products/create#yanıt) ile aynı ürün nesnesini döner.
+
+### Olası hatalar
+
+`validation_failed` (400), `product_pricing_invalid` (400), `ownership_attestation_required`, `game_product_rule_violation` (`details.violations`), `store_age_rating_required` (`details.games`),  `dynamic_price_plan_required` (403), `plan_feature_unavailable` (403), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+
+<RequestExample>
+
+```bash curl
+curl -X PATCH https://api.crafterpayments.com/v1/products/ext:vps-4 \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: product_vps-4_inactive" \
+  -H "Content-Type: application/json" \
+  -d '{ "active": false }'
+```
+
+```ts Node
+await crafter.products.update('ext:vps-4', { active: false });
+```
+
+</RequestExample>

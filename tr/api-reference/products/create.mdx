@@ -1,0 +1,113 @@
+---
+title: "Ürün oluştur"
+description: "Kendi sisteminizden, panelle aynı doğrulamayla katalog ürünü oluşturur."
+api: "POST https://api.crafterpayments.com/v1/products"
+playground: "none"
+---
+
+Gizli anahtar gerekir. Yalnızca Pro ve Business (Free planda `403 plan_feature_unavailable`); dinamik fiyatlı ürün için Business gerekir. Ürün, panel ürün düzenleyicisiyle birebir aynı doğrulamadan ve servisten geçer: uyum inceleme kuyruğu (yanıttaki `reviewStatus`), yasaklı kategoriler ve LLC mağazalarda rastgele ödül (sandık ve anahtar) adı kuralı dahil. API ile oluşturulan ürünler webhook ile teslim edilir (`delivery.requested`).
+
+`externalId` mağaza içinde benzersizdir. `externalId`'si zaten olan bir ürün oluşturmak `409 product_exists` döner; değiştirmek için `ext:<externalId>` ile [Ürün güncelle](/tr/api-reference/products/update) kullanın.
+
+<ParamField header="Authorization" type="string" required>
+  `Bearer cp_sk_…`
+</ParamField>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  İstek başına benzersiz değer, 1–255 karakter.
+</ParamField>
+
+### Gövde
+
+<ParamField body="name" type="string" required>
+  Ürün adı.
+</ParamField>
+
+<ParamField body="description" type="string">
+  Ürün açıklaması.
+</ParamField>
+
+<ParamField body="price" type="number">
+  Mağaza para biriminde sabit fiyat. Sabit fiyatlı üründe zorunlu; dinamik fiyatlı üründe varsayılan `pricing.min` olur.
+</ParamField>
+
+<ParamField body="pricing" type="object">
+  <Expandable title="alanlar">
+    <ParamField body="mode" type="string" required>
+      `fixed` ya da `dynamic`. Dinamik fiyatlı ürün vitrinden satılmaz; fiyatı her checkout oturumu satırında siz verirsiniz. Yalnızca Business paketi.
+    </ParamField>
+    <ParamField body="min" type="number">
+      `dynamic` için zorunlu. Mağaza para biriminde, `0 < min <= max`.
+    </ParamField>
+    <ParamField body="max" type="number">
+      `dynamic` için zorunlu. Mağaza para biriminde.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+<ParamField body="categoryId" type="string" required>
+  Ürünün kategorisi.
+</ParamField>
+
+<ParamField body="externalId" type="string">
+  Kendi ürün kimliğiniz, mağaza içinde benzersiz. Bu API'de ürün kimliği kabul edilen her yerde `ext:<externalId>` olarak kullanabilirsiniz.
+</ParamField>
+
+<ParamField body="active" type="boolean">
+  Ürünün aktif olup olmadığı.
+</ParamField>
+
+<ParamField body="taxCategory" type="string">
+  Ürünün vergi kategorisi.
+</ParamField>
+
+<ParamField body="ownershipAttested" type="boolean">
+  `true`, ürünün sattığı oyun içeriğinin sahibi olduğunuzu ya da lisansınız bulunduğunu onaylar. Bunu gerektiren oyunların her görünür ürünü için bir kez zorunludur; aksi halde çağrı `400 ownership_attestation_required` (`details.games`) ile düşer.
+</ParamField>
+
+### Yanıt
+
+`201 Created`.
+
+<ResponseField name="id" type="string" />
+<ResponseField name="object" type="string">`product`</ResponseField>
+<ResponseField name="externalId" type="string | null" />
+<ResponseField name="name" type="string" />
+<ResponseField name="price" type="number" />
+<ResponseField name="pricing" type="object">`{ mode, min, max }`</ResponseField>
+<ResponseField name="currency" type="string">Mağaza para birimi.</ResponseField>
+<ResponseField name="categoryId" type="string" />
+<ResponseField name="active" type="boolean" />
+<ResponseField name="taxCategory" type="string | null" />
+<ResponseField name="reviewStatus" type="string | null">`null`, `review` ya da `hold`: ürün uyum inceleme kuyruğunda beklerken dolar.</ResponseField>
+
+### Olası hatalar
+
+`product_exists` (409), `product_pricing_invalid` (400), `ownership_attestation_required`, `game_product_rule_violation` (`details.violations`), `store_age_rating_required` (`details.games`),  `validation_failed` (400), `dynamic_price_plan_required` (403), `plan_feature_unavailable` (403), `idempotency_key_required`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+
+<RequestExample>
+
+```bash curl
+curl https://api.crafterpayments.com/v1/products \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: product_vps-4" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "VPS-4",
+    "categoryId": "CATEGORY_ID",
+    "externalId": "vps-4",
+    "pricing": { "mode": "dynamic", "min": 10, "max": 5000 }
+  }'
+```
+
+```ts Node
+await crafter.products.create({
+  name: 'VPS-4',
+  categoryId: 'CATEGORY_ID',
+  externalId: 'vps-4',
+  pricing: { mode: 'dynamic', min: 10, max: 5000 },
+});
+```
+
+</RequestExample>

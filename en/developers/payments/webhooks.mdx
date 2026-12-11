@@ -13,6 +13,7 @@ Headless payment events are sent through store webhooks. In the dashboard, add a
 | `checkout.expired` | A session created through the API expired. Once per session. | Every plan |
 | `order.chargeback` | A chargeback on an order was opened, won or lost. Once per case and status. | Plans with webhooks |
 | `customer.credits.updated` | The store credit balance of an `externalId` customer changed. See [Credits](/en/developers/payments/credits#customer-credits-updated). | Pro and Business |
+| `delivery.completed`, `delivery.failed` | You reported the delivery of an order with the delivery report calls. See [Delivery events](#delivery-events). | Every plan |
 
 <Note>
 `checkout.*` events are sent only for sessions created through the API. Your store's own cart payments are reported with the existing `order.*` events. If your plan does not include webhooks, `order.chargeback` is not sent and the delivery shows as "skipped".
@@ -31,10 +32,12 @@ Every webhook event comes from one catalog (version `2026-12`). Within a version
 | `checkout.completed` | A session created through the API completed. Once per session. | Store, app | `read_orders` | Every plan |
 | `checkout.expired` | A session created through the API expired. Once per session. | Store, app | `read_orders` | Every plan |
 | `delivery.requested` | A product delivered by webhook was bought. Once per order line. | Store | | Every plan |
+| `delivery.completed` | You reported an order as delivered with [Report a delivery as complete](/en/api-reference/orders/delivery-complete). | Store, app | `read_deliveries` | Every plan |
+| `delivery.failed` | You reported an order as not delivered with [Report a delivery as failed](/en/api-reference/orders/delivery-fail). | Store | | Every plan |
 | `app.installed` | The app was installed on a store. | App (own installation only) | | |
 | `app.uninstalled` | The app was uninstalled; no further events follow. | App (own installation only) | | |
 
-Coming later (in the catalog, not sent yet): `delivery.completed`, `player.joined`, `player.registered`, `player.linked`, `player.role_changed`, `subscription.created`, `subscription.renewed`, `subscription.cancelled`.
+Coming later (in the catalog, not sent yet): `player.joined`, `player.registered`, `player.linked`, `player.role_changed`, `subscription.created`, `subscription.renewed`, `subscription.cancelled`.
 
 <Note>
 App endpoints open with the app platform. An app receives only the events declared in its manifest and granted by the store owner, and manages its endpoints with the `webhooks:write` scope. For apps without the `read_customers` scope, customer name and e-mail are `null` in the body.
@@ -117,6 +120,25 @@ App endpoints are created for live or for test: a live endpoint receives only `l
 ```
 
 `status`: `opened`, `won` or `lost`. If the order did not come from a headless session, `checkoutSession` is `null`. You decide what to do with an item that was already delivered (for example, taking back an in-game item).
+
+### Delivery events
+
+`delivery.completed` and `delivery.failed` are sent when you report a delivery with [complete](/en/api-reference/orders/delivery-complete) or [fail](/en/api-reference/orders/delivery-fail). They are not plan-gated. Reporting the same state again sends no new event.
+
+```json
+{
+  "orderId": "…",
+  "websiteId": "…",
+  "state": "completed",
+  "reference": "vps-1042",
+  "note": null,
+  "reason": null,
+  "retryable": null,
+  "reportedAt": "2026-12-11T10:15:00.000Z"
+}
+```
+
+`state` is `completed` or `failed`. For `delivery.failed`, `reason` and `retryable` are set; for `delivery.completed`, `reference` and `note` may be.
 
 ## Request headers
 

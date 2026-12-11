@@ -1,0 +1,184 @@
+---
+title: "Connect your own system"
+description: "Use CrafterPayments as the payment rail for your own billing system: dynamic prices, renewals paid with credits, top-ups, delivery reports and bonus credits. Worked example: a hosting company."
+---
+
+Some sellers already have their own system: a hosting company with its own billing and provisioning, a SaaS with plans, a licence shop. You keep that system as it is and use CrafterPayments only to take the money, issue the receipt and keep tax, refunds and dispute evidence in one place. The buyer's Crafter store credits are the single balance.
+
+This page follows one example from start to finish: **Acme Hosting** sells VPS plans from its own panel. Every snippet uses [`@crafterpayments/node`](/en/developers/sdk) 0.4.0 and your secret key on your server.
+
+<Note>
+There is **no "debit credits" endpoint**. Every spend is an order, so tax, invoice, refund and dispute evidence stay in one path. Spending credits means: create a checkout session with a dynamic price, then pay it with [`pay-credits`](/en/api-reference/checkout-sessions/pay-with-credits).
+</Note>
+
+## What you get
+
+| Part | What it does | Reference |
+| --- | --- | --- |
+| Dynamic price | Your own system decides the price of a line when the order is created. | [Create a session](/en/api-reference/checkout-sessions/create) |
+| Off-session credit payment | Pay a renewal from the customer's credits and store the customer's consent on the order. | [Pay a session with credits](/en/api-reference/checkout-sessions/pay-with-credits) |
+| Credit top-up | The buyer tops up any amount. | [Credits](/en/developers/payments/credits) |
+| Delivery report | Tell Crafter you delivered (or failed to deliver) the order. | [Complete](/en/api-reference/orders/delivery-complete), [Fail](/en/api-reference/orders/delivery-fail) |
+| Credit grant | Add bonus credits, for example an SLA credit. | [Grant credits](/en/api-reference/credits/grant) |
+| Products API | Create and update catalog products from your system. | [Create](/en/api-reference/products/create), [Update](/en/api-reference/products/update) |
+
+## 1. Set up the product
+
+A dynamic price product has no fixed price: its `pricing` says the range your system may charge. Create it in the panel or through the API (`POST /v1/products`, Pro and Business; the validation is the same as in the panel, including the compliance review, so a new product may show `reviewStatus: "review"` before it can be sold).
+
+```ts
+import { CrafterPayments } from '@crafterpayments/node';
+
+const crafter = new CrafterPayments(process.env.CRAFTER_SECRET_KEY!);
+
+await crafter.products.create({
+  name: 'VPS-4',
+  categoryId: 'CATEGORY_ID',
+  externalId: 'vps-4', // your own product id, unique per store
+  pricing: { mode: 'dynamic', min: 10, max: 5000 }, // store currency
+});
+```
+
+Rules of dynamic prices:
+
+- Business plan only (`403 dynamic_price_plan_required` otherwise).
+- `min` and `max` are required on the product, `0 < min <= max`.
+- Dynamic price products are **API only**: they are hidden from the storefront and the public catalog and cannot be added to the storefront cart.
+- The line price is final: no product discount, sale, bulk discount, coupon or price delta applies. Several lines of the same dynamic product must carry the same price and description.
+- A daily cap per store (default about 5000 USD equivalent, UTC day, not applied to test keys) limits the total of dynamic price sessions. Above it a session fails with `429 dynamic_price_daily_cap` with a `Retry-After` header; the SDK does not retry this error.
+- All the routes on this page need a secret key on the Pro or Business plan (`403 plan_feature_unavailable` on Free); dynamic prices need Business.
+
+## 2. New order
+
+Create a session with the price your system calculated. The `description` (1–120 plain characters) is stored on the order line and printed after the product name on the receipt and the invoice line (`<product name> · <description>`).
+
+```ts
+const session = await crafter.checkoutSessions.create({
+  lineItems: [
+    {
+      productId: 'ext-or-crafter-product-id',
+      quantity: 1,
+      price: { amount: 349.9, description: 'VPS-4 · Istanbul · 1 month' },
+    },
+  ],
+  customer: { externalId: 'user_42', email: 'buyer@example.com' },
+  successUrl: 'https://panel.acme-hosting.example/orders?session={CHECKOUT_SESSION_ID}',
+  cancelUrl: 'https://panel.acme-hosting.example/cart',
+  clientReferenceId: 'acme-order-1234',
+});
+// Send the buyer to session.url; they pay by card or with their credits.
+```
+
+`successUrl` (and `cancelUrl`) must be inside the store's allowed origins, otherwise the call fails with `checkout_return_url_not_allowed`. `price` works with a secret key only. Tax, commission, the transaction fee, refunds and disputes are computed on the line amount as usual.
+
+When the payment completes you receive `checkout.completed` and then `delivery.requested`. Provision the service in your system, then [report the delivery](#4-report-the-delivery).
+
+## 3. Renewal: credits or a hosted link
+
+A renewal is a new dynamic session, created by your system without the buyer present. Try the customer's credits first; if they do not cover it, send the hosted payment link.
+
+```ts
+import { InsufficientCreditsError } from '@crafterpayments/node';
+
+const renewal = await crafter.checkoutSessions.create({
+  lineItems: [
+    { productId: 'ext-or-crafter-product-id', quantity: 1, price: { amount: 349.9, description: 'VPS-4 · Istanbul · renewal' } },
+  ],
+  customer: { externalId: 'user_42' },
+  successUrl: 'https://panel.acme-hosting.example/renewed',
+});
+
+try {
+  const paid = await crafter.checkoutSessions.payWithCredits(renewal.id, {
+    billingCountry: 'TR',
+    digitalContentWaiver: { accepted: true, textVersion: 'v1', locale: 'tr' },
+    preContractConfirmation: { accepted: true, textVersion: 'v1', locale: 'tr' },
+    offSession: {
+      reason: 'renewal',
+      consentedAt: '2026-12-01T10:00:00Z', // when the customer agreed to auto-renew
+      consentReference: 'acme-autorenew-123', // your own record of that consent
+    },
+  });
+  // paid.orderId: provision the renewal, then report the delivery
+} catch (error) {
+  if (error instanceof InsufficientCreditsError) {
+    // Not enough credits: email renewal.url to the customer (hosted page, card or credits)
+  } else {
+    throw error;
+  }
+}
+```
+
+Consent works as in the card flow: **you collect it on your own site**, then send `billingCountry`, `digitalContentWaiver`, `preContractConfirmation` and, when the store requires it, `ageDeclaration` (each `{ accepted: true, textVersion, locale }`) in the body, plus the `offSession` record for a renewal. Off-session renewals still need these seller-collected confirmations. The `offSession` record is stored on the order and included in dispute evidence. `consentedAt` must be in the past and `consentReference` is 1–100 characters. Without `offSession` the call behaves as before.
+
+## 4. Report the delivery
+
+Crafter does not know when your system has provisioned the service. Tell it:
+
+```ts
+await crafter.orders.delivery.complete(orderId, { reference: 'vps-1042', note: 'Provisioned in Istanbul' });
+
+// or, if provisioning failed
+await crafter.orders.delivery.fail(orderId, { reason: 'No capacity in the chosen region', retryable: true });
+```
+
+Both calls return the delivery report: `{ id, object: "order_delivery", state, reference, note, reason, retryable, reportedAt }`.
+
+- The calls are idempotent and need no `Idempotency-Key`: reporting the same state again returns the stored report and sends no new event.
+- A failure reported with `retryable: true` can still be completed later. Every other change of state (complete after a non-retryable failure, fail after complete) returns `409 delivery_state_conflict`.
+- The order id is a card order id or a credits order id (`CRF-…`). The order must be completed and belong to the mode of your key, otherwise `404 order_not_found`.
+- The order shows as delivered or failed in the panel. The delivered time is used as dispute evidence.
+- `delivery.completed` and `delivery.failed` webhooks are sent to your store webhook endpoints (see [Webhooks](/en/developers/payments/webhooks)).
+
+## 5. Top-up
+
+Let the customer add credits for later renewals with a free-amount top-up session. This is the existing `credit_topup` flow, see [Credits](/en/developers/payments/credits).
+
+```ts
+const topUp = await crafter.checkoutSessions.create({
+  purpose: 'credit_topup',
+  amount: 100, // store currency
+  customer: { externalId: 'user_42' },
+  successUrl: 'https://panel.acme-hosting.example/wallet',
+});
+```
+
+## 6. Grant credits or refund?
+
+| You want to | Use |
+| --- | --- |
+| Give the customer something extra (SLA credit, goodwill, compensation) | [`customers.credits.grant`](/en/api-reference/credits/grant): adds **bonus credits** |
+| Return money for an order the customer paid | `refunds.create` (`POST /v1/refunds`): refund the order |
+
+```ts
+await crafter.customers.credits.grant('user_42', {
+  amount: 25,
+  reason: 'compensation', // 'manual' | 'goodwill' | 'compensation'
+  note: 'SLA credit December',
+});
+```
+
+A grant (`201`, id `cg_…`; with a test key it goes to the test balance) is bonus credits, never paid balance, so it never creates something you owe the customer. **Do not use a grant to refund a paid order**: refunds of paid orders must go through `POST /v1/refunds`, which handles the fee, the tax and the dispute record.
+
+## Errors
+
+| Status | `type` | When |
+| --- | --- | --- |
+| 400 | `price_required` | The product is dynamic and the line has no `price`. |
+| 400 | `price_not_allowed` | `price` was sent for a fixed price product. |
+| 400 | `price_out_of_range` | `price.amount` is outside the product's `min`–`max`. |
+| 403 | `dynamic_price_plan_required` | The workspace is not on the Business plan. |
+| 429 | `dynamic_price_daily_cap` | The store's dynamic price total for today (UTC) would exceed the daily cap (`Retry-After`, `details.retryAfter`). |
+| 409 | `delivery_state_conflict` | The delivery was already reported with the opposite result (`details.state`, `details.retryable`). |
+| 400 | `product_pricing_invalid` | A dynamic product needs `min` and `max` with `0 < min <= max`. |
+| 400 | `off_session_consent_invalid` | The `offSession` record is invalid. |
+| 400 | `credit_grant_limit_exceeded` | The grant is above the per-call limit (`details.max`). |
+| 409 | `product_exists` | A product with this `externalId` already exists. |
+
+The other errors are listed under [Error types](/en/api-reference/introduction#error-types).
+
+## Next steps
+
+- [Webhooks](/en/developers/payments/webhooks) for `checkout.completed`, `delivery.requested`, `delivery.completed` and `delivery.failed`.
+- [Credits](/en/developers/payments/credits) for balances, packs and top-ups.
+- [Test mode](/en/developers/payments/test-mode) to try the flow with a test key. In test mode `pay-credits` returns `orderId: "test_order_…"` and creates no order, so a delivery report on it returns `404 order_not_found`. Delivery reports work on live orders; test them against live orders of a test store, or skip them in test mode.

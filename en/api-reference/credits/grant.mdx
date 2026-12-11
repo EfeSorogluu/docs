@@ -1,0 +1,96 @@
+---
+title: "Grant credits"
+description: "Adds bonus credits to the balance of one of your users, identified by your own user id."
+api: "POST https://api.crafterpayments.com/v1/customers/{externalId}/credits/grant"
+playground: "none"
+---
+
+Requires a secret key. Pro and Business only (`403 plan_feature_unavailable` on Free). Grants are **bonus credits**, never paid balance, so they never create something you owe the customer. They go through the same credits ledger as every other balance change and send a `customer.credits.updated` webhook with `reason: "manual"`, a positive `delta`, and `orderId` and `sessionId` set to `null`. With a test key the grant goes to the separate test balance.
+
+<Warning>
+Do not use a grant to refund a paid order. Refunds of paid orders must use `POST /v1/refunds`.
+</Warning>
+
+<ParamField path="externalId" type="string" required>
+  Your own user id, 1–128 characters, no spaces. URL-encode it.
+</ParamField>
+
+<ParamField header="Authorization" type="string" required>
+  `Bearer cp_sk_…`
+</ParamField>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  A unique value per request, 1–255 characters. Repeating a request with the same key does not grant twice.
+</ParamField>
+
+### Body
+
+<ParamField body="amount" type="number" required>
+  Greater than 0, at most 2 decimals, in the store currency. The maximum per call is set by the platform (default 500 USD equivalent); above it the call fails with `400 credit_grant_limit_exceeded` (`details.max`, `details.currency`).
+</ParamField>
+
+<ParamField body="reason" type="string" required>
+  `manual`, `goodwill` or `compensation`.
+</ParamField>
+
+<ParamField body="note" type="string">
+  A free-text note, up to 200 characters, for example `SLA credit Dec`.
+</ParamField>
+
+### Response
+
+`201 Created`. The same body as [Retrieve a credit balance](/en/api-reference/credits/retrieve-balance), plus a `grant` object:
+
+<ResponseField name="grant" type="object">
+  <Expandable title="fields">
+    <ResponseField name="id" type="string">`cg_…`</ResponseField>
+    <ResponseField name="amount" type="number" />
+    <ResponseField name="reason" type="string" />
+    <ResponseField name="createdAt" type="string">ISO 8601 time.</ResponseField>
+  </Expandable>
+</ResponseField>
+
+### Possible errors
+
+`validation_failed`, `customer_external_id_required`, `credit_grant_limit_exceeded` (400), `plan_feature_unavailable` (403), `idempotency_key_required`, `idempotency_key_reused`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+
+<RequestExample>
+
+```bash curl
+curl https://api.crafterpayments.com/v1/customers/user_42/credits/grant \
+  -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
+  -H "Crafter-Version: 2026-12" \
+  -H "Idempotency-Key: grant_1234" \
+  -H "Content-Type: application/json" \
+  -d '{ "amount": 25, "reason": "compensation", "note": "SLA credit Dec" }'
+```
+
+```ts Node
+const result = await crafter.customers.credits.grant('user_42', {
+  amount: 25,
+  reason: 'compensation',
+  note: 'SLA credit Dec',
+});
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 201
+{
+  "externalId": "user_42",
+  "currency": "USD",
+  "balance": 80,
+  "exists": true,
+  "updatedAt": "2026-12-11T10:15:00.000Z",
+  "grant": {
+    "id": "cg_…",
+    "amount": 25,
+    "reason": "compensation",
+    "createdAt": "2026-12-11T10:15:00.000Z"
+  }
+}
+```
+
+</ResponseExample>
