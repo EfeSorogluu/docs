@@ -5,7 +5,7 @@ api: "POST https://api.crafterpayments.com/v1/customers/{externalId}/credits/gra
 playground: "none"
 ---
 
-Requires a secret key. Grants are **bonus credits**, never paid balance, so they never create something you owe the customer. They go through the same credits ledger as every other balance change and send a `customer.credits.updated` webhook with `reason: "manual"`.
+Requires a secret key. Pro and Business only (`403 plan_feature_unavailable` on Free). Grants are **bonus credits**, never paid balance, so they never create something you owe the customer. They go through the same credits ledger as every other balance change and send a `customer.credits.updated` webhook with `reason: "manual"`, a positive `delta`, and `orderId` and `sessionId` set to `null`. With a test key the grant goes to the separate test balance.
 
 <Warning>
 Do not use a grant to refund a paid order. Refunds of paid orders must use `POST /v1/refunds`.
@@ -26,7 +26,7 @@ Do not use a grant to refund a paid order. Refunds of paid orders must use `POST
 ### Body
 
 <ParamField body="amount" type="number" required>
-  Greater than 0, in the store currency. The maximum per call is set by the platform (default 500 USD equivalent).
+  Greater than 0, at most 2 decimals, in the store currency. The maximum per call is set by the platform (default 500 USD equivalent); above it the call fails with `400 credit_grant_limit_exceeded` (`details.max`, `details.currency`).
 </ParamField>
 
 <ParamField body="reason" type="string" required>
@@ -34,16 +34,16 @@ Do not use a grant to refund a paid order. Refunds of paid orders must use `POST
 </ParamField>
 
 <ParamField body="note" type="string">
-  A free-text note, for example `SLA credit Dec`.
+  A free-text note, up to 200 characters, for example `SLA credit Dec`.
 </ParamField>
 
 ### Response
 
-The same body as [Retrieve a credit balance](/en/api-reference/credits/retrieve-balance), plus a `grant` object:
+`201 Created`. The same body as [Retrieve a credit balance](/en/api-reference/credits/retrieve-balance), plus a `grant` object:
 
 <ResponseField name="grant" type="object">
   <Expandable title="fields">
-    <ResponseField name="id" type="string" />
+    <ResponseField name="id" type="string">`cg_…`</ResponseField>
     <ResponseField name="amount" type="number" />
     <ResponseField name="reason" type="string" />
     <ResponseField name="createdAt" type="string">ISO 8601 time.</ResponseField>
@@ -52,7 +52,7 @@ The same body as [Retrieve a credit balance](/en/api-reference/credits/retrieve-
 
 ### Possible errors
 
-`validation_failed`, `customer_external_id_required` (400), `plan_feature_unavailable` (403), `idempotency_key_required`, `idempotency_key_reused`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+`validation_failed`, `customer_external_id_required`, `credit_grant_limit_exceeded` (400), `plan_feature_unavailable` (403), `idempotency_key_required`, `idempotency_key_reused`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
 
 <RequestExample>
 
@@ -77,7 +77,7 @@ const result = await crafter.customers.credits.grant('user_42', {
 
 <ResponseExample>
 
-```json 200
+```json 201
 {
   "externalId": "user_42",
   "currency": "USD",
@@ -85,7 +85,7 @@ const result = await crafter.customers.credits.grant('user_42', {
   "exists": true,
   "updatedAt": "2026-12-11T10:15:00.000Z",
   "grant": {
-    "id": "…",
+    "id": "cg_…",
     "amount": 25,
     "reason": "compensation",
     "createdAt": "2026-12-11T10:15:00.000Z"

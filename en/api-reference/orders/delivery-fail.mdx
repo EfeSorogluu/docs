@@ -5,20 +5,16 @@ api: "POST https://api.crafterpayments.com/v1/orders/{id}/delivery/fail"
 playground: "none"
 ---
 
-Requires a secret key. Use it when you deliver an order yourself and delivery failed. The order shows as failed in the panel and a `delivery.failed` webhook is sent.
+Requires a secret key. Pro and Business only. Use it when you deliver an order yourself and delivery failed. The order shows as failed in the panel and a `delivery.failed` webhook is sent.
 
-The call is **idempotent**: reporting the same terminal state again returns `200` with the current state. If the order was already reported as complete, the call returns `409 delivery_state_conflict`.
+The call is **idempotent**: reporting the same state again returns `200` with the stored report and sends no new event; an `Idempotency-Key` is not needed. If the order was already reported as complete, the call returns `409 delivery_state_conflict`. The order must be completed (paid) and belong to the mode of your key, otherwise `404 order_not_found`.
 
 <ParamField path="id" type="string" required>
-  The order id.
+  The order id: the id of a card order or of a credits order (`CRF-…`).
 </ParamField>
 
 <ParamField header="Authorization" type="string" required>
   `Bearer cp_sk_…`
-</ParamField>
-
-<ParamField header="Idempotency-Key" type="string" required>
-  A unique value per request, 1–255 characters.
 </ParamField>
 
 ### Body
@@ -28,12 +24,26 @@ The call is **idempotent**: reporting the same terminal state again returns `200
 </ParamField>
 
 <ParamField body="retryable" type="boolean">
-  Whether you will try again.
+  Whether you will try again. Default `false`. A failure reported with `retryable: true` can still be completed later with [Report a delivery as complete](/en/api-reference/orders/delivery-complete).
 </ParamField>
+
+### Response
+
+`200 OK` with the delivery report:
+
+<ResponseField name="id" type="string" />
+<ResponseField name="object" type="string">`order_delivery`</ResponseField>
+<ResponseField name="livemode" type="boolean" />
+<ResponseField name="state" type="string">`completed` or `failed`.</ResponseField>
+<ResponseField name="reference" type="string | null" />
+<ResponseField name="note" type="string | null" />
+<ResponseField name="reason" type="string | null" />
+<ResponseField name="retryable" type="boolean | null" />
+<ResponseField name="reportedAt" type="string">ISO 8601 time.</ResponseField>
 
 ### Possible errors
 
-`delivery_state_conflict` (409), `validation_failed` (400), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+`order_not_found` (404), `delivery_state_conflict` (409, `details.state`, `details.retryable`), `validation_failed` (400), `plan_feature_unavailable` (403), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
 
 <RequestExample>
 
@@ -41,7 +51,6 @@ The call is **idempotent**: reporting the same terminal state again returns `200
 curl https://api.crafterpayments.com/v1/orders/ORDER_ID/delivery/fail \
   -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
   -H "Crafter-Version: 2026-12" \
-  -H "Idempotency-Key: failed_ORDER_ID" \
   -H "Content-Type: application/json" \
   -d '{ "reason": "No capacity in the chosen region", "retryable": true }'
 ```

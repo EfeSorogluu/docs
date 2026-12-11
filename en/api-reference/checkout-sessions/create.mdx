@@ -40,10 +40,10 @@ Requires a secret key. The unit price comes from the store catalog (product disc
 
       <Expandable title="fields">
         <ParamField body="amount" type="number" required>
-          Unit price in the store currency, 2 decimals, between the product's `pricing.min` and `pricing.max`.
+          Unit price in the store currency, greater than 0, 2 decimals, between the product's `pricing.min` and `pricing.max`.
         </ParamField>
         <ParamField body="description" type="string" required>
-          1–120 characters, plain text. Stored on the order line (`lineDescription`) and printed on the receipt and invoice line.
+          1–120 characters, plain text (no control characters or card numbers). Stored on the order line (`lineDescription`) and printed on the receipt and invoice line.
         </ParamField>
       </Expandable>
     </ParamField>
@@ -115,16 +115,19 @@ A line for a dynamic price product carries its own price:
   "price": { "amount": 349.90, "description": "VPS-4 · Istanbul · 1 month" } }
 ```
 
-- Needs a secret key and the Business plan. Dynamic price products are API only: they are not shown in the storefront and cannot be in its cart.
-- A daily cap per store limits the total of dynamic price sessions (UTC day).
+- Needs a secret key and the Business plan (also Pro or Business for the endpoint itself). Dynamic price products are API only: they are hidden from the storefront and the public catalog and cannot be in its cart.
+- The line price is **final**: product discounts, sales, bulk discounts, coupons and variable price deltas do not apply.
+- Repeating a dynamic product on several lines is allowed only when the lines carry the same `price` and `description`.
+- The receipt and invoice line is named `<product name> · <description>`. The session's response lines carry `dynamicPrice: true` and `lineDescription`.
+- A daily cap per store limits the total of dynamic price sessions (UTC day, about 5000 USD equivalent by default). It does not apply to test keys. When it is reached the response carries a `Retry-After` header and `details.retryAfter`.
 - Tax, commission, transaction fee, refunds and disputes are computed on the line amount.
 - The session can be paid on the hosted page (card or credits) or on your server with [`pay-credits`](/en/api-reference/checkout-sessions/pay-with-credits).
 
 | Status | `type` | When |
 | --- | --- | --- |
 | 400 | `price_required` | The product is dynamic and the line has no `price`. |
-| 400 | `price_not_allowed` | The product has a fixed price, or a publishable key was used. |
-| 400 | `price_out_of_range` | `price.amount` is outside `pricing.min`–`pricing.max`. |
+| 400 | `price_not_allowed` | `price` was sent for a fixed price product. (A publishable key is refused with `api_key_wrong_type`.) |
+| 400 | `price_out_of_range` | `price.amount` is outside `pricing.min`–`pricing.max` (`details.min`, `details.max`). |
 | 403 | `dynamic_price_plan_required` | The workspace is not on the Business plan. |
 | 429 | `dynamic_price_daily_cap` | The store's dynamic price total today (UTC) would exceed the daily cap. |
 

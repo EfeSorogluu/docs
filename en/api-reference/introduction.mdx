@@ -115,10 +115,13 @@ Error responses always have the same shape:
 | 403 | `api_key_wrong_type` | This endpoint needs the other key type. `details.expected`. | This endpoint requires a different API key type. Check details.expected. |
 | 403 | `api_key_exposed` | A secret key was used from a browser (with an `Origin` header). | Secret keys cannot be used from a browser. The key may be exposed; create a new key in the dashboard. |
 | 403 | `checkout_origin_not_allowed` | The `Origin` of a `/public` read is not allowed. | This origin is not allowed to access the checkout session. |
-| 400 | `price_required` | A dynamic price product needs `price` on the line. | — |
-| 400 | `price_not_allowed` | `price` was sent for a fixed price product, or with a publishable key. | — |
-| 400 | `price_out_of_range` | `price.amount` is outside the product's `pricing.min`–`pricing.max`. | — |
-| 403 | `dynamic_price_plan_required` | Dynamic prices need the Business plan. | — |
+| 400 | `price_required` | A dynamic price product needs `price` on the line. | This product is priced per order. Send price.amount and price.description on the line. |
+| 400 | `price_not_allowed` | `price` was sent for a fixed price product. (A publishable key is already refused with `api_key_wrong_type`.) | A line price is only accepted for dynamic-price products and only with a secret key. |
+| 400 | `product_pricing_invalid` | The product pricing is invalid: a dynamic price needs `min` and `max` with `0 < min <= max`. | The pricing is invalid. A dynamic price needs min and max with 0 < min <= max. |
+| 400 | `off_session_consent_invalid` | The `offSession` record of `pay-credits` is invalid. | The off-session consent is invalid. consentedAt must be in the past and consentReference is required. |
+| 400 | `credit_grant_limit_exceeded` | A credit grant is above the per-call limit. `details.max`, `details.currency`. | The grant is above the per-call limit. See details.max and details.currency. |
+| 400 | `price_out_of_range` | `price.amount` is outside the product's `pricing.min`–`pricing.max`. | The price is outside the minimum and maximum the product allows. See details.min and details.max. |
+| 403 | `dynamic_price_plan_required` | Dynamic prices need the Business plan. | Dynamic prices are available on the Business plan only. |
 | 403 | `plan_feature_unavailable` | The feature is not in your plan (for example embedded mode, which needs Business). | This feature is not available on the current plan. See details.requiredPlan. |
 | 403 | `plan_limit_reached` | Your plan's monthly session quota is used up. | The plan limit for this feature has been reached. See details.limit. |
 | 404 | `checkout_session_not_found` | No such session, a session of another store or the other mode, or a wrong `X-Client-Secret`. | No such checkout session. |
@@ -128,9 +131,10 @@ Error responses always have the same shape:
 | 409 | `checkout_session_not_open` | The session cannot be canceled (complete or expired). `details.status`. | This checkout session is no longer open. |
 | 409 | `checkout_payment_in_progress` | A payment is being processed; the session cannot be canceled right now. | A payment for this checkout session is being processed. Try again shortly. |
 | 409 | `checkout_already_paid` | The session was already paid; it cannot be canceled. | This checkout session has already been paid. |
-| 409 | `delivery_state_conflict` | An order's delivery was reported as completed and as failed. | — |
-| 409 | `product_exists` | A product with this `externalId` already exists. | — |
-| 429 | `dynamic_price_daily_cap` | The store's dynamic price total for today (UTC) would exceed the daily cap. Clears at the next UTC day. | — |
+| 404 | `order_not_found` | No such order for this key's mode, or the order is not completed (delivery reports). | No such order. |
+| 409 | `delivery_state_conflict` | An order's delivery was already reported with the opposite result. `details.state`, `details.retryable`. | The delivery of this order was already reported with the opposite result. See details.state. |
+| 409 | `product_exists` | A product with this `externalId` already exists. | A product with this externalId already exists. |
+| 429 | `dynamic_price_daily_cap` | The store's dynamic price total for today (UTC) would exceed the daily cap. `Retry-After` header and `details.retryAfter`. | The daily dynamic-price total of this store has been reached. See details.cap and details.retryAfter. |
 | 429 | `too_many_requests` | Per-minute request limit exceeded. `details.limit`, `details.windowSeconds`, `Retry-After`. | Too many requests. Retry after the Retry-After delay. |
 | 500 | `internal_server_error` | Unexpected error. | An internal error occurred. |
 

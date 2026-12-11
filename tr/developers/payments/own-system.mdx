@@ -24,7 +24,7 @@ Bu sayfa tek bir örneği baştan sona izler: **Acme Hosting**, VPS planlarını
 
 ## 1. Ürünü hazırlayın
 
-Dinamik fiyatlı ürünün sabit fiyatı yoktur: `pricing` alanı, sisteminizin tahsil edebileceği aralığı söyler. Panelden ya da API ile oluşturun (API anahtarında `write_products` kapsamı gerekir; doğrulama panelle aynıdır).
+Dinamik fiyatlı ürünün sabit fiyatı yoktur: `pricing` alanı, sisteminizin tahsil edebileceği aralığı söyler. Panelden ya da API ile oluşturun (`POST /v1/products`, Pro ve Business; doğrulama panelle aynıdır ve uyum incelemesini de içerir; bu yüzden yeni ürün satılabilmeden önce `reviewStatus: "review"` gösterebilir).
 
 ```ts
 import { CrafterPayments } from '@crafterpayments/node';
@@ -33,6 +33,7 @@ const crafter = new CrafterPayments(process.env.CRAFTER_SECRET_KEY!);
 
 await crafter.products.create({
   name: 'VPS-4',
+  categoryId: 'CATEGORY_ID',
   externalId: 'vps-4', // kendi ürün kimliğiniz, mağaza içinde benzersiz
   pricing: { mode: 'dynamic', min: 10, max: 5000 }, // mağaza para birimi
 });
@@ -42,12 +43,14 @@ Dinamik fiyat kuralları:
 
 - Yalnızca Business paketinde (aksi halde `403 dynamic_price_plan_required`).
 - Üründe `min` ve `max` zorunludur, `0 < min <= max`.
-- Dinamik fiyatlı ürünler **yalnızca API ile** satılır: vitrinde listelenmez ve vitrin sepetine eklenemez.
-- Mağaza başına günlük bir üst sınır, dinamik fiyatlı oturumların toplamını sınırlar (UTC günü). Aşılırsa oturum `429 dynamic_price_daily_cap` ile reddedilir; SDK bu hatayı yeniden denemez.
+- Dinamik fiyatlı ürünler **yalnızca API ile** satılır: vitrinde ve herkese açık katalogda gizlenir, vitrin sepetine eklenemez.
+- Satır fiyatı kesindir: ürün indirimi, kampanya, toplu alım indirimi, kupon ve fiyat farkı uygulanmaz. Aynı dinamik ürünün birden çok satırı aynı fiyat ve açıklamayı taşımalıdır.
+- Mağaza başına günlük bir üst sınır (varsayılan yaklaşık 5000 USD karşılığı, UTC günü, test anahtarlarına uygulanmaz) dinamik fiyatlı oturumların toplamını sınırlar. Aşılırsa oturum `Retry-After` başlığıyla `429 dynamic_price_daily_cap` ile reddedilir; SDK bu hatayı yeniden denemez.
+- Bu sayfadaki tüm rotalar Pro ya da Business paketinde gizli anahtar gerektirir (Free planda `403 plan_feature_unavailable`); dinamik fiyat için Business gerekir.
 
 ## 2. Yeni sipariş
 
-Sisteminizin hesapladığı fiyatla oturum oluşturun. `description`, siparişte, makbuzda ve fatura satırında görünür.
+Sisteminizin hesapladığı fiyatla oturum oluşturun. `description` (1–120 düz karakter) sipariş satırına kaydedilir ve makbuzda ile fatura satırında ürün adından sonra yazdırılır (`<ürün adı> · <description>`).
 
 ```ts
 const session = await crafter.checkoutSessions.create({
@@ -119,8 +122,11 @@ await crafter.orders.delivery.complete(orderId, { reference: 'vps-1042', note: '
 await crafter.orders.delivery.fail(orderId, { reason: 'Seçilen bölgede kapasite yok', retryable: true });
 ```
 
-- Çağrılar idempotent'tir: aynı durumu yeniden bildirmek güncel durumu döner.
-- Başarısız bildirilmiş siparişi tamamlandı olarak bildirmek (ya da tersi) `409 delivery_state_conflict` döner.
+İki çağrı da teslimat raporunu döner: `{ id, object: "order_delivery", state, reference, note, reason, retryable, reportedAt }`.
+
+- Çağrılar idempotent'tir ve `Idempotency-Key` gerektirmez: aynı durumu yeniden bildirmek saklanan raporu döner ve yeni olay göndermez.
+- `retryable: true` ile bildirilen başarısızlık sonradan tamamlanabilir. Diğer tüm durum değişiklikleri (yeniden denenemez başarısızlıktan sonra tamamlama, tamamlandıktan sonra başarısız bildirme) `409 delivery_state_conflict` döner.
+- Sipariş kimliği, kartlı sipariş ya da kredi siparişi (`CRF-…`) kimliğidir. Sipariş tamamlanmış olmalı ve anahtarınızın moduna ait olmalıdır, aksi halde `404 order_not_found`.
 - Sipariş panelde teslim edildi ya da başarısız olarak görünür. Teslim zamanı itiraz kanıtı olarak kullanılır.
 - `delivery.completed` ve `delivery.failed` webhook'ları mağaza webhook uç noktalarınıza gönderilir (bkz. [Webhook'lar](/tr/developers/payments/webhooks)).
 
@@ -152,18 +158,21 @@ await crafter.customers.credits.grant('user_42', {
 });
 ```
 
-Verilen kredi bonus kredidir, ödenmiş bakiye değildir; bu yüzden müşteriye ödenecek bir borç doğurmaz. **Ödenmiş siparişi iade etmek için kredi vermeyin**: ödenmiş siparişlerin iadesi `POST /v1/refunds` ile yapılmalıdır; işlem ücreti, vergi ve itiraz kaydı orada ele alınır.
+Verilen kredi (`201`, kimlik `cg_…`; test anahtarıyla test bakiyesine yazılır) bonus kredidir, ödenmiş bakiye değildir; bu yüzden müşteriye ödenecek bir borç doğurmaz. **Ödenmiş siparişi iade etmek için kredi vermeyin**: ödenmiş siparişlerin iadesi `POST /v1/refunds` ile yapılmalıdır; işlem ücreti, vergi ve itiraz kaydı orada ele alınır.
 
 ## Hatalar
 
 | Durum | `type` | Ne zaman |
 | --- | --- | --- |
 | 400 | `price_required` | Ürün dinamik fiyatlı ve satırda `price` yok. |
-| 400 | `price_not_allowed` | Ürün sabit fiyatlı ya da istek yayınlanabilir anahtarla yapıldı. |
+| 400 | `price_not_allowed` | Sabit fiyatlı ürün için `price` gönderildi. |
 | 400 | `price_out_of_range` | `price.amount`, ürünün `min`–`max` aralığının dışında. |
 | 403 | `dynamic_price_plan_required` | Çalışma alanı Business paketinde değil. |
-| 429 | `dynamic_price_daily_cap` | Mağazanın bugünkü (UTC) dinamik fiyat toplamı günlük sınırı aşacak. |
-| 409 | `delivery_state_conflict` | Teslimat hem tamamlandı hem başarısız olarak bildirildi. |
+| 429 | `dynamic_price_daily_cap` | Mağazanın bugünkü (UTC) dinamik fiyat toplamı günlük sınırı aşacak (`Retry-After`, `details.retryAfter`). |
+| 409 | `delivery_state_conflict` | Teslimat zaten ters sonuçla bildirildi (`details.state`, `details.retryable`). |
+| 400 | `product_pricing_invalid` | Dinamik ürün için `0 < min <= max` olan `min` ve `max` gerekir. |
+| 400 | `off_session_consent_invalid` | `offSession` kaydı geçersiz. |
+| 400 | `credit_grant_limit_exceeded` | Kredi hediyesi çağrı başına üst sınırı aşıyor (`details.max`). |
 | 409 | `product_exists` | Bu `externalId` ile bir ürün zaten var. |
 
 Diğer hatalar [Hata tipleri](/tr/api-reference/introduction#hata-tipleri) altında listelenir.

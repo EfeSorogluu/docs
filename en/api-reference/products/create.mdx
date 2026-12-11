@@ -5,7 +5,7 @@ api: "POST https://api.crafterpayments.com/v1/products"
 playground: "none"
 ---
 
-Requires a secret key with the `write_products` scope. The product goes through exactly the same validation and service as the panel product editor, including the review status, the prohibited categories and, for LLC stores, the random reward (crate and key) name rule.
+Requires a secret key. Pro and Business only (`403 plan_feature_unavailable` on Free); a dynamic price product needs Business. The product goes through exactly the same validation and service as the panel product editor, including the compliance review queue (see `reviewStatus` in the response), the prohibited categories and, for LLC stores, the random reward (crate and key) name rule. Products created through the API are delivered by webhook (`delivery.requested`).
 
 `externalId` is unique per store. Creating a product whose `externalId` already exists returns `409 product_exists`; use [Update a product](/en/api-reference/products/update) with `ext:<externalId>` to change it.
 
@@ -28,7 +28,7 @@ Requires a secret key with the `write_products` scope. The product goes through 
 </ParamField>
 
 <ParamField body="price" type="number">
-  The fixed price in the store currency. Ignored for dynamic price products.
+  The fixed price in the store currency. Required for fixed price products; for dynamic price products it defaults to `pricing.min`.
 </ParamField>
 
 <ParamField body="pricing" type="object">
@@ -45,7 +45,7 @@ Requires a secret key with the `write_products` scope. The product goes through 
   </Expandable>
 </ParamField>
 
-<ParamField body="categoryId" type="string">
+<ParamField body="categoryId" type="string" required>
   The category of the product.
 </ParamField>
 
@@ -61,9 +61,25 @@ Requires a secret key with the `write_products` scope. The product goes through 
   The tax category of the product.
 </ParamField>
 
+### Response
+
+`201 Created`.
+
+<ResponseField name="id" type="string" />
+<ResponseField name="object" type="string">`product`</ResponseField>
+<ResponseField name="externalId" type="string | null" />
+<ResponseField name="name" type="string" />
+<ResponseField name="price" type="number" />
+<ResponseField name="pricing" type="object">`{ mode, min, max }`</ResponseField>
+<ResponseField name="currency" type="string">The store currency.</ResponseField>
+<ResponseField name="categoryId" type="string" />
+<ResponseField name="active" type="boolean" />
+<ResponseField name="taxCategory" type="string | null" />
+<ResponseField name="reviewStatus" type="string | null">`null`, `review` or `hold`: set while the product waits in the compliance review queue.</ResponseField>
+
 ### Possible errors
 
-`product_exists` (409), `validation_failed` (400), `dynamic_price_plan_required` (403), `idempotency_key_required`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+`product_exists` (409), `product_pricing_invalid` (400), `validation_failed` (400), `dynamic_price_plan_required` (403), `plan_feature_unavailable` (403), `idempotency_key_required`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
 
 <RequestExample>
 
@@ -75,6 +91,7 @@ curl https://api.crafterpayments.com/v1/products \
   -H "Content-Type: application/json" \
   -d '{
     "name": "VPS-4",
+    "categoryId": "CATEGORY_ID",
     "externalId": "vps-4",
     "pricing": { "mode": "dynamic", "min": 10, "max": 5000 }
   }'
@@ -83,6 +100,7 @@ curl https://api.crafterpayments.com/v1/products \
 ```ts Node
 await crafter.products.create({
   name: 'VPS-4',
+  categoryId: 'CATEGORY_ID',
   externalId: 'vps-4',
   pricing: { mode: 'dynamic', min: 10, max: 5000 },
 });

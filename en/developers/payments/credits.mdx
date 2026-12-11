@@ -216,7 +216,7 @@ When you pay without the buyer present (for example a renewal), add an `offSessi
 
 `POST https://api.crafterpayments.com/v1/customers/{externalId}/credits/grant`
 
-Adds **bonus credits** (never paid balance) to a customer, for example an SLA credit. Body: `{ "amount": 25, "reason": "manual" | "goodwill" | "compensation", "note": "…" }`, with an `Idempotency-Key` header. The response is the balance body of step 2 plus a `grant` object. A `customer.credits.updated` event with `reason: "manual"` is sent. See [Grant credits](/en/api-reference/credits/grant).
+Adds **bonus credits** (never paid balance) to a customer, for example an SLA credit. Body: `{ "amount": 25, "reason": "manual" | "goodwill" | "compensation", "note": "…" }`, with an `Idempotency-Key` header; `reason` is required, `amount` has at most 2 decimals and `note` up to 200 characters. Above the per-call limit (default 500 USD equivalent) the call fails with `400 credit_grant_limit_exceeded`. The response (`201`) is the balance body of step 2 plus a `grant` object (`id` is `cg_…`). With a test key the grant goes to the test balance. A `customer.credits.updated` event with `reason: "manual"` is sent. See [Grant credits](/en/api-reference/credits/grant).
 
 Refunds of paid orders must use `POST /v1/refunds`, not a grant.
 
@@ -298,6 +298,8 @@ The product badge reads "Crate: rewards are in-game items, not redeemable for ca
 | 400 | `credit_pack_required`, `customer_external_id_required`, `store_test_mode_top_up_unavailable` | Missing `creditPackId` or `customer.externalId`, or the store cannot top up in test mode. |
 | 403 | `balance_top_up_unavailable` | Top-up is switched off for the store. |
 | 422 | `topup_amount_out_of_range` | The pack price or the free amount is outside the allowed top-up range. For a free amount, `details`: `min`, `max`, `currency`. |
+| 400 | `credit_grant_limit_exceeded` | A credit grant is above the per-call limit. `details`: `max`, `currency`. |
+| 400 | `off_session_consent_invalid` | The `offSession` record of `pay-credits` is invalid (`consentedAt` must be in the past, `consentReference` is required). |
 | 400 | `credit_free_amount_disabled` | A `credit_topup` session was requested but the seller has not enabled free amount. |
 | 403 | `random_reward_age_required` | The session holds a crate, key or loot box and the 18+ confirmation is missing. Raised on pay (card pay and `pay-credits`). |
 | 403 | `random_reward_region_blocked` | The buyer is in Belgium or the Netherlands and the session holds a random-reward product. Raised on pay (card pay and `pay-credits`). |

@@ -5,7 +5,7 @@ api: "PATCH https://api.crafterpayments.com/v1/products/{id}"
 playground: "none"
 ---
 
-Requires a secret key with the `write_products` scope. The change goes through the same validation and service as the panel product editor.
+Requires a secret key. Pro and Business only (`403 plan_feature_unavailable` on Free). The change goes through the same validation and service as the panel product editor.
 
 <ParamField path="id" type="string" required>
   The Crafter product id, or `ext:<externalId>` to address the product by your own id (for example `ext:vps-4`).
@@ -16,16 +16,16 @@ Requires a secret key with the `write_products` scope. The change goes through t
 </ParamField>
 
 <ParamField header="Idempotency-Key" type="string">
-  1–255 characters. `@crafterpayments/node` always sends one.
+  Optional on this call. `@crafterpayments/node` sends one.
 </ParamField>
 
 ### Body
 
-The same fields as [Create a product](/en/api-reference/products/create#body): `name`, `description`, `price`, `pricing`, `categoryId`, `externalId`, `active`, `taxCategory`. Send only the fields you want to change.
+The same fields as [Create a product](/en/api-reference/products/create#body): `name`, `description`, `price`, `pricing`, `categoryId`, `externalId`, `active`, `taxCategory`. Send only the fields you want to change. `externalId` cannot be changed (`400`). Returns `200 OK` with the same product object as [Create a product](/en/api-reference/products/create#response).
 
 ### Possible errors
 
-`validation_failed` (400), `dynamic_price_plan_required` (403), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+`validation_failed` (400), `product_pricing_invalid` (400), `dynamic_price_plan_required` (403), `plan_feature_unavailable` (403), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
 
 <RequestExample>
 

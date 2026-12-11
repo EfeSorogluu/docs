@@ -51,7 +51,7 @@ Gizli anahtar gerekir. Oturum, `customer.externalId` ile oluşturulmuş açık b
 </ParamField>
 
 <ParamField body="offSession" type="object">
-  Alıcı yokken başlattığınız ödeme (örneğin yenileme) için onay kaydı. Siparişe (`offSessionConsent`) yazılır ve itiraz kanıtına eklenir. Olmadan çağrı eskisi gibi çalışır.
+  Alıcı yokken başlattığınız ödeme (örneğin yenileme) için onay kaydı. Siparişe (`offSessionConsent`) yazılır ve itiraz kanıtına eklenir. Geçersiz kayıt `400 off_session_consent_invalid` ile reddedilir. Olmadan çağrı eskisi gibi çalışır.
 
   <Expandable title="alanlar">
     <ParamField body="reason" type="string" required>
@@ -79,7 +79,7 @@ Gizli anahtar gerekir. Oturum, `customer.externalId` ile oluşturulmuş açık b
 
 ### Olası hatalar
 
-`insufficient_credits` (402, `details`: `balance`, `required`, `currency`), `checkout_session_not_open` (409), `checkout_amount_changed` (409), `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required` (400), `checkout_session_not_found` (404), `plan_feature_unavailable` (403), `api_key_invalid`, `too_many_requests`.
+`insufficient_credits` (402, `details`: `balance`, `required`, `currency`), `checkout_session_not_open` (409), `checkout_amount_changed` (409), `digital_content_waiver_required`, `age_declaration_required`, `pre_contract_confirmation_required`, `off_session_consent_invalid` (400), `checkout_session_not_found` (404), `plan_feature_unavailable` (403), `api_key_invalid`, `too_many_requests`.
 
 <RequestExample>
 

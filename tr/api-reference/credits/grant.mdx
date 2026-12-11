@@ -5,7 +5,7 @@ api: "POST https://api.crafterpayments.com/v1/customers/{externalId}/credits/gra
 playground: "none"
 ---
 
-Gizli anahtar gerekir. Verilen krediler **bonus kredidir**, ödenmiş bakiye değildir; bu yüzden müşteriye ödenecek bir borç doğurmaz. Diğer bakiye değişiklikleriyle aynı kredi defterinden geçer ve `reason: "manual"` ile bir `customer.credits.updated` webhook'u gönderir.
+Gizli anahtar gerekir. Yalnızca Pro ve Business (Free planda `403 plan_feature_unavailable`). Verilen krediler **bonus kredidir**, ödenmiş bakiye değildir; bu yüzden müşteriye ödenecek bir borç doğurmaz. Diğer bakiye değişiklikleriyle aynı kredi defterinden geçer ve `reason: "manual"`, pozitif bir `delta` ve `null` olan `orderId` ile `sessionId` değerleriyle bir `customer.credits.updated` webhook'u gönderir. Test anahtarıyla verilen kredi ayrı test bakiyesine yazılır.
 
 <Warning>
 Ödenmiş bir siparişi iade etmek için kredi vermeyin. Ödenmiş siparişlerin iadesi `POST /v1/refunds` ile yapılmalıdır.
@@ -26,7 +26,7 @@ Gizli anahtar gerekir. Verilen krediler **bonus kredidir**, ödenmiş bakiye de�
 ### Gövde
 
 <ParamField body="amount" type="number" required>
-  0'dan büyük, mağaza para biriminde. Çağrı başına üst sınırı platform belirler (varsayılan 500 USD karşılığı).
+  0'dan büyük, en fazla 2 ondalık, mağaza para biriminde. Çağrı başına üst sınırı platform belirler (varsayılan 500 USD karşılığı); aşılırsa çağrı `400 credit_grant_limit_exceeded` (`details.max`, `details.currency`) ile düşer.
 </ParamField>
 
 <ParamField body="reason" type="string" required>
@@ -34,16 +34,16 @@ Gizli anahtar gerekir. Verilen krediler **bonus kredidir**, ödenmiş bakiye de�
 </ParamField>
 
 <ParamField body="note" type="string">
-  Serbest metin not, örneğin `SLA credit Dec`.
+  Serbest metin not, en fazla 200 karakter, örneğin `SLA credit Dec`.
 </ParamField>
 
 ### Yanıt
 
-[Kredi bakiyesini getir](/tr/api-reference/credits/retrieve-balance) ile aynı gövde ve ek olarak bir `grant` nesnesi:
+`201 Created`. [Kredi bakiyesini getir](/tr/api-reference/credits/retrieve-balance) ile aynı gövde ve ek olarak bir `grant` nesnesi:
 
 <ResponseField name="grant" type="object">
   <Expandable title="alanlar">
-    <ResponseField name="id" type="string" />
+    <ResponseField name="id" type="string">`cg_…`</ResponseField>
     <ResponseField name="amount" type="number" />
     <ResponseField name="reason" type="string" />
     <ResponseField name="createdAt" type="string">ISO 8601 zamanı.</ResponseField>
@@ -52,7 +52,7 @@ Gizli anahtar gerekir. Verilen krediler **bonus kredidir**, ödenmiş bakiye de�
 
 ### Olası hatalar
 
-`validation_failed`, `customer_external_id_required` (400), `plan_feature_unavailable` (403), `idempotency_key_required`, `idempotency_key_reused`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+`validation_failed`, `customer_external_id_required`, `credit_grant_limit_exceeded` (400), `plan_feature_unavailable` (403), `idempotency_key_required`, `idempotency_key_reused`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
 
 <RequestExample>
 
@@ -77,7 +77,7 @@ const result = await crafter.customers.credits.grant('user_42', {
 
 <ResponseExample>
 
-```json 200
+```json 201
 {
   "externalId": "user_42",
   "currency": "USD",
@@ -85,7 +85,7 @@ const result = await crafter.customers.credits.grant('user_42', {
   "exists": true,
   "updatedAt": "2026-12-11T10:15:00.000Z",
   "grant": {
-    "id": "…",
+    "id": "cg_…",
     "amount": 25,
     "reason": "compensation",
     "createdAt": "2026-12-11T10:15:00.000Z"

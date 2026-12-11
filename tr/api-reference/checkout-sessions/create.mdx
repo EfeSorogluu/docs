@@ -40,10 +40,10 @@ Gizli anahtar gerekir. Birim fiyat mağaza kataloğundan (ürün indirimi dahil)
 
       <Expandable title="alanlar">
         <ParamField body="amount" type="number" required>
-          Mağaza para biriminde birim fiyat, 2 ondalık, ürünün `pricing.min` ve `pricing.max` değerleri arasında.
+          Mağaza para biriminde birim fiyat, 0'dan büyük, 2 ondalık, ürünün `pricing.min` ve `pricing.max` değerleri arasında.
         </ParamField>
         <ParamField body="description" type="string" required>
-          1–120 karakter, düz metin. Sipariş satırına (`lineDescription`) kaydedilir ve makbuzda ve fatura satırında yazdırılır.
+          1–120 karakter, düz metin (kontrol karakteri ve kart numarası olmaz). Sipariş satırına (`lineDescription`) kaydedilir ve makbuzda ve fatura satırında yazdırılır.
         </ParamField>
       </Expandable>
     </ParamField>
@@ -115,16 +115,19 @@ Dinamik fiyatlı ürünün satırı kendi fiyatını taşır:
   "price": { "amount": 349.90, "description": "VPS-4 · İstanbul · 1 ay" } }
 ```
 
-- Gizli anahtar ve Business paketi gerekir. Dinamik fiyatlı ürünler yalnızca API ile satılır: vitrinde görünmez ve vitrin sepetine eklenemez.
-- Mağaza başına günlük bir üst sınır, dinamik fiyatlı oturumların toplamını sınırlar (UTC günü).
+- Gizli anahtar ve Business paketi gerekir. Dinamik fiyatlı ürünler yalnızca API ile satılır: vitrinde ve herkese açık katalogda gizlenir, vitrin sepetine eklenemez.
+- Satır fiyatı **kesindir**: ürün indirimi, kampanya, toplu alım indirimi, kupon ve değişken fiyat farkı uygulanmaz.
+- Aynı dinamik ürünü birden çok satırda tekrarlamak yalnızca satırlar aynı `price` ve `description` değerini taşıyorsa mümkündür.
+- Makbuz ve fatura satırının adı `<ürün adı> · <description>` olur. Oturum yanıtındaki satırlarda `dynamicPrice: true` ve `lineDescription` bulunur.
+- Mağaza başına günlük bir üst sınır, dinamik fiyatlı oturumların toplamını sınırlar (UTC günü, varsayılan yaklaşık 5000 USD karşılığı). Test anahtarlarına uygulanmaz. Sınıra ulaşılınca yanıtta `Retry-After` başlığı ve `details.retryAfter` bulunur.
 - Vergi, komisyon, işlem ücreti, iade ve itiraz satır tutarı üzerinden hesaplanır.
 - Oturum barındırılan sayfada (kart ya da kredi) ya da sunucunuzda [`pay-credits`](/tr/api-reference/checkout-sessions/pay-with-credits) ile ödenebilir.
 
 | Durum | `type` | Ne zaman |
 | --- | --- | --- |
 | 400 | `price_required` | Ürün dinamik fiyatlı ve satırda `price` yok. |
-| 400 | `price_not_allowed` | Ürün sabit fiyatlı ya da yayınlanabilir anahtar kullanıldı. |
-| 400 | `price_out_of_range` | `price.amount`, `pricing.min`–`pricing.max` aralığının dışında. |
+| 400 | `price_not_allowed` | Sabit fiyatlı ürün için `price` gönderildi. (Yayınlanabilir anahtar `api_key_wrong_type` ile reddedilir.) |
+| 400 | `price_out_of_range` | `price.amount`, `pricing.min`–`pricing.max` aralığının dışında (`details.min`, `details.max`). |
 | 403 | `dynamic_price_plan_required` | Çalışma alanı Business paketinde değil. |
 | 429 | `dynamic_price_daily_cap` | Mağazanın bugünkü (UTC) dinamik fiyat toplamı günlük sınırı aşacak. |
 

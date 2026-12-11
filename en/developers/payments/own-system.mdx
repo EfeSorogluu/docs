@@ -24,7 +24,7 @@ There is **no "debit credits" endpoint**. Every spend is an order, so tax, invoi
 
 ## 1. Set up the product
 
-A dynamic price product has no fixed price: its `pricing` says the range your system may charge. Create it in the panel or through the API (the API key needs the `write_products` scope; the validation is the same as in the panel).
+A dynamic price product has no fixed price: its `pricing` says the range your system may charge. Create it in the panel or through the API (`POST /v1/products`, Pro and Business; the validation is the same as in the panel, including the compliance review, so a new product may show `reviewStatus: "review"` before it can be sold).
 
 ```ts
 import { CrafterPayments } from '@crafterpayments/node';
@@ -33,6 +33,7 @@ const crafter = new CrafterPayments(process.env.CRAFTER_SECRET_KEY!);
 
 await crafter.products.create({
   name: 'VPS-4',
+  categoryId: 'CATEGORY_ID',
   externalId: 'vps-4', // your own product id, unique per store
   pricing: { mode: 'dynamic', min: 10, max: 5000 }, // store currency
 });
@@ -42,12 +43,14 @@ Rules of dynamic prices:
 
 - Business plan only (`403 dynamic_price_plan_required` otherwise).
 - `min` and `max` are required on the product, `0 < min <= max`.
-- Dynamic price products are **API only**: they are not listed in the storefront and cannot be added to the storefront cart.
-- A daily cap per store limits the total of dynamic price sessions (UTC day). Above it a session fails with `429 dynamic_price_daily_cap`; the SDK does not retry this error.
+- Dynamic price products are **API only**: they are hidden from the storefront and the public catalog and cannot be added to the storefront cart.
+- The line price is final: no product discount, sale, bulk discount, coupon or price delta applies. Several lines of the same dynamic product must carry the same price and description.
+- A daily cap per store (default about 5000 USD equivalent, UTC day, not applied to test keys) limits the total of dynamic price sessions. Above it a session fails with `429 dynamic_price_daily_cap` with a `Retry-After` header; the SDK does not retry this error.
+- All the routes on this page need a secret key on the Pro or Business plan (`403 plan_feature_unavailable` on Free); dynamic prices need Business.
 
 ## 2. New order
 
-Create a session with the price your system calculated. The `description` is printed on the order, the receipt and the invoice line.
+Create a session with the price your system calculated. The `description` (1–120 plain characters) is stored on the order line and printed after the product name on the receipt and the invoice line (`<product name> · <description>`).
 
 ```ts
 const session = await crafter.checkoutSessions.create({
@@ -119,8 +122,11 @@ await crafter.orders.delivery.complete(orderId, { reference: 'vps-1042', note: '
 await crafter.orders.delivery.fail(orderId, { reason: 'No capacity in the chosen region', retryable: true });
 ```
 
-- The calls are idempotent: reporting the same state again returns the current state.
-- Completing an order that was reported as failed (or the other way round) returns `409 delivery_state_conflict`.
+Both calls return the delivery report: `{ id, object: "order_delivery", state, reference, note, reason, retryable, reportedAt }`.
+
+- The calls are idempotent and need no `Idempotency-Key`: reporting the same state again returns the stored report and sends no new event.
+- A failure reported with `retryable: true` can still be completed later. Every other change of state (complete after a non-retryable failure, fail after complete) returns `409 delivery_state_conflict`.
+- The order id is a card order id or a credits order id (`CRF-…`). The order must be completed and belong to the mode of your key, otherwise `404 order_not_found`.
 - The order shows as delivered or failed in the panel. The delivered time is used as dispute evidence.
 - `delivery.completed` and `delivery.failed` webhooks are sent to your store webhook endpoints (see [Webhooks](/en/developers/payments/webhooks)).
 
@@ -152,18 +158,21 @@ await crafter.customers.credits.grant('user_42', {
 });
 ```
 
-A grant is bonus credits, never paid balance, so it never creates something you owe the customer. **Do not use a grant to refund a paid order**: refunds of paid orders must go through `POST /v1/refunds`, which handles the fee, the tax and the dispute record.
+A grant (`201`, id `cg_…`; with a test key it goes to the test balance) is bonus credits, never paid balance, so it never creates something you owe the customer. **Do not use a grant to refund a paid order**: refunds of paid orders must go through `POST /v1/refunds`, which handles the fee, the tax and the dispute record.
 
 ## Errors
 
 | Status | `type` | When |
 | --- | --- | --- |
 | 400 | `price_required` | The product is dynamic and the line has no `price`. |
-| 400 | `price_not_allowed` | The product has a fixed price, or the request used a publishable key. |
+| 400 | `price_not_allowed` | `price` was sent for a fixed price product. |
 | 400 | `price_out_of_range` | `price.amount` is outside the product's `min`–`max`. |
 | 403 | `dynamic_price_plan_required` | The workspace is not on the Business plan. |
-| 429 | `dynamic_price_daily_cap` | The store's dynamic price total for today (UTC) would exceed the daily cap. |
-| 409 | `delivery_state_conflict` | A delivery was reported as completed and now as failed, or the other way round. |
+| 429 | `dynamic_price_daily_cap` | The store's dynamic price total for today (UTC) would exceed the daily cap (`Retry-After`, `details.retryAfter`). |
+| 409 | `delivery_state_conflict` | The delivery was already reported with the opposite result (`details.state`, `details.retryable`). |
+| 400 | `product_pricing_invalid` | A dynamic product needs `min` and `max` with `0 < min <= max`. |
+| 400 | `off_session_consent_invalid` | The `offSession` record is invalid. |
+| 400 | `credit_grant_limit_exceeded` | The grant is above the per-call limit (`details.max`). |
 | 409 | `product_exists` | A product with this `externalId` already exists. |
 
 The other errors are listed under [Error types](/en/api-reference/introduction#error-types).

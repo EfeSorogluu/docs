@@ -5,20 +5,16 @@ api: "POST https://api.crafterpayments.com/v1/orders/{id}/delivery/fail"
 playground: "none"
 ---
 
-Gizli anahtar gerekir. Siparişi kendiniz teslim ediyorsanız ve teslimat başarısız olduysa kullanın. Sipariş panelde başarısız olarak görünür ve bir `delivery.failed` webhook'u gönderilir.
+Gizli anahtar gerekir. Yalnızca Pro ve Business. Siparişi kendiniz teslim ediyorsanız ve teslimat başarısız olduysa kullanın. Sipariş panelde başarısız olarak görünür ve bir `delivery.failed` webhook'u gönderilir.
 
-Çağrı **idempotent**'tir: aynı son durumu yeniden bildirmek `200` ile güncel durumu döner. Sipariş daha önce tamamlandı bildirildiyse çağrı `409 delivery_state_conflict` döner.
+Çağrı **idempotent**'tir: aynı durumu yeniden bildirmek `200` ile saklanan raporu döner ve yeni olay göndermez; `Idempotency-Key` gerekmez. Sipariş daha önce tamamlandı bildirildiyse çağrı `409 delivery_state_conflict` döner. Sipariş tamamlanmış (ödenmiş) olmalı ve anahtarınızın moduna ait olmalıdır, aksi halde `404 order_not_found`.
 
 <ParamField path="id" type="string" required>
-  Sipariş kimliği.
+  Sipariş kimliği: kartlı siparişin ya da kredi siparişinin (`CRF-…`) kimliği.
 </ParamField>
 
 <ParamField header="Authorization" type="string" required>
   `Bearer cp_sk_…`
-</ParamField>
-
-<ParamField header="Idempotency-Key" type="string" required>
-  İstek başına benzersiz değer, 1–255 karakter.
 </ParamField>
 
 ### Gövde
@@ -28,12 +24,26 @@ Gizli anahtar gerekir. Siparişi kendiniz teslim ediyorsanız ve teslimat başar
 </ParamField>
 
 <ParamField body="retryable" type="boolean">
-  Yeniden deneyip denemeyeceğiniz.
+  Yeniden deneyip denemeyeceğiniz. Varsayılan `false`. `retryable: true` ile bildirilen başarısızlık sonradan [Teslimatı tamamlandı olarak bildir](/tr/api-reference/orders/delivery-complete) ile tamamlanabilir.
 </ParamField>
+
+### Yanıt
+
+`200 OK`, teslimat raporuyla:
+
+<ResponseField name="id" type="string" />
+<ResponseField name="object" type="string">`order_delivery`</ResponseField>
+<ResponseField name="livemode" type="boolean" />
+<ResponseField name="state" type="string">`completed` ya da `failed`.</ResponseField>
+<ResponseField name="reference" type="string | null" />
+<ResponseField name="note" type="string | null" />
+<ResponseField name="reason" type="string | null" />
+<ResponseField name="retryable" type="boolean | null" />
+<ResponseField name="reportedAt" type="string">ISO 8601 zamanı.</ResponseField>
 
 ### Olası hatalar
 
-`delivery_state_conflict` (409), `validation_failed` (400), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+`order_not_found` (404), `delivery_state_conflict` (409, `details.state`, `details.retryable`), `validation_failed` (400), `plan_feature_unavailable` (403), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
 
 <RequestExample>
 
@@ -41,7 +51,6 @@ Gizli anahtar gerekir. Siparişi kendiniz teslim ediyorsanız ve teslimat başar
 curl https://api.crafterpayments.com/v1/orders/ORDER_ID/delivery/fail \
   -H "Authorization: Bearer $CRAFTER_SECRET_KEY" \
   -H "Crafter-Version: 2026-12" \
-  -H "Idempotency-Key: failed_ORDER_ID" \
   -H "Content-Type: application/json" \
   -d '{ "reason": "Seçilen bölgede kapasite yok", "retryable": true }'
 ```

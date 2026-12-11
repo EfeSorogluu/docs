@@ -5,7 +5,7 @@ api: "POST https://api.crafterpayments.com/v1/products"
 playground: "none"
 ---
 
-`write_products` kapsamlı bir gizli anahtar gerekir. Ürün, panel ürün düzenleyicisiyle birebir aynı doğrulamadan ve servisten geçer: inceleme durumu, yasaklı kategoriler ve LLC mağazalarda rastgele ödül (sandık ve anahtar) adı kuralı dahil.
+Gizli anahtar gerekir. Yalnızca Pro ve Business (Free planda `403 plan_feature_unavailable`); dinamik fiyatlı ürün için Business gerekir. Ürün, panel ürün düzenleyicisiyle birebir aynı doğrulamadan ve servisten geçer: uyum inceleme kuyruğu (yanıttaki `reviewStatus`), yasaklı kategoriler ve LLC mağazalarda rastgele ödül (sandık ve anahtar) adı kuralı dahil. API ile oluşturulan ürünler webhook ile teslim edilir (`delivery.requested`).
 
 `externalId` mağaza içinde benzersizdir. `externalId`'si zaten olan bir ürün oluşturmak `409 product_exists` döner; değiştirmek için `ext:<externalId>` ile [Ürün güncelle](/tr/api-reference/products/update) kullanın.
 
@@ -28,7 +28,7 @@ playground: "none"
 </ParamField>
 
 <ParamField body="price" type="number">
-  Mağaza para biriminde sabit fiyat. Dinamik fiyatlı ürünlerde yok sayılır.
+  Mağaza para biriminde sabit fiyat. Sabit fiyatlı üründe zorunlu; dinamik fiyatlı üründe varsayılan `pricing.min` olur.
 </ParamField>
 
 <ParamField body="pricing" type="object">
@@ -45,7 +45,7 @@ playground: "none"
   </Expandable>
 </ParamField>
 
-<ParamField body="categoryId" type="string">
+<ParamField body="categoryId" type="string" required>
   Ürünün kategorisi.
 </ParamField>
 
@@ -61,9 +61,25 @@ playground: "none"
   Ürünün vergi kategorisi.
 </ParamField>
 
+### Yanıt
+
+`201 Created`.
+
+<ResponseField name="id" type="string" />
+<ResponseField name="object" type="string">`product`</ResponseField>
+<ResponseField name="externalId" type="string | null" />
+<ResponseField name="name" type="string" />
+<ResponseField name="price" type="number" />
+<ResponseField name="pricing" type="object">`{ mode, min, max }`</ResponseField>
+<ResponseField name="currency" type="string">Mağaza para birimi.</ResponseField>
+<ResponseField name="categoryId" type="string" />
+<ResponseField name="active" type="boolean" />
+<ResponseField name="taxCategory" type="string | null" />
+<ResponseField name="reviewStatus" type="string | null">`null`, `review` ya da `hold`: ürün uyum inceleme kuyruğunda beklerken dolar.</ResponseField>
+
 ### Olası hatalar
 
-`product_exists` (409), `validation_failed` (400), `dynamic_price_plan_required` (403), `idempotency_key_required`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+`product_exists` (409), `product_pricing_invalid` (400), `validation_failed` (400), `dynamic_price_plan_required` (403), `plan_feature_unavailable` (403), `idempotency_key_required`, `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
 
 <RequestExample>
 
@@ -75,6 +91,7 @@ curl https://api.crafterpayments.com/v1/products \
   -H "Content-Type: application/json" \
   -d '{
     "name": "VPS-4",
+    "categoryId": "CATEGORY_ID",
     "externalId": "vps-4",
     "pricing": { "mode": "dynamic", "min": 10, "max": 5000 }
   }'
@@ -83,6 +100,7 @@ curl https://api.crafterpayments.com/v1/products \
 ```ts Node
 await crafter.products.create({
   name: 'VPS-4',
+  categoryId: 'CATEGORY_ID',
   externalId: 'vps-4',
   pricing: { mode: 'dynamic', min: 10, max: 5000 },
 });

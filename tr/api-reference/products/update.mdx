@@ -5,7 +5,7 @@ api: "PATCH https://api.crafterpayments.com/v1/products/{id}"
 playground: "none"
 ---
 
-`write_products` kapsamlı bir gizli anahtar gerekir. Değişiklik, panel ürün düzenleyicisiyle aynı doğrulamadan ve servisten geçer.
+Gizli anahtar gerekir. Yalnızca Pro ve Business (Free planda `403 plan_feature_unavailable`). Değişiklik, panel ürün düzenleyicisiyle aynı doğrulamadan ve servisten geçer.
 
 <ParamField path="id" type="string" required>
   Crafter ürün kimliği ya da ürünü kendi kimliğinizle belirtmek için `ext:<externalId>` (örneğin `ext:vps-4`).
@@ -16,16 +16,16 @@ playground: "none"
 </ParamField>
 
 <ParamField header="Idempotency-Key" type="string">
-  1–255 karakter. `@crafterpayments/node` her zaman bir tane gönderir.
+  Bu çağrıda isteğe bağlı. `@crafterpayments/node` bir tane gönderir.
 </ParamField>
 
 ### Gövde
 
-[Ürün oluştur](/tr/api-reference/products/create) ile aynı alanlar: `name`, `description`, `price`, `pricing`, `categoryId`, `externalId`, `active`, `taxCategory`. Yalnızca değiştirmek istediklerinizi gönderin.
+[Ürün oluştur](/tr/api-reference/products/create) ile aynı alanlar: `name`, `description`, `price`, `pricing`, `categoryId`, `externalId`, `active`, `taxCategory`. Yalnızca değiştirmek istediklerinizi gönderin. `externalId` değiştirilemez (`400`). `200 OK` ile [Ürün oluştur](/tr/api-reference/products/create#yanıt) ile aynı ürün nesnesini döner.
 
 ### Olası hatalar
 
-`validation_failed` (400), `dynamic_price_plan_required` (403), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
+`validation_failed` (400), `product_pricing_invalid` (400), `dynamic_price_plan_required` (403), `plan_feature_unavailable` (403), `api_key_invalid`, `api_key_wrong_type`, `api_key_exposed`, `too_many_requests`.
 
 <RequestExample>
 

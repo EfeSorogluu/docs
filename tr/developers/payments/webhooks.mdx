@@ -13,7 +13,7 @@ Headless ödeme olayları mağaza webhook'larıyla gönderilir. Panelde mağaza 
 | `checkout.expired` | API ile açılan oturumun süresi doldu. Oturum başına bir kez. | Her pakette |
 | `order.chargeback` | Bir sipariş için ters ibraz açıldı, kazanıldı ya da kaybedildi. Vaka ve durum başına bir kez. | Webhook özelliği olan paketlerde |
 | `customer.credits.updated` | Bir `externalId` müşterisinin mağaza kredisi bakiyesi değişti. Bkz. [Krediler](/tr/developers/payments/credits). | Pro ve Business |
-| `delivery.completed`, `delivery.failed` | Teslimat bildirimi çağrılarıyla bir siparişin teslimatını bildirdiniz. Bkz. [Kendi sistemini bağla](/tr/developers/payments/own-system). | |
+| `delivery.completed`, `delivery.failed` | Teslimat bildirimi çağrılarıyla bir siparişin teslimatını bildirdiniz. Bkz. [Teslimat olayları](#teslimat-olayları). | Her pakette |
 
 <Note>
 `checkout.*` olayları yalnızca API ile açılan oturumlar için gönderilir. Mağazanızın kendi sepet ödemeleri bugünkü `order.*` olaylarıyla bildirilir. Paketinizde webhook özelliği yoksa `order.chargeback` gönderilmez ve teslimat kaydı "atlandı" olarak görünür.
@@ -32,8 +32,8 @@ Bütün webhook olayları tek bir katalogdan gelir (sürüm `2026-12`). Bir sür
 | `checkout.completed` | API ile açılan oturum tamamlandı. Oturum başına bir kez. | Mağaza, uygulama | `read_orders` | Her pakette |
 | `checkout.expired` | API ile açılan oturumun süresi doldu. Oturum başına bir kez. | Mağaza, uygulama | `read_orders` | Her pakette |
 | `delivery.requested` | Webhook ile teslim edilen bir ürün satın alındı. Sipariş satırı başına bir kez. | Mağaza | | Her pakette |
-| `delivery.completed` | [Teslimatı tamamlandı olarak bildir](/tr/api-reference/orders/delivery-complete) ile bir siparişi teslim edildi olarak bildirdiniz. | Mağaza | | |
-| `delivery.failed` | [Teslimatı başarısız olarak bildir](/tr/api-reference/orders/delivery-fail) ile bir siparişi teslim edilemedi olarak bildirdiniz. | Mağaza | | |
+| `delivery.completed` | [Teslimatı tamamlandı olarak bildir](/tr/api-reference/orders/delivery-complete) ile bir siparişi teslim edildi olarak bildirdiniz. | Mağaza, uygulama | `read_deliveries` | Her pakette |
+| `delivery.failed` | [Teslimatı başarısız olarak bildir](/tr/api-reference/orders/delivery-fail) ile bir siparişi teslim edilemedi olarak bildirdiniz. | Mağaza | | Her pakette |
 | `app.installed` | Uygulama bir mağazaya kuruldu. | Uygulama (yalnızca kendi kurulumu) | | |
 | `app.uninstalled` | Uygulama kaldırıldı; ardından başka olay gelmez. | Uygulama (yalnızca kendi kurulumu) | | |
 
@@ -120,6 +120,25 @@ Uygulama uç noktaları canlı ya da test için ayrı açılır: canlı uç nokt
 ```
 
 `status`: `opened`, `won` ya da `lost`. Sipariş headless oturumdan gelmediyse `checkoutSession` `null` olur. Teslim edilmiş ürünle ne yapacağınıza (ör. oyun içi ürünü geri alma) siz karar verirsiniz.
+
+### Teslimat olayları
+
+`delivery.completed` ve `delivery.failed`, teslimatı [tamamlandı](/tr/api-reference/orders/delivery-complete) ya da [başarısız](/tr/api-reference/orders/delivery-fail) olarak bildirdiğinizde gönderilir. Pakete bağlı değildir. Aynı durumu yeniden bildirmek yeni olay göndermez.
+
+```json
+{
+  "orderId": "…",
+  "websiteId": "…",
+  "state": "completed",
+  "reference": "vps-1042",
+  "note": null,
+  "reason": null,
+  "retryable": null,
+  "reportedAt": "2026-12-11T10:15:00.000Z"
+}
+```
+
+`state`, `completed` ya da `failed` olur. `delivery.failed` olayında `reason` ve `retryable` dolu gelir; `delivery.completed` olayında `reference` ve `note` dolu olabilir.
 
 ## İstek başlıkları
 
