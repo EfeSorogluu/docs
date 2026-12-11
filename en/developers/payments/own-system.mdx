@@ -69,7 +69,7 @@ const session = await crafter.checkoutSessions.create({
 // Send the buyer to session.url; they pay by card or with their credits.
 ```
 
-`price` works with a secret key only. Tax, commission, the transaction fee, refunds and disputes are computed on the line amount as usual.
+`successUrl` (and `cancelUrl`) must be inside the store's allowed origins, otherwise the call fails with `checkout_return_url_not_allowed`. `price` works with a secret key only. Tax, commission, the transaction fee, refunds and disputes are computed on the line amount as usual.
 
 When the payment completes you receive `checkout.completed` and then `delivery.requested`. Provision the service in your system, then [report the delivery](#4-report-the-delivery).
 
@@ -92,7 +92,7 @@ try {
   const paid = await crafter.checkoutSessions.payWithCredits(renewal.id, {
     billingCountry: 'TR',
     digitalContentWaiver: { accepted: true, textVersion: 'v1', locale: 'tr' },
-    preContractConfirmation: { accepted: true, textVersion: 'v1', locale: 'tr' }, // only when billingCountry is TR
+    preContractConfirmation: { accepted: true, textVersion: 'v1', locale: 'tr' },
     offSession: {
       reason: 'renewal',
       consentedAt: '2026-12-01T10:00:00Z', // when the customer agreed to auto-renew
@@ -109,7 +109,7 @@ try {
 }
 ```
 
-Consent works as in the card flow: **you collect it on your own site**, then send the confirmations (and for a renewal the `offSession` record) in the body. The `offSession` record is stored on the order and included in dispute evidence. `consentedAt` must be in the past and `consentReference` is 1–100 characters. Without `offSession` the call behaves as before.
+Consent works as in the card flow: **you collect it on your own site**, then send `billingCountry`, `digitalContentWaiver`, `preContractConfirmation` and, when the store requires it, `ageDeclaration` (each `{ accepted: true, textVersion, locale }`) in the body, plus the `offSession` record for a renewal. Off-session renewals still need these seller-collected confirmations. The `offSession` record is stored on the order and included in dispute evidence. `consentedAt` must be in the past and `consentReference` is 1–100 characters. Without `offSession` the call behaves as before.
 
 ## 4. Report the delivery
 
@@ -181,4 +181,4 @@ The other errors are listed under [Error types](/en/api-reference/introduction#e
 
 - [Webhooks](/en/developers/payments/webhooks) for `checkout.completed`, `delivery.requested`, `delivery.completed` and `delivery.failed`.
 - [Credits](/en/developers/payments/credits) for balances, packs and top-ups.
-- [Test mode](/en/developers/payments/test-mode) to try the whole flow with a test key.
+- [Test mode](/en/developers/payments/test-mode) to try the flow with a test key. In test mode `pay-credits` returns `orderId: "test_order_…"` and creates no order, so a delivery report on it returns `404 order_not_found`. Delivery reports work on live orders; test them against live orders of a test store, or skip them in test mode.

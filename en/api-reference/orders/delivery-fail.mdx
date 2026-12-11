@@ -17,6 +17,8 @@ The call is **idempotent**: reporting the same state again returns `200` with th
   `Bearer cp_sk_…`
 </ParamField>
 
+A delivery report on a test-mode credits order (`test_order_…`) returns `404 order_not_found`: delivery reports work on live orders.
+
 ### Body
 
 <ParamField body="reason" type="string" required>

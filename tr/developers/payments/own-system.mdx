@@ -69,7 +69,7 @@ const session = await crafter.checkoutSessions.create({
 // Alıcıyı session.url adresine yönlendirin; kartla ya da kredisiyle öder.
 ```
 
-`price` yalnızca gizli anahtarla çalışır. Vergi, komisyon, işlem ücreti, iade ve itiraz her zamanki gibi satır tutarı üzerinden hesaplanır.
+`successUrl` (ve `cancelUrl`) mağazanın izinli kaynaklarından birinde olmalıdır; aksi halde çağrı `checkout_return_url_not_allowed` ile düşer. `price` yalnızca gizli anahtarla çalışır. Vergi, komisyon, işlem ücreti, iade ve itiraz her zamanki gibi satır tutarı üzerinden hesaplanır.
 
 Ödeme tamamlanınca önce `checkout.completed`, sonra `delivery.requested` alırsınız. Hizmeti sisteminizde kurun, ardından teslimatı bildirin (aşağıdaki 4. adım).
 
@@ -92,7 +92,7 @@ try {
   const paid = await crafter.checkoutSessions.payWithCredits(renewal.id, {
     billingCountry: 'TR',
     digitalContentWaiver: { accepted: true, textVersion: 'v1', locale: 'tr' },
-    preContractConfirmation: { accepted: true, textVersion: 'v1', locale: 'tr' }, // yalnızca billingCountry TR ise
+    preContractConfirmation: { accepted: true, textVersion: 'v1', locale: 'tr' },
     offSession: {
       reason: 'renewal',
       consentedAt: '2026-12-01T10:00:00Z', // müşterinin otomatik yenilemeyi kabul ettiği an
@@ -109,7 +109,7 @@ try {
 }
 ```
 
-Onay, kartlı akıştaki gibi çalışır: onayları **kendi sitenizde siz toplarsınız**, sonra gövdede gönderirsiniz (yenilemede ayrıca `offSession` kaydı). `offSession` kaydı siparişe yazılır ve itiraz kanıtına eklenir. `consentedAt` geçmişte olmalı, `consentReference` 1–100 karakter olmalıdır. `offSession` olmadan çağrı eskisi gibi çalışır.
+Onay, kartlı akıştaki gibi çalışır: onayları **kendi sitenizde siz toplarsınız**, sonra gövdede `billingCountry`, `digitalContentWaiver`, `preContractConfirmation` ve mağaza istiyorsa `ageDeclaration` (her biri `{ accepted: true, textVersion, locale }`) gönderirsiniz; yenilemede ayrıca `offSession` kaydı eklenir. Oturum dışı yenilemelerde de bu onayları siz topladığınız şekilde göndermeniz gerekir. `offSession` kaydı siparişe yazılır ve itiraz kanıtına eklenir. `consentedAt` geçmişte olmalı, `consentReference` 1–100 karakter olmalıdır. `offSession` olmadan çağrı eskisi gibi çalışır.
 
 ## 4. Teslimatı bildirin
 
@@ -181,4 +181,4 @@ Diğer hatalar [Hata tipleri](/tr/api-reference/introduction#hata-tipleri) altı
 
 - `checkout.completed`, `delivery.requested`, `delivery.completed` ve `delivery.failed` için [Webhook'lar](/tr/developers/payments/webhooks).
 - Bakiyeler, paketler ve yüklemeler için [Krediler](/tr/developers/payments/credits).
-- Tüm akışı test anahtarıyla denemek için [Test modu](/tr/developers/payments/test-mode).
+- Akışı test anahtarıyla denemek için [Test modu](/tr/developers/payments/test-mode). Test modunda `pay-credits` `orderId: "test_order_…"` döner ve sipariş oluşturmaz; bu yüzden bu sipariş için teslimat bildirimi `404 order_not_found` döner. Teslimat bildirimleri canlı siparişlerde çalışır; bir test mağazasının canlı siparişleriyle deneyin ya da test modunda atlayın.

@@ -35,11 +35,11 @@ Gizli anahtar gerekir. Oturum, `customer.externalId` ile oluşturulmuş açık b
 </ParamField>
 
 <ParamField body="ageDeclaration" type="object">
-  `{ accepted: true, textVersion, locale }`: alıcının yaş beyanı.
+  `{ accepted: true, textVersion, locale }`: alıcının yaş beyanı. Mağaza istiyorsa zorunludur (`age_declaration_required`).
 </ParamField>
 
-<ParamField body="preContractConfirmation" type="object">
-  `{ accepted: true, textVersion, locale }`: ön bilgilendirme onayı. Yalnızca `billingCountry` `TR` ise zorunludur.
+<ParamField body="preContractConfirmation" type="object" required>
+  `{ accepted: true, textVersion, locale }`: müşterinin ödemeden önce ön bilgilendirmeyi gördüğünün onayı. Kendi sitenizde toplarsınız; oturum dışı yenilemelerde de gereklidir.
 </ParamField>
 
 <ParamField body="expectedAmount" type="number">
@@ -92,6 +92,7 @@ curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-cr
   -d '{
     "billingCountry": "DE",
     "digitalContentWaiver": { "accepted": true, "textVersion": "v1", "locale": "tr" },
+    "preContractConfirmation": { "accepted": true, "textVersion": "v1", "locale": "tr" },
     "ageDeclaration": { "accepted": true, "textVersion": "v1", "locale": "tr" },
     "expectedAmount": 10
   }'
@@ -106,6 +107,7 @@ curl https://api.crafterpayments.com/v1/checkout/sessions/cs_live_8fK2…/pay-cr
   -d '{
     "billingCountry": "DE",
     "digitalContentWaiver": { "accepted": true, "textVersion": "v1", "locale": "tr" },
+    "preContractConfirmation": { "accepted": true, "textVersion": "v1", "locale": "tr" },
     "offSession": {
       "reason": "renewal",
       "consentedAt": "2026-12-01T10:00:00Z",

@@ -123,6 +123,8 @@ Error responses always have the same shape:
 | 400 | `ownership_attestation_required` | Products of these games need the ownership attestation (`details.games`). | Products of these games need the ownership attestation. Send ownershipAttested: true. See details.games. |
 | 400 | `game_product_rule_violation` | The product breaks the content rules of its game (`details.violations`). | The product breaks the content rules of its game. See details.violations. |
 | 400 | `store_age_rating_required` | The store age rating must be set in the dashboard first (`details.games`). | Set the store age rating in the dashboard before selling products of these games. See details.games. |
+| 400 | `pre_contract_confirmation_required` | `pay-credits` needs `preContractConfirmation`. | Send preContractConfirmation: the customer confirmed the pre-contract information before paying. |
+| 400 | `age_declaration_required` | `pay-credits` needs `ageDeclaration` because the store requires it. | Send ageDeclaration: this store requires the customer to declare their age before paying. |
 | 400 | `price_out_of_range` | `price.amount` is outside the product's `pricing.min`–`pricing.max`. | The price is outside the minimum and maximum the product allows. See details.min and details.max. |
 | 403 | `dynamic_price_plan_required` | Dynamic prices need the Business plan. | Dynamic prices are available on the Business plan only. |
 | 403 | `plan_feature_unavailable` | The feature is not in your plan (for example embedded mode, which needs Business). | This feature is not available on the current plan. See details.requiredPlan. |
