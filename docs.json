@@ -11,357 +11,21 @@
   "navigation": {
     "languages": [
       {
-        "language": "tr",
-        "default": true,
-        "tabs": [
-          {
-            "tab": "Kullanım Kılavuzu",
-            "groups": [
-              {
-                "group": "Başlangıç",
-                "pages": [
-                  "tr/guide/index",
-                  "tr/guide/getting-started/sign-up",
-                  "tr/guide/getting-started/onboarding",
-                  "tr/guide/getting-started/trial",
-                  "tr/guide/getting-started/panel-tour"
-                ]
-              },
-              {
-                "group": "Mağazalar ve hesap",
-                "pages": [
-                  "tr/guide/hub/stores",
-                  "tr/guide/hub/billing-plan",
-                  "tr/guide/hub/billing-invoices",
-                  "tr/guide/hub/billing-cancel",
-                  "tr/guide/hub/team",
-                  "tr/guide/hub/team-roles",
-                  "tr/guide/hub/account-profile",
-                  "tr/guide/hub/account-security",
-                  "tr/guide/hub/account-addresses",
-                  "tr/guide/hub/account-notifications",
-                  "tr/guide/hub/account-delete"
-                ]
-              },
-              {
-                "group": "Ana sayfa",
-                "pages": [
-                  "tr/guide/home/overview",
-                  "tr/guide/home/live-view",
-                  "tr/guide/home/notifications"
-                ]
-              },
-              {
-                "group": "Siparişler",
-                "pages": [
-                  "tr/guide/orders/orders",
-                  "tr/guide/orders/refunds",
-                  "tr/guide/orders/subscriptions",
-                  "tr/guide/orders/disputes",
-                  "tr/guide/orders/transactions"
-                ]
-              },
-              {
-                "group": "Ürünler",
-                "pages": [
-                  "tr/guide/products/products",
-                  "tr/guide/products/categories",
-                  "tr/guide/products/tier-groups",
-                  "tr/guide/products/licenses",
-                  "tr/guide/products/gift-cards",
-                  "tr/guide/products/import"
-                ]
-              },
-              {
-                "group": "Oyuncular ve müşteriler",
-                "pages": [
-                  "tr/guide/players/players",
-                  "tr/guide/players/chest",
-                  "tr/guide/players/reports",
-                  "tr/guide/players/staff-forms",
-                  "tr/guide/players/buyer-bans",
-                  "tr/guide/players/punishments"
-                ]
-              },
-              {
-                "group": "Destek",
-                "pages": [
-                  "tr/guide/support/tickets",
-                  "tr/guide/support/templates",
-                  "tr/guide/support/categories"
-                ]
-              },
-              {
-                "group": "Pazarlama",
-                "pages": [
-                  "tr/guide/marketing/discounts",
-                  "tr/guide/marketing/sales",
-                  "tr/guide/marketing/creator-codes",
-                  "tr/guide/marketing/community-goals",
-                  "tr/guide/marketing/redeem-codes",
-                  "tr/guide/marketing/email-campaigns",
-                  "tr/guide/marketing/email-templates",
-                  "tr/guide/marketing/cart-reminders",
-                  "tr/guide/marketing/vote-rewards"
-                ]
-              },
-              {
-                "group": "İçerik",
-                "pages": [
-                  "tr/guide/content/online-store",
-                  "tr/guide/content/theme-editor",
-                  "tr/guide/content/pages",
-                  "tr/guide/content/posts",
-                  "tr/guide/content/help-center",
-                  "tr/guide/content/forum"
-                ]
-              },
-              {
-                "group": "Uygulamalar",
-                "pages": [
-                  "tr/guide/apps/app-store",
-                  "tr/guide/apps/installed",
-                  "tr/guide/apps/first-party"
-                ]
-              },
-              {
-                "group": "Analiz",
-                "pages": [
-                  "tr/guide/analytics/reports",
-                  "tr/guide/analytics/activity-log",
-                  "tr/guide/analytics/cora-actions"
-                ]
-              },
-              {
-                "group": "Finans",
-                "pages": [
-                  "tr/guide/finance/balance-payouts",
-                  "tr/guide/finance/payout-setup",
-                  "tr/guide/finance/statements"
-                ]
-              },
-              {
-                "group": "Ayarlar",
-                "pages": [
-                  "tr/guide/settings/index",
-                  "tr/guide/settings/general",
-                  "tr/guide/settings/branding",
-                  "tr/guide/settings/languages",
-                  "tr/guide/settings/domains",
-                  "tr/guide/settings/seo",
-                  "tr/guide/settings/legal",
-                  "tr/guide/settings/payments",
-                  "tr/guide/settings/credits",
-                  "tr/guide/settings/sales",
-                  "tr/guide/settings/checkout",
-                  "tr/guide/settings/webhooks",
-                  "tr/guide/settings/player-sign-in",
-                  "tr/guide/settings/player-ranks",
-                  "tr/guide/settings/email",
-                  "tr/guide/settings/vote",
-                  "tr/guide/settings/headless",
-                  "tr/guide/settings/advanced",
-                  {
-                    "group": "Ek kılavuzlar",
-                    "pages": [
-                      "tr/integrations/store-webhooks-signature",
-                      "tr/integrations/cloudflare-turnstile",
-                      "tr/integrations/vote-integrations",
-                      "tr/integrations/fatura-entegrasyon"
-                    ]
-                  }
-                ]
-              },
-              {
-                "group": "CrafterPayments",
-                "pages": [
-                  "tr/crafterpayments/overview",
-                  "tr/crafterpayments/onboarding",
-                  "tr/crafterpayments/payouts",
-                  "tr/crafterpayments/fees",
-                  "tr/crafterpayments/multi-currency"
-                ]
-              },
-              {
-                "group": "Cora",
-                "pages": [
-                  "tr/guide/cora/overview",
-                  "tr/guide/cora/plans-and-limits",
-                  "tr/guide/cora/actions"
-                ]
-              },
-              {
-                "group": "Marketplace",
-                "pages": [
-                  "tr/guide/marketplace/overview",
-                  "tr/guide/marketplace/themes",
-                  "tr/guide/products/reviews"
-                ]
-              },
-              {
-                "group": "Discord",
-                "pages": [
-                  "tr/guide/discord/pairing",
-                  "tr/guide/discord/bot-commands",
-                  "tr/guide/discord/account-linking"
-                ]
-              },
-              {
-                "group": "Oyun sunucuları",
-                "pages": [
-                  "tr/guide/game-servers/connect-server",
-                  "tr/guide/game-servers/connectors",
-                  "tr/guide/game-servers/mta-sa",
-                  "tr/guide/game-servers/sa-mp",
-                  "tr/guide/game-servers/rust",
-                  "tr/guide/game-servers/cs2",
-                  "tr/guide/game-servers/unturned",
-                  "tr/guide/game-servers/gmod",
-                  "tr/guide/game-servers/hytale",
-                  "tr/game-servers/minecraft"
-                ]
-              },
-              {
-                "group": "Vitrin",
-                "pages": [
-                  "tr/guide/storefront/starter-themes",
-                  "tr/guide/storefront/customize",
-                  "tr/guide/storefront/buyer-account",
-                  "tr/guide/storefront/support-pages"
-                ]
-              }
-            ]
-          },
-          {
-            "tab": "Geliştiriciler",
-            "groups": [
-              {
-                "group": "Başlangıç",
-                "pages": [
-                  "tr/developers/index"
-                ]
-              },
-              {
-                "group": "Geliştirici paneli",
-                "pages": [
-                  "tr/guide/developer/overview",
-                  "tr/guide/developer/tokens",
-                  "tr/guide/developer/apps",
-                  "tr/guide/developer/themes",
-                  "tr/guide/developer/earnings"
-                ]
-              },
-              {
-                "group": "Uygulamalar",
-                "pages": [
-                  "tr/developers/apps/overview",
-                  "tr/developers/apps/manifest",
-                  "tr/developers/apps/create-app",
-                  "tr/developers/apps/oauth",
-                  "tr/developers/apps/webhooks",
-                  "tr/developers/apps/embedded-pages",
-                  "tr/developers/apps/publishing",
-                  "tr/developers/apps/paid-apps",
-                  "tr/developers/apps/limits"
-                ]
-              },
-              {
-                "group": "Ödemeler (headless)",
-                "pages": [
-                  "tr/developers/payments/overview",
-                  "tr/developers/payments/quickstart",
-                  "tr/developers/payments/checkout-modes",
-                  "tr/developers/payments/keys-and-modes",
-                  "tr/developers/payments/test-mode",
-                  "tr/developers/payments/credits",
-                  "tr/developers/payments/own-system",
-                  "tr/developers/payments/webhooks",
-                  "tr/developers/payments/plans-and-limits",
-                  "tr/developers/payments/platform-rules"
-                ]
-              },
-              {
-                "group": "API referansı",
-                "pages": [
-                  "tr/api-reference/introduction",
-                  {
-                    "group": "Checkout oturumları",
-                    "pages": [
-                      "tr/api-reference/checkout-sessions/create",
-                      "tr/api-reference/checkout-sessions/retrieve",
-                      "tr/api-reference/checkout-sessions/retrieve-public",
-                      "tr/api-reference/checkout-sessions/cancel",
-                      "tr/api-reference/checkout-sessions/create-credit-pack",
-                      "tr/api-reference/checkout-sessions/pay-with-credits"
-                    ]
-                  },
-                  {
-                    "group": "Krediler",
-                    "pages": [
-                      "tr/api-reference/credits/list-packs",
-                      "tr/api-reference/credits/retrieve-balance",
-                      "tr/api-reference/credits/grant"
-                    ]
-                  },
-                  {
-                    "group": "Siparişler",
-                    "pages": [
-                      "tr/api-reference/orders/delivery-complete",
-                      "tr/api-reference/orders/delivery-fail"
-                    ]
-                  },
-                  {
-                    "group": "Ürünler",
-                    "pages": [
-                      "tr/api-reference/products/create",
-                      "tr/api-reference/products/update"
-                    ]
-                  },
-                  {
-                    "group": "Uygulamalar",
-                    "pages": [
-                      "tr/api-reference/apps/overview",
-                      "tr/api-reference/apps/store",
-                      "tr/api-reference/apps/products",
-                      "tr/api-reference/apps/categories",
-                      "tr/api-reference/apps/orders",
-                      "tr/api-reference/apps/customers",
-                      "tr/api-reference/apps/webhook-endpoints"
-                    ]
-                  }
-                ]
-              },
-              {
-                "group": "Temalar",
-                "pages": [
-                  "tr/development",
-                  {
-                    "group": "Tema geliştirme",
-                    "pages": [
-                      "tr/developers/themes/structure",
-                      "tr/developers/themes/sections",
-                      "tr/developers/themes/localization",
-                      "tr/developers/themes/cli",
-                      "tr/developers/themes/theme-check",
-                      "tr/developers/themes/publishing"
-                    ]
-                  }
-                ]
-              },
-              {
-                "group": "SDK ve entegrasyonlar",
-                "pages": [
-                  "tr/developers/sdk",
-                  "tr/developers/crafterconnect",
-                  "tr/developers/mcp"
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
         "language": "en",
+        "default": true,
+        "navbar": {
+          "links": [
+            {
+              "label": "Support",
+              "href": "https://discord.gg/crafterhq"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Website",
+            "href": "https://crafter.so/en/"
+          }
+        },
         "tabs": [
           {
             "tab": "User Guide",
@@ -708,6 +372,368 @@
             ]
           }
         ]
+      },
+      {
+        "language": "tr",
+        "navbar": {
+          "links": [
+            {
+              "label": "Destek",
+              "href": "https://discord.gg/crafterhq"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Ana sayfa",
+            "href": "https://crafter.so/"
+          }
+        },
+        "tabs": [
+          {
+            "tab": "Kullanım Kılavuzu",
+            "groups": [
+              {
+                "group": "Başlangıç",
+                "pages": [
+                  "tr/guide/index",
+                  "tr/guide/getting-started/sign-up",
+                  "tr/guide/getting-started/onboarding",
+                  "tr/guide/getting-started/trial",
+                  "tr/guide/getting-started/panel-tour"
+                ]
+              },
+              {
+                "group": "Mağazalar ve hesap",
+                "pages": [
+                  "tr/guide/hub/stores",
+                  "tr/guide/hub/billing-plan",
+                  "tr/guide/hub/billing-invoices",
+                  "tr/guide/hub/billing-cancel",
+                  "tr/guide/hub/team",
+                  "tr/guide/hub/team-roles",
+                  "tr/guide/hub/account-profile",
+                  "tr/guide/hub/account-security",
+                  "tr/guide/hub/account-addresses",
+                  "tr/guide/hub/account-notifications",
+                  "tr/guide/hub/account-delete"
+                ]
+              },
+              {
+                "group": "Ana sayfa",
+                "pages": [
+                  "tr/guide/home/overview",
+                  "tr/guide/home/live-view",
+                  "tr/guide/home/notifications"
+                ]
+              },
+              {
+                "group": "Siparişler",
+                "pages": [
+                  "tr/guide/orders/orders",
+                  "tr/guide/orders/refunds",
+                  "tr/guide/orders/subscriptions",
+                  "tr/guide/orders/disputes",
+                  "tr/guide/orders/transactions"
+                ]
+              },
+              {
+                "group": "Ürünler",
+                "pages": [
+                  "tr/guide/products/products",
+                  "tr/guide/products/categories",
+                  "tr/guide/products/tier-groups",
+                  "tr/guide/products/licenses",
+                  "tr/guide/products/gift-cards",
+                  "tr/guide/products/import"
+                ]
+              },
+              {
+                "group": "Oyuncular ve müşteriler",
+                "pages": [
+                  "tr/guide/players/players",
+                  "tr/guide/players/chest",
+                  "tr/guide/players/reports",
+                  "tr/guide/players/staff-forms",
+                  "tr/guide/players/buyer-bans",
+                  "tr/guide/players/punishments"
+                ]
+              },
+              {
+                "group": "Destek",
+                "pages": [
+                  "tr/guide/support/tickets",
+                  "tr/guide/support/templates",
+                  "tr/guide/support/categories"
+                ]
+              },
+              {
+                "group": "Pazarlama",
+                "pages": [
+                  "tr/guide/marketing/discounts",
+                  "tr/guide/marketing/sales",
+                  "tr/guide/marketing/creator-codes",
+                  "tr/guide/marketing/community-goals",
+                  "tr/guide/marketing/redeem-codes",
+                  "tr/guide/marketing/email-campaigns",
+                  "tr/guide/marketing/email-templates",
+                  "tr/guide/marketing/cart-reminders",
+                  "tr/guide/marketing/vote-rewards"
+                ]
+              },
+              {
+                "group": "İçerik",
+                "pages": [
+                  "tr/guide/content/online-store",
+                  "tr/guide/content/theme-editor",
+                  "tr/guide/content/pages",
+                  "tr/guide/content/posts",
+                  "tr/guide/content/help-center",
+                  "tr/guide/content/forum"
+                ]
+              },
+              {
+                "group": "Uygulamalar",
+                "pages": [
+                  "tr/guide/apps/app-store",
+                  "tr/guide/apps/installed",
+                  "tr/guide/apps/first-party"
+                ]
+              },
+              {
+                "group": "Analiz",
+                "pages": [
+                  "tr/guide/analytics/reports",
+                  "tr/guide/analytics/activity-log",
+                  "tr/guide/analytics/cora-actions"
+                ]
+              },
+              {
+                "group": "Finans",
+                "pages": [
+                  "tr/guide/finance/balance-payouts",
+                  "tr/guide/finance/payout-setup",
+                  "tr/guide/finance/statements"
+                ]
+              },
+              {
+                "group": "Ayarlar",
+                "pages": [
+                  "tr/guide/settings/index",
+                  "tr/guide/settings/general",
+                  "tr/guide/settings/branding",
+                  "tr/guide/settings/languages",
+                  "tr/guide/settings/domains",
+                  "tr/guide/settings/seo",
+                  "tr/guide/settings/legal",
+                  "tr/guide/settings/payments",
+                  "tr/guide/settings/credits",
+                  "tr/guide/settings/sales",
+                  "tr/guide/settings/checkout",
+                  "tr/guide/settings/webhooks",
+                  "tr/guide/settings/player-sign-in",
+                  "tr/guide/settings/player-ranks",
+                  "tr/guide/settings/email",
+                  "tr/guide/settings/vote",
+                  "tr/guide/settings/headless",
+                  "tr/guide/settings/advanced",
+                  {
+                    "group": "Ek kılavuzlar",
+                    "pages": [
+                      "tr/integrations/store-webhooks-signature",
+                      "tr/integrations/cloudflare-turnstile",
+                      "tr/integrations/vote-integrations",
+                      "tr/integrations/fatura-entegrasyon"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "CrafterPayments",
+                "pages": [
+                  "tr/crafterpayments/overview",
+                  "tr/crafterpayments/onboarding",
+                  "tr/crafterpayments/payouts",
+                  "tr/crafterpayments/fees",
+                  "tr/crafterpayments/multi-currency"
+                ]
+              },
+              {
+                "group": "Cora",
+                "pages": [
+                  "tr/guide/cora/overview",
+                  "tr/guide/cora/plans-and-limits",
+                  "tr/guide/cora/actions"
+                ]
+              },
+              {
+                "group": "Marketplace",
+                "pages": [
+                  "tr/guide/marketplace/overview",
+                  "tr/guide/marketplace/themes",
+                  "tr/guide/products/reviews"
+                ]
+              },
+              {
+                "group": "Discord",
+                "pages": [
+                  "tr/guide/discord/pairing",
+                  "tr/guide/discord/bot-commands",
+                  "tr/guide/discord/account-linking"
+                ]
+              },
+              {
+                "group": "Oyun sunucuları",
+                "pages": [
+                  "tr/guide/game-servers/connect-server",
+                  "tr/guide/game-servers/connectors",
+                  "tr/guide/game-servers/mta-sa",
+                  "tr/guide/game-servers/sa-mp",
+                  "tr/guide/game-servers/rust",
+                  "tr/guide/game-servers/cs2",
+                  "tr/guide/game-servers/unturned",
+                  "tr/guide/game-servers/gmod",
+                  "tr/guide/game-servers/hytale",
+                  "tr/game-servers/minecraft"
+                ]
+              },
+              {
+                "group": "Vitrin",
+                "pages": [
+                  "tr/guide/storefront/starter-themes",
+                  "tr/guide/storefront/customize",
+                  "tr/guide/storefront/buyer-account",
+                  "tr/guide/storefront/support-pages"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Geliştiriciler",
+            "groups": [
+              {
+                "group": "Başlangıç",
+                "pages": [
+                  "tr/developers/index"
+                ]
+              },
+              {
+                "group": "Geliştirici paneli",
+                "pages": [
+                  "tr/guide/developer/overview",
+                  "tr/guide/developer/tokens",
+                  "tr/guide/developer/apps",
+                  "tr/guide/developer/themes",
+                  "tr/guide/developer/earnings"
+                ]
+              },
+              {
+                "group": "Uygulamalar",
+                "pages": [
+                  "tr/developers/apps/overview",
+                  "tr/developers/apps/manifest",
+                  "tr/developers/apps/create-app",
+                  "tr/developers/apps/oauth",
+                  "tr/developers/apps/webhooks",
+                  "tr/developers/apps/embedded-pages",
+                  "tr/developers/apps/publishing",
+                  "tr/developers/apps/paid-apps",
+                  "tr/developers/apps/limits"
+                ]
+              },
+              {
+                "group": "Ödemeler (headless)",
+                "pages": [
+                  "tr/developers/payments/overview",
+                  "tr/developers/payments/quickstart",
+                  "tr/developers/payments/checkout-modes",
+                  "tr/developers/payments/keys-and-modes",
+                  "tr/developers/payments/test-mode",
+                  "tr/developers/payments/credits",
+                  "tr/developers/payments/own-system",
+                  "tr/developers/payments/webhooks",
+                  "tr/developers/payments/plans-and-limits",
+                  "tr/developers/payments/platform-rules"
+                ]
+              },
+              {
+                "group": "API referansı",
+                "pages": [
+                  "tr/api-reference/introduction",
+                  {
+                    "group": "Checkout oturumları",
+                    "pages": [
+                      "tr/api-reference/checkout-sessions/create",
+                      "tr/api-reference/checkout-sessions/retrieve",
+                      "tr/api-reference/checkout-sessions/retrieve-public",
+                      "tr/api-reference/checkout-sessions/cancel",
+                      "tr/api-reference/checkout-sessions/create-credit-pack",
+                      "tr/api-reference/checkout-sessions/pay-with-credits"
+                    ]
+                  },
+                  {
+                    "group": "Krediler",
+                    "pages": [
+                      "tr/api-reference/credits/list-packs",
+                      "tr/api-reference/credits/retrieve-balance",
+                      "tr/api-reference/credits/grant"
+                    ]
+                  },
+                  {
+                    "group": "Siparişler",
+                    "pages": [
+                      "tr/api-reference/orders/delivery-complete",
+                      "tr/api-reference/orders/delivery-fail"
+                    ]
+                  },
+                  {
+                    "group": "Ürünler",
+                    "pages": [
+                      "tr/api-reference/products/create",
+                      "tr/api-reference/products/update"
+                    ]
+                  },
+                  {
+                    "group": "Uygulamalar",
+                    "pages": [
+                      "tr/api-reference/apps/overview",
+                      "tr/api-reference/apps/store",
+                      "tr/api-reference/apps/products",
+                      "tr/api-reference/apps/categories",
+                      "tr/api-reference/apps/orders",
+                      "tr/api-reference/apps/customers",
+                      "tr/api-reference/apps/webhook-endpoints"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Temalar",
+                "pages": [
+                  "tr/development",
+                  {
+                    "group": "Tema geliştirme",
+                    "pages": [
+                      "tr/developers/themes/structure",
+                      "tr/developers/themes/sections",
+                      "tr/developers/themes/localization",
+                      "tr/developers/themes/cli",
+                      "tr/developers/themes/theme-check",
+                      "tr/developers/themes/publishing"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "SDK ve entegrasyonlar",
+                "pages": [
+                  "tr/developers/sdk",
+                  "tr/developers/crafterconnect",
+                  "tr/developers/mcp"
+                ]
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -718,14 +744,14 @@
   "navbar": {
     "links": [
       {
-        "label": "Destek / Support",
-        "href": "https://discord.crafter.net.tr"
+        "label": "Support",
+        "href": "https://discord.gg/crafterhq"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Anasayfa",
-      "href": "https://crafter.net.tr"
+      "label": "Website",
+      "href": "https://crafter.so/en/"
     }
   },
   "footer": {
@@ -734,7 +760,7 @@
       "instagram": "https://instagram.com/crafter.net.tr"
     }
   },
-  "description": "Official documentation for Crafter — Web CMS, Webstore and Management Platform for Minecraft and game servers.",
+  "description": "Official documentation for Crafter: stores, CrafterPayments, automatic delivery, themes, apps and payment APIs for game servers, digital product sellers and developers.",
   "redirects": [
     {
       "source": "/tr/account/plans-and-workspace",
